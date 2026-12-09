@@ -59,8 +59,18 @@ Dil öğrenme, Eğitim
 - E-posta: [İLETİŞİM E-POSTASI]
 - Gizlilik politikası adresi: https://github.com/tarhanmurat634/arapca-ogretmenim/blob/main/docs/gizlilik.md
 
-## Görseller (hazırlanacak)
+## Görseller (hazır: docs/magaza/)
 
-- Uygulama simgesi: 512×512 PNG
-- Öne çıkan görsel: 1024×500 PNG ya da JPG
-- Telefon ekran görüntüleri: en az 2, en çok 8 (öneri: Ana sayfa, Ders, Telaffuz, Konuşarak çevir, Rehber, Umre)
+- Uygulama simgesi 512×512: `magaza/simge-512.png`
+- Öne çıkan görsel 1024×500: `magaza/one-cikan-1024x500.png`
+- Telefon ekran görüntüleri 1080×1920 (8 adet, bu sırayla yüklenir):
+  1. `ekran-1-home.png`: Ana sayfa, günlük hedef
+  2. `ekran-2-ders.png`: Ders sorusu (resimli)
+  3. `ekran-3-oku.png`: Kelime okuma alıştırması
+  4. `ekran-4-hece.png`: Hece tablosu
+  5. `ekran-5-konus.png`: Karşılıklı konuşma çevirisi
+  6. `ekran-6-rehber.png`: Rehber
+  7. `ekran-7-umre.png`: Umre ve Hac rehberi
+  8. `ekran-8-sure.png`: Fâtiha suresi, okunuşlu
+
+Ekran görüntüleri uygulamanın tarayıcıdaki hâlinden alınmıştır; telefon sesleri ve çeviri, görüntü için taklit edilmiştir (sanal telefon testinde gerçek çeviri: "Merhaba, nasılsın?" → "مرحبا كيف حالك"; görüntüdeki yalnızca noktalamada farklı). Örnek ad: Ayşe.
