@@ -36,10 +36,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -279,7 +279,7 @@ export function rehber(c) {
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
-  ${soon('🕋', 'Umre ve Hac', 'Yolculukta lazım olacak cümleler, işaretler, “göster” kartları.')}
+  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Yolculukta lazım olacak cümleler, tabelalar, “Göster” kartları, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   ${soon('📖', 'Kısa sureler', 'Kelime kelime anlam ve ezber yöntemleri.')}</div>`;
 }
@@ -327,6 +327,31 @@ export function zekat(c) {
   <h2>Sonuç</h2><div class="card" id="zkRes">${zekatRes(S)}</div>
   <p class="muted" style="font-size:14px">Ev, kullanılan araç ve ev eşyası zekâta dahil değildir. Hesap; altın, para, döviz ve ticaret malları içindir. Girdiğiniz değerler yalnızca bu telefonda saklanır. Emin olmadığınız durumlarda müftülüğe danışın.</p>
   <div class="btns"><button class="btn alt" id="zkClear">Değerleri temizle</button></div>`;
+}
+
+/** "Benim kartım" alanları: [anahtar, Türkçe, Arapça etiket, örnek] */
+export const CARD = [['name', 'Adınız soyadınız', 'الاسم', 'Ahmet Yılmaz'], ['hotel', 'Otel adı', 'الفندق', 'Otelin adı'], ['room', 'Oda numarası', 'رقم الغرفة', '512'],
+  ['group', 'Kafile / firma', 'المجموعة', 'Firma adı'], ['guide', 'Kafile görevlisinin telefonu', 'هاتف المرشد', '+966 ...'], ['home', 'Türkiye\'deki yakınınızın telefonu', 'هاتف للتواصل في تركيا', '+90 ...'],
+  ['health', 'Sağlık notu (isteğe bağlı)', 'ملاحظة صحية', 'Ör. şeker hastasıyım']];
+export const cardHtml = S => `<div class="ar" style="font-size:26px;text-align:center">أنا من تركيا. لا أتكلم العربية. من فضلك ساعدني.</div><p style="text-align:center;margin:4px 0 14px">Türkiye'denim. Arapça bilmiyorum. Lütfen bana yardım edin.</p>`
+  + CARD.filter(([k]) => S.card[k]).map(([k, t, a]) => `<div class="crow"><div class="ar">${a}</div><div class="cv">${esc(S.card[k])}</div><small>${t}</small></div>`).join('');
+
+export function umre(c) {
+  const { S, ui, data } = c, d = data.umre, cur = ui.us || 'selam';
+  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Umre ve Hac</h1>`;
+  if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
+  const chips = `<div class="chips">${d.sections.map(s => `<button data-us="${s.id}" aria-pressed="${cur === s.id}">${s.icon} ${esc(s.title)}</button>`).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
+  const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
+  if (cur === 'kart') return head + chips + `<p class="muted">Kaybolursanız ya da yardım gerekirse bu kartı göstereceksiniz. Bilgiler yalnızca bu telefonda saklanır.</p>
+    <div class="card">${CARD.map(([k, t, , ph]) => `<label class="cf"><span class="muted">${t}</span><input data-cf="${k}" maxlength="60" value="${esc(S.card[k] || '')}" placeholder="${esc(ph)}"></label>`).join('')}</div>
+    <div class="btns"><button class="btn gold big" id="cardShow">🪪 Kartı göster</button></div>`;
+  const s = d.sections.find(x => x.id === cur) || d.sections[0];
+  let body;
+  if (s.kind === 'info') body = `<div class="card"><ul class="plain">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  else if (s.kind === 'signs') body = `<div class="signs">${s.items.map((x, i) => `<button class="sign" data-show="${s.id}:${i}"><span class="ar">${esc(x.ar)}</span><small>${esc(x.tr)}</small></button>`).join('')}</div>`;
+  else body = s.items.map((x, i) => `<div class="card word row"><div class="grow"><div class="ar" style="font-size:24px">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div></div>`
+    + `<button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}">Göster</button></div>`).join('');
+  return head + chips + warn + (s.note ? `<p class="muted">${esc(s.note)}</p>` : '') + (s.kind === 'phrases' ? '<p class="muted" style="font-size:14px">“Göster”e basınca cümle büyük yazıyla ekranı kaplar; karşınızdakine telefonu gösterin.</p>' : '') + body;
 }
 
 export function hatirlat(c) {

@@ -242,6 +242,7 @@ const actions = {
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
   gear() { go('ayarlar'); },
+  cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
   async remToggle() {
     if (!S.remind.on && notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); return; }
@@ -290,6 +291,8 @@ document.addEventListener('click', e => {
   else if (d.game != null) startGame();
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
+  else if (d.us) { ui.us = d.us; render(); }
+  else if (d.show) { const [sid, i] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it = sec && sec.items[+i]; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
   else if (d.alday != null) { const i = +d.alday, a = ui.alDays; ui.alDays = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); render(); }
   else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else notify.syncAlarms(S); } }
   else if (d.aldel) { const a = S.alarms.find(x => x.id === +d.aldel); if (a) confirmBox('“' + (a.label || 'Alarm') + ' ' + a.time + '” silinsin mi?', () => { S.alarms = S.alarms.filter(x => x !== a); save(); render(); notify.syncAlarms(S, [a]); }); }
@@ -316,6 +319,7 @@ document.addEventListener('input', e => {
   }
   else if (e.target.id === 'typed' && T) T.typed = e.target.value;
   else if (e.target.id === 'alLabel' || e.target.id === 'alTime') ui[e.target.id] = e.target.value;
+  else if (e.target.dataset.cf) { S.card[e.target.dataset.cf] = e.target.value.slice(0, 60); save(); }
   else if (e.target.dataset.zf) { S.zk[e.target.dataset.zf] = e.target.value; save(); const r = $('#zkRes'); if (r) r.innerHTML = V.zekatRes(S); }
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
 });
@@ -332,6 +336,14 @@ document.addEventListener('change', e => {
   }
 });
 
+/** Tam ekran gösterim (Umre: "Göster" kartı, Benim kartım). Ekran açık kalır, dokununca kapanır. */
+function bigShow(html, say, cls = '') {
+  const m = document.createElement('div'); m.className = 'bigshow ' + cls;
+  m.innerHTML = `<div class="inner">${html}</div><div class="btns" style="justify-content:center">${say ? `<button class="btn alt" data-bs-say>${V.I.spk} Dinle</button>` : ''}<button class="btn" data-bs-close>Kapat</button></div>`;
+  m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-bs-say]')) speech.speak(say); else if (e.target.closest('[data-bs-close]')) m.remove(); });
+  document.body.appendChild(m);
+}
+
 /** Alarm açıldığında: izin iste, sonra kur. */
 async function alarmsOn() {
   if (notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi; alarm çalmayacak.'); return; }
@@ -347,7 +359,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  data.zekat = await get('rehber/zekat.json').catch(e => { store.logError(e.message); return null; });
+  [data.zekat, data.umre] = await Promise.all(['zekat', 'umre'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

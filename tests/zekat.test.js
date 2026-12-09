@@ -43,3 +43,18 @@ test('zekât bilgi dosyası düzgün', () => {
   assert.ok(d.sections.length >= 6);
   d.sections.forEach(s => { assert.ok(s.id && s.title && s.items.length); });
 });
+
+test('Umre ve Hac dosyası düzgün: her cümlede Arapça ve Türkçe var', () => {
+  const d = JSON.parse(readFileSync(new URL('../www/data/rehber/umre.json', import.meta.url)));
+  assert.equal(typeof d.reviewed, 'boolean');
+  const ids = d.sections.map(s => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+  d.sections.forEach(s => {
+    assert.ok(['phrases', 'signs', 'info'].includes(s.kind), s.id);
+    s.items.forEach(x => {
+      if (s.kind === 'info') return assert.equal(typeof x, 'string');
+      assert.ok(/[؀-ۿ]/.test(x.ar) && x.tr, s.id + ': ' + JSON.stringify(x));
+      if (s.kind === 'phrases') assert.ok(x.tl, s.id + ': okunuş yok');
+    });
+  });
+});

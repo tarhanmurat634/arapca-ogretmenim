@@ -40,6 +40,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   data/letters.json     28 harf
   data/topics.json      Konular ve cümleler
   data/rehber/zekat.json  Zekât ve fitre bilgi metinleri (kontrol edilince "reviewed": true yapılır)
+  data/rehber/umre.json   Umre ve Hac cümleleri, tabelalar, terimler (kontrol edilince "reviewed": true)
   data/cities.json      Namaz vakitleri için şehirler: [id, ad, enlem, boylam, saat dilimi]
   sw.js, manifest...    Web'de telefona kurulabilme ve çevrimdışı çalışma
 android/                Android projesi (Capacitor üretti; elle az dokunulur)

@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.5 (2026-12-09)
+- Umre ve Hac (Rehber): selamlaşma, yol ve yön, taksi, alışveriş, sağlık ve acil durum, otel cümleleri (Arapça, okunuş, Türkçe, dinleme); tabelalar, Arapça rakamlar, Umre ve Hac terimleri, telbiye, önemli numaralar. Metinler www/data/rehber/umre.json dosyasında, kontrol aşamasında.
+- “Göster”: cümle ya da tabela tam ekran büyük yazıyla açılır, karşınızdakine gösterilir.
+- “Benim kartım”: ad, otel, oda, kafile, telefonlar ve sağlık notu Arapça başlıklarla tam ekran kart olarak gösterilir; bilgiler yalnızca telefonda kalır.
+
 ## 1.6.4 (2026-12-09)
 - Zekât ve fitre (Rehber): zekât nedir, kimler verir, nisap, kimlere verilir ve verilmez, ne zaman verilir, fitre, fidye (Diyanet kaynaklı; metinler www/data/rehber/zekat.json dosyasında, kontrol aşamasında).
 - Zekât hesaplayıcı: altın (ayar, çeyrek, yarım, tam), para, döviz, ticaret malı, alacak; borçlar düşülür; nisap ve kırkta bir. Altın fiyatı elle girilir, internet gerekmez; değerler yalnızca telefonda kalır.

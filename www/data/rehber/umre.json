@@ -1,0 +1,570 @@
+{
+ "reviewed": false,
+ "note": "Umre ve Hac paketi. Arapça metinler fasih (standart) Arapçadır. Kontrol eden kişi 'reviewed' değerini true yapar.",
+ "sections": [
+  {
+   "id": "selam",
+   "icon": "👋",
+   "title": "Selamlaşma ve nezaket",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "السَّلَامُ عَلَيْكُمْ",
+     "tl": "es-selâmu aleyküm",
+     "tr": "Selamün aleyküm"
+    },
+    {
+     "ar": "وَعَلَيْكُمُ السَّلَامُ",
+     "tl": "ve aleykümü's-selâm",
+     "tr": "Aleyküm selam"
+    },
+    {
+     "ar": "شُكْرًا",
+     "tl": "şükran",
+     "tr": "Teşekkürler"
+    },
+    {
+     "ar": "جَزَاكَ اللّٰهُ خَيْرًا",
+     "tl": "cezâkellâhu hayran",
+     "tr": "Allah razı olsun"
+    },
+    {
+     "ar": "مِنْ فَضْلِكَ",
+     "tl": "min fadlik",
+     "tr": "Lütfen"
+    },
+    {
+     "ar": "لَوْ سَمَحْتَ",
+     "tl": "lev semaht",
+     "tr": "Bakar mısınız? / İzin verirseniz"
+    },
+    {
+     "ar": "أَنَا مِنْ تُرْكِيَا",
+     "tl": "ene min Turkiyâ",
+     "tr": "Ben Türkiye'denim"
+    },
+    {
+     "ar": "لَا أَتَكَلَّمُ الْعَرَبِيَّةَ جَيِّدًا",
+     "tl": "lâ etekellemu'l-arabiyyete cayyiden",
+     "tr": "Arapçayı iyi konuşamıyorum"
+    },
+    {
+     "ar": "تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِكَ",
+     "tl": "tekellem bi-but'in min fadlik",
+     "tr": "Lütfen yavaş konuşun"
+    },
+    {
+     "ar": "لَا أَفْهَمُ",
+     "tl": "lâ efhem",
+     "tr": "Anlamıyorum"
+    }
+   ]
+  },
+  {
+   "id": "yol",
+   "icon": "🧭",
+   "title": "Yol ve yön",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "أَيْنَ الْحَرَمُ؟",
+     "tl": "eyne'l-haram?",
+     "tr": "Harem (Mescid-i Haram) nerede?"
+    },
+    {
+     "ar": "أَيْنَ بَابُ الْمَلِكِ عَبْدِ الْعَزِيزِ؟",
+     "tl": "eyne bâbu'l-melik Abdilazîz?",
+     "tr": "Kral Abdülaziz Kapısı nerede?"
+    },
+    {
+     "ar": "أَيْنَ دَوْرَةُ الْمِيَاهِ؟",
+     "tl": "eyne devretü'l-miyâh?",
+     "tr": "Tuvalet nerede?"
+    },
+    {
+     "ar": "أَيْنَ مَكَانُ الْوُضُوءِ؟",
+     "tl": "eyne mekânü'l-vudû'?",
+     "tr": "Abdest alma yeri nerede?"
+    },
+    {
+     "ar": "أَيْنَ مَاءُ زَمْزَمَ؟",
+     "tl": "eyne mâu zemzem?",
+     "tr": "Zemzem suyu nerede?"
+    },
+    {
+     "ar": "أَيْنَ مُصَلَّى النِّسَاءِ؟",
+     "tl": "eyne musallen-nisâ'?",
+     "tr": "Kadınların namaz yeri nerede?"
+    },
+    {
+     "ar": "كَيْفَ أَذْهَبُ إِلَى الْفُنْدُقِ؟",
+     "tl": "keyfe ezhebu ile'l-funduk?",
+     "tr": "Otele nasıl giderim?"
+    },
+    {
+     "ar": "يَمِين",
+     "tl": "yemîn",
+     "tr": "Sağ"
+    },
+    {
+     "ar": "يَسَار",
+     "tl": "yesâr",
+     "tr": "Sol"
+    },
+    {
+     "ar": "عَلَى طُولٍ",
+     "tl": "alâ tûl",
+     "tr": "Dümdüz"
+    },
+    {
+     "ar": "قَرِيب",
+     "tl": "karîb",
+     "tr": "Yakın"
+    },
+    {
+     "ar": "بَعِيد",
+     "tl": "baîd",
+     "tr": "Uzak"
+    },
+    {
+     "ar": "أَنَا تَائِهٌ",
+     "tl": "ene tâih",
+     "tr": "Kayboldum"
+    },
+    {
+     "ar": "فَقَدْتُ مَجْمُوعَتِي",
+     "tl": "fakadtu mecmûatî",
+     "tr": "Kafilemi kaybettim"
+    }
+   ]
+  },
+  {
+   "id": "ulasim",
+   "icon": "🚕",
+   "title": "Taksi ve ulaşım",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "إِلَى الْحَرَمِ مِنْ فَضْلِكَ",
+     "tl": "ile'l-harem min fadlik",
+     "tr": "Harem'e lütfen"
+    },
+    {
+     "ar": "إِلَى الْفُنْدُقِ مِنْ فَضْلِكَ",
+     "tl": "ile'l-funduk min fadlik",
+     "tr": "Otele lütfen"
+    },
+    {
+     "ar": "كَمِ الْأُجْرَةُ؟",
+     "tl": "kemi'l-ucra?",
+     "tr": "Ücret ne kadar?"
+    },
+    {
+     "ar": "قِفْ هُنَا مِنْ فَضْلِكَ",
+     "tl": "kıf hunâ min fadlik",
+     "tr": "Burada durun lütfen"
+    },
+    {
+     "ar": "أَيْنَ مَوْقِفُ الْحَافِلَاتِ؟",
+     "tl": "eyne mevkıfu'l-hâfilât?",
+     "tr": "Otobüs durağı nerede?"
+    },
+    {
+     "ar": "أَيْنَ الْمَطَارُ؟",
+     "tl": "eyne'l-matâr?",
+     "tr": "Havalimanı nerede?"
+    }
+   ]
+  },
+  {
+   "id": "alisveris",
+   "icon": "🛍️",
+   "title": "Alışveriş ve yemek",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "بِكَمْ هٰذَا؟",
+     "tl": "bikem hâzâ?",
+     "tr": "Bu kaç para?"
+    },
+    {
+     "ar": "غَالٍ",
+     "tl": "gâlin",
+     "tr": "Pahalı"
+    },
+    {
+     "ar": "هَلْ يُوجَدُ خَصْمٌ؟",
+     "tl": "hel yûcedu hasm?",
+     "tr": "İndirim var mı?"
+    },
+    {
+     "ar": "أُرِيدُ هٰذَا",
+     "tl": "urîdu hâzâ",
+     "tr": "Bunu istiyorum"
+    },
+    {
+     "ar": "أُرِيدُ مَاءً",
+     "tl": "urîdu mâen",
+     "tr": "Su istiyorum"
+    },
+    {
+     "ar": "الْحِسَابُ مِنْ فَضْلِكَ",
+     "tl": "el-hisâb min fadlik",
+     "tr": "Hesap lütfen"
+    },
+    {
+     "ar": "هَلْ تَقْبَلُ الْبِطَاقَةَ؟",
+     "tl": "hel takbelu'l-bitâka?",
+     "tr": "Kart geçiyor mu?"
+    },
+    {
+     "ar": "رِيَال",
+     "tl": "riyâl",
+     "tr": "Riyal (Suudi parası)"
+    }
+   ]
+  },
+  {
+   "id": "saglik",
+   "icon": "🏥",
+   "title": "Sağlık ve acil durum",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "سَاعِدْنِي مِنْ فَضْلِكَ",
+     "tl": "sâidnî min fadlik",
+     "tr": "Lütfen bana yardım edin"
+    },
+    {
+     "ar": "أَحْتَاجُ طَبِيبًا",
+     "tl": "ahtâcu tabîben",
+     "tr": "Doktora ihtiyacım var"
+    },
+    {
+     "ar": "أَيْنَ الْمُسْتَشْفَى؟",
+     "tl": "eyne'l-müsteşfâ?",
+     "tr": "Hastane nerede?"
+    },
+    {
+     "ar": "أَيْنَ الصَّيْدَلِيَّةُ؟",
+     "tl": "eyne's-saydaliyye?",
+     "tr": "Eczane nerede?"
+    },
+    {
+     "ar": "اِتَّصِلْ بِالْإِسْعَافِ",
+     "tl": "ittasıl bi'l-is'âf",
+     "tr": "Ambulans çağırın"
+    },
+    {
+     "ar": "عِنْدِي السُّكَّرِيُّ",
+     "tl": "indî es-sukkariyy",
+     "tr": "Şeker hastasıyım"
+    },
+    {
+     "ar": "عِنْدِي ضَغْطُ الدَّمِ",
+     "tl": "indî dagtu'd-dem",
+     "tr": "Tansiyonum var"
+    },
+    {
+     "ar": "فَقَدْتُ جَوَازَ سَفَرِي",
+     "tl": "fakadtu cevâze seferî",
+     "tr": "Pasaportumu kaybettim"
+    }
+   ]
+  },
+  {
+   "id": "otel",
+   "icon": "🏨",
+   "title": "Otel",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "رَقْمُ غُرْفَتِي",
+     "tl": "rakmu gurfetî",
+     "tr": "Oda numaram"
+    },
+    {
+     "ar": "الْمِفْتَاحُ مِنْ فَضْلِكَ",
+     "tl": "el-miftâh min fadlik",
+     "tr": "Anahtar lütfen"
+    },
+    {
+     "ar": "الْمُكَيِّفُ لَا يَعْمَلُ",
+     "tl": "el-mukeyyif lâ ya'mel",
+     "tr": "Klima çalışmıyor"
+    },
+    {
+     "ar": "مَتَى الْفُطُورُ؟",
+     "tl": "metâ'l-futûr?",
+     "tr": "Kahvaltı ne zaman?"
+    },
+    {
+     "ar": "أُرِيدُ مَاءً سَاخِنًا",
+     "tl": "urîdu mâen sâhinen",
+     "tr": "Sıcak su istiyorum"
+    }
+   ]
+  },
+  {
+   "id": "tabela",
+   "icon": "🪧",
+   "title": "Tabelalar",
+   "kind": "signs",
+   "items": [
+    {
+     "ar": "مَدْخَل",
+     "tr": "Giriş"
+    },
+    {
+     "ar": "مَخْرَج",
+     "tr": "Çıkış"
+    },
+    {
+     "ar": "رِجَال",
+     "tr": "Erkekler"
+    },
+    {
+     "ar": "نِسَاء",
+     "tr": "Kadınlar"
+    },
+    {
+     "ar": "دَوْرَاتُ الْمِيَاه",
+     "tr": "Tuvaletler"
+    },
+    {
+     "ar": "مَمْنُوعُ الدُّخُول",
+     "tr": "Girilmez"
+    },
+    {
+     "ar": "بَاب",
+     "tr": "Kapı"
+    },
+    {
+     "ar": "الْمَطَاف",
+     "tr": "Tavaf alanı"
+    },
+    {
+     "ar": "الْمَسْعَى",
+     "tr": "Sa'y yeri"
+    },
+    {
+     "ar": "الصَّفَا",
+     "tr": "Safa"
+    },
+    {
+     "ar": "الْمَرْوَة",
+     "tr": "Merve"
+    },
+    {
+     "ar": "مَاءُ زَمْزَم",
+     "tr": "Zemzem suyu"
+    },
+    {
+     "ar": "مُصَلَّى النِّسَاء",
+     "tr": "Kadınların namaz yeri"
+    },
+    {
+     "ar": "الْمَسْجِدُ النَّبَوِيّ",
+     "tr": "Mescid-i Nebevî"
+    },
+    {
+     "ar": "الرَّوْضَةُ الشَّرِيفَة",
+     "tr": "Ravza-i Mutahhara"
+    },
+    {
+     "ar": "طَوَارِئ",
+     "tr": "Acil"
+    },
+    {
+     "ar": "إِسْعَاف",
+     "tr": "Ambulans / ilk yardım"
+    },
+    {
+     "ar": "صَيْدَلِيَّة",
+     "tr": "Eczane"
+    },
+    {
+     "ar": "مُسْتَشْفَى",
+     "tr": "Hastane"
+    },
+    {
+     "ar": "صَرَّافٌ آلِيّ",
+     "tr": "ATM"
+    },
+    {
+     "ar": "مَوَاقِف",
+     "tr": "Otopark"
+    },
+    {
+     "ar": "سُوق",
+     "tr": "Çarşı"
+    },
+    {
+     "ar": "مَطْعَم",
+     "tr": "Lokanta"
+    }
+   ]
+  },
+  {
+   "id": "rakam",
+   "icon": "🔢",
+   "title": "Rakamlar",
+   "kind": "signs",
+   "items": [
+    {
+     "ar": "٠",
+     "tr": "0"
+    },
+    {
+     "ar": "١",
+     "tr": "1"
+    },
+    {
+     "ar": "٢",
+     "tr": "2"
+    },
+    {
+     "ar": "٣",
+     "tr": "3"
+    },
+    {
+     "ar": "٤",
+     "tr": "4"
+    },
+    {
+     "ar": "٥",
+     "tr": "5"
+    },
+    {
+     "ar": "٦",
+     "tr": "6"
+    },
+    {
+     "ar": "٧",
+     "tr": "7"
+    },
+    {
+     "ar": "٨",
+     "tr": "8"
+    },
+    {
+     "ar": "٩",
+     "tr": "9"
+    },
+    {
+     "ar": "١٠",
+     "tr": "10"
+    },
+    {
+     "ar": "٢٥",
+     "tr": "25"
+    },
+    {
+     "ar": "١٠٠",
+     "tr": "100"
+    },
+    {
+     "ar": "٥٠٠",
+     "tr": "500"
+    }
+   ],
+   "note": "Fiyatlarda ve kapı numaralarında bu rakamlar kullanılır. Rakamlar soldan sağa okunur: ٢٥ = 25."
+  },
+  {
+   "id": "terim",
+   "icon": "🕋",
+   "title": "Umre ve Hac terimleri",
+   "kind": "phrases",
+   "items": [
+    {
+     "ar": "إِحْرَام",
+     "tl": "ihrâm",
+     "tr": "İhram"
+    },
+    {
+     "ar": "مِيقَات",
+     "tl": "mîkât",
+     "tr": "Mikat (ihrama girilen sınır)"
+    },
+    {
+     "ar": "طَوَاف",
+     "tl": "tavâf",
+     "tr": "Tavaf"
+    },
+    {
+     "ar": "سَعْي",
+     "tl": "sa'y",
+     "tr": "Sa'y"
+    },
+    {
+     "ar": "تَلْبِيَة",
+     "tl": "telbiye",
+     "tr": "Telbiye"
+    },
+    {
+     "ar": "الْكَعْبَة",
+     "tl": "el-Ka'be",
+     "tr": "Kâbe"
+    },
+    {
+     "ar": "الْحَجَرُ الْأَسْوَد",
+     "tl": "el-hacerü'l-esved",
+     "tr": "Hacerülesved"
+    },
+    {
+     "ar": "مَقَامُ إِبْرَاهِيم",
+     "tl": "makâmu İbrâhîm",
+     "tr": "Makam-ı İbrahim"
+    },
+    {
+     "ar": "عَرَفَات",
+     "tl": "Arafât",
+     "tr": "Arafat"
+    },
+    {
+     "ar": "مُزْدَلِفَة",
+     "tl": "Müzdelife",
+     "tr": "Müzdelife"
+    },
+    {
+     "ar": "مِنًى",
+     "tl": "Minâ",
+     "tr": "Mina"
+    },
+    {
+     "ar": "رَمْيُ الْجَمَرَات",
+     "tl": "remyü'l-cemerât",
+     "tr": "Şeytan taşlama"
+    },
+    {
+     "ar": "حَلْق",
+     "tl": "halk",
+     "tr": "Saçları tıraş etme"
+    },
+    {
+     "ar": "تَقْصِير",
+     "tl": "taksîr",
+     "tr": "Saçları kısaltma"
+    },
+    {
+     "ar": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+     "tl": "lebbeyk allâhumme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek",
+     "tr": "Telbiye"
+    }
+   ]
+  },
+  {
+   "id": "acil",
+   "icon": "☎️",
+   "title": "Önemli numaralar",
+   "kind": "info",
+   "items": [
+    "Suudi Arabistan birleşik acil çağrı numarası: 911",
+    "Ambulans: 997 · Sivil savunma (itfaiye): 998 · Polis: 999",
+    "Yola çıkmadan önce kafile görevlinizin ve otelinizin telefonunu “Benim kartım” bölümüne yazın.",
+    "Türkiye'nin Cidde Başkonsolosluğu ve Riyad Büyükelçiliği numaralarını Dışişleri Bakanlığı'nın sitesinden yola çıkmadan önce telefonunuza kaydedin.",
+    "Kaybolursanız olduğunuz yerde kalın, en yakın görevliye “Benim kartım”ı gösterin."
+   ]
+  }
+ ]
+}

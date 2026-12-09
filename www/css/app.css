@@ -216,3 +216,16 @@ input[type=time]{width:100%;font-size:20px;padding:8px 12px;border:1.5px solid v
 #zkRes .row{padding:4px 0}
 .zres{margin-top:10px;padding:14px;border-radius:14px;background:var(--gold-soft);text-align:center}
 .zres.ok{background:var(--ok-soft)}.zres b{display:block;font-size:30px;color:var(--g);margin:4px 0}.zres small{color:var(--mut)}
+/* Umre ve Hac */
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sign{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:inherit}
+.sign .ar{font-size:28px;line-height:1.5}.sign small{color:var(--mut);font-size:14px}
+ul.plain{margin:0;padding-left:20px}ul.plain li{margin:8px 0;line-height:1.5}
+.cf{display:block;padding:6px 0}.cf span{display:block;font-size:14px}
+.cf input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font-size:17px;padding:8px 12px;margin-top:4px}
+.bigshow{position:fixed;inset:0;z-index:60;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px));overflow:auto;text-align:center}
+.bigshow .inner .ar{font-size:44px;line-height:1.6;color:#075B46;font-weight:700}
+.bigshow .inner .tl{font-size:18px;color:#555;margin-top:6px}.bigshow .inner p{font-size:18px;color:#333}
+.bigshow.kart{justify-content:flex-start;text-align:start}
+.bigshow.kart .crow{border-bottom:1px solid #ddd;padding:10px 0}.bigshow.kart .crow .ar{font-size:20px;color:#075B46;font-weight:700;text-align:right}
+.bigshow.kart .cv{font-size:26px;font-weight:800;color:#111;direction:ltr}.bigshow.kart small{color:#666}
