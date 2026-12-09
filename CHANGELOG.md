@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.7.1 (2026-12-09)
+- Zekât bilgilerinin altındaki kaynak notu kaldırıldı.
+
 ## 1.7.0 (2026-12-09)
 - Umre rehberi (Umre ve Hac): adım adım Umre (hazırlık, mîkât ve ihram, ihram yasakları, Mescid-i Haram'a giriş, tavaf, tavaf namazı ve zemzem, sa'y, tıraş; Mekke'de kalırken, Medine ziyareti, kadınlar için notlar, sık yapılan hatalar). Her adımın duası Arapça, okunuş ve anlamıyla; dinlenir ve “Göster”le büyütülür. Diyanet açıklamaları esas alındı (Hanefî), metinler kontrol aşamasında.
 - Hac rehberi (Umre ve Hac): adım adım Hac; hac türleri (ifrad, temettu, kıran), Terviye ve Mina, Arafat vakfesi, Müzdelife, bayramın 1. günü (taş, kurban, tıraş), ziyaret tavafı ve sa'y, Mina günleri ve üç cemre, veda tavafı, sağlık ve güvenlik. Gün gün özet ve her adımın duası.

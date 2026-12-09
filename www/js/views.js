@@ -322,8 +322,7 @@ export function zekat(c) {
   <div class="seg"><button data-zk="bilgi" aria-pressed="${tab === 'bilgi'}">Bilgiler</button><button data-zk="hesap" aria-pressed="${tab === 'hesap'}">Zekât hesapla</button></div>`;
   if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
   const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
-  if (tab === 'bilgi') return head + warn + d.sections.map((s, i) => `<details class="card info"${i === 0 ? ' open' : ''}><summary><b>${esc(s.icon)} ${esc(s.title)}</b></summary><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')
-    + '<p class="muted" style="font-size:14px">Kaynak: Diyanet İşleri Başkanlığı. Sorularınız için ALO 190 Dini Danışma Hattı\'nı ya da müftülüğünüzü arayabilirsiniz.</p>';
+  if (tab === 'bilgi') return head + warn + d.sections.map((s, i) => `<details class="card info"${i === 0 ? ' open' : ''}><summary><b>${esc(s.icon)} ${esc(s.title)}</b></summary><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
   const f = (k, label, hint = '') => `<label class="zf"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input inputmode="decimal" data-zf="${k}" value="${esc(v[k] || '')}" placeholder="0"></label>`;
   return head + warn + `<div class="card">${f('price', 'Gram altın fiyatı (TL)', 'Güncel fiyatı kuyumcudan ya da bankadan öğrenin')}</div>
   <h2>Altın</h2><div class="card">${Z.AYAR.map(([a]) => f('g' + a, a + ' ayar altın (gram)')).join('')}${Z.COINS.map(([k, n]) => f(k, n + ' (adet)')).join('')}</div>
