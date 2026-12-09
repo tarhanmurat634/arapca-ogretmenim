@@ -1,0 +1,54 @@
+# Yol haritası
+
+Bu dosya, hangi özelliğin hangi sırayla yapılacağını gösterir. Yeni bir fikir gelince hemen yapılmaz;
+önce bu listede uygun yerine yazılır. Sıra iki şeye göre belirlenir:
+
+1. **Öğrenme sırası:** Öğrenci bir şeyi kullanabilmek için önce neyi bilmeli?
+2. **Temel önce:** Sonraki özelliklerin dayanacağı altyapı (seviye, ilerleme kaydı, tekrar sistemi) önce gelir.
+
+## Dayandığımız öğretim yöntemleri
+
+| Yöntem | Uygulamadaki karşılığı |
+|---|---|
+| Kısa ve her gün çalışma | Günlük hedef (ör. 10 dakika ya da 20 puan), seri |
+| Hatırlayarak öğrenme (aktif hatırlama) | Şıklı ve yazılı sorular, kartı çevirmeden önce cevabı düşünme |
+| Aralıklı tekrar | Kelime unutulmaya yakın zamanda tekrar sorulur (1, 3, 7, 14, 30 gün) |
+| Anlaşılır girdi | Önce dinleme ve okuma, sonra konuşma ve yazma |
+| Hemen geri bildirim | Her cevaptan sonra doğrusu, okunuşu ve sesi |
+| Seviyeye göre ilerleme | Seviye sınavı, A0 → A1 → A2 → B1 dersleri, ders sonu sınavı |
+| Türkçeden köprü | Türkçedeki Arapça kökenli kelimelerle (kitap, kalem, ilim) başlamak |
+| Karışık tekrar | Farklı soru türleri ve eski konular yeni konuların arasına karışır |
+
+## Sürüm sırası
+
+| Sürüm | İçerik | Neden bu sırada |
+|---|---|---|
+| 1.3 ✅ | 264 resimli kelime, Çevir, Alıştırma (dinle, gör, resim, yaz) | Temel alıştırma motoru |
+| **1.4** | **İlk açılışta seviye sınavı** (A0, A1, A2). **Dersler** sırayla açılır, her ders 5 adım (tanı, dinle, seç, yaz, söyle) ve ders sonu sınavı. **Günlük hedef ve puan** | Her şey öğrencinin seviyesine ve ders sırasına dayanır |
+| 1.5 | **Aralıklı tekrar** (her kelimenin bir sonraki tekrar günü), "Bugün tekrar edilecekler", **tekrar takvimi**, **haftalık rapor** | Ders sistemi olunca neyin ne zaman tekrar edileceği hesaplanabilir |
+| 1.6 | **Harf okuma ve yazma:** harekeler, harflerin birleşmesi, hece okuma, parmakla harf çizme | A0 öğrencilerin okuyabilmesi için |
+| 1.7 | **Kısa dilbilgisi dersleri (A1):** zamirler, eril ve dişil, "bu, şu", isim cümlesi, sıfat, soru kelimeleri, geçmiş ve şimdiki zaman | Kelimeleri cümleye dökmek için |
+| 1.8 | **Diyaloglar ve kısa hikâyeler:** seviyeye göre, sesli, rol oyunu (siz bir tarafı söylersiniz) | Kelime ve dilbilgisinden sonra gerçek kullanım |
+| 1.9 | **Oyunlar** (eşleştirme, hızlı tur), **rozetler**, haftalık lig yok (sunucu gerektirir) | Motivasyon. Öğrenme içeriği hazır olunca anlam kazanır |
+| 2.0 | **Google Play yayını** (önce kapalı test, sonra herkese) | Dağıtım ve otomatik güncelleme |
+| Sonra | Hesap ve bulut yedek, yapay zekâ öğretmen, web sürümü, abonelik | Sunucu ve maliyet gerektirir. Her biri ayrıca onay ister |
+
+Ara sürümlerde (1.4.1, 1.4.2...) hata düzeltmeleri ve içerik eklemeleri yapılır.
+İçerik (kelime, cümle, ders) her sürümde artar. Arapça içeriğin, özellikle Mısır ve Şam lehçelerinin, ana dili Arapça olan biri tarafından kontrol edilmesi önerilir.
+
+## Güncellemeler herkese nasıl ulaşır?
+
+- **Google Play'den sonra (2.0):** Yeni sürümü Play'e yükleriz; Play onu bütün kullanıcıların telefonuna kendisi dağıtır ve otomatik günceller. Bu iş için sizin bilgisayarınızın ya da bir sunucunun açık olması gerekmez.
+- **O zamana kadar (test dönemi):** APK GitHub'da yayınlanır. Telefona elle kurulur.
+- **İleride istenirse:** Uygulama açılınca GitHub'daki son sürüme bakıp "Yeni sürüm var" uyarısı gösterebilir. Bu ücretsizdir ama internete bağlanan yeni bir davranıştır. Yapılmadan önce onay alınır.
+
+## Sunucu kapalıyken de çalışır mı?
+
+Evet. Uygulamanın kendisi bir sunucuya bağlı değildir:
+
+- Bütün dersler, kelimeler, cümleler ve resimler uygulamanın içindedir. İnternet olmadan çalışır.
+- Ses ve mikrofon telefonun kendi Arapça ses motorunu kullanır. (Mikrofonla konuşma tanıma bazı telefonlarda internet ister; Google'ın çevrimdışı Arapça dil paketi yüklüyse internet gerekmez.)
+- İlerleme telefonda saklanır, otomatik yedeklenir, elle de yedeklenebilir.
+- Derleme GitHub'da yapılır. Sizin bilgisayarınız kapalıyken de uygulama çalışır, yeni sürümler derlenir.
+
+Sunucu gerektirecek özellikler bilerek en sona bırakıldı: hesap, cihazlar arası eşitleme, yapay zekâ öğretmen, lig ve abonelik doğrulama. Bunlar eklenirken de temel dersler sunucusuz çalışmaya devam edecek. Sunucu kapalı olsa bile yalnızca o ek özellik durur.
