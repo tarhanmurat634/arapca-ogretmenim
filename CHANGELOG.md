@@ -4,9 +4,12 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 1.6.9 (2026-12-09)
 - Dualar (Rehber): Sübhâneke, Ettehiyyâtü, Allâhümme salli, Allâhümme bârik, Rabbenâ âtinâ, Rabbenağfirlî; yemek, yolculuk, abdest, evden çıkış, camiye giriş, uyku ve uyanma duaları. Arapça, okunuş ve anlam (ayet içeren dualarda anlam yok; ayet metni Kral Fahd metninden birebir). Göster, ezberden oku (kelime gizleme), Ezberledim ve tekrar programı. Metinler kontrol aşamasında; yeni dua content/dualar.json dosyasına eklenir.
 - Deneme bildirimi: biri hemen, biri 1 dakika sonra gelir.
-- Alarmlar, tam saat izni yoksa her kurulumda telefonun ayar ekranını açmaz.
+- Alarmlar, tam saat izni yoksa her kurulumda telefonun ayar ekranını açmaz (1.6.8'de alarm kurarken uygulama kapanmış gibi görünüyordu).
+- Uygulamaya her dönüşte hatırlatma ve alarmlar yeniden kurulur; tam saat izni açılınca hepsi tam saatli olur.
 - Test güvenliği: bütün kod dosyaları sözdizimi açısından denetlenir; sanal telefonda bildirim, alarm ve hatırlatmanın gerçekten geldiği denetlenir.
 
 ## 1.6.8 (2026-12-09)
