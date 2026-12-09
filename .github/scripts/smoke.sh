@@ -68,7 +68,7 @@ if [ -n "$PID" ]; then
   # Konuşarak çeviri: Türkçe ve Arapça paketleri indirilir (ilk kullanımdaki gibi), sonra gerçekten çevrilir.
   CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar')}})()")
   echo "$CV"
-  echo "$CV" | grep -q '[ء-ي]' && echo "SMOKE: ÇEVİRİ ÇALIŞIYOR (Türkçe → Arapça)" || echo "SMOKE: HATA çeviri yapılamadı"
+  echo "$CV" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.exit(/[\\u0600-\\u06FF]/.test(s)?0:1))" && echo "SMOKE: ÇEVİRİ ÇALIŞIYOR (Türkçe → Arapça)" || echo "SMOKE: HATA çeviri yapılamadı"
 fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150
