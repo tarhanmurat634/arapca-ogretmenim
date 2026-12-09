@@ -33,6 +33,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
   js/ezber.js           Sure ezberi: gizleme, zincir, tekrar programı (DOM'suz, testli)
+  js/tur.js             Tavaf ve sa'y tur sayacı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)

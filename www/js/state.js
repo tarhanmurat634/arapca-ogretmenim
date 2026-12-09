@@ -44,6 +44,7 @@ export const DEFAULTS = () => ({
   city: '',
   zk: {},
   card: {},
+  tur: { k: 'tavaf', n: 0 },  // tavaf / sa'y tur sayacı (biten tur sayısı)
   uchk: {},      // Umre hazırlık listesinde işaretlenenler: madde id -> 1 (yalnızca telefonda)
   hifz: {},      // sure ezberi: sure no -> {s: 'learn'|'done', b: kutu, due: tekrar günü}      // Umre/Hac "Benim kartım": ad, otel, oda, kafile, telefonlar (yalnızca telefonda)        // zekât hesaplayıcısına girilen değerler (yalnızca telefonda)      // namaz vakitleri için seçilen şehir
   remind: { on: false, time: '20:00' },  // günlük çalışma hatırlatması

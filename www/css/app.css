@@ -269,3 +269,7 @@ button.qw{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit
 .udua{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.udua .ar{font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;text-align:right;direction:rtl}.udua .tl{margin-top:4px}.udua .tr{color:var(--mut);margin-top:4px}
 label.uchk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.45}label.uchk:last-child{border-bottom:0}
 label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--g)}label.uchk input:checked+span{color:var(--mut);text-decoration:line-through}
+.tur{text-align:center}.turn{display:flex;justify-content:center;align-items:baseline;gap:8px}.turn b{font-size:84px;line-height:1.1;color:var(--g)}.turn span{font-size:28px;color:var(--mut)}
+.tur .dots{display:flex;justify-content:center;gap:8px;margin:6px 0 12px}.tur .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--g)}.tur .dots i.on{background:var(--g)}
+.turl{font-size:22px;font-weight:700}.tur.bitti{background:var(--ok-soft)}
+.btn.turgo{display:block;width:100%;text-align:center;min-height:96px;font-size:24px;margin:4px 0 8px}

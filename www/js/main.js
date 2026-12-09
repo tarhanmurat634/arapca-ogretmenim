@@ -13,6 +13,7 @@ import * as FX from './fx.js';
 import { shareCard, sharePng } from './share.js';
 import * as Board from './board.js';
 import * as E from './ezber.js';
+import * as TUR from './tur.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 
@@ -48,6 +49,7 @@ function render() {
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
   $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
+  keepAwake(ui.cur === 'umre' && ui.us === 'sayac');
   if (ui.cur === 'ayarlar') $('#gear').setAttribute('aria-current', 'page'); else $('#gear').removeAttribute('aria-current');
   const root = document.documentElement;
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
@@ -280,6 +282,9 @@ const actions = {
       tbGuide(true); render(); showQueue();
     }, 1400);
   },
+  turDone() { S.tur = TUR.step(S.tur, 1); save(); render(); if (TUR.info(S.tur).done) FX.celebrate(S); else FX.buzz(S, 60); },
+  turBack() { S.tur = TUR.step(S.tur, -1); save(); render(); },
+  turReset() { const go = () => { S.tur = { k: S.tur.k, n: 0 }; save(); render(); }; if (TUR.info(S.tur).done) go(); else confirmBox('Sayaç sıfırlansın mı?', go); },
   cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
   uchkClear() { confirmBox('Hazırlık listesindeki işaretler silinsin mi?', () => { S.uchk = {}; save(); render(); }); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
@@ -331,6 +336,7 @@ document.addEventListener('click', e => {
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
+  else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
   else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }
   else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
@@ -403,6 +409,14 @@ function tbGuide(clear) {
   if (clear) Board.clear();
 }
 function nextWord() { const ws = openWords().filter(w => w.id !== ui.tb.w); ui.tb.w = ws.length ? ws[Math.floor(Math.random() * ws.length)].id : ''; }
+
+/** Tur sayacı açıkken ekranın kararmasını önler (Screen Wake Lock; desteklenmiyorsa sessizce geçer). */
+let wake = null;
+function keepAwake(on) {
+  if (on && !wake && navigator.wakeLock) { wake = 1; navigator.wakeLock.request('screen').then(l => { wake = l; l.addEventListener('release', () => { if (wake === l) wake = null; }); }).catch(() => { wake = null; }); }
+  else if (!on && wake) { if (wake.release) wake.release().catch(() => {}); wake = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { wake = null; keepAwake(ui.cur === 'umre' && ui.us === 'sayac'); } });
 
 /** Tam ekran gösterim (Umre: "Göster" kartı, Benim kartım). Ekran açık kalır, dokununca kapanır. */
 function bigShow(html, say, cls = '') {
