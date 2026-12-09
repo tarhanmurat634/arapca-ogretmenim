@@ -26,6 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
 
       # Eski 'tools' paketi artık yok; yalnızca gerekenler kurulur.
       - uses: android-actions/setup-android@v3
