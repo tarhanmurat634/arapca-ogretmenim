@@ -5,6 +5,16 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.1 (2026-12-09)
+- Yeni görünüm: arka planda hafif Arapça geometrik desen, gölgeli kartlar, yumuşak ekran geçişleri, altın ve zümrüt düğmeler. Açık, koyu ya da otomatik tema seçilebilir.
+- Doğru cevapta şık "zıplar", yanlışta hafifçe sallanır; kısa ses ve titreşim (Ayarlar'dan kapatılabilir). Ders geçince, rozet ve hedefte konfeti.
+- Ana sayfadaki sayılar yükselerek görünür. Telefonda "hareketi azalt" açıksa animasyonlar kapanır.
+- Paylaşım kartı: rozet, haftalık hedef, seviye atlama ve seri için adınızla şık bir görsel; WhatsApp ve Instagram'a paylaşılabilir.
+- Yazı boyutu: Normal, Büyük, Çok büyük.
+- Yazı tipleri uygulamanın içinde (internetsiz de aynı görünüm, Google'a istek gitmez).
+- Telefonda Arapça ses yoksa ana sayfada "Arapça sesi yükle" uyarısı; ayda bir "İlerlemenizi yedekleyin" hatırlatması.
+- Eski Android WebView'li telefonlarda boş ekran yerine "WebView'i güncelleyin" yönlendirmesi; renkler eski WebView'lerde de doğru görünür.
+
 ## 1.6.0 (2026-12-09)
 - Tanışma ekranı (ilk açılış): ad, öğrenme amacı (Umre/Hac, seyahat, iş, Kur'an'a giriş, merak), günlük hedef ve haftada kaç gün. Ad yalnızca telefonda saklanır, Ayarlar > Profil'den değiştirilir.
 - Kişiye özel tebrik: "Tebrikler Murat! Ders geçildi.", "Merhaba Murat!", amaca göre teşvik cümlesi.

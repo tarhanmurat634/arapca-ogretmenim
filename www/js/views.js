@@ -73,8 +73,12 @@ export function home(c) {
   <div class="btns"><button class="btn gold" data-place>Seviye sınavına başla</button><button class="btn alt" data-zero>Sıfırdan başlayacağım</button></div></div>`;
   const nx = c.next;
   const wk = W.weekProgress(S, dayKey());
-  return `${welcome}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
-  <div class="hero"><div><b>${c.streak}</b><span>gün seri</span></div><div><b>${totalXp(S)}</b><span>toplam puan</span></div><div><b>${learned}</b><span>öğrenilen kelime</span></div></div>
+  const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
+  const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
+    + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
+  return `${notes}${welcome}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
+  <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
+  ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
   <div class="row muted" style="font-size:14px;margin-top:-4px"><span class="grow">Bu hafta: <b>${wk.done}/${wk.goal}</b> gün${wk.done >= wk.goal ? ' ✓' : ''}</span><span>${'❄️'.repeat(S.freeze) || ''} ${S.freeze ? S.freeze + ' seri koruma' : ''}</span></div>
   <div class="btns">${nx ? `<button class="btn big" data-lesson="${esc(nx.id)}">Sıradaki ders: ${esc(nx.title)}<small>${esc(levelName(c, nx.level))} · ${nx.words ? nx.words.length + ' kelime' : nx.sentences.length + ' cümle'}</small></button>` : ''}
@@ -135,7 +139,7 @@ export function rapor(c) {
   <p style="margin-bottom:0"><b>${bx.yeni}</b> yeni · <b>${bx.ogreniliyor}</b> öğreniliyor · <b>${bx.kalici}</b> kalıcı</p>` : '<p class="muted" style="margin:0">Ders geçtikçe ya da kelime öğrendikçe burada görünür.</p>'}</div>
   <h2>Çalışma takvimi</h2><div class="card"><div class="heat">${['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(x => `<small>${x}</small>`).join('')}${cells.join('')}</div>
   <p class="muted" style="margin-bottom:0">Koyu kare: günlük hedef tutturuldu. Açık kare: çalışıldı.</p></div>
-  <h2>Rozetlerim <span class="muted" style="font-size:14px">${Object.keys(S.badges).length}/${W.BADGES.length}</span></h2>
+  <div class="row" style="margin-top:22px"><h2 class="grow" style="margin:0">Rozetlerim <span class="muted" style="font-size:14px">${Object.keys(S.badges).length}/${W.BADGES.length}</span></h2>${Object.keys(S.badges).length ? '<button class="btn alt" data-share="badges">Paylaş</button>' : ''}</div><div style="height:10px"></div>
   <div class="badges">${W.BADGES.map(b => S.badges[b.id] ? `<div class="badge on"><span>${b.icon}</span><b>${esc(b.title)}</b><small>${esc(b.hint)}</small></div>` : `<div class="badge"><span>🔒</span><b>${esc(b.title)}</b><small>${esc(b.hint)}</small></div>`).join('')}</div>
   ${miss.length ? `<h2>Zorlandığınız kelimeler</h2>${miss.map(x => wordRow(x, S)).join('')}` : ''}`;
 }
@@ -194,7 +198,7 @@ export function test(c) {
     if (R.kind === 'placement') return `<h1>Seviyeniz: ${esc(levelName(c, R.level))}</h1><div class="card q"><p>${Object.entries(R.r).map(([k, [ok, m]]) => `${esc(levelName(c, k))}: <b>${ok}/${m}</b>`).join(' · ')}</p>
       <p>${R.level === 'bas' ? 'Baştan, selamlaşma dersinden başlıyoruz.' : 'Daha alt seviyedeki dersler de tekrar için açık.'}</p><div class="btns" style="justify-content:center">${c.next ? `<button class="btn" data-lesson="${esc(c.next.id)}">İlk ders: ${esc(c.next.title)}</button>` : ''}<button class="btn alt" data-go="dersler">Dersler</button></div></div>`;
     if (R.kind === 'lesson') return `<h1>${esc(T.title)}</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><div class="stars big">${STAR(R.stars)}</div>
-      ${R.levelUp ? `<div class="levelup">🎉 ${esc(W.cheer(S))} <b>${esc(R.levelUp)}</b> seviyesinin kapısı açıldı.</div>` : ''}<p>${R.stars ? esc(W.cheer(S)) + ' Ders geçildi. +' + XP.lesson + ' puan.' + (R.nextL && !R.levelUp ? ' Sıradaki ders açıldı.' : '') : 'Geçmek için %' + PASS * 100 + ' gerekli. Kelimeleri bir kez daha dinleyip tekrar deneyin.'}</p>
+      ${R.levelUp ? `<div class="levelup">🎉 ${esc(W.cheer(S))} <b>${esc(R.levelUp)}</b> seviyesinin kapısı açıldı.<br><button class="btn alt sharebtn" data-share="level">Paylaş</button></div>` : ''}<p>${R.stars ? esc(W.cheer(S)) + ' Ders geçildi. +' + XP.lesson + ' puan.' + (R.nextL && !R.levelUp ? ' Sıradaki ders açıldı.' : '') : 'Geçmek için %' + PASS * 100 + ' gerekli. Kelimeleri bir kez daha dinleyip tekrar deneyin.'}</p>
       <div class="btns" style="justify-content:center">${R.stars && R.nextL ? `<button class="btn" data-lesson="${esc(R.nextL.id)}">Sıradaki: ${esc(R.nextL.title)}</button>` : `<button class="btn" data-again>Tekrar dene</button>`}<button class="btn alt" data-go="dersler">Dersler</button></div></div>`;
     return `<h1>${esc(T.title)} bitti</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><p>${n === T.qs.length ? 'Mükemmel!' : n >= T.qs.length * 0.7 ? 'Çok iyi gidiyorsunuz.' : T.src === 'words' ? 'Yanlışlar tekrar listesine eklendi.' : 'Cümleleri bir kez daha dinleyip tekrar deneyin.'}</p>
     <div class="btns" style="justify-content:center"><button class="btn" data-again>Yeniden</button><button class="btn alt" data-go="${esc(T.from)}">${T.from === 'home' ? 'Ana sayfa' : 'Alıştırmalar'}</button>${T.src === 'words' && c.review.length ? '<button class="btn alt" data-go="test" data-mode="wrong">Bugünün tekrarı</button>' : ''}</div></div>`;
@@ -259,6 +263,9 @@ export function cevir(c) {
 export function ayarlar(c) {
   const { S } = c, ar = arVoices(), errs = errors(), snaps = snapshots();
   return `<h1>Ayarlar</h1>
+  <h2>Görünüm</h2><div class="seg">${[['', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([k, t]) => `<button data-theme="${k}" aria-pressed="${S.theme === k}">${t}</button>`).join('')}</div>
+  <p class="muted" style="margin:10px 0 6px">Yazı boyutu</p><div class="seg">${[['m', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${S.fs === k}">${t}</button>`).join('')}</div>
+  <p class="muted" style="margin:10px 0 6px">Doğru cevapta ses ve titreşim</p><div class="seg"><button data-fxk="snd" data-v="${S.fx.snd ? 0 : 1}" aria-pressed="${S.fx.snd}">🔔 Ses ${S.fx.snd ? 'açık' : 'kapalı'}</button><button data-fxk="vib" data-v="${S.fx.vib ? 0 : 1}" aria-pressed="${S.fx.vib}">📳 Titreşim ${S.fx.vib ? 'açık' : 'kapalı'}</button></div>
   <h2>Konuşma tarzı</h2><div class="seg">${Object.entries(STYLES).map(([k, v]) => `<button data-style="${k}" aria-pressed="${S.style === k}">${v}</button>`).join('')}</div>
   <p class="muted">Fasih: standart Arapça. Mısır ve Şam: günlük konuşma dili.</p>
   <h2>Profil</h2><label for="nameIn" class="muted">Adınız (tebriklerde kullanılır, yalnızca bu telefonda kalır)</label>

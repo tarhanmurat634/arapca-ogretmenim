@@ -6,11 +6,10 @@
 <title>Arapça Öğretmenim</title>
 <meta name="claude:search" content="Türkçe konuşanlar için Arapça öğrenme uygulaması: 28 harf, günlük 10 kelime, konulara göre cümleler, günlük test ve telaffuz pratiği. Fasih Arapça ile Mısır ve Şam lehçeleri arasında geçiş yapılır, kelimeler cihazın sesiyle okunur. Zümrüt yeşili ve altın renkli, telefona uygun bir dil öğrenme uygulaması; ses testi, yedekleme ve hata bildirimi ekranı içerir.">
 <meta name="theme-color" content="#075B46">
+<link rel="preload" href="fonts/noto-naskh-arabic-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -27,6 +26,9 @@
 // Güvenlik ağı: uygulama 10 sn içinde açılmazsa donmak yerine hatayı gösterir.
 window.__bootErrors=[];
 addEventListener('error',function(e){__bootErrors.push((e.message||'hata')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))});
+// Eski Android WebView: uygulama çalışamaz; güncelleme yolunu gösterir (kırık ekran yerine).
+window.__oldWebView=!('noModule' in document.createElement('script'))||!Object.fromEntries||![].flatMap;
+if(window.__oldWebView)addEventListener('DOMContentLoaded',function(){var s=document.getElementById('splash');if(s)s.classList.add('hide');var v=document.getElementById('view');if(v)v.innerHTML='<div class="card"><p><b>Telefonunuzdaki "Android System WebView" çok eski.</b></p><p>Uygulamanın çalışması için Play Store\'dan <b>Android System WebView</b> ve <b>Chrome</b> uygulamalarını güncelleyin, sonra uygulamayı yeniden açın.</p><p><a href="market://details?id=com.google.android.webview">WebView\'i Play Store\'da aç</a></p></div>';window.__appStarted=true});
 setTimeout(function(){if(window.__appStarted)return;var s=document.getElementById('splash');if(s)s.classList.add('hide');var v=document.getElementById('view');if(v)v.innerHTML='<div class="card"><p class="err"><b>Uygulama başlatılamadı.</b></p><p>Lütfen bu ekranın görüntüsünü paylaşın.</p><pre class="diag">'+(__bootErrors.join('\n')||'Hata mesajı yakalanamadı.').replace(/[<>&]/g,'')+'\n'+navigator.userAgent+'</pre></div>'},10000);
 </script>
 <script type="module" src="js/main.js"></script>

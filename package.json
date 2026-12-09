@@ -1,6 +1,6 @@
 {
   "name": "arapca-ogretmenim",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true,
   "description": "Arapça Öğretmenim - Konuşarak Arapça öğren.",
   "scripts": {
@@ -14,10 +14,14 @@
     "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^8.6.3",
-    "@capacitor/core": "^8.6.3"
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.6.3"
+    "@capacitor/cli": "^8.6.3",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/noto-naskh-arabic": "^5.3.1"
   },
   "type": "module"
 }

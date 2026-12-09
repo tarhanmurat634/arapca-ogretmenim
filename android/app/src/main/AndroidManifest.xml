@@ -32,4 +32,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Doğru cevapta kısa titreşim (Ayarlardan kapatılabilir) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

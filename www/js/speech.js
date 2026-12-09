@@ -14,7 +14,7 @@ const UA = typeof navigator !== 'undefined' ? navigator.userAgent : '';
 // registerPlugin sağlamaz; bu dosya olmadan eklentilere ulaşılamaz.
 const CAP = typeof window !== 'undefined' ? window.Capacitor : null;
 export const NATIVE = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
-function plugin(name) {
+export function plugin(name) {
   try {
     const reg = (typeof window !== 'undefined' && window.capacitorExports && window.capacitorExports.registerPlugin) || (CAP && CAP.registerPlugin);
     if (!reg) throw new Error('registerPlugin yok (js/vendor/capacitor.js yüklenmemiş)');

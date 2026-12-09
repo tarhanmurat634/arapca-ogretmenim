@@ -9,6 +9,8 @@ import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
 import * as R from './srs.js';
 import * as W from './rewards.js';
+import * as FX from './fx.js';
+import { shareCard } from './share.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -33,7 +35,7 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, byId, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, byId, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -42,6 +44,10 @@ function render() {
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
   $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
+  const root = document.documentElement;
+  if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
+  if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
+  if (ui.cur === 'home') FX.countUp($('#view'));
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
   diag();
@@ -102,20 +108,26 @@ function progress(xpBefore) {
   const today = dayKey(), cheer = W.cheer(S);
   W.markDay(S, today);
   if (xpBefore < S.goal && C.xpOn(S, today) >= S.goal) queue.push({ icon: '🎯', title: cheer + ' Bugünkü hedefinizi tutturdunuz.', text: W.reasonLine(S) || 'Yarın görüşmek üzere!' });
-  if (W.checkWeek(S, today)) queue.push({ icon: '📅', title: cheer + ' Haftalık hedef tamam!', text: '+' + W.WEEK_XP + ' puan ve 1 seri koruma hakkı kazandınız.' });
-  W.evaluate(S, data.course, today).forEach(b => queue.push({ icon: b.icon, title: cheer + ' Yeni rozet: ' + b.title, text: b.hint + '.' }));
+  if (W.checkWeek(S, today)) queue.push({ icon: '📅', title: cheer + ' Haftalık hedef tamam!', text: '+' + W.WEEK_XP + ' puan ve 1 seri koruma hakkı kazandınız.', share: { icon: '📅', title: 'Haftalık hedefimi tutturdum!', sub: S.weekDays + ' gün Arapça çalıştım.' } });
+  W.evaluate(S, data.course, today).forEach(b => queue.push({ icon: b.icon, title: cheer + ' Yeni rozet: ' + b.title, text: b.hint + '.', share: { icon: b.icon, title: '“' + b.title + '” rozetini kazandım!', sub: b.hint + '.' } }));
+}
+async function doShare(o) {
+  try { toast('Paylaşım kartı hazırlanıyor…'); const ok = await shareCard(Object.assign({ name: S.name }, o)); if (!ok) toast('Paylaşılamadı. Uygulamayı güncelleyip tekrar deneyin.'); }
+  catch (e) { if (!/cancel|abort/i.test(String(e && e.message))) { store.logError('Paylaşım: ' + (e && e.message)); toast('Paylaşılamadı.'); } }
 }
 function showQueue() {
   const m0 = document.querySelector('.modal.cele'); if (m0 || !queue.length) return;
   const x = queue.shift(), m = document.createElement('div'); m.className = 'modal cele';
-  m.innerHTML = `<div class="card" role="dialog" aria-modal="true" style="text-align:center"><div style="font-size:64px">${x.icon}</div><h2 style="margin-top:0">${esc(x.title)}</h2><p>${esc(x.text)}</p><button class="btn gold" data-ok>Devam</button></div>`;
-  m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-ok]') || e.target === m) { m.remove(); showQueue(); } });
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true" style="text-align:center"><div style="font-size:64px">${x.icon}</div><h2 style="margin-top:0">${esc(x.title)}</h2><p>${esc(x.text)}</p><div class="btns" style="justify-content:center"><button class="btn gold" data-ok>Devam</button>${x.share ? '<button class="btn alt" data-sh>Paylaş</button>' : ''}</div></div>`;
+  m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-sh]')) doShare(x.share); else if (e.target.closest('[data-ok]') || e.target === m) { m.remove(); showQueue(); } });
+  FX.celebrate(S);
   document.body.appendChild(m);
 }
 
 function finishQ(ok) {
   const Q = T.qs[T.i];
   Q.ok = ok;
+  FX.feedback(S, ok);
   const today = dayKey(), xpBefore = C.xpOn(S, today);
   if (!T.placement) { R.stat(S, today, 'a'); if (ok) R.stat(S, today, 'ok'); if ((Q.src || T.src) === 'words') R.review(S, Q.id, ok, today); }
   if (ok) { T.ok++; if (!T.placement) C.addXp(S, C.XP.answer, dayKey()); }
@@ -163,7 +175,7 @@ function matchTap(side, id) {
       G.secs = Math.round((Date.now() - G.t0) / 1000);
       G.xp = G.ids.length + (G.miss === 0 ? 5 : 0);
       C.addXp(S, G.xp, today); S.games = (S.games || 0) + 1;
-      progress(before); save(); render(); showQueue(); return;
+      progress(before); save(); render(); FX.celebrate(S); showQueue(); return;
     }
     render();
   } else {
@@ -210,8 +222,9 @@ const actions = {
   copyReport() { copy(report(), 'Hata raporu kopyalandı.'); },
   clearErr() { store.clearErrors(); render(); },
   styleChip() { const k = Object.keys(V.STYLES); S.style = k[(k.indexOf(S.style) + 1) % k.length]; save(); render(); toast('Konuşma tarzı: ' + V.STYLES[S.style]); },
-  bkCopy() { copy(store.exportBackup(S), 'Yedek kopyalandı. Güvenli bir yere yapıştırın.'); },
+  bkCopy() { S.lastBackup = dayKey(); save(); copy(store.exportBackup(S), 'Yedek kopyalandı. Güvenli bir yere yapıştırın.'); },
   bkFile() {
+    S.lastBackup = dayKey(); save();
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([store.exportBackup(S)], { type: 'application/json' }));
@@ -248,7 +261,7 @@ document.addEventListener('click', e => {
   else if (d.ans != null && T && T.picked == null) answer(d.ans);
   else if (d.key != null && T && T.picked == null) typeKey(d.key);
   else if (d.check != null && T && T.picked == null) check(d.check === 'skip');
-  else if (d.next != null) { T.i++; T.picked = null; T.typed = ''; render(); autoPlay(); if (T.i >= T.qs.length) showQueue(); }
+  else if (d.next != null) { T.i++; T.picked = null; T.typed = ''; render(); autoPlay(); if (T.i >= T.qs.length) { if (T.result && T.result.stars) FX.celebrate(S); showQueue(); } }
   else if (d.again != null && T) T.again();
   else if (d.ex) startExercise(d.ex);
   else if (d.lesson) { ui.lesson = d.lesson; go('ders'); }
@@ -260,6 +273,11 @@ document.addEventListener('click', e => {
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) S.reason = d.reason; else S.weekDays = +d.week; save(); render(); }
   else if (d.onboard != null) { const n = $('#nm'); S.name = W.cleanName(n ? n.value : S.name); S.onboarded = true; save(); render(); window.scrollTo(0, 0); if (S.name) toast('Memnun olduk ' + S.name + '!'); }
   else if (d.peek) { const today = dayKey(); if (W.usePeek(S, d.peek, today, C.xpOn(S, today) >= S.goal)) { save(); render(); } else toast('Bugünkü bakma hakkınız bitti.'); }
+  else if (d.share) { const R0 = T && T.result; if (d.share === 'level' && R0) doShare({ icon: '🎓', title: R0.levelUp + ' seviyesine geçtim!', sub: 'Arapça yolculuğumda yeni bir kapı açıldı.' }); else if (d.share === 'streak') doShare({ icon: '🔥', title: streak() + ' gündür her gün Arapça çalışıyorum!', sub: 'Serimi bozmuyorum.' }); else if (d.share === 'badges') doShare({ icon: '🏅', title: Object.keys(S.badges).length + ' rozet kazandım!', sub: 'Arapça öğrenirken hedeflerimi tutturuyorum.' }); }
+  else if (d.fxk) { S.fx[d.fxk] = d.v === '1'; save(); render(); if (d.fxk === 'snd' && S.fx.snd) FX.chime(S, 'ok'); if (d.fxk === 'vib') FX.buzz(S, 30); }
+  else if (d.fs) { S.fs = d.fs; save(); render(); }
+  else if (d.theme != null) { S.theme = d.theme; save(); render(); }
+  else if (d.bklater != null) { S.lastBackup = dayKey(); save(); render(); }
   else if (d.openlv) { ui.openLv = d.openlv; render(); }
   else if (d.goal) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); S.goal = +d.goal; save(); render(); }
   else if (d.xcat) { ui.xcat = d.xcat; render(); }
@@ -311,6 +329,7 @@ async function start() {
   // Ses listesi gelince ya da bir okuma bitince yalnızca tanı alanı ve ses listesi yenilenir (yazılan metinler silinmez).
   speech.initSpeech(() => S, () => {
     diag();
+    if (ui.cur === 'home' && !document.querySelector('.modal')) render();
     const sel = $('#voiceSel');
     if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(speech.voiceLabel(v))}</option>`).join('');
   });

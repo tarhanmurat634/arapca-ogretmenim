@@ -34,7 +34,11 @@ export const DEFAULTS = () => ({
   badges: {},    // rozet id -> kazanıldığı gün
   peek: { d: '', ids: [] },  // Çevir'de bugün bakılan kilitli kelimeler
   games: 0,      // bitirilen oyun sayısı
-  onboarded: false
+  onboarded: false,
+  fx: { snd: true, vib: true },  // ses efekti, titreşim
+  fs: 'm',       // yazı boyutu: m, l, xl
+  theme: '',     // '' otomatik, light, dark
+  lastBackup: '' // son elle yedek günü (hatırlatma için)
 });
 
 // Sürüm 1'de kelimeler sıra numarasıyla saklanıyordu. Bu liste o sırayı kalıcı id'lere çevirir.
