@@ -1,0 +1,83 @@
+{
+  "reviewed": false,
+  "note": "Bu metinler Diyanet İşleri Başkanlığı'nın açıklamaları esas alınarak hazırlanmıştır (Hanefî mezhebi). Kontrol eden kişi 'reviewed' değerini true yapar; o zamana kadar uygulamada 'kontrol bekliyor' notu görünür.",
+  "sections": [
+    {
+      "id": "nedir", "icon": "💰", "title": "Zekât nedir?",
+      "items": [
+        "Zekât, belirli bir zenginlik ölçüsüne (nisap) sahip Müslümanın, malının belirli bir kısmını Allah rızası için ihtiyaç sahiplerine vermesidir.",
+        "İslam'ın beş temel esasından biridir ve mali bir ibadettir.",
+        "Altın, gümüş, para, döviz ve ticaret mallarında verilecek miktar kırkta birdir (yüzde 2,5).",
+        "Hayvanların ve toprak ürünlerinin (öşür) zekâtı farklı ölçülerle hesaplanır; bu hesaplayıcı onları kapsamaz."
+      ]
+    },
+    {
+      "id": "kimler-verir", "icon": "🙋", "title": "Kimler zekât verir?",
+      "items": [
+        "Müslüman, akıllı ve ergenlik çağına ulaşmış olmak.",
+        "Temel ihtiyaçlarından (ev, ev eşyası, kullanılan araç, geçim) ve borçlarından fazla olarak nisap miktarı mala sahip olmak.",
+        "Bu malın artıcı (nemâ) olması: altın, gümüş, para, döviz, ticaret malı gibi.",
+        "Nisap miktarı mala sahip olunan günden itibaren üzerinden bir kamerî yıl (yaklaşık 354 gün) geçmesi."
+      ]
+    },
+    {
+      "id": "nisap", "icon": "⚖️", "title": "Nisap ne kadardır?",
+      "items": [
+        "Altında nisap 80,18 gram altındır.",
+        "Para, döviz ve ticaret mallarında nisap, 80,18 gram altının o günkü değeri esas alınarak hesaplanır.",
+        "Farklı türdeki mallar (ör. altın ve para) nisabın tespitinde birlikte değerlendirilir."
+      ]
+    },
+    {
+      "id": "kimlere", "icon": "🤲", "title": "Zekât kimlere verilir?",
+      "items": [
+        "Zekât verilecek yerler Tevbe suresinin 60. ayetinde sekiz grup olarak bildirilmiştir:",
+        "Fakirler: nisap miktarı malı olmayanlar.",
+        "Miskinler: hiçbir şeyi olmayan, düşkün kimseler.",
+        "Zekât toplamakla görevli olanlar (âmiller).",
+        "Kalpleri İslam'a ısındırılmak istenenler (müellefe-i kulûb).",
+        "Esaretten kurtulmak isteyenler (rikâb).",
+        "Borcunu ödeyemeyecek durumda olan borçlular.",
+        "Allah yolunda olanlar (fî sebîlillâh).",
+        "Yolda kalmış, malına ulaşamayan yolcular (ibnü's-sebîl)."
+      ]
+    },
+    {
+      "id": "verilmez", "icon": "🚫", "title": "Kimlere zekât verilmez?",
+      "items": [
+        "Anne, baba, dede ve nineler (usûl).",
+        "Çocuklar ve torunlar (fürû).",
+        "Eşler birbirine zekât veremez.",
+        "Nisap miktarı mala sahip olan zenginler.",
+        "Zekât, kişiye mülk olarak verilmelidir; cami, yol, çeşme gibi bir kişinin mülkü olmayan yerlerin yapımına doğrudan zekât verilmez.",
+        "Kardeşlere, amca, dayı, hala, teyze ve onların çocuklarına, ihtiyaç sahibiyseler zekât verilebilir."
+      ]
+    },
+    {
+      "id": "ne-zaman", "icon": "📅", "title": "Ne zaman verilir?",
+      "items": [
+        "Nisap miktarı mala sahip olunan günden itibaren bir kamerî yıl dolunca verilir.",
+        "Ramazan ayında verilmesi şart değildir; ancak sevabının çok olduğu düşüncesiyle yaygın olarak Ramazan'da verilir.",
+        "Yıl dolmadan önce peşin olarak da verilebilir."
+      ]
+    },
+    {
+      "id": "fitre", "icon": "🌙", "title": "Fitre (sadaka-i fıtr)",
+      "items": [
+        "Ramazan Bayramı'na ulaşan ve temel ihtiyaçlarından fazla olarak nisap miktarı mala sahip olan Müslümanın vermesi gereken sadakadır.",
+        "Fitrede malın artıcı olması ve üzerinden bir yıl geçmesi şartı aranmaz.",
+        "Kişi kendisi ve velayeti altındaki küçük çocukları için verir.",
+        "Bayram namazından önce verilmesi faziletlidir; Ramazan ayı içinde verilebilir.",
+        "Fitre miktarı her yıl Diyanet İşleri Başkanlığı tarafından açıklanır.",
+        "Zekât verilebilen kimselere fitre de verilebilir."
+      ]
+    },
+    {
+      "id": "fidye", "icon": "🍲", "title": "Fidye",
+      "items": [
+        "Yaşlılık ya da iyileşme ümidi olmayan bir hastalık nedeniyle oruç tutamayan kişi, tutamadığı her gün için bir fakiri doyuracak miktarda fidye verir.",
+        "Fidye miktarı fitre miktarı kadardır ve her yıl Diyanet İşleri Başkanlığı tarafından açıklanır."
+      ]
+    }
+  ]
+}

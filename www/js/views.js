@@ -14,6 +14,7 @@ import { dayKey } from './util.js';
 import { errors, snapshots } from './state.js';
 import * as N from './reminders.js';
 import * as P from './prayer.js';
+import * as Z from './zekat.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -35,10 +36,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : v === 'hatirlat' || v === 'vakit' ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -279,7 +280,7 @@ export function rehber(c) {
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
   ${soon('🕋', 'Umre ve Hac', 'Yolculukta lazım olacak cümleler, işaretler, “göster” kartları.')}
-  ${soon('💰', 'Zekât ve fitre', 'Kimler verir, kimlere verilir, hesaplama.')}
+  <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   ${soon('📖', 'Kısa sureler', 'Kelime kelime anlam ve ezber yöntemleri.')}</div>`;
 }
 
@@ -298,6 +299,34 @@ export function vakit(c) {
   }
   return `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Namaz vakitleri</h1>${sel}${body}
   <p class="muted" style="font-size:14px">Vakitler internetsiz, Diyanet'in kullandığı yöntemle il merkezi için hesaplanır. İlçenizde ve Diyanet'in yayımladığı takvimde 1-2 dakika fark olabilir; ihtiyat için resmî takvimi esas alın.</p>`;
+}
+
+/** Zekât hesap sonucu (yazarken yalnızca bu kısım yenilenir). */
+export function zekatRes(S) {
+  const r = Z.calc(S.zk || {});
+  if (!r.price) return '<p class="muted">Hesap için önce gram altın fiyatını yazın.</p>';
+  return `<div class="row"><span class="grow">Toplam varlık</span><b>${Z.tl(r.total)}</b></div>
+  <div class="row"><span class="grow">Borçlar düşülünce</span><b>${Z.tl(r.net)}</b></div>
+  <div class="row"><span class="grow">Nisap (${Z.NISAP_GR.toLocaleString("tr-TR")} gr altın)</span><b>${Z.tl(r.nisap)}</b></div>
+  <div class="zres ${r.due ? 'ok' : ''}">${r.due ? `Verilecek zekât<br><b>${Z.tl(r.amount)}</b><small>Net varlığınızın kırkta biri</small>` : 'Varlığınız nisap miktarının altında; zekât düşmüyor.'}</div>`;
+}
+
+export function zekat(c) {
+  const { S, ui, data } = c, d = data.zekat, tab = ui.zk || 'bilgi', v = S.zk || {};
+  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Zekât ve fitre</h1>
+  <div class="seg"><button data-zk="bilgi" aria-pressed="${tab === 'bilgi'}">Bilgiler</button><button data-zk="hesap" aria-pressed="${tab === 'hesap'}">Zekât hesapla</button></div>`;
+  if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
+  const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
+  if (tab === 'bilgi') return head + warn + d.sections.map((s, i) => `<details class="card info"${i === 0 ? ' open' : ''}><summary><b>${esc(s.icon)} ${esc(s.title)}</b></summary><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')
+    + '<p class="muted" style="font-size:14px">Kaynak: Diyanet İşleri Başkanlığı. Sorularınız için ALO 190 Dini Danışma Hattı\'nı ya da müftülüğünüzü arayabilirsiniz.</p>';
+  const f = (k, label, hint = '') => `<label class="zf"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input inputmode="decimal" data-zf="${k}" value="${esc(v[k] || '')}" placeholder="0"></label>`;
+  return head + warn + `<div class="card">${f('price', 'Gram altın fiyatı (TL)', 'Güncel fiyatı kuyumcudan ya da bankadan öğrenin')}</div>
+  <h2>Altın</h2><div class="card">${Z.AYAR.map(([a]) => f('g' + a, a + ' ayar altın (gram)')).join('')}${Z.COINS.map(([k, n]) => f(k, n + ' (adet)')).join('')}</div>
+  <h2>Para ve diğer varlıklar</h2><div class="card">${f('cash', 'Nakit ve bankadaki para (TL)')}${f('fx', 'Döviz (TL karşılığı)')}${f('trade', 'Ticaret malları (TL)', 'Satmak için alınmış mallar')}${f('recv', 'Alacaklar (TL)', 'Geri alınması beklenen')}</div>
+  <h2>Borçlar</h2><div class="card">${f('debt', 'Ödenmesi gereken borçlar (TL)')}</div>
+  <h2>Sonuç</h2><div class="card" id="zkRes">${zekatRes(S)}</div>
+  <p class="muted" style="font-size:14px">Ev, kullanılan araç ve ev eşyası zekâta dahil değildir. Hesap; altın, para, döviz ve ticaret malları içindir. Girdiğiniz değerler yalnızca bu telefonda saklanır. Emin olmadığınız durumlarda müftülüğe danışın.</p>
+  <div class="btns"><button class="btn alt" id="zkClear">Değerleri temizle</button></div>`;
 }
 
 export function hatirlat(c) {

@@ -27,6 +27,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/reminders.js       Hatırlatma ve alarm listesi (DOM'suz, testli)
   js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi)
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
+  js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)
@@ -38,6 +39,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   data/words.json       Sözlük
   data/letters.json     28 harf
   data/topics.json      Konular ve cümleler
+  data/rehber/zekat.json  Zekât ve fitre bilgi metinleri (kontrol edilince "reviewed": true yapılır)
   data/cities.json      Namaz vakitleri için şehirler: [id, ad, enlem, boylam, saat dilimi]
   sw.js, manifest...    Web'de telefona kurulabilme ve çevrimdışı çalışma
 android/                Android projesi (Capacitor üretti; elle az dokunulur)

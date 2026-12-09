@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.4 (2026-12-09)
+- Zekât ve fitre (Rehber): zekât nedir, kimler verir, nisap, kimlere verilir ve verilmez, ne zaman verilir, fitre, fidye (Diyanet kaynaklı; metinler www/data/rehber/zekat.json dosyasında, kontrol aşamasında).
+- Zekât hesaplayıcı: altın (ayar, çeyrek, yarım, tam), para, döviz, ticaret malı, alacak; borçlar düşülür; nisap ve kırkta bir. Altın fiyatı elle girilir, internet gerekmez; değerler yalnızca telefonda kalır.
+
 ## 1.6.3 (2026-12-09)
 - Namaz vakitleri (Rehber): 81 il, Mekke ve Medine; internetsiz, Diyanet yöntemiyle hesap. Sıradaki vakit ve kalan süre, yarının vakitleri. Hesap: adhan kütüphanesi (MIT lisansı, js/vendor/adhan-LICENSE.txt).
 

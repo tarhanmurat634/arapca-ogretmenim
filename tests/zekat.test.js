@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as Z from '../www/js/zekat.js';
+
+test('sayı okuma (Türkçe biçim)', () => {
+  assert.equal(Z.num('1.250,50'), 1250.5);
+  assert.equal(Z.num('1250.5'), 1250.5);
+  assert.equal(Z.num('3.000'), 3000);
+  assert.equal(Z.num('4 500 TL'), 4500);
+  assert.equal(Z.num(''), 0);
+  assert.equal(Z.num('-5'), 0);
+  assert.equal(Z.num('abc'), 0);
+});
+
+test('nisap altı: zekât düşmez', () => {
+  const r = Z.calc({ price: '3000', cash: '200000' });
+  assert.equal(r.nisap, 80.18 * 3000);
+  assert.equal(r.due, false);
+  assert.equal(r.amount, 0);
+});
+
+test('nisap üstü: kırkta bir, borç düşülür, ayar çevrilir', () => {
+  const r = Z.calc({ price: '3000', cash: '300000', g22: '100', debt: '50000' });
+  assert.ok(Math.abs(r.goldGr - 91.6) < 1e-9);
+  assert.ok(Math.abs(r.net - (300000 + 91.6 * 3000 - 50000)) < 1e-6);
+  assert.equal(r.due, true);
+  assert.ok(Math.abs(r.amount - r.net * 0.025) < 1e-9);
+});
+
+test('çeyrek altın adedi gram altına çevrilir', () => {
+  const r = Z.calc({ price: '1', q: '10' });
+  assert.ok(Math.abs(r.goldGr - 10 * 1.754 * 0.916) < 1e-9);
+});
+
+test('altın fiyatı yoksa hesap yapılmaz', () => {
+  assert.equal(Z.calc({ cash: '1000000' }).due, false);
+});
+
+test('zekât bilgi dosyası düzgün', () => {
+  const d = JSON.parse(readFileSync(new URL('../www/data/rehber/zekat.json', import.meta.url)));
+  assert.equal(typeof d.reviewed, 'boolean');
+  assert.ok(d.sections.length >= 6);
+  d.sections.forEach(s => { assert.ok(s.id && s.title && s.items.length); });
+});
