@@ -4,7 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
-- GitHub Android derlemesi: kurulum adımı yalnızca gerekli paketi kuruyor (eski "tools" paketi kaldırılmış).
+- GitHub Android derlemesi: sürüm kodu satırı düzeltildi (Value is null), Actions adımları güncellendi; kurulum adımı yalnızca gerekli paketi kuruyor (eski "tools" paketi kaldırılmış).
 
 ## 1.1.0 (2026-12-09)
 - Proje bakımı kolay bir yapıya geçirildi: içerik `www/data/*.json`, kod `www/js/` modülleri.
