@@ -61,6 +61,13 @@ export function alarmNotifs(alarms) {
 }
 
 /** Bütün alarm bildirim kimlikleri (iptal için). */
+/** Susturana kadar çalan alarm için liste (Android tarafı). days: 0 = Pazar ... 6 = Cumartesi. */
+export function ringList(alarms) {
+  return (alarms || []).filter(a => a.on && parseTime(a.time) && (a.days || []).length).map(a => {
+    const hm = parseTime(a.time);
+    return { id: a.id, h: hm[0], m: hm[1], days: a.days.map(d => (d + 1) % 7), title: '⏰ ' + (a.label || 'Alarm'), body: a.label ? 'Alarm: ' + a.label + ' · Susturmak için dokunun' : 'Arapça Öğretmenim alarmı · Susturmak için dokunun' };
+  });
+}
 export const alarmIds = alarms => (alarms || []).flatMap(a => [0, 1, 2, 3, 4, 5, 6].map(d => ALARM_BASE + a.id * 10 + d));
 
 /** Yeni alarm. id: kullanılmayan en küçük sayı. */

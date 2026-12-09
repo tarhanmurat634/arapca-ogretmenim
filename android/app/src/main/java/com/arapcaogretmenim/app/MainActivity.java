@@ -9,6 +9,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(AlarmPlugin.class);   // susturana kadar çalan alarmlar
         super.onCreate(savedInstanceState);
         // Uygulama güncellenince WebView'in önbelleğindeki eski sürüm dosyaları temizlenir.
         // Böylece güncelleme sonrası eski (hatalı) JavaScript yüklenmez. Kullanıcı verisi (localStorage) korunur.

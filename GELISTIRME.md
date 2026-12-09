@@ -25,7 +25,10 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/rewards.js         Hedef, rozet, seri koruma, Çevir bakma hakkı (DOM'suz, testli)
   js/fx.js              Konfeti, ses, titreşim, sayaç
   js/reminders.js       Hatırlatma ve alarm listesi (DOM'suz, testli)
-  js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi)
+  js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi); alarmlar AoAlarm ile
+  android/.../AlarmStore.java, AlarmReceiver.java, AlarmPlugin.java
+                        Uygulamanın kendi Android kodu (AoAlarm): susturana kadar çalan alarm (alarm sesi,
+                        en fazla 10 dakika, Sustur düğmesi), telefon açılınca yeniden kurulur
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)

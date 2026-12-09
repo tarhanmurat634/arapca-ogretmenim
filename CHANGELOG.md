@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.11 (2026-12-09)
+- Alarmlar artık susturana kadar çalar: telefonun alarm sesiyle, siz bildirimdeki Sustur'a basana ya da bildirime dokunana kadar (en fazla 10 dakika). Telefon sessizdeyken de alarm sesi duyulur. Telefon kapanıp açılınca alarmlar yeniden kurulur. Hatırlatmalar ekranında "Alarmı dene" düğmesi. Yeni izin istenmez.
+
 ## 1.6.10 (2026-12-09)
 - Kısa sureler: Duhâ'dan Hümeze'ye 12 sure daha eklendi (Duhâ, İnşirâh, Tîn, Alak, Kadr, Beyyine, Zilzâl, Âdiyât, Kâria, Tekâsür, Asr, Hümeze); toplam 23 sure. Arapça metin yine kaynaktan birebir; okunuş ve kelime kelime anlam, meal yok. Metinler kontrol aşamasında.
 - Derlemelerde Gradle önbelleği: Maven deposunun "çok fazla istek" hatası daha seyrek görülür.

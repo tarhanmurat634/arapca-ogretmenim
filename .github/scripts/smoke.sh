@@ -50,6 +50,12 @@ if [ -n "$PID" ]; then
   sleep 130
   NOTI=$(adb shell dumpsys notification --noredact)
   echo "$NOTI" | grep -q "CI alarmı" && echo "SMOKE: ALARM GELDİ" || echo "SMOKE: HATA alarm gelmedi"
+  echo "$NOTI" | grep -q "ao_alarm_v1" && echo "SMOKE: ALARM SUSTURANA KADAR ÇALAN KANALDA" || echo "SMOKE: HATA alarm çalan kanalda değil"
+  echo "$NOTI" | grep -E "ao_alarm_v1|flags=" | head -6
+  # "Sustur": alarm bildirimi kapanır (ses durur)
+  node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:9})"
+  sleep 2
+  adb shell dumpsys notification --noredact | grep -q "CI alarmı" && echo "SMOKE: HATA alarm susturulamadı" || echo "SMOKE: ALARM SUSTURULDU"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
 fi

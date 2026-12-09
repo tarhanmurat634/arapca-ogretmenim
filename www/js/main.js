@@ -260,6 +260,7 @@ const actions = {
     });
   },
   async nTest() { if (await notify.test(S.name)) toast('Şimdi bir bildirim gelmeli; 1 dakika sonra da ikincisi. Gelmezse bana yazın.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
+  async nRing() { if (await notify.ringTest()) toast('Alarm çalıyor. Susturmak için bildirimdeki Sustur\'a dokunun.'); else toast('Alarm denenemedi. Bildirim iznini kontrol edin.'); },
   async nExact() { await notify.openExact(); setTimeout(showNotifStatus, 1500); },
   tbWord() { nextWord(); tbGuide(true); render(); },
   tbErase() { Board.B.erase = !Board.B.erase; render(); },
@@ -417,7 +418,7 @@ async function showNotifStatus() {
     <li>${st.perm ? '✅ Bildirim izni var' : '❌ Bildirim izni yok'}</li>
     <li>${st.exact ? '✅ Tam saatinde çalabilir' : '⚠️ Tam saat izni yok: bildirimler birkaç dakika gecikebilir'}</li>
     <li>Kurulu çalışma hatırlatması: <b>${st.study}</b>${S.remind.on && today ? ' (bugün çalıştığınız için bugünkü yok)' : ''} · Kurulu alarm: <b>${st.alarms}</b></li></ul>
-    <div class="btns"><button class="btn alt" id="nTest">🔔 Deneme bildirimi</button>${st.exact ? '' : '<button class="btn alt" id="nExact">Tam saat iznini aç</button>'}</div>`;
+    <div class="btns"><button class="btn alt" id="nTest">🔔 Deneme bildirimi</button>${st.ring ? '<button class="btn alt" id="nRing">⏰ Alarmı dene</button>' : ''}${st.exact ? '' : '<button class="btn alt" id="nExact">Tam saat iznini aç</button>'}</div>`;
 }
 
 /** Alarm açıldığında: izin iste, sonra kur. */

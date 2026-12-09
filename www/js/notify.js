@@ -6,6 +6,7 @@ import { logError } from './state.js';
 import * as N from './reminders.js';
 
 const LN = NATIVE ? plugin('LocalNotifications') : null;
+const RA = NATIVE ? plugin('AoAlarm') : null;   // susturana kadar çalan alarm (uygulamanın kendi Android kodu)
 export const available = () => !!LN;
 
 /** Bildirim izni: yoksa ister. true = izin var. */
@@ -29,7 +30,9 @@ export async function status() {
   try {
     const perm = (await LN.checkPermissions()).display === 'granted', exact = await exactOk();
     const pend = (await LN.getPending()).notifications || [];
-    return { perm, exact, study: pend.filter(n => n.id >= N.STUDY_BASE && n.id < N.STUDY_BASE + 7).length, alarms: pend.filter(n => n.id >= N.ALARM_BASE).length };
+    let alarms = pend.filter(n => n.id >= N.ALARM_BASE).length, ring = false;
+    if (RA) try { alarms += (await RA.status()).count; ring = true; } catch (e) { }
+    return { perm, exact, ring, study: pend.filter(n => n.id >= N.STUDY_BASE && n.id < N.STUDY_BASE + 7).length, alarms };
   } catch (e) { logError('Bildirim durumu: ' + e.message); return null; }
 }
 
@@ -51,6 +54,12 @@ export async function test(name) {
     await LN.schedule({ notifications: [{ id: 99, title: 'Arapça Öğretmenim', body: (name ? name + ', ' : '') + 'zamanlı bildirim de çalışıyor ✓ (1 dakika)', schedule: { at: new Date(Date.now() + 60000), allowWhileIdle: true }, isExactNotification: await exactOk() }] });
     return true;
   } catch (e) { logError('Deneme bildirimi: ' + e.message); return false; }
+}
+
+/** Deneme: alarm hemen çalar, "Sustur"a basınca durur. */
+export async function ringTest() {
+  if (!RA || !(await ask())) return false;
+  try { await RA.ring({}); return true; } catch (e) { logError('Alarm denemesi: ' + e.message); return false; }
 }
 
 /** Tam saat iznini açmak için telefonun ayar ekranını açar. */
@@ -81,6 +90,8 @@ export async function syncAlarms(S, removed = []) {
   if (!LN) return;
   try {
     await cancel(N.alarmIds(S.alarms.concat(removed)));
+    // Önce susturana kadar çalan alarm; telefon tarafı yoksa ya da hata verirse eski yöntem (tek bildirim).
+    if (RA) try { await RA.set({ alarms: N.ringList(S.alarms) }); return; } catch (e) { logError('Çalan alarm kurulamadı: ' + e.message); }
     const list = N.alarmNotifs(S.alarms);
     if (!list.length) return;
     if ((await LN.checkPermissions()).display !== 'granted') return;

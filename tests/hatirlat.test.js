@@ -40,3 +40,15 @@ test('alarmlar: gün numarası ve kimlikler', () => {
   assert.equal(N.newAlarm([a], '', '06:00', []).id, 2);
   assert.equal(N.alarmIds([a]).length, 7);
 });
+
+test('çalan alarm listesi: kapalılar yok, günler Pazar = 0 düzenine çevrilir', () => {
+  const l = N.ringList([
+    { id: 1, label: 'Sabah', time: '06:30', days: [0, 6], on: true },   // Pazartesi, Pazar
+    { id: 2, label: '', time: '07:00', days: [0], on: false },
+    { id: 3, label: '', time: 'xx', days: [0], on: true }
+  ]);
+  assert.equal(l.length, 1);
+  assert.deepEqual(l[0].days, [1, 0]);
+  assert.equal(l[0].h, 6); assert.equal(l[0].m, 30);
+  assert.equal(l[0].title, '⏰ Sabah');
+});

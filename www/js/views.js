@@ -449,6 +449,7 @@ export function hatirlat(c) {
   <button class="btn ${R.on ? '' : 'alt'}" id="remToggle" aria-pressed="${R.on}">${R.on ? 'Açık' : 'Kapalı'}</button></div>
   <label for="remTime" class="muted" style="display:block;margin-top:10px">Saat</label><input type="time" id="remTime" value="${esc(R.time)}"></div>
   <h2>Alarmlar</h2>
+  ${nat ? '<p class="muted" style="margin-top:-4px">Alarm, siz Sustur\'a basana ya da bildirime dokunana kadar telefonun alarm sesiyle çalar (en fazla 10 dakika).</p>' : ''}
   ${S.alarms.length ? S.alarms.map(a => `<div class="card row alarm${a.on ? '' : ' off'}"><div class="grow"><div class="atime">${esc(a.time)}</div><div>${esc(a.label || 'Alarm')}</div><div class="muted" style="font-size:14px">${a.days.length === 7 ? 'Her gün' : a.days.map(d => N.DAY_NAMES[d]).join(', ')}</div></div>
     <button class="btn ${a.on ? '' : 'alt'}" data-alon="${a.id}">${a.on ? 'Açık' : 'Kapalı'}</button><button class="ib ghost" data-aldel="${a.id}" aria-label="Sil">✕</button></div>`).join('') : '<p class="muted">Henüz alarm yok. Ör. sabah kelime tekrarı, Cuma günü sure ezberi.</p>'}
   ${S.alarms.length < N.MAX_ALARMS ? `<div class="card"><b>Yeni alarm</b>
