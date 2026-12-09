@@ -14,4 +14,4 @@ edit('www/sw.js', s => s.replace(/CACHE = 'ao-[^']+'/, `CACHE = 'ao-${v}'`));
 edit('android/app/build.gradle', s => s.replace(/versionName "[^"]+"/, `versionName "${v}"`));
 edit('CHANGELOG.md', s => s.includes(`## ${v} `) ? s : s.replace('## Yayınlanmamış', `## Yayınlanmamış\n\n## ${v} (${new Date().toISOString().slice(0, 10)})`));
 
-console.log(`Sürüm ${v} olarak ayarlandı. Şimdi: npm test, git commit, git tag v${v}, git push --tags`);
+console.log(`Sürüm ${v} olarak ayarlandı. Şimdi: npm test, git commit, git push (GitHub v${v} yayınını kendisi oluşturur)`);

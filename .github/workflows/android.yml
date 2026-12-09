@@ -69,11 +69,30 @@ jobs:
           name: arapca-ogretmenim-aab
           path: android/app/build/outputs/bundle/release/*.aab
 
-      # Sürüm etiketi (v1.2.0 gibi) gönderilince GitHub "Releases" sayfasına APK ve AAB eklenir: kalıcı arşiv.
+      # package.json'daki sürüm için henüz yayın yoksa GitHub "Releases" sayfasına
+      # vX.Y.Z etiketiyle APK ve AAB eklenir (etiketi GitHub kendisi oluşturur): kalıcı arşiv.
+      - name: Yeni sürüm mü?
+        id: ver
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+          cp android/app/build/outputs/apk/debug/app-debug.apk "arapca-ogretmenim-$V-test.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "arapca-ogretmenim-$V.aab"
+
       - name: Sürüm arşivi
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.ver.outputs.new == 'true'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Arapça Öğretmenim ${{ steps.ver.outputs.tag }}
+          body: |
+            Test APK: telefona doğrudan kurulur (bilinmeyen kaynaklara izin gerekir).
+            AAB: Google Play Console'a yüklenir. Değişiklikler için CHANGELOG.md.
           files: |
-            android/app/build/outputs/apk/debug/*.apk
-            android/app/build/outputs/bundle/release/*.aab
+            arapca-ogretmenim-*-test.apk
+            arapca-ogretmenim-*.aab

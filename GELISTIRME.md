@@ -56,10 +56,10 @@ scripts/surum.mjs       Sürüm yükseltme
 npm run surum -- 1.2.0        # sürüm numaralarını ve CHANGELOG başlığını günceller
 npm test
 git add -A && git commit -m "Sürüm 1.2.0"
-git tag v1.2.0
-git push && git push --tags
+git push
 ```
-Etiket gönderilince GitHub, APK ve AAB dosyalarını derleyip **Releases** sayfasına koyar.
+`main`'e gönderilince GitHub, yeni sürüm numarası için APK ve AAB dosyalarını derleyip
+`v1.2.0` etiketiyle **Releases** sayfasına koyar (etiketi kendisi oluşturur).
 Google Play'e yalnızca AAB yüklenir. Android'in istediği artan sürüm kodu (`versionCode`)
 GitHub derleme numarasından otomatik alınır.
 
