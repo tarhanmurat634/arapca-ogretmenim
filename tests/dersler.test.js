@@ -67,7 +67,7 @@ test('Ders ve seviye sınavı soruları üretilir', () => {
 
 test('Puan ve 2 → 3 kayıt dönüşümü', () => {
   const S = migrate({ schema: 2, learned: { su: '2026-01-01' }, wrong: {}, days: {}, tests: [] });
-  assert.equal(S.schema, 3); assert.equal(S.goal, 20); assert.equal(S.level, 'bas'); assert.equal(S.placed, '');
+  assert.ok(S.schema >= 3); assert.equal(S.goal, 20); assert.equal(S.level, 'bas'); assert.equal(S.placed, '');
   assert.deepEqual(S.learned, { su: '2026-01-01' });
   C.addXp(S, 2, 'g1'); C.addXp(S, 10, 'g1'); C.addXp(S, 2, 'g2');
   assert.equal(C.xpOn(S, 'g1'), 12); assert.equal(C.totalXp(S), 14);

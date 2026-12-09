@@ -5,6 +5,13 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.5.0 (2026-12-09)
+- Aralıklı tekrar: öğrenilen her kelime 1, 3, 7, 14, 30 ve 60 gün sonra yeniden sorulur. Doğru cevap aralığı uzatır, yanlış cevap başa döndürür.
+- Ana sayfada "Bugünün tekrarı": vakti gelen ve yanlış yapılan kelimeler (en çok 15 soru).
+- Yeni "Rapor ve takvim" ekranı: haftalık puan grafiği, çalışılan gün, doğruluk oranı, yeni kelime ve ders sayısı; önümüzdeki 7 günün tekrar takvimi; kelimelerin durumu (yeni, öğreniliyor, kalıcı); son 5 haftanın çalışma takvimi; zorlanılan kelimeler.
+- Kayıt biçimi 4: daha önce öğrenilen kelimeler tekrar sistemine eklenir. Eski ilerleme korunur ve önce yedeklenir.
+- "İlerlemeyi sıfırla" artık dersleri, puanları ve tekrar takvimini de siler; seviye korunur.
+
 ## 1.4.0 (2026-12-09)
 - Yeni "Dersler": Başlangıç, Orta ve İleri seviyede 49 ders. Dersler sırayla açılır. Her derste önce kelimeler ya da cümleler dinlenir, sonra en çok 12 soruluk alıştırma yapılır. %80 ile geçilir; 1-3 yıldız alınır.
 - Seviye sınavı: ilk açılışta 15 soru (her seviyeden 5). "Bilmiyorum" seçeneği var. Sonuca göre uygun seviyenin ilk dersi açılır; alt seviyeler tekrar için açık kalır. Dersler ekranından tekrar yapılabilir.

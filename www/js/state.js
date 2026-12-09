@@ -8,7 +8,7 @@ import { APP_VERSION } from './version.js';
 import { dayKey } from './util.js';
 
 export const KEY = 'ao.v1';           // Ana kayıt anahtarı (değiştirmeyin)
-export const SCHEMA = 3;
+export const SCHEMA = 4;
 const SNAP_KEY = 'ao.otoyedek';        // Son 3 günün otomatik yedekleri
 const ERR_KEY = 'ao.hatalar';          // Son 20 hata kaydı
 
@@ -23,7 +23,9 @@ export const DEFAULTS = () => ({
   xp: {},        // gün -> puan
   goal: 20,      // günlük puan hedefi
   level: 'bas',  // başlangıç seviyesi (bas, orta, ileri)
-  placed: ''     // seviye sınavının yapıldığı gün ('' = yapılmadı)
+  placed: '',    // seviye sınavının yapıldığı gün ('' = yapılmadı)
+  srs: {},       // kelime id -> {b: kutu 0-5, due: tekrar günü}
+  stat: {}       // gün -> {a: cevap, ok: doğru, l: geçilen ders}
 });
 
 // Sürüm 1'de kelimeler sıra numarasıyla saklanıyordu. Bu liste o sırayı kalıcı id'lere çevirir.
@@ -42,6 +44,15 @@ export const MIGRATIONS = {
   2: s => {
     Object.assign(s, { lessons: s.lessons || {}, xp: s.xp || {}, goal: s.goal || 20, level: s.level || 'bas', placed: s.placed || '' });
     s.schema = 3;
+    return s;
+  },
+  // 3 -> 4: aralıklı tekrar. Daha önce öğrenilen kelimeler bugünden itibaren tekrara girer.
+  3: s => {
+    const today = dayKey();
+    s.srs = s.srs || {};
+    Object.keys(s.learned || {}).forEach(id => { if (!s.srs[id]) s.srs[id] = { b: 0, due: today }; });
+    s.stat = s.stat || {};
+    s.schema = 4;
     return s;
   }
 };

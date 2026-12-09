@@ -7,6 +7,7 @@ import * as V from './views.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
+import * as R from './srs.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -29,7 +30,8 @@ function streak() {
   return n;
 }
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
-const ctx = () => ({ S, data, ui, T, byId, item, daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
+const ctx = () => ({ S, data, ui, T, byId, item, review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -57,14 +59,14 @@ function go(v) {
 function startTest(mode) {
   const wrong = Object.keys(S.wrong).filter(id => byId[id]);
   let ids;
-  if (mode === 'wrong') ids = wrong;
+  if (mode === 'wrong') ids = toReview().slice(0, R.MAX_REVIEW);
   else {
     const d = daily();
     ids = d.slice(0, 7).concat(wrong.filter(id => !d.includes(id)).slice(0, 3));
     const extra = shuffle(data.words.map(w => w.id).filter(id => !ids.includes(id)));
     while (ids.length < 10 && extra.length) ids.push(extra.pop());
   }
-  run({ title: mode === 'wrong' ? 'Tekrar testi' : 'Günlük test', from: 'home', src: 'words', kinds: MIXED, items: ids.map(id => byId[id]), again: () => startTest(mode) });
+  run({ title: mode === 'wrong' ? 'Bugünün tekrarı' : 'Günlük test', from: 'home', src: 'words', kinds: MIXED, items: ids.map(id => byId[id]), n: mode === 'wrong' ? R.MAX_REVIEW : 10, again: () => startTest(mode) });
 }
 function startExercise(kind) {
   const kinds = kind === 'mixed' ? MIXED.concat('write') : [kind];
@@ -81,7 +83,7 @@ function startPlacement() {
 }
 function run(o) {
   const pool = o.src === 'sentences' ? sentences : data.words;
-  const qs = o.qs || buildQuiz(o.items, pool, o.kinds, 10);
+  const qs = o.qs || buildQuiz(o.items, pool, o.kinds, o.n || 10);
   if (!qs.length) { toast(o.kinds.includes('img-ar') ? 'Bu kategoride resimli kelime yok. Başka bir kategori seçin.' : 'Bu bölümde soru yok.'); return; }
   T = { title: o.title, from: o.from, src: o.src, again: o.again, lesson: o.lesson, placement: o.placement, i: 0, ok: 0, picked: null, typed: '', qs, result: null };
   go('test'); autoPlay();
@@ -93,6 +95,8 @@ function autoPlay() {
 function finishQ(ok) {
   const Q = T.qs[T.i];
   Q.ok = ok;
+  const today = dayKey();
+  if (!T.placement) { R.stat(S, today, 'a'); if (ok) R.stat(S, today, 'ok'); if ((Q.src || T.src) === 'words') R.review(S, Q.id, ok, today); }
   if (ok) { T.ok++; if (!T.placement) C.addXp(S, C.XP.answer, dayKey()); }
   if (T.src === 'words' && !T.placement) {
     if (ok) { if (S.wrong[Q.id]) { S.wrong[Q.id]--; if (S.wrong[Q.id] <= 0) delete S.wrong[Q.id]; } }
@@ -103,8 +107,8 @@ function finishQ(ok) {
     if (T.lesson) {
       const was = (S.lessons[T.lesson.id] || {}).stars > 0;
       const passed = C.recordLesson(S, T.lesson.id, T.ok, T.qs.length, dayKey());
-      if (passed && !was) C.addXp(S, C.XP.lesson, dayKey());
-      if (passed && T.lesson.words) T.lesson.words.forEach(id => { if (!S.learned[id]) S.learned[id] = dayKey(); });
+      if (passed && !was) { C.addXp(S, C.XP.lesson, today); R.stat(S, today, 'l'); }
+      if (passed && T.lesson.words) T.lesson.words.forEach(id => { if (!S.learned[id]) S.learned[id] = today; R.enroll(S, id, today); });
       const i = data.course.lessons.indexOf(T.lesson);
       T.result = { kind: 'lesson', stars: C.stars(T.ok, T.qs.length), nextL: data.course.lessons[i + 1] || null };
     } else if (T.placement) {
@@ -168,7 +172,7 @@ const actions = {
     const t = $('#bkText').value.trim(); if (!t) { toast('Önce yedek metnini yapıştırın.'); return; }
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
-  reset() { confirmBox('Öğrenilen kelimeler, test sonuçları ve seri silinsin mi? Ayarlar korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: { [dayKey()]: 1 }, tests: [] }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
+  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: { [dayKey()]: 1 }, tests: [], lessons: {}, xp: {}, srs: {}, stat: {} }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
 };
 
 async function practice(target, out) {
@@ -184,7 +188,7 @@ document.addEventListener('click', e => {
   if (d.say != null) speech.speak(d.say);
   else if (d.slow != null) speech.speak(d.slow, 0.6);
   else if (d.go) { d.go === 'test' ? startTest(d.mode || 'daily') : go(d.go); }
-  else if (d.learn) { if (S.learned[d.learn]) delete S.learned[d.learn]; else S.learned[d.learn] = dayKey(); save(); render(); }
+  else if (d.learn) { if (S.learned[d.learn]) delete S.learned[d.learn]; else { S.learned[d.learn] = dayKey(); R.enroll(S, d.learn, dayKey()); } save(); render(); }
   else if (d.letter != null) { ui.letter = +d.letter; render(); speech.speak(data.letters[ui.letter].name); }
   else if (d.cat) { ui.cat = d.cat; render(); }
   else if (d.topic) { ui.topic = d.topic; render(); }

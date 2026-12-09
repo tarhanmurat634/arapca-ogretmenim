@@ -7,6 +7,7 @@ import { APP_VERSION } from './version.js';
 import { KINDS } from './quiz.js';
 import { search } from './search.js';
 import { GOALS, PASS, XP, xpOn, totalXp } from './course.js';
+import { weekReport, forecast, boxes, addDays } from './srs.js';
 import { dayKey } from './util.js';
 import { errors, snapshots } from './state.js';
 
@@ -23,13 +24,14 @@ export const I = {
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>',
   swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   cog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'
 };
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Alıştırma', 'pen'], ['cevir', 'Çevir', 'swap'], ['ayarlar', 'Ayarlar', 'cog']];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -49,7 +51,7 @@ const goalBar = c => { const x = xpOn(c.S, dayKey()), g = c.S.goal; return `<div
 
 export function home(c) {
   const { S, daily, byId } = c;
-  const learned = Object.keys(S.learned).length, wc = Object.keys(S.wrong).length;
+  const learned = Object.keys(S.learned).length, wc = c.review.length;
   const d = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   const welcome = S.placed ? '' : `<div class="card welcome"><h2 style="margin-top:0">Hoş geldiniz!</h2><p>Size uygun derslerden başlamak için seviyenizi belirleyelim. Sınav 15 soru, yaklaşık 3 dakika sürer. Bilmediğiniz soruda “Bilmiyorum” deyin.</p>
   <div class="btns"><button class="btn gold" data-place>Seviye sınavına başla</button><button class="btn alt" data-zero>Sıfırdan başlayacağım</button></div></div>`;
@@ -59,8 +61,8 @@ export function home(c) {
   ${goalBar(c)}
   <div class="btns">${nx ? `<button class="btn big" data-lesson="${esc(nx.id)}">Sıradaki ders: ${esc(nx.title)}<small>${esc(levelName(c, nx.level))} · ${nx.words ? nx.words.length + ' kelime' : nx.sentences.length + ' cümle'}</small></button>` : ''}
   <button class="btn gold big" data-go="test" data-mode="daily">Günlük test<small>10 soru: anlam, dinleme ve yazılış</small></button>
-  <button class="btn alt big" data-go="test" data-mode="wrong" ${wc ? '' : 'disabled'}>Yanlışları tekrar et<small>${wc ? wc + ' kelime bekliyor' : 'Şu an tekrar edilecek kelime yok'}</small></button></div>
-  <div class="btns"><button class="btn alt" data-go="alistirma">${I.pen}Alıştırma yap</button><button class="btn alt" data-go="cevir">${I.swap}Türkçe yaz, Arapçasını bul</button></div>
+  <button class="btn alt big" data-go="test" data-mode="wrong" ${wc ? '' : 'disabled'}>Bugünün tekrarı<small>${wc ? wc + ' kelimenin tekrar vakti geldi' : 'Bugün tekrar edilecek kelime yok'}</small></button></div>
+  <div class="btns"><button class="btn alt" data-go="alistirma">${I.pen}Alıştırma yap</button><button class="btn alt" data-go="cevir">${I.swap}Türkçe yaz, Arapçasını bul</button><button class="btn alt" data-go="rapor">${I.cal}Rapor ve takvim</button></div>
   <h2>Günün 10 kelimesi (${STYLES[S.style]})</h2>${daily.map(id => byId[id]).filter(Boolean).map(w => wordRow(w, S)).join('')}`;
 }
 
@@ -84,6 +86,31 @@ export function ders(c) {
   <div class="btns" style="margin-top:0"><button class="btn alt" data-slow="${esc(all)}">${I.spk}Hepsini dinle</button></div>
   ${l.words ? its.map(w => wordRow(w, S)).join('') : its.map(x => { const v = say(x, S); return `<div class="card sent row"><div class="grow"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(x.tr)}</div></div><button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; }).join('')}
   <div class="btns" style="justify-content:center"><button class="btn gold big" data-start="${esc(l.id)}">Alıştırmaya başla<small>Dinle, seç ve yaz</small></button></div>`;
+}
+
+const DAY = d => { const [y, m, n] = d.split('-').map(Number); return new Date(y, m - 1, n); };
+const wd = d => DAY(d).toLocaleDateString('tr-TR', { weekday: 'short' });
+
+export function rapor(c) {
+  const { S, byId } = c, today = dayKey(), w = weekReport(S, today), f = forecast(S, today, 7), bx = boxes(S);
+  const max = Math.max(S.goal, ...w.days.map(x => x.xp));
+  // Son 5 hafta, pazartesiden başlayarak
+  const back = (DAY(today).getDay() + 6) % 7 + 28, cells = [];
+  for (let i = back; i >= 0; i--) { const d = addDays(today, -i), x = S.xp[d] || 0; cells.push(`<i class="h${x >= S.goal ? 3 : x >= S.goal / 2 ? 2 : x || S.days[d] ? 1 : 0}" title="${d}: ${x} puan"></i>`); }
+  const miss = Object.keys(S.wrong).map(id => byId[id]).filter(Boolean).slice(0, 8);
+  const tot = bx.yeni + bx.ogreniliyor + bx.kalici;
+  return `<button class="btn alt" data-go="home">‹ Ana sayfa</button><h1>Rapor ve takvim</h1>
+  <h2>Bu hafta</h2><div class="hero"><div><b>${w.xp}</b><span>puan</span></div><div><b>${w.active}/7</b><span>çalışılan gün</span></div><div><b>${w.goals}</b><span>hedef tutturulan gün</span></div></div>
+  <div class="card"><div class="chart">${w.days.map(x => `<div><span>${x.xp || ''}</span><i class="${x.goal ? 'ok' : ''}" style="height:${Math.round(x.xp / max * 72)}%"></i><small>${esc(wd(x.d))}</small></div>`).join('')}</div>
+  <p class="muted" style="margin-bottom:0">Yeşil sütun: günlük hedef (${S.goal} puan) tutturuldu. ${w.a} soru cevaplandı, doğruluk %${w.pct}. ${w.newWords} yeni kelime, ${w.l} ders geçildi.</p></div>
+  <h2>Tekrar takvimi</h2><p class="muted" style="margin-top:-6px">Kelimeler, unutmaya başlayacağınız zamana göre yeniden sorulur: 1, 3, 7, 14, 30 ve 60 gün sonra.</p>
+  <div class="days7">${f.map((x, i) => `<div class="${i === 0 && x.n ? 'now' : ''}"><small>${i === 0 ? 'Bugün' : esc(wd(x.d))}</small><b>${x.n}</b></div>`).join('')}</div>
+  ${f[0].n ? '<div class="btns"><button class="btn" data-go="test" data-mode="wrong">Bugünün tekrarına başla</button></div>' : ''}
+  <h2>Kelimelerim</h2><div class="card">${tot ? `<div class="stack"><i style="flex:${bx.yeni};background:var(--bad)"></i><i style="flex:${bx.ogreniliyor};background:var(--gold)"></i><i style="flex:${bx.kalici};background:var(--ok)"></i></div>
+  <p style="margin-bottom:0"><b>${bx.yeni}</b> yeni · <b>${bx.ogreniliyor}</b> öğreniliyor · <b>${bx.kalici}</b> kalıcı</p>` : '<p class="muted" style="margin:0">Ders geçtikçe ya da kelime öğrendikçe burada görünür.</p>'}</div>
+  <h2>Çalışma takvimi</h2><div class="card"><div class="heat">${['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'].map(x => `<small>${x}</small>`).join('')}${cells.join('')}</div>
+  <p class="muted" style="margin-bottom:0">Koyu kare: günlük hedef tutturuldu. Açık kare: çalışıldı.</p></div>
+  ${miss.length ? `<h2>Zorlandığınız kelimeler</h2>${miss.map(x => wordRow(x, S)).join('')}` : ''}`;
 }
 
 export function harfler(c) {
@@ -138,7 +165,7 @@ export function test(c) {
       <p>${R.stars ? 'Ders geçildi! +' + XP.lesson + ' puan.' + (R.nextL ? ' Sıradaki ders açıldı.' : '') : 'Geçmek için %' + PASS * 100 + ' gerekli. Kelimeleri bir kez daha dinleyip tekrar deneyin.'}</p>
       <div class="btns" style="justify-content:center">${R.stars && R.nextL ? `<button class="btn" data-lesson="${esc(R.nextL.id)}">Sıradaki: ${esc(R.nextL.title)}</button>` : `<button class="btn" data-again>Tekrar dene</button>`}<button class="btn alt" data-go="dersler">Dersler</button></div></div>`;
     return `<h1>${esc(T.title)} bitti</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><p>${n === T.qs.length ? 'Mükemmel!' : n >= T.qs.length * 0.7 ? 'Çok iyi gidiyorsunuz.' : T.src === 'words' ? 'Yanlışlar tekrar listesine eklendi.' : 'Cümleleri bir kez daha dinleyip tekrar deneyin.'}</p>
-    <div class="btns" style="justify-content:center"><button class="btn" data-again>Yeniden</button><button class="btn alt" data-go="${esc(T.from)}">${T.from === 'home' ? 'Ana sayfa' : 'Alıştırmalar'}</button>${T.src === 'words' && Object.keys(S.wrong).length ? '<button class="btn alt" data-go="test" data-mode="wrong">Yanlışları tekrar et</button>' : ''}</div></div>`;
+    <div class="btns" style="justify-content:center"><button class="btn" data-again>Yeniden</button><button class="btn alt" data-go="${esc(T.from)}">${T.from === 'home' ? 'Ana sayfa' : 'Alıştırmalar'}</button>${T.src === 'words' && c.review.length ? '<button class="btn alt" data-go="test" data-mode="wrong">Bugünün tekrarı</button>' : ''}</div></div>`;
   }
   const Q = T.qs[T.i], src = Q.src || T.src, get = id => c.item(src, id), it = get(Q.id), v = say(it, S), sent = src === 'sentences';
   const big = `<button class="ib" style="width:84px;height:84px;margin:10px auto" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button>`;

@@ -111,3 +111,19 @@ input[type=range]{width:100%;accent-color:var(--g);height:44px}
 .lesson:disabled{opacity:.5}
 .stars{color:var(--gold);letter-spacing:2px}.stars.big{font-size:34px}
 .opts .idk{border-style:dashed;color:var(--mut);min-height:44px}
+/* 1.5: rapor ve takvim */
+.chart{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:150px;align-items:end}
+.chart div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart i{width:70%;max-width:34px;background:color-mix(in srgb,var(--gold) 55%,var(--card));border-radius:6px 6px 2px 2px;min-height:2px}
+.chart i.ok{background:var(--g)}
+.chart span{font-size:12px;color:var(--mut);min-height:16px}
+.chart small{font-size:12px;color:var(--mut);margin-top:4px}
+.days7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days7 div{background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px}
+.days7 small{display:block;font-size:11px;color:var(--mut)}.days7 b{font-size:20px;color:var(--g)}
+.days7 .now{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--card))}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:300px}
+.heat small{font-size:11px;color:var(--mut);text-align:center}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.heat i.h1{background:color-mix(in srgb,var(--g) 30%,var(--card))}.heat i.h2{background:color-mix(in srgb,var(--g) 60%,var(--card))}.heat i.h3{background:var(--g)}
