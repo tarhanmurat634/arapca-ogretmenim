@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- Çocuk köşesi: “Bas konuş” oyunu (Pratik sekmesi). Büyük resim çıkar, çocuk Dinle'ye basıp kelimeyi duyar, kocaman mikrofon düğmesine basıp Arapçasını söyler; doğru söyleyince yıldız, konfeti ve “Aferin!”. Her turda 8 resimli kelime, önce açılmış kelimelerden. Seçili tarz da Fasih de kabul edilir. 3 denemeden sonra “Geç” düğmesi. Yıldızlar günlük puana eklenir.
 
 ## 1.6.11 (2026-12-09)
 - Alarmlar artık susturana kadar çalar: telefonun alarm sesiyle, siz bildirimdeki Sustur'a basana ya da bildirime dokunana kadar (en fazla 10 dakika). Telefon sessizdeyken de alarm sesi duyulur. Telefon kapanıp açılınca alarmlar yeniden kurulur. Hatırlatmalar ekranında "Alarmı dene" düğmesi. Yeni izin istenmez.

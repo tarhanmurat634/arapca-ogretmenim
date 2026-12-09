@@ -15,6 +15,7 @@ import * as Board from './board.js';
 import * as E from './ezber.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
+import * as KD from './kids.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -28,7 +29,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
 const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00' };
-let T = null, G = null;
+let T = null, G = null, K = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
 /* ---------- Hesaplamalar ---------- */
@@ -39,7 +40,7 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, byId, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, K, byId, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -192,6 +193,43 @@ function matchTap(side, id) {
   }
 }
 
+/* ---------- Çocuk köşesi: Bas konuş ---------- */
+function startKids() {
+  const ids = KD.pick(data.words, U().words);
+  if (ids.length < 4) { toast('Bu oyun için resimli kelime bulunamadı.'); return; }
+  K = { ids, i: 0, stars: 0, got: [], tries: 0, state: 'hazir', msg: '', end: '' };
+  go('cocuk'); setTimeout(() => { if (ui.cur === 'cocuk' && K) speech.speak(V.say(byId[K.ids[0]], S).ar); }, 400);
+}
+async function kidsMic() {
+  if (!K || K.i >= K.ids.length || K.state === 'dinliyor' || K.state === 'hazirlaniyor') return;
+  const w = byId[K.ids[K.i]], i0 = K.i;
+  K.state = 'hazirlaniyor'; render();
+  const r = await speech.listen(() => { if (K && K.i === i0) { K.state = 'dinliyor'; render(); } });
+  if (!K || K.i !== i0 || ui.cur !== 'cocuk') return;
+  if (r.error) { K.state = 'hata'; K.msg = r.error; render(); return; }
+  K.tries++;
+  const j = KD.judge([V.say(w, S).ar, w.fasih.ar], r.alts);
+  if (j.ok) {
+    if (!K.got[K.i]) { K.got[K.i] = true; K.stars++; }
+    K.state = 'dogru'; K.msg = KD.PRAISE[Math.floor(Math.random() * KD.PRAISE.length)] + (S.name ? ' ' + S.name : '') + ' ⭐';
+    FX.celebrate(S);
+  } else {
+    K.state = 'yanlis'; K.msg = KD.TRY[Math.min(K.tries - 1, KD.TRY.length - 1)];
+    FX.feedback(S, false);
+  }
+  render();
+}
+function kidsNext() {
+  if (!K) return;
+  K.i++; K.tries = 0; K.state = 'hazir'; K.msg = '';
+  if (K.i >= K.ids.length) {
+    K.end = KD.finale(K.stars, K.ids.length);
+    if (K.stars) { const today = dayKey(), before = C.xpOn(S, today); C.addXp(S, K.stars, today); progress(before); save(); }
+    render(); FX.celebrate(S); showQueue(); return;
+  }
+  render(); speech.speak(V.say(byId[K.ids[K.i]], S).ar);
+}
+
 function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }  // '?' = Bilmiyorum
 function check(skip) {
   const w = byId[T.qs[T.i].id], el = $('#typed');
@@ -246,6 +284,8 @@ const actions = {
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
   gear() { go('ayarlar'); },
+  kMic() { kidsMic(); },
+  kNext() { kidsNext(); },
   sTl() { ui.stl = ui.stl === false; render(); },
   sW() { ui.sw = !ui.sw; render(); },
   chRead() {
@@ -327,6 +367,7 @@ document.addEventListener('click', e => {
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();
+  else if (d.kids != null) startKids();
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; render(); }

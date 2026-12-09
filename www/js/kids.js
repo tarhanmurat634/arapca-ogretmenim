@@ -1,0 +1,48 @@
+// Çocuk köşesi: "Bas konuş" oyunu. Resmi gör, dinle, büyük düğmeye bas ve söyle; doğru söyleyince yıldız.
+// DOM'suz, testli.
+
+import { shuffle, scoreSpeech } from './util.js';
+
+export const ROUND = 8;      // Bir turdaki resim sayısı
+export const PASS_PCT = 50;  // Bu oranda kelime anlaşılırsa yıldız
+export const TRIES = 3;      // Bu kadar denemeden sonra "Sıradaki" düğmesi öne çıkar
+
+/**
+ * Tur için resimli kelimeler seçer. Önce açılmış kelimeler; yetmezse diğer resimli kelimeler eklenir.
+ * Aynı Türkçe anlam iki kez gelmez.
+ */
+export function pick(words, openIds, n = ROUND, rand = Math.random) {
+  const pics = words.filter(w => w.img);
+  const open = shuffle(pics.filter(w => openIds && openIds.has(w.id)), rand);
+  const rest = shuffle(pics.filter(w => !(openIds && openIds.has(w.id))), rand);
+  const out = [], seen = new Set();
+  for (const w of open.concat(rest)) {
+    if (seen.has(w.tr)) continue;
+    seen.add(w.tr); out.push(w.id);
+    if (out.length === n) break;
+  }
+  return out;
+}
+
+/**
+ * Söylenen doğru mu? Seçili tarz ve Fasih karşılığı kabul edilir (çocuk hangisini duyduysa).
+ * Dönüş: { ok, pct, heard }
+ */
+export function judge(targets, alts) {
+  let best = { pct: -1, heard: '' };
+  for (const t of [...new Set(targets.filter(Boolean))]) {
+    const r = scoreSpeech(t, alts);
+    if (r.pct > best.pct) best = { pct: r.pct, heard: r.heard };
+  }
+  return { ok: best.pct >= PASS_PCT, pct: Math.max(0, best.pct), heard: best.heard };
+}
+
+export const PRAISE = ['Aferin!', 'Süpersin!', 'Harika!', 'Bravo!', 'Maşallah!', 'Çok güzel!'];
+export const TRY = ['Bir daha dene!', 'Az kaldı!', 'Önce dinle, sonra söyle!'];
+
+/** Tur sonunda yıldıza göre mesaj. */
+export function finale(stars, n) {
+  if (stars === n) return 'Hepsini bildin! Sen bir yıldızsın! 🌟';
+  if (stars >= n / 2) return 'Çok iyi gidiyorsun! 👏';
+  return 'Güzel başladın, yine oynayalım! 💪';
+}

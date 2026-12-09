@@ -41,7 +41,7 @@ export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book']
 export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'cocuk' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -253,6 +253,7 @@ export function alistirma(c) {
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
   <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
+  <h2>Çocuk köşesi</h2><div class="modes"><button class="mode" data-kids><b>🎤 Bas konuş</b><small>Resmi gör, dinle, büyük düğmeye bas ve Arapçasını söyle. Her doğru söyleyişe bir yıldız!</small></button></div>
   <h2>Oyunlar</h2>${W.gameOpen(S) ? '<div class="modes"><button class="mode" data-game><b>🎮 Eşleştirme</b><small>Arapça ile Türkçesini en hızlı şekilde eşleştirin.</small></button></div>'
     : `<div class="mode" style="opacity:.6"><b>🔒 Eşleştirme oyunu</b><small>${W.GAME_UNLOCK} ders geçince açılır (${Object.values(S.lessons).filter(l => l.stars > 0).length}/${W.GAME_UNLOCK}).</small></div>`}
   <h2>Cümleler</h2>${ns ? `<div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>` : '<p class="muted">🔒 Cümle alıştırmaları ilk cümle dersiyle açılır.</p>'}`;
@@ -536,4 +537,26 @@ export function oyun(c) {
     return `<button class="tile ${side === 'L' ? 'ar' : ''} ${done ? 'done' : ''} ${sel ? 'sel' : ''} ${bad ? 'bad' : ''}" data-mt="${side}:${esc(id)}" ${done ? 'disabled' : ''}>${esc(side === 'L' ? say(w, S).ar : w.tr)}</button>`; };
   return `<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
   <div class="match"><div>${G.L.map(id => tile('L', id)).join('')}</div><div>${G.R.map(id => tile('R', id)).join('')}</div></div>`;
+}
+
+/** Çocuk köşesi: Bas konuş. Büyük resim, büyük düğmeler, az yazı. */
+export function cocuk(c) {
+  const { S } = c, K = c.K;
+  if (!K) return '<p>Oyun bulunamadı.</p>';
+  const n = K.ids.length, stars = '⭐'.repeat(K.stars) || '☆';
+  if (K.i >= n) return `<div class="kids"><h1>Bas konuş</h1><div class="card q"><div style="font-size:72px">🏆</div><div class="kstars">${stars}</div>
+    <p style="font-size:20px"><b>${esc(K.end)}</b><br>${K.stars}/${n} yıldız${S.name ? ', ' + esc(S.name) : ''}!</p>
+    <div class="btns" style="justify-content:center"><button class="btn gold big" data-kids style="width:auto">🔁 Yeniden oyna</button><button class="btn alt" data-go="alistirma">Çıkış</button></div></div></div>`;
+  const w = c.byId[K.ids[K.i]], t = say(w, S), st = K.state;
+  const msg = st === 'hazir' ? 'Önce dinle 👂 sonra bas ve söyle!' : st === 'dinliyor' ? '🎙️ Dinliyorum… şimdi söyle!' : st === 'hazirlaniyor' ? 'Mikrofon açılıyor…' : esc(K.msg || '');
+  return `<div class="kids"><div class="row"><b class="grow">Bas konuş</b><span class="kstars">${stars}</span></div>
+  <div class="kdots">${K.ids.map((id, i) => `<i class="${i < K.i ? (K.got[i] ? 'ok' : 'no') : i === K.i ? 'cur' : ''}"></i>`).join('')}</div>
+  <div class="card q kcard ${st === 'dogru' ? 'yay' : st === 'yanlis' ? 'hmm' : ''}">
+    <button class="kpic" data-say="${esc(t.ar)}" aria-label="Dinle">${esc(w.img)}</button>
+    <div class="ar" style="font-size:40px">${esc(t.ar)}</div><div class="tl">${esc(t.tl)}</div><div class="tr" style="font-size:18px">${esc(w.tr)}</div>
+    <p class="kmsg" role="status">${msg}</p>
+    <div class="krow"><button class="kbtn listen" data-say="${esc(t.ar)}" aria-label="Dinle">${I.spk}<span>Dinle</span></button>
+    <button class="kbtn mic ${st === 'dinliyor' || st === 'hazirlaniyor' ? 'live' : ''}" id="kMic" aria-label="Bas konuş" ${st === 'dinliyor' || st === 'hazirlaniyor' ? 'disabled' : ''}>${I.mic}<span>Bas konuş</span></button></div>
+    ${st === 'dogru' || K.tries >= 3 ? `<button class="btn gold big" id="kNext" style="margin-top:12px">${st === 'dogru' ? 'Sıradaki ➜' : 'Geç ➜'}</button>` : K.tries ? '<button class="btn alt" id="kNext" style="margin-top:12px">Geç</button>' : ''}
+  </div></div>`;
 }

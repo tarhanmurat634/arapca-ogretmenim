@@ -32,6 +32,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
+  js/kids.js            Çocuk köşesi “Bas konuş”: kelime seçimi ve söyleyişi değerlendirme (DOM'suz, testli)
   js/ezber.js           Sure ezberi: gizleme, zincir, tekrar programı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
