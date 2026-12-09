@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.0 (2026-12-09)
+- Harf okuma (Dersler > Harfler): yeni Harekeler, Heceler ve Okuma bölümleri. Harekeler: üstün, esre, ötre, cezm, şedde, uzatma ve tenvin örneklerle anlatılır. Heceler: her harfin kısa, uzun ve tenvinli heceleri okunuşuyla; dokununca dinlenir. Okuma: hece ve kelime okuma alıştırması (doğru cevap puan kazandırır); kelimenin harfleri sağdan sola tek tek gösterilir.
+
 ## 1.7.5 (2026-12-09)
 - Ayarlar'a Gizlilik bölümü eklendi: verilerin yalnızca telefonda kaldığı, mikrofonun ve çevirinin nasıl çalıştığı kısaca anlatılıyor.
 - Mağaza hazırlığı belgeleri: docs/gizlilik.md (gizlilik politikası), docs/magaza.md (mağaza metinleri), docs/play-beyanlar.md (Play Console beyanları). Taslaktır.

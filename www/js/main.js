@@ -5,6 +5,7 @@ import * as store from './state.js';
 import * as speech from './speech.js';
 import * as V from './views.js';
 import * as CV from './ceviri.js';
+import * as H from './harf.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -320,6 +321,20 @@ async function practice(target, out) {
   out.innerHTML = r.error ? '<p class="muted">' + esc(r.error) + '</p>' : V.scoreHtml(scoreSpeech(target, r.alts));
 }
 
+/* ---------- Harf okuma ---------- */
+let readWords = null;
+function newHq() {
+  if (!readWords) readWords = H.readable(data.words);
+  ui.hq = H.question(ui.hk || 'hece', { letters: data.letters, words: readWords }); ui.hp = null;
+}
+function hAnswer(i) {
+  const ok = ui.hq.options[i] === ui.hq.answer, today = dayKey(), before = C.xpOn(S, today);
+  ui.hp = i; ui.hs = ui.hs || { ok: 0, n: 0 }; ui.hs.n++;
+  FX.feedback(S, ok); R.stat(S, today, 'a');
+  if (ok) { ui.hs.ok++; R.stat(S, today, 'ok'); C.addXp(S, C.XP.answer, today); progress(before); }
+  save(); render(); speech.speak(ui.hq.ar); showQueue();
+}
+
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const d = b.dataset;
@@ -328,6 +343,11 @@ document.addEventListener('click', e => {
   else if (d.go) { d.go === 'test' ? startTest(d.mode || 'daily') : go(d.go); }
   else if (d.learn) { if (S.learned[d.learn]) delete S.learned[d.learn]; else { S.learned[d.learn] = dayKey(); R.enroll(S, d.learn, dayKey()); } save(); render(); }
   else if (d.letter != null) { ui.letter = +d.letter; render(); speech.speak(data.letters[ui.letter].name); }
+  else if (d.hm) { ui.hm = d.hm; if (d.hm === 'oku' && !ui.hq) newHq(); render(); window.scrollTo(0, 0); }
+  else if (d.hl != null) { ui.letter = +d.hl; render(); window.scrollTo(0, 0); }
+  else if (d.hk) { ui.hk = d.hk; newHq(); render(); }
+  else if (d.hans != null && ui.hq && ui.hp == null) hAnswer(+d.hans);
+  else if (d.hnext != null) { newHq(); render(); }
   else if (d.cat) { ui.cat = d.cat; render(); }
   else if (d.topic) { ui.topic = d.topic; render(); }
   else if (d.rec) { const t = data.topics.find(x => x.id === ui.topic); const s = t.items.find(x => x.id === d.rec); if (s) practice(V.say(s, S).ar, document.getElementById('res-' + d.rec)); }

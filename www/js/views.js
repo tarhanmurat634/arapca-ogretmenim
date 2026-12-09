@@ -15,6 +15,7 @@ import { errors, snapshots } from './state.js';
 import * as N from './reminders.js';
 import * as P from './prayer.js';
 import * as Z from './zekat.js';
+import * as H from './harf.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
@@ -161,10 +162,50 @@ export function rapor(c) {
   ${miss.length ? `<h2>Zorlandığınız kelimeler</h2>${miss.map(x => wordRow(x, S)).join('')}` : ''}`;
 }
 
+const HMODES = [['harf', 'Harfler'], ['hareke', 'Harekeler'], ['hece', 'Heceler'], ['oku', 'Okuma']];
+
 export function harfler(c) {
+  const m = c.ui.hm || 'harf', top = `${subnav('harfler')}<div class="seg">${HMODES.map(([k, t]) => `<button data-hm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>`;
+  if (m === 'hareke') return top + harekeler();
+  if (m === 'hece') return top + heceler(c);
+  if (m === 'oku') return top + okuma(c);
+  return top + harfKart(c);
+}
+
+function harekeler() {
+  return `<h1>Harekeler</h1><p class="muted">Arapçada kısa sesler harfin üstüne ya da altına konan küçük işaretlerle yazılır. Bunlara hareke denir. Örneklere dokunup dinleyin.</p>
+  ${H.HAREKE.map(x => `<div class="card hk"><div class="row"><div class="hmark ar">${esc(x.mark.length === 1 ? 'ـ' + x.mark : x.mark)}</div><div class="grow"><b>${esc(x.name)}</b><div class="muted">${esc(x.what)}</div></div></div>
+  <div class="sylls">${x.ex.map(([ar, tl]) => `<button data-say="${esc(ar)}"><span class="ar">${esc(ar)}</span><small>${esc(tl)}</small></button>`).join('')}</div></div>`).join('')}
+  <div class="btns"><button class="btn" data-hm="hece">Heceleri çalış ›</button></div>`;
+}
+
+function heceler(c) {
+  const L = c.data.letters[c.ui.letter], rows = H.syllables(L.ch), grp = k => rows.filter(r => r.kind === k);
+  const cells = a => `<div class="sylls">${a.map(r => `<button data-say="${esc(r.ar)}"><span class="ar">${esc(r.ar)}</span><small>${esc(r.tl)}</small></button>`).join('')}</div>`;
+  return `<h1>Heceler: ${esc(L.tr)} <span class="ar">${esc(L.ch)}</span></h1><p class="muted">Harfi harekelerle okuyun. Dokunursanız dinlersiniz. Başka harf için aşağıdan seçin.</p>
+  <div class="card"><h3 style="margin-top:0">Kısa</h3>${cells(grp('kısa'))}<h3>Uzun</h3>${cells(grp('uzun'))}${grp('tenvin').length ? '<h3>Tenvin</h3>' + cells(grp('tenvin')) : ''}</div>
+  <div class="letters" dir="rtl">${c.data.letters.map((l, i) => `<button class="ar" data-hl="${i}" aria-pressed="${i === c.ui.letter}" aria-label="${esc(l.tr)}">${esc(l.ch)}</button>`).join('')}</div>`;
+}
+
+function okuma(c) {
+  const { ui } = c, q = ui.hq, k = ui.hk || 'hece', sc = ui.hs || { ok: 0, n: 0 };
+  const kinds = `<div class="seg">${[['hece', 'Hece oku'], ['kelime', 'Kelime oku']].map(([x, t]) => `<button data-hk="${x}" aria-pressed="${k === x}">${t}</button>`).join('')}</div>`;
+  if (!q) return `<h1>Okuma</h1>${kinds}<p class="muted">Yükleniyor…</p>`;
+  const done = ui.hp != null, parts = q.kind === 'kelime' ? H.split(q.ar, c.data.letters) : [];
+  const opt = (o, i) => `<button class="btn ${done ? (o === q.answer ? '' : 'alt') : 'alt'}" data-hans="${i}" ${done ? 'disabled' : ''} style="${done && o === q.answer ? '' : done && i === ui.hp ? 'border-color:var(--bad,#c0392b)' : ''}">${esc(o)}</button>`;
+  return `<h1>Okuma</h1>${kinds}
+  <p class="muted">${k === 'hece' ? 'Heceyi okuyun, doğru okunuşu seçin.' : 'Kelimeyi harekelerine bakarak okuyun, doğru okunuşu seçin.'} ${sc.n ? `Doğru: ${sc.ok}/${sc.n}` : ''}</p>
+  <div class="card" style="text-align:center"><div class="ar hq" dir="rtl">${esc(q.ar)}</div>
+  <div class="btns" style="justify-content:center">${q.options.map(opt).join('')}</div>
+  ${done ? `<p style="font-weight:700" class="${q.options[ui.hp] === q.answer ? '' : 'err'}">${q.options[ui.hp] === q.answer ? 'Doğru!' : 'Doğrusu: ' + esc(q.answer)}${q.tr ? ' · <span class="muted" style="font-weight:400">' + esc(q.tr) + '</span>' : ''}</p>
+  ${parts.length ? `<p class="muted" style="margin-bottom:4px">Harfleri (sağdan sola):</p><div class="sylls" dir="rtl">${parts.map(p => `<div class="sp"><span class="ar">${esc(p.ch)}</span><small>${esc(p.name)}</small></div>`).join('')}</div><p class="muted" style="font-size:14px">Harfler birleşince biçimleri değişir; bitişmeyen harflerden (ا د ذ ر ز و) sonra yeni bir parça başlar.</p>` : ''}
+  <div class="btns" style="justify-content:center"><button class="ib" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn" data-hnext>Sonraki ›</button></div>` : ''}</div>`;
+}
+
+function harfKart(c) {
   const L = c.data.letters[c.ui.letter], h = L.ch, j = !NOJOIN.includes(h);
   const forms = [['Tek', h], ['Başta', j ? h + 'ـ' : h], ['Ortada', j ? 'ـ' + h + 'ـ' : 'ـ' + h], ['Sonda', 'ـ' + h]];
-  return `${subnav('harfler')}<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
+  return `<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
   <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button><button class="btn alt" data-tbgo="${c.ui.letter}">✏️ Tahtada yaz</button></div></div></div>
   <div class="forms">${forms.map(f => `<div><div class="ar">${esc(f[1])}</div><small>${f[0]}</small></div>`).join('')}</div>
   <div class="row" style="margin-top:12px"><div class="grow"><span class="ar" style="font-size:28px">${esc(L.ex.ar)}</span> <span class="tl">${esc(L.ex.tl)}</span> · <b>${esc(L.ex.tr)}</b></div><button class="ib" data-say="${esc(L.ex.ar)}" aria-label="Örneği dinle">${I.spk}</button></div></div>
