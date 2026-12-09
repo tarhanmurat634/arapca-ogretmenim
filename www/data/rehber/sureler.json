@@ -1,0 +1,643 @@
+{
+ "reviewed": false,
+ "source": "Arapça metin: Kral Fahd Kur'an Basım Kompleksi, Osmanlı hattı (quran-json paketi, CC BY 4.0). Okunuş ve kelime anlamları: Arapça Öğretmenim (meal değildir).",
+ "surahs": [
+  {
+   "n": 1,
+   "name": "الفاتحة",
+   "tr": "Fâtiha",
+   "ayahs": [
+    {
+     "ar": "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+     "tl": "Bismillâhirrahmânirrahîm.",
+     "w": [
+      "adıyla",
+      "Allah'ın",
+      "Rahmân",
+      "Rahîm"
+     ]
+    },
+    {
+     "ar": "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ",
+     "tl": "Elhamdü lillâhi rabbil'âlemîn.",
+     "w": [
+      "hamd",
+      "Allah'adır",
+      "Rabbi",
+      "âlemlerin"
+     ]
+    },
+    {
+     "ar": "ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+     "tl": "Errahmânirrahîm.",
+     "w": [
+      "Rahmân",
+      "Rahîm"
+     ]
+    },
+    {
+     "ar": "مَٰلِكِ يَوۡمِ ٱلدِّينِ",
+     "tl": "Mâliki yevmiddîn.",
+     "w": [
+      "sahibi",
+      "günün",
+      "din (hesap)"
+     ]
+    },
+    {
+     "ar": "إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ",
+     "tl": "İyyâke na'büdü ve iyyâke neste'în.",
+     "w": [
+      "yalnız sana",
+      "kulluk ederiz",
+      "ve yalnız senden",
+      "yardım dileriz"
+     ]
+    },
+    {
+     "ar": "ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ",
+     "tl": "İhdinassırâtal müstakîm.",
+     "w": [
+      "bizi ilet",
+      "yola",
+      "doğru"
+     ]
+    },
+    {
+     "ar": "صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ",
+     "tl": "Sırâtallezîne en'amte aleyhim ğayrilmağdûbi aleyhim ve leddâllîn.",
+     "w": [
+      "yoluna",
+      "kimselerin",
+      "nimet verdin",
+      "onlara",
+      "değil",
+      "gazaba uğramışların",
+      "onlara",
+      "ve ne de",
+      "sapmışların"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "name": "الفيل",
+   "tr": "Fîl",
+   "ayahs": [
+    {
+     "ar": "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ",
+     "tl": "Elem tera keyfe fe'ale rabbüke bi ashâbil fîl.",
+     "w": [
+      "-medin mi",
+      "gördün",
+      "nasıl",
+      "yaptı",
+      "Rabbin",
+      "sahiplerine",
+      "filin"
+     ]
+    },
+    {
+     "ar": "أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ",
+     "tl": "Elem yec'al keydehüm fî tadlîl.",
+     "w": [
+      "-madı mı",
+      "kıldı",
+      "tuzaklarını",
+      "içinde",
+      "boşa çıkma"
+     ]
+    },
+    {
+     "ar": "وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ",
+     "tl": "Ve ersele aleyhim tayran ebâbîl.",
+     "w": [
+      "ve gönderdi",
+      "üzerlerine",
+      "kuşlar",
+      "sürü sürü"
+     ]
+    },
+    {
+     "ar": "تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ",
+     "tl": "Termîhim bi hicâratin min siccîl.",
+     "w": [
+      "atıyorlardı onlara",
+      "taşlar",
+      "-den",
+      "pişmiş çamur"
+     ]
+    },
+    {
+     "ar": "فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ",
+     "tl": "Fe ce'alehüm ke'asfin me'kûl.",
+     "w": [
+      "ve onları yaptı",
+      "yaprak gibi",
+      "yenmiş"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 106,
+   "name": "قريش",
+   "tr": "Kureyş",
+   "ayahs": [
+    {
+     "ar": "لِإِيلَٰفِ قُرَيۡشٍ",
+     "tl": "Li îlâfi kureyş.",
+     "w": [
+      "alışması için",
+      "Kureyş'in"
+     ]
+    },
+    {
+     "ar": "إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ",
+     "tl": "Îlâfihim rihleteşşitâi vessayf.",
+     "w": [
+      "alışmaları",
+      "yolculuğuna",
+      "kışın",
+      "ve yazın"
+     ]
+    },
+    {
+     "ar": "فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ",
+     "tl": "Felya'büdû rabbe hâzelbeyt.",
+     "w": [
+      "öyleyse kulluk etsinler",
+      "Rabbine",
+      "bu",
+      "evin"
+     ]
+    },
+    {
+     "ar": "ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ",
+     "tl": "Ellezî et'amehüm min cû'in ve âmenehüm min havf.",
+     "w": [
+      "o ki",
+      "onları doyurdu",
+      "-den",
+      "açlık",
+      "ve onları güvende kıldı",
+      "-den",
+      "korku"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 107,
+   "name": "الماعون",
+   "tr": "Mâûn",
+   "ayahs": [
+    {
+     "ar": "أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ",
+     "tl": "Era'eytellezî yükezzibü biddîn.",
+     "w": [
+      "gördün mü",
+      "o kimseyi ki",
+      "yalanlıyor",
+      "dini"
+     ]
+    },
+    {
+     "ar": "فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ",
+     "tl": "Fezâlikellezî yedü'ul yetîm.",
+     "w": [
+      "işte o",
+      "o kimsedir ki",
+      "itip kakar",
+      "yetimi"
+     ]
+    },
+    {
+     "ar": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ",
+     "tl": "Ve lâ yehuddu alâ ta'âmil miskîn.",
+     "w": [
+      "ve -maz",
+      "teşvik eder",
+      "üzerine",
+      "yedirmeye",
+      "yoksulu"
+     ]
+    },
+    {
+     "ar": "فَوَيۡلٞ لِّلۡمُصَلِّينَ",
+     "tl": "Feveylün lil musallîn.",
+     "w": [
+      "yazıklar olsun",
+      "namaz kılanlara"
+     ]
+    },
+    {
+     "ar": "ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ",
+     "tl": "Ellezîne hüm an salâtihim sâhûn.",
+     "w": [
+      "o kimseler ki",
+      "onlar",
+      "-den",
+      "namazlarından",
+      "gafildirler"
+     ]
+    },
+    {
+     "ar": "ٱلَّذِينَ هُمۡ يُرَآءُونَ",
+     "tl": "Ellezîne hüm yürâûn.",
+     "w": [
+      "o kimseler ki",
+      "onlar",
+      "gösteriş yaparlar"
+     ]
+    },
+    {
+     "ar": "وَيَمۡنَعُونَ ٱلۡمَاعُونَ",
+     "tl": "Ve yemne'ûnel mâ'ûn.",
+     "w": [
+      "ve engel olurlar",
+      "yardıma (küçük şeylere)"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 108,
+   "name": "الكوثر",
+   "tr": "Kevser",
+   "ayahs": [
+    {
+     "ar": "إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ",
+     "tl": "İnnâ a'taynâkel kevser.",
+     "w": [
+      "şüphesiz biz",
+      "sana verdik",
+      "Kevser'i"
+     ]
+    },
+    {
+     "ar": "فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ",
+     "tl": "Fesalli lirabbike venhar.",
+     "w": [
+      "öyleyse namaz kıl",
+      "Rabbin için",
+      "ve kurban kes"
+     ]
+    },
+    {
+     "ar": "إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ",
+     "tl": "İnne şâni'eke hüvel ebter.",
+     "w": [
+      "şüphesiz",
+      "sana buğzeden",
+      "o",
+      "soyu kesik olandır"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 109,
+   "name": "الكافرون",
+   "tr": "Kâfirûn",
+   "ayahs": [
+    {
+     "ar": "قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ",
+     "tl": "Kul yâ eyyühel kâfirûn.",
+     "w": [
+      "de ki",
+      "ey",
+      "kâfirler"
+     ]
+    },
+    {
+     "ar": "لَآ أَعۡبُدُ مَا تَعۡبُدُونَ",
+     "tl": "Lâ a'büdü mâ ta'büdûn.",
+     "w": [
+      "-mam",
+      "kulluk ederim",
+      "şeye",
+      "kulluk ettiğiniz"
+     ]
+    },
+    {
+     "ar": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+     "tl": "Ve lâ entüm âbidûne mâ a'büd.",
+     "w": [
+      "ve değilsiniz",
+      "siz",
+      "kulluk ediciler",
+      "şeye",
+      "kulluk ettiğim"
+     ]
+    },
+    {
+     "ar": "وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ",
+     "tl": "Ve lâ ene âbidün mâ abedtüm.",
+     "w": [
+      "ve değilim",
+      "ben",
+      "kulluk edici",
+      "şeye",
+      "kulluk ettiğiniz"
+     ]
+    },
+    {
+     "ar": "وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ",
+     "tl": "Ve lâ entüm âbidûne mâ a'büd.",
+     "w": [
+      "ve değilsiniz",
+      "siz",
+      "kulluk ediciler",
+      "şeye",
+      "kulluk ettiğim"
+     ]
+    },
+    {
+     "ar": "لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
+     "tl": "Leküm dînüküm veliye dîn.",
+     "w": [
+      "size",
+      "sizin dininiz",
+      "ve bana",
+      "benim dinim"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 110,
+   "name": "النصر",
+   "tr": "Nasr",
+   "ayahs": [
+    {
+     "ar": "إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ",
+     "tl": "İzâ câe nasrullâhi vel feth.",
+     "w": [
+      "zaman",
+      "geldiği",
+      "yardımı",
+      "Allah'ın",
+      "ve fetih"
+     ]
+    },
+    {
+     "ar": "وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا",
+     "tl": "Ve raeytennâse yedhulûne fî dînillâhi efvâcâ.",
+     "w": [
+      "ve gördüğün",
+      "insanları",
+      "giriyorlar",
+      "-e",
+      "dinine",
+      "Allah'ın",
+      "bölük bölük"
+     ]
+    },
+    {
+     "ar": "فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا",
+     "tl": "Fesebbih bihamdi rabbike vestağfirh, innehû kâne tevvâbâ.",
+     "w": [
+      "tesbih et",
+      "hamd ile",
+      "Rabbini",
+      "ve O'ndan bağışlanma dile",
+      "şüphesiz O",
+      "-dır",
+      "tövbeleri çok kabul eden"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 111,
+   "name": "المسد",
+   "tr": "Tebbet (Mesed)",
+   "ayahs": [
+    {
+     "ar": "تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ",
+     "tl": "Tebbet yedâ ebî lehebin ve tebb.",
+     "w": [
+      "kurusun",
+      "iki eli",
+      "Ebû",
+      "Leheb'in",
+      "ve kurudu"
+     ]
+    },
+    {
+     "ar": "مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ",
+     "tl": "Mâ ağnâ anhü mâlühû ve mâ keseb.",
+     "w": [
+      "-madı",
+      "fayda verdi",
+      "ondan",
+      "malı",
+      "ve şey",
+      "kazandığı"
+     ]
+    },
+    {
+     "ar": "سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ",
+     "tl": "Seyaslâ nâran zâte leheb.",
+     "w": [
+      "girecek",
+      "bir ateşe",
+      "sahip",
+      "alevli"
+     ]
+    },
+    {
+     "ar": "وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ",
+     "tl": "Vemraetühû hammâletel hatab.",
+     "w": [
+      "ve karısı da",
+      "taşıyıcı",
+      "odun"
+     ]
+    },
+    {
+     "ar": "فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ",
+     "tl": "Fî cîdihâ hablün min mesed.",
+     "w": [
+      "-de",
+      "boynunda",
+      "bir ip",
+      "-den",
+      "hurma lifi"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 112,
+   "name": "الإخلاص",
+   "tr": "İhlâs",
+   "ayahs": [
+    {
+     "ar": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
+     "tl": "Kul hüvallâhü ehad.",
+     "w": [
+      "de ki",
+      "O",
+      "Allah",
+      "birdir"
+     ]
+    },
+    {
+     "ar": "ٱللَّهُ ٱلصَّمَدُ",
+     "tl": "Allâhüssamed.",
+     "w": [
+      "Allah",
+      "Samed'dir (her şey O'na muhtaçtır)"
+     ]
+    },
+    {
+     "ar": "لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ",
+     "tl": "Lem yelid ve lem yûled.",
+     "w": [
+      "-madı",
+      "doğurdu",
+      "ve -madı",
+      "doğuruldu"
+     ]
+    },
+    {
+     "ar": "وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ",
+     "tl": "Ve lem yekün lehû küfüven ehad.",
+     "w": [
+      "ve -madı",
+      "oldu",
+      "O'na",
+      "denk",
+      "hiçbir kimse"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 113,
+   "name": "الفلق",
+   "tr": "Felak",
+   "ayahs": [
+    {
+     "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ",
+     "tl": "Kul eûzü birabbil felak.",
+     "w": [
+      "de ki",
+      "sığınırım",
+      "Rabbine",
+      "sabahın"
+     ]
+    },
+    {
+     "ar": "مِن شَرِّ مَا خَلَقَ",
+     "tl": "Min şerri mâ halak.",
+     "w": [
+      "-den",
+      "şerri",
+      "şeyin",
+      "yarattığı"
+     ]
+    },
+    {
+     "ar": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+     "tl": "Ve min şerri ğâsikın izâ vekab.",
+     "w": [
+      "ve -den",
+      "şerri",
+      "karanlığın",
+      "zaman",
+      "çöktüğü"
+     ]
+    },
+    {
+     "ar": "وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ",
+     "tl": "Ve min şerrin neffâsâti fil ukad.",
+     "w": [
+      "ve -den",
+      "şerri",
+      "üfleyenlerin",
+      "-e",
+      "düğümler"
+     ]
+    },
+    {
+     "ar": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+     "tl": "Ve min şerri hâsidin izâ hased.",
+     "w": [
+      "ve -den",
+      "şerri",
+      "hasetçinin",
+      "zaman",
+      "haset ettiği"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 114,
+   "name": "الناس",
+   "tr": "Nâs",
+   "ayahs": [
+    {
+     "ar": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+     "tl": "Kul eûzü birabbinnâs.",
+     "w": [
+      "de ki",
+      "sığınırım",
+      "Rabbine",
+      "insanların"
+     ]
+    },
+    {
+     "ar": "مَلِكِ ٱلنَّاسِ",
+     "tl": "Melikinnâs.",
+     "w": [
+      "Melik'ine (hükümdarına)",
+      "insanların"
+     ]
+    },
+    {
+     "ar": "إِلَٰهِ ٱلنَّاسِ",
+     "tl": "İlâhinnâs.",
+     "w": [
+      "İlâh'ına",
+      "insanların"
+     ]
+    },
+    {
+     "ar": "مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ",
+     "tl": "Min şerril vesvâsil hannâs.",
+     "w": [
+      "-den",
+      "şerri",
+      "vesvese verenin",
+      "sinsi (sinip kaçan)"
+     ]
+    },
+    {
+     "ar": "ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ",
+     "tl": "Ellezî yüvesvisü fî sudûrinnâs.",
+     "w": [
+      "o ki",
+      "vesvese verir",
+      "-e",
+      "göğüslerine",
+      "insanların"
+     ]
+    },
+    {
+     "ar": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+     "tl": "Minel cinneti vennâs.",
+     "w": [
+      "-den",
+      "cinler",
+      "ve insanlar"
+     ]
+    }
+   ]
+  }
+ ]
+}

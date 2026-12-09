@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.8 (2026-12-09)
+- Kısa sureler (Rehber): Fâtiha ve Fîl'den Nâs'a 10 sure. Arapça metin Kral Fahd Kur'an Basım Kompleksi'nin Osmanlı hattı metninden birebir (testle denetlenir), Kur'an için tasarlanmış Amiri Quran yazı tipiyle. Okunuş ve kelime kelime anlam; meal yok. Metinler kontrol aşamasında.
+- Ezber: kelimeye dokununca anlamı; 5 seviyede kelime gizleme; zincir yöntemi (1, 2, 1+2, 3, 1+2+3…) ve 3/5/10 tekrar sayacı; “Ezberledim” ile yeni/yakın/uzak tekrar programı (1, 3, 7, 14, 30, 60 gün). Tekrar günü gelen sureler listede ve Rehber'de görünür.
+
 ## 1.6.7 (2026-12-09)
 - Hatırlatmalar ekranında bildirim durumu: bildirim izni, tam saat izni, kurulu hatırlatma ve alarm sayısı.
 - “Deneme bildirimi” düğmesi: 10 saniye sonra bildirim gelir; bildirimlerin çalıştığı hemen görülür.

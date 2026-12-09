@@ -12,6 +12,7 @@ import * as W from './rewards.js';
 import * as FX from './fx.js';
 import { shareCard, sharePng } from './share.js';
 import * as Board from './board.js';
+import * as E from './ezber.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 
@@ -245,6 +246,19 @@ const actions = {
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
   gear() { go('ayarlar'); },
+  sTl() { ui.stl = ui.stl === false; render(); },
+  sW() { ui.sw = !ui.sw; render(); },
+  chRead() {
+    const s = data.sureler.surahs.find(x => x.n === ui.sure), steps = E.chain(s.ayahs.length), rep = ui.rep || 5;
+    ui.cc = (ui.cc || 0) + 1; FX.feedback(S, true);
+    if (ui.cc >= rep) { ui.ck = (ui.ck || 0) + 1; ui.cc = 0; if (ui.ck >= steps.length) FX.celebrate(S); }
+    render();
+  },
+  hifzDone() {
+    confirmBox('“' + data.sureler.surahs.find(x => x.n === ui.sure).tr + '” suresini kitaba bakmadan okuyabiliyor musunuz? Ezberlendi olarak işaretlenecek ve tekrar programına girecek.', () => {
+      E.memorized(S, ui.sure, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue();
+    });
+  },
   async nTest() { if (await notify.test(S.name)) toast('10 saniye içinde deneme bildirimi gelecek. Uygulamayı kapatabilirsiniz.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
   async nExact() { await notify.openExact(); setTimeout(showNotifStatus, 1500); },
   tbWord() { nextWord(); tbGuide(true); render(); },
@@ -315,6 +329,14 @@ document.addEventListener('click', e => {
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; render(); }
+  else if (d.sure) { ui.sure = +d.sure; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
+  else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }
+  else if (d.wm) { const [a, i] = d.wm.split(':').map(Number), s = data.sureler.surahs.find(x => x.n === ui.sure); toast(s.ayahs[a].w[i]); }
+  else if (d.lv != null) { ui.lv = +d.lv; ui.rv = {}; render(); }
+  else if (d.rv) { ui.rv = Object.assign({}, ui.rv, { [d.rv]: 1 }); render(); }
+  else if (d.rep) { ui.rep = +d.rep; ui.cc = 0; render(); }
+  else if (d.ck != null) { ui.ck = +d.ck; ui.cc = 0; render(); }
+  else if (d.hrev != null) { E.review(S, ui.sure, d.hrev === '1', dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); toast(d.hrev === '1' ? W.cheer(S) + ' Ezberiniz sağlam.' : 'Sorun değil, yarın tekrar soracağım.'); showQueue(); }
   else if (d.tbgo != null) { Object.assign(ui.tb, { mode: 'harf', i: +d.tbgo, f: 0 }); tbGuide(true); go('tahta'); }
   else if (d.tbm) { ui.tb.mode = d.tbm; if (d.tbm === 'kelime' && !ui.tb.w) nextWord(); tbGuide(true); render(); }
   else if (d.tbl) { const n = data.letters.length; ui.tb.i = (ui.tb.i + +d.tbl + n) % n; ui.tb.f = 0; tbGuide(true); render(); }
@@ -408,7 +430,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre] = await Promise.all(['zekat', 'umre'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler] = await Promise.all(['zekat', 'umre', 'sureler'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

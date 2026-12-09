@@ -29,6 +29,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
+  js/ezber.js           Sure ezberi: gizleme, zincir, tekrar programı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)
@@ -42,6 +43,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   data/topics.json      Konular ve cümleler
   data/rehber/zekat.json  Zekât ve fitre bilgi metinleri (kontrol edilince "reviewed": true yapılır)
   data/rehber/umre.json   Umre ve Hac cümleleri, tabelalar, terimler (kontrol edilince "reviewed": true)
+  data/rehber/sureler.json  ÜRETİLİR, elle düzenlemeyin: node scripts/sureler.mjs
   data/cities.json      Namaz vakitleri için şehirler: [id, ad, enlem, boylam, saat dilimi]
   sw.js, manifest...    Web'de telefona kurulabilme ve çevrimdışı çalışma
 android/                Android projesi (Capacitor üretti; elle az dokunulur)
@@ -107,3 +109,9 @@ npm run serve          # tarayıcıda http://localhost:8080
 npx cap sync android   # www değişikliklerini Android projesine kopyalar
 npx cap open android   # Android Studio ile açar (bilgisayarda Android Studio gerekir)
 ```
+
+## Kısa sureler
+- Arapça metin `quran-json` paketinden (Kral Fahd Kompleksi, Osmanlı hattı) **değiştirilmeden** alınır. Test, metnin kaynakla birebir aynı olduğunu denetler.
+- Okunuş ve kelime kelime anlam `content/sureler-tr.json` dosyasındadır (meal yoktur). Her ayette anlam sayısı kelime sayısına eşit olmalıdır.
+- Yeni sure eklemek ya da düzeltmek: `content/sureler-tr.json` dosyasını düzenleyin, sonra `node scripts/sureler.mjs` ve `npm test`.
+- Hafız sesi henüz yok (telif izni ve internet kullanımı için onay bekleniyor). Kur'an için telefonun yapay sesi kullanılmaz.
