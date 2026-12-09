@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 1.1.1 (2026-12-09)
 - GitHub Android derlemesi: sürüm kodu satırı düzeltildi (Value is null), Actions adımları güncellendi; kurulum adımı yalnızca gerekli paketi kuruyor (eski "tools" paketi kaldırılmış).
 
 ## 1.1.0 (2026-12-09)

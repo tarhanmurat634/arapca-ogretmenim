@@ -5,3 +5,4 @@ android/.gradle/
 *.jks
 *.keystore
 .DS_Store
+dist/
