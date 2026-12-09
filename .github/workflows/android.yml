@@ -24,7 +24,10 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # Eski 'tools' paketi artık yok; yalnızca gerekenler kurulur.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Paketleri yükle ve web dosyalarını Android'e kopyala
         run: |
