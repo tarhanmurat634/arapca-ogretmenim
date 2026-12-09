@@ -26,11 +26,11 @@ Beklenen sonuç: Herkes / 3+.
 
 ## 5. Hedef kitle ve içerik
 
-Öneri: **13 yaş ve üzeri** (13–15, 16–17, 18+).
+Karar: **13 yaş ve üzeri** (13–15, 16–17, 18+). Uygulama sahibi onayladı.
 
 - 13 yaş altını seçmek Google Play'in Aileler politikasını devreye sokar (ek şartlar, ek inceleme). Uygulama çocuklara da zarar vermez; ama yayın sürecini sadeleştirmek için önce 13+ ile başlamak önerilir.
 - "Uygulama çocukların ilgisini çekebilir mi?" sorusu çıkarsa: **Hayır** (yetişkin ve gençlere yönelik dil öğrenme ve dini rehber).
-- Karar uygulama sahibinindir.
+
 
 ## 6. Veri güvenliği (Data safety)
 
