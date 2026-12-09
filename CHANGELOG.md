@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.12 (2026-12-09)
+- Hatim takibi (Rehber): hedef süre seçilir (7 günden 1 yıla), uygulama günde kaç cüz ya da sayfa okunacağını hesaplar ve plana göre önde mi geride mi olduğunuzu söyler. 30 cüz tek dokunuşla işaretlenir (sırayla okumak gerekmez), “Kaldığım sayfa” yer imi, süre sonradan değiştirilebilir. Hatim bitince kutlama ve paylaşım kartı, tamamlanan hatimler listesi, yeni rozet “Hatim”. Bilgiler yalnızca telefonda.
+
 ## 1.6.11 (2026-12-09)
 - Alarmlar artık susturana kadar çalar: telefonun alarm sesiyle, siz bildirimdeki Sustur'a basana ya da bildirime dokunana kadar (en fazla 10 dakika). Telefon sessizdeyken de alarm sesi duyulur. Telefon kapanıp açılınca alarmlar yeniden kurulur. Hatırlatmalar ekranında "Alarmı dene" düğmesi. Yeni izin istenmez.
 

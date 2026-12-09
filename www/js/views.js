@@ -17,6 +17,7 @@ import * as P from './prayer.js';
 import * as Z from './zekat.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
+import * as H from './hatim.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -38,10 +39,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'hatim'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'hatim'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -285,6 +286,7 @@ export function rehber(c) {
   <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Yolculukta lazım olacak cümleler, tabelalar, “Göster” kartları, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
+  <button class="mode" data-go="hatim"><b>📗 Hatim takibi</b><small>${hatimLine(S)}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
 }
 
@@ -435,6 +437,43 @@ export function sure(c) {
     : `<p class="muted">✅ Ezberlendi · ${E.phase(h)} · Sonraki tekrar: ${esc(h.due)}</p>`;
   return `<button class="btn alt" data-go="sureler">‹ Sureler</button><h1>${esc(s.tr)} suresi <span class="qar" style="font-size:26px">${esc(s.name)}</span></h1>
   <div class="seg">${modes.map(([k, t]) => `<button data-sm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>${body}${foot}`;
+}
+
+const hatimLine = S => { if (!S.hatim) return (S.hatims || []).length ? S.hatims.length + ' hatim tamamlandı. Yenisine başlayın.' : 'Cüz cüz okuyun, hedef koyun, ilerlemenizi görün.'; const st = H.stats(S.hatim, dayKey()); return st.done + '/30 cüz' + (st.left ? ' · günde ' + H.paceText(st) : ' · hatim tamam!'); };
+const trDate = d => { const [y, m, g] = d.split('-').map(Number); return new Date(y, m - 1, g).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+export function hatim(c) {
+  const { S, ui } = c, today = dayKey(), past = S.hatims || [];
+  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Hatim takibi</h1>`;
+  const durs = (sel, attr) => `<div class="chips wrap">${H.DURATIONS.map(n => `<button ${attr}="${n}" aria-pressed="${sel === n}">${n === 365 ? '1 yıl' : n + ' gün'}</button>`).join('')}</div>`;
+  const hist = past.length ? `<h2>Tamamlanan hatimler</h2><div class="card"><ul class="plain">${past.slice().reverse().map((x, i) => `<li>${past.length - i}. hatim · ${esc(trDate(x.s))} – ${esc(trDate(x.e))} (${x.days} gün)</li>`).join('')}</ul></div>` : '';
+  const note = '<p class="muted" style="font-size:13px">Sayfa numaraları 604 sayfalık mushafa göredir (her cüz 20 sayfa). Bilgiler yalnızca bu telefonda saklanır.</p>';
+  const Hh = S.hatim;
+  if (!Hh) {
+    const d = ui.hd || 30;
+    return head + `<div class="card welcome"><p style="margin-top:0">Kur'an-ı Kerim'i baştan sona okumak için kendinize bir süre belirleyin. Uygulama her gün ne kadar okumanız gerektiğini hesaplar; okuduğunuz cüzleri işaretlersiniz.</p>
+    <p class="muted" style="margin:0">Ör. 30 günde günde 1 cüz (≈20 sayfa), Ramazan'da mukabele için 30 gün.</p></div>
+    <h2>Hedef süre</h2>${durs(d, 'data-hd')}<div class="muted" style="margin:6px 0 12px">Günde yaklaşık ${H.paceText(H.stats({ s: today, days: d, j: {} }, today))}</div>
+    <div class="btns"><button class="btn gold big" id="htStart">📗 Hatme başla</button></div>${hist}${note}`;
+  }
+  const st = H.stats(Hh, today), nx = H.nextJuz(Hh);
+  const state = !st.left ? '🎉 30 cüzün hepsi okundu. Hatminiz mübarek olsun!'
+    : st.late ? `Hedef süre ${esc(trDate(st.end))} günü doldu. ${st.left} cüz kaldı; süreyi uzatabilir ya da okumaya devam edebilirsiniz.`
+    : st.diff >= 0 ? (st.diff > 0 ? `Plandan ${st.diff} cüz öndesiniz. Maşallah!` : 'Plana göre tam yerindesiniz.')
+    : `Plandan ${-st.diff} cüz geridesiniz. Bugün biraz fazla okuyarak yetişebilirsiniz.`;
+  const pg = Hh.p ? `Kaldığınız yer: <b>${Hh.p}. sayfa</b> (${H.juzOf(Hh.p)}. cüz)` : 'Kaldığınız sayfayı yazın, unutmayın.';
+  return head + `<div class="card">
+    <div class="row"><b class="grow">${st.done}/30 cüz</b><span class="muted">%${st.pct}</span></div><div class="bar"><i style="width:${st.pct}%"></i></div>
+    <div class="muted">${st.day}. gün · hedef ${Hh.days} gün · bitiş ${esc(trDate(st.end))}</div>
+    ${st.left ? `<p style="margin:8px 0 0">Bitirmek için günde <b>${H.paceText(st)}</b> okumalısınız.</p>` : ''}
+    <p class="muted" style="margin:6px 0 0">${state}</p></div>
+    ${st.left ? `<div class="btns"><button class="btn gold big" data-hj="${nx}" style="flex:1">✓ ${nx}. cüzü okudum</button></div>`
+      : `<div class="btns"><button class="btn gold big" id="htFinish" style="flex:1">🎉 Hatmi tamamla</button></div>`}
+    <div class="card"><label for="htPage" class="muted">${pg}</label><input id="htPage" type="number" inputmode="numeric" min="1" max="${H.PAGES}" placeholder="Sayfa (1–${H.PAGES})" value="${Hh.p || ''}"></div>
+    <h2>Cüzler</h2><p class="muted" style="margin-top:-6px;font-size:14px">Okuduğunuz cüze dokunun; yanlışlıkla işaretlediyseniz tekrar dokunun. Cüzleri sırayla okumak zorunda değilsiniz.</p>
+    <div class="juzs">${Array.from({ length: H.JUZ }, (_, i) => { const k = i + 1, [a, b] = H.juzPages(k); return `<button class="juz${Hh.j[k] ? ' on' : ''}" data-hj="${k}" aria-pressed="${!!Hh.j[k]}"><b>${k}</b><small>${a}–${b}</small></button>`; }).join('')}</div>
+    <details class="card info"><summary><b>⚙️ Süreyi değiştir</b></summary><p class="muted">Başlangıç günü aynı kalır, günlük miktar yeniden hesaplanır.</p>${durs(Hh.days, 'data-hdays')}</details>
+    <div class="btns"><button class="btn alt" data-go="hatirlat">⏰ Okuma alarmı kur</button><button class="btn alt" id="htQuit">Hatmi bırak</button></div>${hist}${note}`;
 }
 
 export function hatirlat(c) {

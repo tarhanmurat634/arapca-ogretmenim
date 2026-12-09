@@ -44,6 +44,8 @@ export const DEFAULTS = () => ({
   city: '',
   zk: {},
   card: {},
+  hatim: null,  // süren hatim: {s: başlangıç günü, days: hedef süre, j: {cüz no: okunduğu gün}, p: kaldığım sayfa}
+  hatims: [],    // tamamlanan hatimler: {s: başlangıç, e: bitiş, days}
   hifz: {},      // sure ezberi: sure no -> {s: 'learn'|'done', b: kutu, due: tekrar günü}      // Umre/Hac "Benim kartım": ad, otel, oda, kafile, telefonlar (yalnızca telefonda)        // zekât hesaplayıcısına girilen değerler (yalnızca telefonda)      // namaz vakitleri için seçilen şehir
   remind: { on: false, time: '20:00' },  // günlük çalışma hatırlatması
   alarms: []     // kullanıcının kurduğu alarmlar: {id, label, time, days:[0..6 Pzt..Paz], on}

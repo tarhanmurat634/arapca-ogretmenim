@@ -13,6 +13,7 @@ import * as FX from './fx.js';
 import { shareCard, sharePng } from './share.js';
 import * as Board from './board.js';
 import * as E from './ezber.js';
+import * as H from './hatim.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 
@@ -281,6 +282,14 @@ const actions = {
     }, 1400);
   },
   cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
+  htStart() { H.start(S, dayKey(), ui.hd || 30); save(); render(); window.scrollTo(0, 0); toast('Hayırlı olsun' + (S.name ? ' ' + S.name : '') + '! Günde ' + H.paceText(H.stats(S.hatim, dayKey())) + '.'); },
+  htFinish() {
+    const n = H.finish(S, dayKey()); if (!n) return;
+    queue.push({ icon: '📗', title: 'Hatminiz mübarek olsun' + (S.name ? ' ' + S.name : '') + '!', text: n + '. hatminizi tamamladınız. Allah kabul etsin.', share: { icon: '📗', title: n + '. hatmimi tamamladım', sub: 'Kur\'an-ı Kerim\'i baştan sona okudum.' } });
+    W.evaluate(S, data.course, dayKey()).forEach(b => queue.push({ icon: b.icon, title: W.cheer(S) + ' Yeni rozet: ' + b.title, text: b.hint + '.', share: { icon: b.icon, title: '“' + b.title + '” rozetini kazandım!', sub: b.hint + '.' } }));
+    save(); render(); FX.celebrate(S); showQueue();
+  },
+  htQuit() { const n = H.doneCount(S.hatim); confirmBox('Bu hatim bırakılsın mı? İşaretlediğiniz ' + n + ' cüz silinir, tamamlanan hatimler kalır.', () => { H.abandon(S); save(); render(); }); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
   async remToggle() {
     if (!S.remind.on && notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); return; }
@@ -331,6 +340,9 @@ document.addEventListener('click', e => {
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
+  else if (d.hd) { ui.hd = +d.hd; render(); }
+  else if (d.hdays) { H.setDays(S, +d.hdays); save(); render(); toast('Yeni hedef: ' + d.hdays + ' gün.'); }
+  else if (d.hj) { const k = +d.hj, was = H.doneCount(S.hatim); H.toggle(S, k, dayKey()); save(); render(); const n = H.doneCount(S.hatim); if (n > was) { FX.feedback(S, true); if (n === H.JUZ) { FX.celebrate(S); toast('30 cüz tamam! “Hatmi tamamla”ya dokunun.'); } else toast(k + '. cüz okundu. ' + (H.JUZ - n) + ' cüz kaldı.'); } }
   else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }
   else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
   else if (d.ddone) { E.memorized(S, 'd:' + d.ddone, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue(); }
@@ -386,6 +398,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
+  else if (e.target.id === 'htPage') { H.setPage(S, e.target.value); save(); render(); }
   else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
