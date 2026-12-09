@@ -40,10 +40,10 @@ if [ -n "$PID" ]; then
   [ -n "$SOCK" ] || SOCK=$(adb shell cat /proc/net/unix | grep -o 'webview_devtools_remote_[0-9]*' | head -1)
   adb forward tcp:9222 localabstract:$SOCK
   N="import('/js/notify.js').then(m=>m"
-  node .github/scripts/cdp.mjs 9222 "$N.status())"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "$N.status())"
   # 1) Hemen gelen bildirim  2) 1 dakika sonrası için kurulan alarm  3) 1 dakika sonrası için çalışma hatırlatması
-  node .github/scripts/cdp.mjs 9222 "$N.now('CI'))"
-  node .github/scripts/cdp.mjs 9222 "(async()=>{const d=new Date(Date.now()+65000),p=x=>String(x).padStart(2,'0'),t=p(d.getHours())+':'+p(d.getMinutes()),wd=(d.getDay()+6)%7;const m=await import('/js/notify.js');await m.syncAlarms({alarms:[{id:9,label:'CI alarmı',time:t,days:[wd],on:true}]});await m.syncStudy({name:'CI',days:{},remind:{on:true,time:t}});return {t, durum: await m.status()}})()"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "$N.now('CI'))"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const d=new Date(Date.now()+65000),p=x=>String(x).padStart(2,'0'),t=p(d.getHours())+':'+p(d.getMinutes()),wd=(d.getDay()+6)%7;const m=await import('/js/notify.js');await m.syncAlarms({alarms:[{id:9,label:'CI alarmı',time:t,days:[wd],on:true}]});await m.syncStudy({name:'CI',days:{},remind:{on:true,time:t}});return {t, durum: await m.status()}})()"
   sleep 5
   adb shell dumpsys notification --noredact | grep -q "bildirimler çalışıyor" && echo "SMOKE: BİLDİRİM GELDİ (anında)" || echo "SMOKE: HATA anında bildirim gelmedi"
   adb shell dumpsys alarm | grep -c "$PKG" | sed 's/^/SMOKE: kurulu alarm kaydı: /'
@@ -53,7 +53,7 @@ if [ -n "$PID" ]; then
   echo "$NOTI" | grep -q "ao_alarm_v1" && echo "SMOKE: ALARM SUSTURANA KADAR ÇALAN KANALDA" || echo "SMOKE: HATA alarm çalan kanalda değil"
   echo "$NOTI" | grep -E "ao_alarm_v1|flags=" | head -6
   # "Sustur": alarm bildirimi kapanır (ses durur)
-  node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:9})"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:9})"
   sleep 2
   adb shell dumpsys notification --noredact | grep -q "CI alarmı" && echo "SMOKE: HATA alarm susturulamadı" || echo "SMOKE: ALARM SUSTURULDU"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"

@@ -1,6 +1,8 @@
 // Sanal telefondaki uygulamanın içinde JavaScript çalıştırır (Chrome DevTools protokolü, yalnızca debug derlemesi).
 // Kullanım: node cdp.mjs <port> "<ifade>"   (ifade bir Promise döndürebilir; sonuç JSON olarak yazılır)
 const [port, expr] = process.argv.slice(2);
+// Cevap gelmezse test takılmasın: 30 saniye sonra bırakılır (sonuç telefonun bildirim listesinden yine denetlenir).
+setTimeout(() => { console.log('CDP: 30 sn içinde cevap gelmedi'); process.exit(3); }, 30000);
 const pages = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
 const page = pages.find(p => p.type === 'page') || pages[0];
 if (!page) { console.log('CDP: sayfa bulunamadı'); process.exit(2); }
