@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.7 (2026-12-09)
+- Hatırlatmalar ekranında bildirim durumu: bildirim izni, tam saat izni, kurulu hatırlatma ve alarm sayısı.
+- “Deneme bildirimi” düğmesi: 10 saniye sonra bildirim gelir; bildirimlerin çalıştığı hemen görülür.
+- Günlük hatırlatma, telefonda tam saat izni varsa tam saatinde kurulur (önce her zaman esnek kuruluyordu, telefon dakikalarca geciktirebiliyordu). İzin yoksa “Tam saat iznini aç” düğmesi.
+
 ## 1.6.6 (2026-12-09)
 - Yaz-boz tahtası (Pratik): parmakla yazma ve çizme. Harf modu (28 harf, tek/başta/ortada/sonda biçimleri), kelime modu (açılan kelimeler), serbest çizim. Soluk rehber yazının üzerinden geçme ve “Ezberden yaz”. 6 renk, 3 kalınlık, silgi, geri al, temizle. “Bitti” ile kutlama ve sıradaki harf; yazılan resim paylaşılabilir.
 - Harfler ekranında “Tahtada yaz” düğmesi.

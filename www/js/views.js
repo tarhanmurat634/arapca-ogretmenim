@@ -362,6 +362,7 @@ export function hatirlat(c) {
   const nd = ui.alDays || [0, 1, 2, 3, 4, 5, 6];
   return `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Hatırlatmalar ve alarmlar</h1>
   ${nat ? '' : '<div class="card welcome"><p style="margin:0">Hatırlatma ve alarmlar yalnızca Android uygulamasında çalışır. Burada ayarlayabilirsiniz, telefonda etkin olur.</p></div>'}
+  ${nat ? '<div class="card" id="nstat"><p class="muted" style="margin:0">Bildirim durumu kontrol ediliyor…</p></div>' : ''}
   <h2>Günlük çalışma hatırlatması</h2><div class="card">
   <div class="row"><div class="grow"><b>Her gün hatırlat</b><div class="muted" style="font-size:14px">O gün çalıştıysanız hatırlatma gelmez.</div></div>
   <button class="btn ${R.on ? '' : 'alt'}" id="remToggle" aria-pressed="${R.on}">${R.on ? 'Açık' : 'Kapalı'}</button></div>

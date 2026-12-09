@@ -18,6 +18,37 @@ export async function ask() {
   } catch (e) { logError('Bildirim izni: ' + e.message); return false; }
 }
 
+/** Tam saat izni (Android 12+ "Alarmlar ve hatırlatıcılar") var mı? Yoksa bildirim birkaç dakika gecikebilir. */
+async function exactOk() {
+  try { return (await LN.checkExactNotificationSetting()).exact_alarm === 'granted'; } catch (e) { return false; }
+}
+
+/** Ekranda gösterilecek durum: izinler ve kurulu bildirim sayısı. */
+export async function status() {
+  if (!LN) return null;
+  try {
+    const perm = (await LN.checkPermissions()).display === 'granted', exact = await exactOk();
+    const pend = (await LN.getPending()).notifications || [];
+    return { perm, exact, study: pend.filter(n => n.id >= N.STUDY_BASE && n.id < N.STUDY_BASE + 7).length, alarms: pend.filter(n => n.id >= N.ALARM_BASE).length };
+  } catch (e) { logError('Bildirim durumu: ' + e.message); return null; }
+}
+
+/** 10 saniye sonra deneme bildirimi. */
+export async function test(name) {
+  if (!LN) return false;
+  if (!(await ask())) return false;
+  try {
+    await LN.schedule({ notifications: [{ id: 99, title: 'Arapça Öğretmenim', body: (name ? name + ', ' : '') + 'bildirimler çalışıyor ✓', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true }, isExactNotification: await exactOk() }] });
+    return true;
+  } catch (e) { logError('Deneme bildirimi: ' + e.message); return false; }
+}
+
+/** Tam saat iznini açmak için telefonun ayar ekranını açar. */
+export async function openExact() {
+  if (!LN) return;
+  try { await LN.changeExactNotificationSetting(); } catch (e) { logError('Tam saat ayarı: ' + e.message); }
+}
+
 async function cancel(ids) {
   if (ids.length) await LN.cancel({ notifications: ids.map(id => ({ id })) });
 }
@@ -30,7 +61,8 @@ export async function syncStudy(S) {
     const list = N.studyPlan(S);
     if (!list.length) return;
     if ((await LN.checkPermissions()).display !== 'granted') return;
-    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: false })) });
+    const exact = await exactOk();  // izin varsa tam saatinde, yoksa telefon birkaç dakika geciktirebilir (ayar ekranı açılmaz)
+    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: exact })) });
   } catch (e) { logError('Hatırlatma kurulamadı: ' + e.message); }
 }
 

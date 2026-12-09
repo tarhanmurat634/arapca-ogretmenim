@@ -53,6 +53,7 @@ function render() {
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
+  if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);  // kurma işlemi bitsin diye kısa bekleme
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
   diag();
@@ -244,6 +245,8 @@ const actions = {
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
   gear() { go('ayarlar'); },
+  async nTest() { if (await notify.test(S.name)) toast('10 saniye içinde deneme bildirimi gelecek. Uygulamayı kapatabilirsiniz.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
+  async nExact() { await notify.openExact(); setTimeout(showNotifStatus, 1500); },
   tbWord() { nextWord(); tbGuide(true); render(); },
   tbErase() { Board.B.erase = !Board.B.erase; render(); },
   tbUndo() { Board.undo(); },
@@ -376,6 +379,18 @@ function bigShow(html, say, cls = '') {
   m.innerHTML = `<div class="inner">${html}</div><div class="btns" style="justify-content:center">${say ? `<button class="btn alt" data-bs-say>${V.I.spk} Dinle</button>` : ''}<button class="btn" data-bs-close>Kapat</button></div>`;
   m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-bs-say]')) speech.speak(say); else if (e.target.closest('[data-bs-close]')) m.remove(); });
   document.body.appendChild(m);
+}
+
+/** Hatırlatmalar ekranında: izinler ve kurulu bildirimler (sorun bulmak için). */
+async function showNotifStatus() {
+  const st = await notify.status(), el = $('#nstat'); if (!el) return;
+  if (!st) { el.innerHTML = '<p class="muted" style="margin:0">Bildirim durumu okunamadı.</p>'; return; }
+  const today = !!S.days[dayKey()];
+  el.innerHTML = `<b>Bildirim durumu</b><ul class="plain" style="margin-top:6px">
+    <li>${st.perm ? '✅ Bildirim izni var' : '❌ Bildirim izni yok'}</li>
+    <li>${st.exact ? '✅ Tam saatinde çalabilir' : '⚠️ Tam saat izni yok: bildirimler birkaç dakika gecikebilir'}</li>
+    <li>Kurulu çalışma hatırlatması: <b>${st.study}</b>${S.remind.on && today ? ' (bugün çalıştığınız için bugünkü yok)' : ''} · Kurulu alarm: <b>${st.alarms}</b></li></ul>
+    <div class="btns"><button class="btn alt" id="nTest">🔔 Deneme bildirimi</button>${st.exact ? '' : '<button class="btn alt" id="nExact">Tam saat iznini aç</button>'}</div>`;
 }
 
 /** Alarm açıldığında: izin iste, sonra kur. */
