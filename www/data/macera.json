@@ -1,0 +1,17 @@
+{
+  "guide": { "name": "Cemil", "icon": "🐪" },
+  "stations": [
+    { "id": "ciftlik", "title": "Çiftlik", "icon": "🐄", "story": "Merhaba! Ben Cemil deve. Çiftlikteki arkadaşlarım seni bekliyor. Ben söyleyeyim, sen tekrar et!", "words": ["kedi", "kopek", "inek", "koyun", "at", "balik"] },
+    { "id": "bahce", "title": "Meyve bahçesi", "icon": "🍎", "story": "Ağaçlar meyveyle dolu! Her meyvenin adını söyle, sepetimize koyalım.", "words": ["elma", "muz", "portakal", "uzum", "karpuz", "su"] },
+    { "id": "gokkusagi", "title": "Gökkuşağı tepesi", "icon": "🌈", "story": "Gökkuşağının renkleri kaybolmuş! Renkleri söyle, gökkuşağı geri gelsin.", "words": ["kirmizi", "mavi", "yesil", "sari", "beyaz", "siyah"] },
+    { "id": "sayi", "title": "Sayı dağı", "icon": "⛰️", "story": "Dağın tepesine sayarak tırmanalım. Her basamakta bir sayı var!", "words": ["bir", "iki", "uc", "dort", "bes", "alti"] },
+    { "id": "beden", "title": "Beden köprüsü", "icon": "🙂", "story": "Köprüden geçmek için şifre lazım: başımızı, gözümüzü, kulağımızı tanıyalım!", "words": ["bas", "goz", "kulak", "burun", "el", "ayak"] },
+    { "id": "gokyuzu", "title": "Gökyüzü", "icon": "☀️", "story": "Balonla gökyüzüne uçuyoruz! Yukarıda neler var, birlikte söyleyelim.", "words": ["gunes", "ay", "yildiz", "bulut", "yagmur", "kar"] },
+    { "id": "safari", "title": "Safari", "icon": "🦁", "story": "Şşş! Safarideyiz. Kocaman hayvanları gördükçe adını fısılda… ya da bağır!", "words": ["aslan", "fil", "maymun", "tavsan", "ayi", "deve"] },
+    { "id": "sehir", "title": "Şehir turu", "icon": "🚗", "story": "Vın vın! Şehirde araçlarla tura çıkıyoruz. Hangisine binelim?", "words": ["araba", "otobus", "ucak", "tren", "bisiklet", "gemi"] },
+    { "id": "ev", "title": "Ev ve okul", "icon": "🏡", "story": "Eve döndük. Annemiz, babamız, kitabımız ve kalemimiz burada!", "words": ["anne", "baba", "ev", "kapi", "kitap", "kalem"] },
+    { "id": "duygu", "title": "Duygular adası", "icon": "😀", "story": "Bu adada herkesin yüzü başka. Mutlu mu, üzgün mü? Söyle bakalım!", "words": ["mutlu", "uzgun", "yorgun", "kizgin", "korkmus", "hasta"] },
+    { "id": "orman", "title": "Büyük orman", "icon": "🌳", "story": "Ormanın derinliklerinde çiçekler, arılar ve kurnaz bir tilki var!", "words": ["agac", "cicek", "kelebek", "ari", "tilki", "kartal"] },
+    { "id": "hazine", "title": "Hazine adası", "icon": "💎", "story": "Son durak! Hazine sandığını açmak için yolculuktaki kelimeleri hatırla.", "mix": 8 }
+  ]
+}

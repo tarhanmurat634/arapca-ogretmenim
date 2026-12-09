@@ -32,7 +32,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
-  js/kids.js            Çocuk köşesi “Bas konuş”: kelime seçimi ve söyleyişi değerlendirme (DOM'suz, testli)
+  js/kids.js            Çocuk köşesi: “Bas konuş” ve “Macera” (durak açma, yıldız, söyleyişi değerlendirme; DOM'suz, testli)
   js/ezber.js           Sure ezberi: gizleme, zincir, tekrar programı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
@@ -48,6 +48,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   data/rehber/zekat.json  Zekât ve fitre bilgi metinleri (kontrol edilince "reviewed": true yapılır)
   data/rehber/umre.json   Umre ve Hac cümleleri, tabelalar, terimler (kontrol edilince "reviewed": true)
   data/rehber/sureler.json  ÜRETİLİR, elle düzenlemeyin: node scripts/sureler.mjs
+  data/macera.json      Çocuk macerası: rehber karakter ve duraklar (kelime id'leri; resimli olmalı, test denetler)
   data/cities.json      Namaz vakitleri için şehirler: [id, ad, enlem, boylam, saat dilimi]
   sw.js, manifest...    Web'de telefona kurulabilme ve çevrimdışı çalışma
 android/                Android projesi (Capacitor üretti; elle az dokunulur)

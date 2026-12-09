@@ -46,3 +46,31 @@ export function finale(stars, n) {
   if (stars >= n / 2) return 'Çok iyi gidiyorsun! 👏';
   return 'Güzel başladın, yine oynayalım! 💪';
 }
+
+/* ---------- Macera: istasyon istasyon ilerleyen harita ---------- */
+
+/** Bir istasyonun yıldızı (bitirilince en az 1, çocuk her zaman ilerler). */
+export function stationStars(got, n) {
+  if (!n) return 0;
+  const r = got / n;
+  return r >= 0.8 ? 3 : r >= 0.5 ? 2 : 1;
+}
+
+/** Açık istasyon sayısı: bitirilenler ve sıradaki bir istasyon. */
+export function openCount(stations, prog) {
+  let i = 0;
+  while (i < stations.length && prog && prog[stations[i].id] > 0) i++;
+  return Math.min(stations.length, i + 1);
+}
+
+/** İstasyonun kelimeleri. Karışık istasyonda önceki istasyonlardan rastgele seçilir. */
+export function stationWords(st, stations, rand = Math.random) {
+  if (!st.mix) return st.words.slice();
+  const before = stations.slice(0, stations.indexOf(st)).flatMap(x => x.words || []);
+  return shuffle([...new Set(before)], rand).slice(0, st.mix);
+}
+
+/** Yolculuk mesajı: yanlışta ne denecek, kaç deneme sonra geçilecek. */
+export const MACERA_TRIES = 3;
+export const AGAIN = ['Bir daha dinle, sonra tekrar et! 👂', 'Az kaldı! Dinle ve tekrar et.'];
+export const MOVE_ON = 'Sorun değil, sıradakine geçiyoruz! 🚀';

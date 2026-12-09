@@ -36,6 +36,7 @@ export const DEFAULTS = () => ({
   peek: { d: '', ids: [] },  // Çevir'de bugün bakılan kilitli kelimeler
   games: 0,      // bitirilen oyun sayısı
   draws: 0,      // yaz-boz tahtasında bitirilen yazılar
+  macera: {},    // çocuk macerası: istasyon id -> en iyi yıldız (1-3)
   onboarded: false,
   fx: { snd: true, vib: true },  // ses efekti, titreşim
   fs: 'm',       // yazı boyutu: m, l, xl
