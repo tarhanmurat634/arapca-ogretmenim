@@ -33,12 +33,22 @@ export async function status() {
   } catch (e) { logError('Bildirim durumu: ' + e.message); return null; }
 }
 
-/** 10 saniye sonra deneme bildirimi. */
+/** Hemen bir bildirim gösterir (bildirimlerin telefonda görünüp görünmediğini anlamak için). */
+export async function now(name) {
+  if (!LN) return false;
+  try {
+    await LN.schedule({ notifications: [{ id: 98, title: 'Arapça Öğretmenim', body: (name ? name + ', ' : '') + 'bildirimler çalışıyor ✓' }] });
+    return true;
+  } catch (e) { logError('Anında bildirim: ' + e.message); return false; }
+}
+
+/** 1 dakika sonra deneme bildirimi (zamanlı bildirimlerin çalışıp çalışmadığını anlamak için). */
 export async function test(name) {
   if (!LN) return false;
   if (!(await ask())) return false;
   try {
-    await LN.schedule({ notifications: [{ id: 99, title: 'Arapça Öğretmenim', body: (name ? name + ', ' : '') + 'bildirimler çalışıyor ✓', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true }, isExactNotification: await exactOk() }] });
+    await now(name);
+    await LN.schedule({ notifications: [{ id: 99, title: 'Arapça Öğretmenim', body: (name ? name + ', ' : '') + 'zamanlı bildirim de çalışıyor ✓ (1 dakika)', schedule: { at: new Date(Date.now() + 60000), allowWhileIdle: true }, isExactNotification: await exactOk() }] });
     return true;
   } catch (e) { logError('Deneme bildirimi: ' + e.message); return false; }
 }
@@ -74,6 +84,8 @@ export async function syncAlarms(S, removed = []) {
     const list = N.alarmNotifs(S.alarms);
     if (!list.length) return;
     if ((await LN.checkPermissions()).display !== 'granted') return;
-    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { on: { weekday: n.weekday, hour: n.hour, minute: n.minute }, allowWhileIdle: true } })) });
+    // Tam saat izni yoksa eklenti her seferinde ayar ekranını açmasın: izin varsa tam, yoksa esnek kurulur.
+    const exact = await exactOk();
+    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { on: { weekday: n.weekday, hour: n.hour, minute: n.minute }, allowWhileIdle: true }, isExactNotification: exact })) });
   } catch (e) { logError('Alarm kurulamadı: ' + e.message); }
 }

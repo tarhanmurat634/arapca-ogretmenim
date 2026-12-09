@@ -259,7 +259,7 @@ const actions = {
       E.memorized(S, ui.sure, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue();
     });
   },
-  async nTest() { if (await notify.test(S.name)) toast('10 saniye içinde deneme bildirimi gelecek. Uygulamayı kapatabilirsiniz.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
+  async nTest() { if (await notify.test(S.name)) toast('Şimdi bir bildirim gelmeli; 1 dakika sonra da ikincisi. Gelmezse bana yazın.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
   async nExact() { await notify.openExact(); setTimeout(showNotifStatus, 1500); },
   tbWord() { nextWord(); tbGuide(true); render(); },
   tbErase() { Board.B.erase = !Board.B.erase; render(); },

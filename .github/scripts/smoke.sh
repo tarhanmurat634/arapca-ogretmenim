@@ -33,6 +33,26 @@ if [ -z "$PID" ] && adb logcat -d | grep -q "Killing .*$PKG.*dying proc com.goog
 fi
 echo "SMOKE: PID=[$PID]"
 [ -n "$PID" ] && echo "SMOKE: UYGULAMA ÇALIŞIYOR" || echo "SMOKE: UYGULAMA KAPANDI"
+# Bildirim testi: uygulamanın kendi koduyla (notify.js) bildirim kurulur, telefonda görünüp görünmediğine bakılır.
+if [ -n "$PID" ]; then
+  adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+  SOCK=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_$PID" | head -1)
+  [ -n "$SOCK" ] || SOCK=$(adb shell cat /proc/net/unix | grep -o 'webview_devtools_remote_[0-9]*' | head -1)
+  adb forward tcp:9222 localabstract:$SOCK
+  N="import('/js/notify.js').then(m=>m"
+  node .github/scripts/cdp.mjs 9222 "$N.status())"
+  # 1) Hemen gelen bildirim  2) 1 dakika sonrası için kurulan alarm  3) 1 dakika sonrası için çalışma hatırlatması
+  node .github/scripts/cdp.mjs 9222 "$N.now('CI'))"
+  node .github/scripts/cdp.mjs 9222 "(async()=>{const d=new Date(Date.now()+65000),p=x=>String(x).padStart(2,'0'),t=p(d.getHours())+':'+p(d.getMinutes()),wd=(d.getDay()+6)%7;const m=await import('/js/notify.js');await m.syncAlarms({alarms:[{id:9,label:'CI alarmı',time:t,days:[wd],on:true}]});await m.syncStudy({name:'CI',days:{},remind:{on:true,time:t}});return {t, durum: await m.status()}})()"
+  sleep 5
+  adb shell dumpsys notification --noredact | grep -q "bildirimler çalışıyor" && echo "SMOKE: BİLDİRİM GELDİ (anında)" || echo "SMOKE: HATA anında bildirim gelmedi"
+  adb shell dumpsys alarm | grep -c "$PKG" | sed 's/^/SMOKE: kurulu alarm kaydı: /'
+  sleep 130
+  NOTI=$(adb shell dumpsys notification --noredact)
+  echo "$NOTI" | grep -q "CI alarmı" && echo "SMOKE: ALARM GELDİ" || echo "SMOKE: HATA alarm gelmedi"
+  echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
+  echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
+fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150
 echo "----- SMOKE LOGCAT SONU -----"
