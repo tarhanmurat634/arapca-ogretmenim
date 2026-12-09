@@ -1,0 +1,43 @@
+name: Sanal telefonda açılış testi
+
+# Uygulamayı sanal bir Android telefonda kurup açar; çöküyorsa kayıtta görünür.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['www/**', 'android/**', 'package*.json', 'capacitor.config.json', '.github/workflows/smoke.yml', '.github/scripts/smoke.sh']
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Derle
+        run: |
+          npm ci
+          npx cap sync android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Sanal telefonda aç
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash .github/scripts/smoke.sh
