@@ -8,7 +8,7 @@ import { APP_VERSION } from './version.js';
 import { dayKey } from './util.js';
 
 export const KEY = 'ao.v1';           // Ana kayıt anahtarı (değiştirmeyin)
-export const SCHEMA = 2;
+export const SCHEMA = 3;
 const SNAP_KEY = 'ao.otoyedek';        // Son 3 günün otomatik yedekleri
 const ERR_KEY = 'ao.hatalar';          // Son 20 hata kaydı
 
@@ -18,7 +18,12 @@ export const DEFAULTS = () => ({
   learned: {},   // kelime id -> öğrenildiği gün
   wrong: {},     // kelime id -> kalan tekrar sayısı
   days: {},      // çalışılan günler
-  tests: []      // {d, m, ok, n}
+  tests: [],     // {d, m, ok, n}
+  lessons: {},   // ders id -> {stars, d}
+  xp: {},        // gün -> puan
+  goal: 20,      // günlük puan hedefi
+  level: 'bas',  // başlangıç seviyesi (bas, orta, ileri)
+  placed: ''     // seviye sınavının yapıldığı gün ('' = yapılmadı)
 });
 
 // Sürüm 1'de kelimeler sıra numarasıyla saklanıyordu. Bu liste o sırayı kalıcı id'lere çevirir.
@@ -31,6 +36,12 @@ export const MIGRATIONS = {
     s.learned = map(s.learned);
     s.wrong = map(s.wrong);
     s.schema = 2;
+    return s;
+  },
+  // 2 -> 3: dersler, puan ve seviye eklendi. Eski kullanıcılar sınavı sonradan yapabilir.
+  2: s => {
+    Object.assign(s, { lessons: s.lessons || {}, xp: s.xp || {}, goal: s.goal || 20, level: s.level || 'bas', placed: s.placed || '' });
+    s.schema = 3;
     return s;
   }
 };

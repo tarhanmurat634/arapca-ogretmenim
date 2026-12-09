@@ -33,7 +33,7 @@ test('günün kelimeleri her gün aynı sırayı verir', () => {
 test('sürüm 1 kaydı kayıpsız güncel biçime çevrilir', () => {
   const v1 = { style: 'eg', learned: { 0: '2026-12-01', 21: '2026-12-02' }, wrong: { 5: 2 }, days: { '2026-12-01': 1 }, tests: [{ d: '2026-12-01', ok: 7, n: 10 }] };
   let backedUp = null;
-  const s = migrate(v1, (n, copy) => { backedUp = { n, copy }; });
+  const s = migrate(v1, (n, copy) => { backedUp = backedUp || { n, copy }; });
   assert.equal(s.schema, SCHEMA);
   assert.deepEqual(s.learned, { merhaba: '2026-12-01', su: '2026-12-02' });
   assert.deepEqual(s.wrong, { evet: 2 });

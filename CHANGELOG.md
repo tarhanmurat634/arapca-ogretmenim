@@ -5,6 +5,14 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.4.0 (2026-12-09)
+- Yeni "Dersler": Başlangıç, Orta ve İleri seviyede 49 ders. Dersler sırayla açılır. Her derste önce kelimeler ya da cümleler dinlenir, sonra en çok 12 soruluk alıştırma yapılır. %80 ile geçilir; 1-3 yıldız alınır.
+- Seviye sınavı: ilk açılışta 15 soru (her seviyeden 5). "Bilmiyorum" seçeneği var. Sonuca göre uygun seviyenin ilk dersi açılır; alt seviyeler tekrar için açık kalır. Dersler ekranından tekrar yapılabilir.
+- Günlük hedef ve puan: doğru cevap 2, geçilen ders 10 puan. Hedef Ayarlar'dan seçilir (10, 20, 40).
+- Ana sayfada "Sıradaki ders" düğmesi, toplam puan ve günlük hedef çubuğu.
+- Alt menü: Dersler sekmesinde Dersler, Sözlük, Harfler, Konuşma.
+- Kayıt biçimi 3: eski ilerleme korunur, güncellemeden önce otomatik yedeklenir.
+
 ## 1.3.0 (2026-12-09)
 - Sözlük 264 kelimeye çıktı (21 kategori); 199 kelimede resim var.
 - Yeni "Çevir" bölümü: Türkçe (ya da Arapça) yazın, uygulamadaki kelime ve cümlelerden Arapçasını, okunuşunu görün ve dinleyin. Türkçe harfsiz yazım da bulunur (tesekkur → teşekkür).

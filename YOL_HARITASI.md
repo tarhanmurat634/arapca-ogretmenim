@@ -24,7 +24,7 @@ Bu dosya, hangi özelliğin hangi sırayla yapılacağını gösterir. Yeni bir 
 | Sürüm | İçerik | Neden bu sırada |
 |---|---|---|
 | 1.3 ✅ | 264 resimli kelime, Çevir, Alıştırma (dinle, gör, resim, yaz) | Temel alıştırma motoru |
-| **1.4** | **İlk açılışta seviye sınavı** (A0, A1, A2). **Dersler** sırayla açılır, her ders 5 adım (tanı, dinle, seç, yaz, söyle) ve ders sonu sınavı. **Günlük hedef ve puan** | Her şey öğrencinin seviyesine ve ders sırasına dayanır |
+| 1.4 ✅ | **İlk açılışta seviye sınavı** (Başlangıç, Orta, İleri). 49 **ders** sırayla açılır: önce tanı ve dinle, sonra seç ve yaz; %80 ile geçilir, yıldız alınır. **Günlük hedef ve puan** | Her şey öğrencinin seviyesine ve ders sırasına dayanır |
 | 1.5 | **Aralıklı tekrar** (her kelimenin bir sonraki tekrar günü), "Bugün tekrar edilecekler", **tekrar takvimi**, **haftalık rapor** | Ders sistemi olunca neyin ne zaman tekrar edileceği hesaplanabilir |
 | 1.6 | **Harf okuma ve yazma:** harekeler, harflerin birleşmesi, hece okuma, parmakla harf çizme | A0 öğrencilerin okuyabilmesi için |
 | 1.7 | **Kısa dilbilgisi dersleri (A1):** zamirler, eril ve dişil, "bu, şu", isim cümlesi, sıfat, soru kelimeleri, geçmiş ve şimdiki zaman | Kelimeleri cümleye dökmek için |

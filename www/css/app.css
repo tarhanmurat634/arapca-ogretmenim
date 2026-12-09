@@ -100,3 +100,14 @@ input[type=range]{width:100%;accent-color:var(--g);height:44px}
 .kbd button{flex:1 1 0;max-width:44px;min-height:46px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:22px;color:inherit}
 .kbd button.wide{max-width:none;flex:4;font-family:inherit;font-size:15px}
 .answer{text-align:left;margin-top:12px}.answer .ar{font-size:26px!important}
+/* 1.4: dersler, hedef */
+.goal{margin:12px 0}.goal .bar{margin-top:6px}
+.welcome{border:2px solid var(--gold)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lesson{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px;min-height:96px;display:flex;flex-direction:column;gap:2px;color:inherit}
+.lesson .no{font-size:13px;font-weight:800;color:var(--gold)}
+.lesson b{color:var(--g);font-size:15px}.lesson small{color:var(--mut)}
+.lesson.done{border-color:var(--g)}
+.lesson:disabled{opacity:.5}
+.stars{color:var(--gold);letter-spacing:2px}.stars.big{font-size:34px}
+.opts .idk{border-style:dashed;color:var(--mut);min-height:44px}

@@ -6,6 +6,7 @@ import * as speech from './speech.js';
 import * as V from './views.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
+import * as C from './course.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -15,9 +16,9 @@ let S = store.load();
 const save = () => store.save(S);
 S.days[dayKey()] = 1; save();
 
-const data = { words: [], letters: [], topics: [] };
+const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] } };
 let byId = {}, sById = {}, sentences = [];
-const ui = { cur: 'home', learn: 'kelimeler', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '' };
+const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '' };
 let T = null;
 
 /* ---------- Hesaplamalar ---------- */
@@ -28,7 +29,7 @@ function streak() {
   return n;
 }
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
-const ctx = () => ({ S, data, ui, T, byId, item, daily: daily(), streak: streak() });
+const ctx = () => ({ S, data, ui, T, byId, item, daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -71,28 +72,51 @@ function startExercise(kind) {
   const items = src === 'sentences' ? sentences : data.words.filter(w => ui.xcat === 'Tümü' || w.cat === ui.xcat);
   run({ title: kind === 'mixed' ? 'Karışık alıştırma' : KINDS[kind].title, from: 'alistirma', src, kinds, items, again: () => startExercise(kind) });
 }
+function startLesson(id) {
+  const l = data.course.lessons.find(x => x.id === id); if (!l) return;
+  run({ title: l.title, from: 'ogren', src: l.words ? 'words' : 'sentences', lesson: l, qs: C.lessonQuiz(l, data.words, sentences), again: () => startLesson(id) });
+}
+function startPlacement() {
+  run({ title: 'Seviye sınavı', from: 'home', src: 'words', placement: true, qs: C.placementQuiz(data.course, data.words, sentences), again: startPlacement });
+}
 function run(o) {
   const pool = o.src === 'sentences' ? sentences : data.words;
-  const qs = buildQuiz(o.items, pool, o.kinds, 10);
+  const qs = o.qs || buildQuiz(o.items, pool, o.kinds, 10);
   if (!qs.length) { toast(o.kinds.includes('img-ar') ? 'Bu kategoride resimli kelime yok. Başka bir kategori seçin.' : 'Bu bölümde soru yok.'); return; }
-  T = { title: o.title, from: o.from, src: o.src, again: o.again, i: 0, ok: 0, picked: null, typed: '', qs };
+  T = { title: o.title, from: o.from, src: o.src, again: o.again, lesson: o.lesson, placement: o.placement, i: 0, ok: 0, picked: null, typed: '', qs, result: null };
   go('test'); autoPlay();
 }
 function autoPlay() {
   const Q = T && T.qs[T.i];
-  if (Q && (Q.kind === 'listen-tr' || Q.kind === 'sent-listen')) speech.speak(V.say(item(T.src, Q.id), S).ar);
+  if (Q && (Q.kind === 'listen-tr' || Q.kind === 'sent-listen')) speech.speak(V.say(item(Q.src || T.src, Q.id), S).ar);
 }
 function finishQ(ok) {
   const Q = T.qs[T.i];
-  if (ok) T.ok++;
-  if (T.src === 'words') {
+  Q.ok = ok;
+  if (ok) { T.ok++; if (!T.placement) C.addXp(S, C.XP.answer, dayKey()); }
+  if (T.src === 'words' && !T.placement) {
     if (ok) { if (S.wrong[Q.id]) { S.wrong[Q.id]--; if (S.wrong[Q.id] <= 0) delete S.wrong[Q.id]; } }
     else S.wrong[Q.id] = 2;
   }
-  if (T.i === T.qs.length - 1) S.tests.push({ d: dayKey(), m: T.title, ok: T.ok, n: T.qs.length });
+  if (T.i === T.qs.length - 1) {
+    S.tests.push({ d: dayKey(), m: T.title, ok: T.ok, n: T.qs.length });
+    if (T.lesson) {
+      const was = (S.lessons[T.lesson.id] || {}).stars > 0;
+      const passed = C.recordLesson(S, T.lesson.id, T.ok, T.qs.length, dayKey());
+      if (passed && !was) C.addXp(S, C.XP.lesson, dayKey());
+      if (passed && T.lesson.words) T.lesson.words.forEach(id => { if (!S.learned[id]) S.learned[id] = dayKey(); });
+      const i = data.course.lessons.indexOf(T.lesson);
+      T.result = { kind: 'lesson', stars: C.stars(T.ok, T.qs.length), nextL: data.course.lessons[i + 1] || null };
+    } else if (T.placement) {
+      const r = {};
+      T.qs.forEach(q => { r[q.lv] = r[q.lv] || [0, 0]; r[q.lv][1]++; if (q.ok) r[q.lv][0]++; });
+      S.level = C.placementLevel(r, data.course.levels.map(l => l.id)); S.placed = dayKey();
+      T.result = { kind: 'placement', level: S.level, r };
+    }
+  }
   save(); render();
 }
-function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }
+function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }  // '?' = Bilmiyorum
 function check(skip) {
   const w = byId[T.qs[T.i].id], el = $('#typed');
   if (el) T.typed = el.value;
@@ -171,6 +195,11 @@ document.addEventListener('click', e => {
   else if (d.next != null) { T.i++; T.picked = null; T.typed = ''; render(); autoPlay(); }
   else if (d.again != null && T) T.again();
   else if (d.ex) startExercise(d.ex);
+  else if (d.lesson) { ui.lesson = d.lesson; go('ders'); }
+  else if (d.start) startLesson(d.start);
+  else if (d.place != null) startPlacement();
+  else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
+  else if (d.goal) { S.goal = +d.goal; save(); render(); }
   else if (d.xcat) { ui.xcat = d.xcat; render(); }
   else if (d.tq != null) { ui.tq = d.tq; render(); }
   else if (d.style) { S.style = d.style; save(); render(); }
@@ -199,7 +228,7 @@ document.addEventListener('change', e => {
 /* ---------- Başlangıç ---------- */
 async function loadData() {
   const get = f => fetch('data/' + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ' yüklenemedi (' + r.status + ')'); return r.json(); });
-  [data.words, data.letters, data.topics] = await Promise.all([get('words.json'), get('letters.json'), get('topics.json')]);
+  [data.words, data.letters, data.topics, data.course] = await Promise.all([get('words.json'), get('letters.json'), get('topics.json'), get('lessons.json')]);
   byId = Object.fromEntries(data.words.map(w => [w.id, w]));
   sentences = data.topics.flatMap(t => t.items.map(s => Object.assign({ cat: t.id }, s)));
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));

@@ -1,0 +1,708 @@
+{
+ "levels": [
+  {
+   "id": "bas",
+   "title": "Başlangıç",
+   "desc": "Selamlaşma, sayılar, aile, renkler, yemek"
+  },
+  {
+   "id": "orta",
+   "title": "Orta",
+   "desc": "Günlük hayat: zaman, alışveriş, ev, şehir, yol sorma"
+  },
+  {
+   "id": "ileri",
+   "title": "İleri",
+   "desc": "Fiiller, sıfatlar, duygular, otel"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "d01",
+   "level": "bas",
+   "title": "Selamlaşma",
+   "words": [
+    "merhaba",
+    "nasilsin",
+    "tesekkurler",
+    "rica-ederim",
+    "lutfen",
+    "evet",
+    "hayir",
+    "ben"
+   ]
+  },
+  {
+   "id": "d02",
+   "level": "bas",
+   "title": "Temel kelimeler",
+   "words": [
+    "sen",
+    "o-erkek",
+    "o-kadin",
+    "biz",
+    "burada",
+    "orada",
+    "ve",
+    "ama"
+   ]
+  },
+  {
+   "id": "d03",
+   "level": "bas",
+   "title": "Selamlaşma cümleleri",
+   "sentences": [
+    "selamlasma-1",
+    "selamlasma-2",
+    "selamlasma-3",
+    "selamlasma-4",
+    "selamlasma-5",
+    "selamlasma-6",
+    "selamlasma-7",
+    "selamlasma-8"
+   ]
+  },
+  {
+   "id": "d04",
+   "level": "bas",
+   "title": "Sayılar 1",
+   "words": [
+    "bir",
+    "iki",
+    "uc",
+    "dort",
+    "bes",
+    "alti",
+    "yedi",
+    "sekiz"
+   ]
+  },
+  {
+   "id": "d05",
+   "level": "bas",
+   "title": "Sayılar 2",
+   "words": [
+    "dokuz",
+    "on",
+    "yirmi",
+    "otuz",
+    "elli",
+    "yuz-sayi",
+    "bin-sayi"
+   ]
+  },
+  {
+   "id": "d06",
+   "level": "bas",
+   "title": "Tanışma cümleleri",
+   "sentences": [
+    "tanisma-1",
+    "tanisma-2",
+    "tanisma-3",
+    "tanisma-4",
+    "tanisma-5",
+    "tanisma-6",
+    "tanisma-7",
+    "tanisma-8"
+   ]
+  },
+  {
+   "id": "d07",
+   "level": "bas",
+   "title": "Aile ve insanlar",
+   "words": [
+    "anne",
+    "baba",
+    "arkadas",
+    "ogretmen",
+    "doktor",
+    "ogrenci",
+    "muhendis",
+    "asci"
+   ]
+  },
+  {
+   "id": "d08",
+   "level": "bas",
+   "title": "Aile cümleleri",
+   "sentences": [
+    "aile-1",
+    "aile-2",
+    "aile-3",
+    "aile-4",
+    "aile-5",
+    "aile-6",
+    "aile-7",
+    "aile-8"
+   ]
+  },
+  {
+   "id": "d09",
+   "level": "bas",
+   "title": "Renkler 1",
+   "words": [
+    "kirmizi",
+    "mavi",
+    "yesil",
+    "beyaz",
+    "siyah",
+    "sari"
+   ]
+  },
+  {
+   "id": "d10",
+   "level": "bas",
+   "title": "Renkler 2",
+   "words": [
+    "turuncu",
+    "mor",
+    "pembe",
+    "kahverengi",
+    "gri"
+   ]
+  },
+  {
+   "id": "d11",
+   "level": "bas",
+   "title": "Yemek ve içecek 1",
+   "words": [
+    "su",
+    "ekmek",
+    "cay",
+    "kahve",
+    "et",
+    "tavuk",
+    "pirinc",
+    "sut"
+   ]
+  },
+  {
+   "id": "d12",
+   "level": "bas",
+   "title": "Yemek ve içecek 2",
+   "words": [
+    "meyve",
+    "seker",
+    "elma",
+    "muz",
+    "portakal",
+    "uzum",
+    "karpuz",
+    "domates"
+   ]
+  },
+  {
+   "id": "d13",
+   "level": "bas",
+   "title": "Yemek ve içecek 3",
+   "words": [
+    "patates",
+    "yumurta",
+    "peynir",
+    "tuz",
+    "zeytin",
+    "corba",
+    "meyve-suyu",
+    "tatli"
+   ]
+  },
+  {
+   "id": "d14",
+   "level": "bas",
+   "title": "Restoranda",
+   "sentences": [
+    "restoran-1",
+    "restoran-2",
+    "restoran-3",
+    "restoran-4",
+    "restoran-5",
+    "restoran-6",
+    "restoran-7",
+    "restoran-8"
+   ]
+  },
+  {
+   "id": "d15",
+   "level": "bas",
+   "title": "Hayvanlar 1",
+   "words": [
+    "kedi",
+    "kopek",
+    "kus",
+    "at",
+    "inek",
+    "koyun",
+    "balik"
+   ]
+  },
+  {
+   "id": "d16",
+   "level": "bas",
+   "title": "Hayvanlar 2",
+   "words": [
+    "deve",
+    "aslan",
+    "fil",
+    "maymun",
+    "fare",
+    "tavsan",
+    "ayi"
+   ]
+  },
+  {
+   "id": "d17",
+   "level": "bas",
+   "title": "Hayvanlar 3",
+   "words": [
+    "kelebek",
+    "ari",
+    "yilan",
+    "keci",
+    "tilki",
+    "kartal"
+   ]
+  },
+  {
+   "id": "d18",
+   "level": "orta",
+   "title": "Vücut 1",
+   "words": [
+    "bas",
+    "goz",
+    "kulak",
+    "burun",
+    "agiz",
+    "el",
+    "ayak"
+   ]
+  },
+  {
+   "id": "d19",
+   "level": "orta",
+   "title": "Vücut 2",
+   "words": [
+    "dis",
+    "sac",
+    "kalp",
+    "yuz-uzuv",
+    "kol",
+    "parmak"
+   ]
+  },
+  {
+   "id": "d20",
+   "level": "orta",
+   "title": "Sağlık cümleleri",
+   "sentences": [
+    "saglik-1",
+    "saglik-2",
+    "saglik-3",
+    "saglik-4",
+    "saglik-5",
+    "saglik-6",
+    "saglik-7",
+    "saglik-8"
+   ]
+  },
+  {
+   "id": "d21",
+   "level": "orta",
+   "title": "Soru kelimeleri 1",
+   "words": [
+    "ne",
+    "nerede",
+    "ne-zaman",
+    "neden",
+    "kac-para"
+   ]
+  },
+  {
+   "id": "d22",
+   "level": "orta",
+   "title": "Soru kelimeleri 2",
+   "words": [
+    "kim",
+    "nasil",
+    "hangi",
+    "kac-tane"
+   ]
+  },
+  {
+   "id": "d23",
+   "level": "orta",
+   "title": "Zaman ve günler 1",
+   "words": [
+    "simdi",
+    "bugun",
+    "yarin",
+    "dun",
+    "sabah",
+    "aksam",
+    "gece",
+    "hafta"
+   ]
+  },
+  {
+   "id": "d24",
+   "level": "orta",
+   "title": "Zaman ve günler 2",
+   "words": [
+    "pazartesi",
+    "sali",
+    "carsamba",
+    "persembe",
+    "cuma",
+    "cumartesi",
+    "pazar"
+   ]
+  },
+  {
+   "id": "d25",
+   "level": "orta",
+   "title": "Giyim 1",
+   "words": [
+    "gomlek",
+    "pantolon",
+    "elbise",
+    "ayakkabi",
+    "sapka"
+   ]
+  },
+  {
+   "id": "d26",
+   "level": "orta",
+   "title": "Giyim 2",
+   "words": [
+    "ceket",
+    "corap",
+    "gozluk",
+    "canta",
+    "kol-saati"
+   ]
+  },
+  {
+   "id": "d27",
+   "level": "orta",
+   "title": "Alışverişte",
+   "sentences": [
+    "alisveris-1",
+    "alisveris-2",
+    "alisveris-3",
+    "alisveris-4",
+    "alisveris-5",
+    "alisveris-6",
+    "alisveris-7",
+    "alisveris-8"
+   ]
+  },
+  {
+   "id": "d28",
+   "level": "orta",
+   "title": "Ev ve eşyalar 1",
+   "words": [
+    "ev",
+    "oda",
+    "kapi",
+    "pencere",
+    "mutfak",
+    "yatak",
+    "buzdolabi",
+    "telefon"
+   ]
+  },
+  {
+   "id": "d29",
+   "level": "orta",
+   "title": "Ev ve eşyalar 2",
+   "words": [
+    "televizyon",
+    "bilgisayar",
+    "lamba",
+    "anahtar",
+    "bardak",
+    "tabak",
+    "kasik"
+   ]
+  },
+  {
+   "id": "d30",
+   "level": "orta",
+   "title": "Evde",
+   "sentences": [
+    "ev-1",
+    "ev-2",
+    "ev-3",
+    "ev-4",
+    "ev-5",
+    "ev-6",
+    "ev-7",
+    "ev-8"
+   ]
+  },
+  {
+   "id": "d31",
+   "level": "orta",
+   "title": "Okul 1",
+   "words": [
+    "kitap",
+    "kalem",
+    "defter",
+    "sinif",
+    "ders-kelime"
+   ]
+  },
+  {
+   "id": "d32",
+   "level": "orta",
+   "title": "Okul 2",
+   "words": [
+    "masa",
+    "sandalye",
+    "soru-kelime",
+    "cevap",
+    "sinav"
+   ]
+  },
+  {
+   "id": "d33",
+   "level": "orta",
+   "title": "Meslekler",
+   "words": [
+    "sofor",
+    "polis",
+    "satici",
+    "hemsire",
+    "imam"
+   ]
+  },
+  {
+   "id": "d34",
+   "level": "orta",
+   "title": "Şehir 1",
+   "words": [
+    "araba",
+    "para",
+    "okul",
+    "sehir",
+    "sokak",
+    "pazar-carsi",
+    "cami",
+    "hastane"
+   ]
+  },
+  {
+   "id": "d35",
+   "level": "orta",
+   "title": "Şehir 2",
+   "words": [
+    "otel-kelime",
+    "banka",
+    "havalimani",
+    "otobus",
+    "ucak",
+    "tren",
+    "bisiklet",
+    "gemi"
+   ]
+  },
+  {
+   "id": "d36",
+   "level": "orta",
+   "title": "Yol sorma",
+   "sentences": [
+    "yol-sorma-1",
+    "yol-sorma-2",
+    "yol-sorma-3",
+    "yol-sorma-4",
+    "yol-sorma-5",
+    "yol-sorma-6",
+    "yol-sorma-7",
+    "yol-sorma-8"
+   ]
+  },
+  {
+   "id": "d37",
+   "level": "orta",
+   "title": "Ulaşım",
+   "sentences": [
+    "ulasim-1",
+    "ulasim-2",
+    "ulasim-3",
+    "ulasim-4",
+    "ulasim-5",
+    "ulasim-6",
+    "ulasim-7",
+    "ulasim-8"
+   ]
+  },
+  {
+   "id": "d38",
+   "level": "ileri",
+   "title": "Doğa 1",
+   "words": [
+    "gunes",
+    "ay",
+    "yildiz",
+    "yagmur",
+    "kar",
+    "deniz"
+   ]
+  },
+  {
+   "id": "d39",
+   "level": "ileri",
+   "title": "Doğa 2",
+   "words": [
+    "dag",
+    "agac",
+    "cicek",
+    "ruzgar",
+    "bulut",
+    "nehir"
+   ]
+  },
+  {
+   "id": "d40",
+   "level": "ileri",
+   "title": "Duygular",
+   "words": [
+    "mutlu",
+    "uzgun",
+    "yorgun",
+    "ac",
+    "susamis",
+    "kizgin",
+    "korkmus",
+    "hasta"
+   ]
+  },
+  {
+   "id": "d41",
+   "level": "ileri",
+   "title": "Fiiller 1",
+   "words": [
+    "istiyorum",
+    "anlamiyorum",
+    "konusuyorum",
+    "git",
+    "gel",
+    "bak",
+    "yiyorum",
+    "iciyorum"
+   ]
+  },
+  {
+   "id": "d42",
+   "level": "ileri",
+   "title": "Fiiller 2",
+   "words": [
+    "biliyorum",
+    "bilmiyorum",
+    "seviyorum",
+    "gidiyorum",
+    "geliyorum",
+    "yaziyorum",
+    "okuyorum",
+    "uyuyorum"
+   ]
+  },
+  {
+   "id": "d43",
+   "level": "ileri",
+   "title": "Fiiller 3",
+   "words": [
+    "calisiyorum",
+    "anliyorum",
+    "goruyorum",
+    "duyuyorum",
+    "bekliyorum",
+    "satin-aliyorum",
+    "veriyorum",
+    "aciyorum"
+   ]
+  },
+  {
+   "id": "d44",
+   "level": "ileri",
+   "title": "Fiiller 4",
+   "words": [
+    "kapatiyorum",
+    "yuruyorum",
+    "kosuyorum",
+    "pisiriyorum",
+    "yikiyorum",
+    "oynuyorum",
+    "ogreniyorum",
+    "yardim-ediyorum"
+   ]
+  },
+  {
+   "id": "d45",
+   "level": "ileri",
+   "title": "Sıfatlar 1",
+   "words": [
+    "guzel",
+    "iyi",
+    "buyuk",
+    "kucuk",
+    "cok",
+    "biraz",
+    "sicak"
+   ]
+  },
+  {
+   "id": "d46",
+   "level": "ileri",
+   "title": "Sıfatlar 2",
+   "words": [
+    "soguk",
+    "yeni",
+    "eski",
+    "uzun",
+    "kisa",
+    "kolay",
+    "zor"
+   ]
+  },
+  {
+   "id": "d47",
+   "level": "ileri",
+   "title": "Sıfatlar 3",
+   "words": [
+    "pahali",
+    "ucuz",
+    "temiz",
+    "kirli",
+    "hizli",
+    "yavas",
+    "yakin"
+   ]
+  },
+  {
+   "id": "d48",
+   "level": "ileri",
+   "title": "Sıfatlar 4",
+   "words": [
+    "uzak",
+    "kotu",
+    "dogru",
+    "yanlis"
+   ]
+  },
+  {
+   "id": "d49",
+   "level": "ileri",
+   "title": "Otelde",
+   "sentences": [
+    "otel-1",
+    "otel-2",
+    "otel-3",
+    "otel-4",
+    "otel-5",
+    "otel-6",
+    "otel-7",
+    "otel-8"
+   ]
+  }
+ ]
+}
