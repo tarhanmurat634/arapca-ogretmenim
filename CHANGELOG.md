@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.1 (2026-12-09)
+- "Teşekkürler" (şükran) kelimesinin resmi kaldırıldı.
+
 ## 1.8.0 (2026-12-09)
 - Harf okuma (Dersler > Harfler): yeni Harekeler, Heceler ve Okuma bölümleri. Harekeler: üstün, esre, ötre, cezm, şedde, uzatma ve tenvin örneklerle anlatılır. Heceler: her harfin kısa, uzun ve tenvinli heceleri okunuşuyla; dokununca dinlenir. Okuma: hece ve kelime okuma alıştırması (doğru cevap puan kazandırır); kelimenin harfleri sağdan sola tek tek gösterilir.
 
