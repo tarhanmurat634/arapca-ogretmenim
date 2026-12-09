@@ -87,3 +87,18 @@ test('Dersler ekranı her şeyi göstermez: sonraki seviyeler ve uzak dersler gi
   assert.deepEqual(v.map(x => x.state), ['past', 'current', 'future']);
   assert.equal(v[0].done, v[0].total);
 });
+
+test('Açılmış içerik: yeni kullanıcı yalnızca ilk dersin kelimelerini görür', () => {
+  const S = DEFAULTS();
+  let u = C.unlocked(course, S);
+  assert.deepEqual([...u.words].sort(), [...course.lessons[0].words].sort());
+  assert.equal(u.sentences.size, 0);
+  S.learned.kedi = '2026-12-01';                      // elle öğrenilen kelime de görünür
+  C.recordLesson(S, 'd01', 10, 10, 'g'); C.recordLesson(S, 'd02', 10, 10, 'g');
+  u = C.unlocked(course, S);
+  assert.ok(u.words.has('kedi'));
+  assert.equal(u.sentences.size, course.lessons[2].sentences.length, '3. ders (cümle) açıldı');
+  const S2 = { ...DEFAULTS(), level: 'orta' };       // Orta'dan başlayan Başlangıç'ın hepsini görür
+  const basWords = course.lessons.filter(l => l.level === 'bas').flatMap(l => l.words || []);
+  assert.ok(basWords.every(id => C.unlocked(course, S2).words.has(id)));
+});

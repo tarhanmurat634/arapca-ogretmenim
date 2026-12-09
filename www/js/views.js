@@ -63,7 +63,7 @@ export function home(c) {
   <button class="btn gold big" data-go="test" data-mode="daily">Günlük test<small>10 soru: anlam, dinleme ve yazılış</small></button>
   <button class="btn alt big" data-go="test" data-mode="wrong" ${wc ? '' : 'disabled'}>Bugünün tekrarı<small>${wc ? wc + ' kelimenin tekrar vakti geldi' : 'Bugün tekrar edilecek kelime yok'}</small></button></div>
   <div class="btns"><button class="btn alt" data-go="alistirma">${I.pen}Alıştırma yap</button><button class="btn alt" data-go="cevir">${I.swap}Türkçe yaz, Arapçasını bul</button><button class="btn alt" data-go="rapor">${I.cal}Rapor ve takvim</button></div>
-  <h2>Günün 10 kelimesi (${STYLES[S.style]})</h2>${daily.map(id => byId[id]).filter(Boolean).map(w => wordRow(w, S)).join('')}`;
+  <h2>Günün kelimeleri (${STYLES[S.style]})</h2>${daily.map(id => byId[id]).filter(Boolean).map(w => wordRow(w, S)).join('')}`;
 }
 
 export function dersler(c) {
@@ -131,7 +131,7 @@ export function harfler(c) {
 }
 
 export function kelimeler(c) {
-  const { S, ui } = c, words = c.data.words;
+  const { S, ui } = c, words = c.data.words.filter(w => c.open.words.has(w.id)), locked = c.data.words.length - words.length;
   const cats = ['Tümü', ...new Set(words.map(w => w.cat))];
   const ql = ui.q.toLocaleLowerCase('tr'), nq = normAr(ui.q).join('');
   const list = words.filter(w => (ui.cat === 'Tümü' || w.cat === ui.cat) && (!ui.q
@@ -140,13 +140,18 @@ export function kelimeler(c) {
     || [w.fasih.tl, w.eg.tl, w.lev.tl].some(t => t.toLowerCase().includes(ql))));
   return `${subnav('kelimeler')}<h1>Sözlük</h1><input type="search" id="q" placeholder="Türkçe ya da Arapça ara" value="${esc(ui.q)}" aria-label="Ara">
   <div class="chips" style="margin-top:10px">${cats.map(x => `<button data-cat="${esc(x)}" aria-pressed="${x === ui.cat}">${esc(x)}</button>`).join('')}</div>
-  ${list.length ? list.map(w => wordRow(w, S)).join('') : '<p class="muted">Sonuç bulunamadı.</p>'}`;
+  ${list.length ? list.map(w => wordRow(w, S)).join('') : `<p class="muted">${ui.q ? 'Açılmış kelimeler arasında bulunamadı. Tüm kelimelerde aramak için Çevir bölümünü kullanın.' : 'Sonuç bulunamadı.'}</p>`}
+  ${locked ? `<div class="card level future" style="text-align:center"><b>🔒 ${locked} kelime daha</b><p class="muted" style="margin-bottom:0">Yeni dersler açıldıkça sözlüğünüz büyür.</p></div>` : ''}`;
 }
 
 export function cumleler(c) {
-  const { S, ui } = c, t = c.data.topics.find(x => x.id === ui.topic) || c.data.topics[0];
-  return `${subnav('cumleler')}<h1>Konuşma pratiği</h1><p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>
-  <div class="chips">${c.data.topics.map(x => `<button data-topic="${esc(x.id)}" aria-pressed="${x.id === t.id}">${esc(x.title)}</button>`).join('')}</div>
+  const { S, ui } = c, open = c.data.topics.filter(x => x.items.some(s => c.open.sentences.has(s.id)));
+  const t = open.find(x => x.id === ui.topic) || open[0], locked = c.data.topics.length - open.length;
+  const head = `${subnav('cumleler')}<h1>Konuşma pratiği</h1><p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>`;
+  if (!t) return head + `<div class="card level future" style="text-align:center"><b>🔒 Konuşma pratiği ilk cümle dersiyle açılır</b><p class="muted" style="margin-bottom:0">Dersler bölümünde ilerledikçe ${c.data.topics.length} konu tek tek açılacak.</p></div>`;
+  ui.topic = t.id;
+  return `${head}
+  <div class="chips">${open.map(x => `<button data-topic="${esc(x.id)}" aria-pressed="${x.id === t.id}">${esc(x.title)}</button>`).join('')}${locked ? `<button disabled>🔒 ${locked} konu daha</button>` : ''}</div>
   ${t.items.map(s => { const v = say(s, S); return `<div class="card sent"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(s.tr)}</div>
   <div class="btns"><button class="ib" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-slow="${esc(v.ar)}">Yavaş dinle</button><button class="btn" data-rec="${esc(s.id)}">${I.mic}Söyle</button></div><div class="res" id="res-${esc(s.id)}"></div></div>`; }).join('')}`;
 }
@@ -203,12 +208,12 @@ export function test(c) {
 }
 
 export function alistirma(c) {
-  const { ui, data } = c, cats = ['Tümü', ...new Set(data.words.map(w => w.cat))];
+  const { ui, data } = c, cats = ['Tümü', ...new Set(data.words.filter(w => c.open.words.has(w.id)).map(w => w.cat))], ns = c.open.sentences.size;
   const card = k => `<button class="mode" data-ex="${k}"><b>${esc(KINDS[k].title)}</b><small>${esc(KINDS[k].hint)}</small></button>`;
-  return `<h1>Alıştırma</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
+  return `<h1>Alıştırma</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
-  <h2>Cümleler</h2><div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>`;
+  <h2>Cümleler</h2>${ns ? `<div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>` : '<p class="muted">🔒 Cümle alıştırmaları ilk cümle dersiyle açılır.</p>'}`;
 }
 
 export function cevir(c) {

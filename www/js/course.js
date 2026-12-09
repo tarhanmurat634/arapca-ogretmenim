@@ -113,3 +113,17 @@ export function courseView(course, S) {
     return { lv, state, total: ls.length, done, shown, hidden };
   });
 }
+
+/**
+ * Kullanıcının görebileceği içerik: açılmış derslerin kelime ve cümleleri + öğrendiği kelimeler.
+ * Sözlük, Konuşma, Alıştırma ve günün kelimeleri yalnızca bunları gösterir (Çevir hepsinde arar).
+ */
+export function unlocked(course, S) {
+  const st = lessonStatus(course, S), words = new Set(Object.keys(S.learned)), sentences = new Set();
+  course.lessons.forEach(l => {
+    if (!st[l.id].open) return;
+    (l.words || []).forEach(id => words.add(id));
+    (l.sentences || []).forEach(id => sentences.add(id));
+  });
+  return { words, sentences };
+}

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.5.2 (2026-12-09)
+- Keşif duygusu: Sözlük, Konuşma, Alıştırma, günün kelimeleri ve günlük test yalnızca açılmış derslerin içeriğini gösterir. Kalanlar "🔒 N kelime daha", "🔒 N konu daha" diye sayılır. Yanlış şıklar da açılmış kelimelerden seçilir. Çevir yine bütün kelime ve cümlelerde arar.
+
 ## 1.5.1 (2026-12-09)
 - Dersler ekranı artık her şeyi baştan göstermez: yalnızca şu anki seviyenin açılmış dersleri görünür; sıradaki 2 ders "? ? ?" olarak kilitli durur, kalanlar "N gizli ders daha" diye sayılır. Sonraki seviyeler kilitli kart olarak görünür, içindeki dersler seviye açılınca ortaya çıkar. Bitirilen seviyeler kapalı özet olarak durur, istenirse tekrar için açılır.
 - Seviyenin son dersi geçilince "Tebrikler! … seviyesinin kapısı açıldı" kutlaması.

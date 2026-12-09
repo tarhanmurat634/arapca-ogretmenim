@@ -23,7 +23,10 @@ const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü'
 let T = null;
 
 /* ---------- Hesaplamalar ---------- */
-const daily = () => shuffle(data.words.map(w => w.id), seeded(+dayKey().replace(/-/g, ''))).slice(0, 10);
+const U = () => C.unlocked(data.course, S);
+const openWords = () => { const u = U().words; return data.words.filter(w => u.has(w.id)); };
+const openSentences = () => { const u = U().sentences; return sentences.filter(s => u.has(s.id)); };
+const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace(/-/g, ''))).slice(0, 10);
 function streak() {
   let n = 0; const d = new Date();
   while (S.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
@@ -31,7 +34,7 @@ function streak() {
 }
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, byId, item, review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, byId, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -63,7 +66,7 @@ function startTest(mode) {
   else {
     const d = daily();
     ids = d.slice(0, 7).concat(wrong.filter(id => !d.includes(id)).slice(0, 3));
-    const extra = shuffle(data.words.map(w => w.id).filter(id => !ids.includes(id)));
+    const extra = shuffle(openWords().map(w => w.id).filter(id => !ids.includes(id)));
     while (ids.length < 10 && extra.length) ids.push(extra.pop());
   }
   run({ title: mode === 'wrong' ? 'Bugünün tekrarı' : 'Günlük test', from: 'home', src: 'words', kinds: MIXED, items: ids.map(id => byId[id]), n: mode === 'wrong' ? R.MAX_REVIEW : 10, again: () => startTest(mode) });
@@ -71,7 +74,7 @@ function startTest(mode) {
 function startExercise(kind) {
   const kinds = kind === 'mixed' ? MIXED.concat('write') : [kind];
   const src = KINDS[kinds[0]].src;
-  const items = src === 'sentences' ? sentences : data.words.filter(w => ui.xcat === 'Tümü' || w.cat === ui.xcat);
+  const items = src === 'sentences' ? openSentences() : openWords().filter(w => ui.xcat === 'Tümü' || w.cat === ui.xcat);
   run({ title: kind === 'mixed' ? 'Karışık alıştırma' : KINDS[kind].title, from: 'alistirma', src, kinds, items, again: () => startExercise(kind) });
 }
 function startLesson(id) {
@@ -82,7 +85,9 @@ function startPlacement() {
   run({ title: 'Seviye sınavı', from: 'home', src: 'words', placement: true, qs: C.placementQuiz(data.course, data.words, sentences), again: startPlacement });
 }
 function run(o) {
-  const pool = o.src === 'sentences' ? sentences : data.words;
+  // Yanlış şıklar da mümkünse açılmış içerikten seçilir (henüz görülmemiş kelimeler ortaya çıkmasın).
+  const open = o.src === 'sentences' ? openSentences() : openWords();
+  const pool = open.length >= 8 ? open : o.src === 'sentences' ? sentences : data.words;
   const qs = o.qs || buildQuiz(o.items, pool, o.kinds, o.n || 10);
   if (!qs.length) { toast(o.kinds.includes('img-ar') ? 'Bu kategoride resimli kelime yok. Başka bir kategori seçin.' : 'Bu bölümde soru yok.'); return; }
   T = { title: o.title, from: o.from, src: o.src, again: o.again, lesson: o.lesson, placement: o.placement, i: 0, ok: 0, picked: null, typed: '', qs, result: null };
@@ -194,7 +199,7 @@ document.addEventListener('click', e => {
   else if (d.letter != null) { ui.letter = +d.letter; render(); speech.speak(data.letters[ui.letter].name); }
   else if (d.cat) { ui.cat = d.cat; render(); }
   else if (d.topic) { ui.topic = d.topic; render(); }
-  else if (d.rec) { const t = data.topics.find(x => x.id === ui.topic) || data.topics[0]; const s = t.items.find(x => x.id === d.rec); if (s) practice(V.say(s, S).ar, document.getElementById('res-' + d.rec)); }
+  else if (d.rec) { const t = data.topics.find(x => x.id === ui.topic); const s = t.items.find(x => x.id === d.rec); if (s) practice(V.say(s, S).ar, document.getElementById('res-' + d.rec)); }
   else if (d.ans != null && T && T.picked == null) answer(d.ans);
   else if (d.key != null && T && T.picked == null) typeKey(d.key);
   else if (d.check != null && T && T.picked == null) check(d.check === 'skip');
