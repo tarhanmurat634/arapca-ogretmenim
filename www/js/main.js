@@ -35,6 +35,8 @@ function render() {
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
   $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${ui.cur === t[0] || (ui.cur === 'test' && t[0] === 'home') ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
+  // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
+  document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
   diag();
 }
 function diag() {

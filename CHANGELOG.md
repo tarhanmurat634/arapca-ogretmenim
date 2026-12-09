@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.2.0 (2026-12-09)
+- İçerik: 10 konu (yeni: Aile, Ev, Ulaşım, Otel, Sağlık), 80 cümle; sözlük 80 kelime (sayılar, renkler, yemek, ev, fiiller).
+- Konu ve kategori şeridinde seçili düğme görünür alana kayar.
+
 ## 1.1.3 (2026-12-09)
 - DÜZELTME: Test APK'ları artık hep aynı anahtarla imzalanıyor; yeni sürüm eskisinin üzerine kurulabiliyor (önceden "uygulama yüklenmedi" hatası olabiliyordu).
 - Uygulama güncellenince WebView önbelleği temizlenir; eski JavaScript yüklenmez.
