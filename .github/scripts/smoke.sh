@@ -3,7 +3,21 @@
 set -x
 APK=android/app/build/outputs/apk/debug/app-debug.apk
 PKG=com.arapcaogretmenim.app
-adb install -r "$APK" || { echo "SMOKE: KURULUM BAŞARISIZ"; exit 1; }
+# Güncelleme testi: önce GitHub'daki son yayın kurulur, telefona bir işaret dosyası yazılır,
+# sonra yeni sürüm eskisinin ÜSTÜNE kurulur. İşaret duruyorsa kullanıcının ilerlemesi de korunur.
+if gh release download --repo "$GITHUB_REPOSITORY" --pattern '*-test.apk' --output prev.apk --clobber; then
+  adb install prev.apk || { echo "SMOKE: HATA önceki sürüm kurulamadı"; exit 1; }
+  adb shell am start -W -n $PKG/.MainActivity; sleep 15
+  adb shell run-as $PKG sh -c 'mkdir -p files && echo korunuyor > files/guncelleme-isareti'
+  adb shell am force-stop $PKG
+  adb install -r "$APK" || { echo "SMOKE: HATA yeni sürüm eskinin üstüne kurulamadı"; exit 1; }
+  adb shell run-as $PKG cat files/guncelleme-isareti | grep -q korunuyor \
+    && echo "SMOKE: GÜNCELLEME BAŞARILI, veriler korundu" \
+    || { echo "SMOKE: HATA güncellemede veriler silindi"; exit 1; }
+else
+  echo "SMOKE: önceki yayın bulunamadı, yalnızca ilk kurulum denenecek"
+  adb install -r "$APK" || { echo "SMOKE: KURULUM BAŞARISIZ"; exit 1; }
+fi
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 sleep 30

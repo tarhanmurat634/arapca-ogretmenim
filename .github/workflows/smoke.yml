@@ -11,6 +11,10 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # Yayınlanan sürümlerden büyük olmalı ki güncelleme testi "eski sürüme dönüş" sayılmasın.
+      VERSION_CODE: '2000000000'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
