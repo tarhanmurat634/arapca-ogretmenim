@@ -127,3 +127,10 @@ input[type=range]{width:100%;accent-color:var(--g);height:44px}
 .heat small{font-size:11px;color:var(--mut);text-align:center}
 .heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}
 .heat i.h1{background:color-mix(in srgb,var(--g) 30%,var(--card))}.heat i.h2{background:color-mix(in srgb,var(--g) 60%,var(--card))}.heat i.h3{background:var(--g)}
+/* Dersler: seviye kartları, gizli dersler */
+.level{margin-top:14px}.level .bar{margin-top:8px}
+.level.current{border:2px solid var(--gold)}
+.level.future{opacity:.75}
+.lesson.locked{opacity:.55;border-style:dashed}
+.lesson .stars{font-size:13px}
+.levelup{margin:10px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 25%,var(--card));font-size:18px}

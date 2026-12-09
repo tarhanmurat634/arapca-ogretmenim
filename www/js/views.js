@@ -6,7 +6,7 @@ import { arVoices, verdict, NATIVE, voiceLabel } from './speech.js';
 import { APP_VERSION } from './version.js';
 import { KINDS } from './quiz.js';
 import { search } from './search.js';
-import { GOALS, PASS, XP, xpOn, totalXp } from './course.js';
+import { GOALS, PASS, XP, xpOn, totalXp, courseView as C_VIEW } from './course.js';
 import { weekReport, forecast, boxes, addDays } from './srs.js';
 import { dayKey } from './util.js';
 import { errors, snapshots } from './state.js';
@@ -67,13 +67,20 @@ export function home(c) {
 }
 
 export function dersler(c) {
-  const { S } = c, co = c.data.course, st = c.status;
+  const { S, ui } = c, co = c.data.course;
+  const card = ({ l, done, open, stars, peek }) => peek
+    ? `<div class="lesson locked" aria-label="Kilitli ders"><span class="no">🔒</span><b>? ? ?</b><small>Önceki dersi geçince açılır</small></div>`
+    : `<button class="lesson ${done ? 'done' : ''}" data-lesson="${esc(l.id)}"><span class="no">${co.lessons.indexOf(l) + 1}</span><b>${esc(l.title)}</b><small>${l.words ? l.words.length + ' kelime' : l.sentences.length + ' cümle'}</small><span class="stars">${done ? STAR(stars) : 'Yeni'}</span></button>`;
   return `${subnav('dersler')}<h1>Dersler</h1>
-  <p class="muted" style="margin-top:-6px">Dersler sırayla açılır. Bir dersi geçmek için soruların %${PASS * 100}'ini doğru cevaplayın. Başlangıç seviyeniz: <b>${esc(levelName(c, S.level))}</b>${S.placed ? '' : ' (seviye sınavı yapılmadı)'}.</p>
-  <div class="btns" style="margin-top:0"><button class="btn alt" data-place>${S.placed ? 'Seviye sınavını tekrar yap' : 'Seviye sınavına gir'}</button></div>
-  ${co.levels.map(lv => { const ls = co.lessons.filter(l => l.level === lv.id), done = ls.filter(l => st[l.id].done).length;
-    return `<h2>${esc(lv.title)} <span class="muted" style="font-size:14px;font-weight:600">${done}/${ls.length}</span></h2><p class="muted" style="margin-top:-6px">${esc(lv.desc)}</p><div class="lessons">${ls.map(l => { const x = st[l.id], n = co.lessons.indexOf(l) + 1;
-      return `<button class="lesson ${x.done ? 'done' : ''}" data-lesson="${esc(l.id)}" ${x.open ? '' : 'disabled'} aria-label="${esc(l.title)}${x.open ? '' : ' (kilitli)'}"><span class="no">${x.open ? n : '🔒'}</span><b>${esc(l.title)}</b><small>${l.words ? l.words.length + ' kelime' : l.sentences.length + ' cümle'}</small><span class="stars">${x.done ? STAR(x.stars) : ''}</span></button>`; }).join('')}</div>`; }).join('')}`;
+  <p class="muted" style="margin-top:-6px">Her dersi geçtikçe yenisi açılır. Bir seviyeyi bitirince sonraki seviyenin kapısı açılır. Geçmek için soruların %${PASS * 100}'i.</p>
+  ${C_VIEW(co, S).map(v => {
+    const head = `<div class="row"><h2 class="grow" style="margin:0">${v.state === 'future' ? '🔒 ' : v.state === 'past' ? '✓ ' : ''}${esc(v.lv.title)}</h2><span class="muted">${v.done}/${v.total}</span></div><div class="bar"><i style="width:${v.done / v.total * 100}%"></i></div>`;
+    if (v.state === 'future') return `<div class="card level future">${head}<p class="muted" style="margin-bottom:0">${v.total} ders sizi bekliyor: ${esc(v.lv.desc)}. Önceki seviyeyi bitirince açılır.</p></div>`;
+    if (v.state === 'past') return `<div class="card level">${head}${ui.openLv === v.lv.id ? `<div class="lessons" style="margin-top:10px">${v.shown.map(card).join('')}</div>` : `<button class="btn alt" style="margin-top:10px" data-openlv="${esc(v.lv.id)}">Dersleri göster (tekrar için)</button>`}</div>`;
+    return `<div class="card level current">${head}<p class="muted">${esc(v.lv.desc)}</p><div class="lessons">${v.shown.map(card).join('')}</div>${v.hidden ? `<p class="muted" style="margin-bottom:0;text-align:center">ve ${v.hidden} gizli ders daha…</p>` : ''}</div>`;
+  }).join('')}
+  <p class="muted">Başlangıç seviyeniz: <b>${esc(levelName(c, S.level))}</b>${S.placed ? '' : ' (seviye sınavı yapılmadı)'}.</p>
+  <div class="btns" style="margin-top:0"><button class="btn alt" data-place>${S.placed ? 'Seviye sınavını tekrar yap' : 'Seviye sınavına gir'}</button></div>`;
 }
 
 export function ders(c) {
@@ -162,7 +169,7 @@ export function test(c) {
     if (R.kind === 'placement') return `<h1>Seviyeniz: ${esc(levelName(c, R.level))}</h1><div class="card q"><p>${Object.entries(R.r).map(([k, [ok, m]]) => `${esc(levelName(c, k))}: <b>${ok}/${m}</b>`).join(' · ')}</p>
       <p>${R.level === 'bas' ? 'Baştan, selamlaşma dersinden başlıyoruz.' : 'Daha alt seviyedeki dersler de tekrar için açık.'}</p><div class="btns" style="justify-content:center">${c.next ? `<button class="btn" data-lesson="${esc(c.next.id)}">İlk ders: ${esc(c.next.title)}</button>` : ''}<button class="btn alt" data-go="dersler">Dersler</button></div></div>`;
     if (R.kind === 'lesson') return `<h1>${esc(T.title)}</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><div class="stars big">${STAR(R.stars)}</div>
-      <p>${R.stars ? 'Ders geçildi! +' + XP.lesson + ' puan.' + (R.nextL ? ' Sıradaki ders açıldı.' : '') : 'Geçmek için %' + PASS * 100 + ' gerekli. Kelimeleri bir kez daha dinleyip tekrar deneyin.'}</p>
+      ${R.levelUp ? `<div class="levelup">🎉 Tebrikler! <b>${esc(R.levelUp)}</b> seviyesinin kapısı açıldı.</div>` : ''}<p>${R.stars ? 'Ders geçildi! +' + XP.lesson + ' puan.' + (R.nextL && !R.levelUp ? ' Sıradaki ders açıldı.' : '') : 'Geçmek için %' + PASS * 100 + ' gerekli. Kelimeleri bir kez daha dinleyip tekrar deneyin.'}</p>
       <div class="btns" style="justify-content:center">${R.stars && R.nextL ? `<button class="btn" data-lesson="${esc(R.nextL.id)}">Sıradaki: ${esc(R.nextL.title)}</button>` : `<button class="btn" data-again>Tekrar dene</button>`}<button class="btn alt" data-go="dersler">Dersler</button></div></div>`;
     return `<h1>${esc(T.title)} bitti</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><p>${n === T.qs.length ? 'Mükemmel!' : n >= T.qs.length * 0.7 ? 'Çok iyi gidiyorsunuz.' : T.src === 'words' ? 'Yanlışlar tekrar listesine eklendi.' : 'Cümleleri bir kez daha dinleyip tekrar deneyin.'}</p>
     <div class="btns" style="justify-content:center"><button class="btn" data-again>Yeniden</button><button class="btn alt" data-go="${esc(T.from)}">${T.from === 'home' ? 'Ana sayfa' : 'Alıştırmalar'}</button>${T.src === 'words' && c.review.length ? '<button class="btn alt" data-go="test" data-mode="wrong">Bugünün tekrarı</button>' : ''}</div></div>`;

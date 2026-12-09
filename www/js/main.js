@@ -110,7 +110,9 @@ function finishQ(ok) {
       if (passed && !was) { C.addXp(S, C.XP.lesson, today); R.stat(S, today, 'l'); }
       if (passed && T.lesson.words) T.lesson.words.forEach(id => { if (!S.learned[id]) S.learned[id] = today; R.enroll(S, id, today); });
       const i = data.course.lessons.indexOf(T.lesson);
-      T.result = { kind: 'lesson', stars: C.stars(T.ok, T.qs.length), nextL: data.course.lessons[i + 1] || null };
+      const nextL = data.course.lessons[i + 1] || null;
+      const lvUp = passed && !was && nextL && nextL.level !== T.lesson.level;
+      T.result = { kind: 'lesson', stars: C.stars(T.ok, T.qs.length), nextL, levelUp: lvUp ? data.course.levels.find(l => l.id === nextL.level).title : '' };
     } else if (T.placement) {
       const r = {};
       T.qs.forEach(q => { r[q.lv] = r[q.lv] || [0, 0]; r[q.lv][1]++; if (q.ok) r[q.lv][0]++; });
@@ -203,6 +205,7 @@ document.addEventListener('click', e => {
   else if (d.start) startLesson(d.start);
   else if (d.place != null) startPlacement();
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
+  else if (d.openlv) { ui.openLv = d.openlv; render(); }
   else if (d.goal) { S.goal = +d.goal; save(); render(); }
   else if (d.xcat) { ui.xcat = d.xcat; render(); }
   else if (d.tq != null) { ui.tq = d.tq; render(); }

@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.5.1 (2026-12-09)
+- Dersler ekranı artık her şeyi baştan göstermez: yalnızca şu anki seviyenin açılmış dersleri görünür; sıradaki 2 ders "? ? ?" olarak kilitli durur, kalanlar "N gizli ders daha" diye sayılır. Sonraki seviyeler kilitli kart olarak görünür, içindeki dersler seviye açılınca ortaya çıkar. Bitirilen seviyeler kapalı özet olarak durur, istenirse tekrar için açılır.
+- Seviyenin son dersi geçilince "Tebrikler! … seviyesinin kapısı açıldı" kutlaması.
+- Sanal telefon testi her sürümü önceki yayının üstüne kurar ve verilerin korunduğunu denetler.
+
 ## 1.5.0 (2026-12-09)
 - Aralıklı tekrar: öğrenilen her kelime 1, 3, 7, 14, 30 ve 60 gün sonra yeniden sorulur. Doğru cevap aralığı uzatır, yanlış cevap başa döndürür.
 - Ana sayfada "Bugünün tekrarı": vakti gelen ve yanlış yapılan kelimeler (en çok 15 soru).

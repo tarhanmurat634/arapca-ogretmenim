@@ -87,3 +87,29 @@ export function placementQuiz(course, words, sentences, rnd = Math.random) {
     return qw.concat(qs);
   });
 }
+
+/**
+ * Dersler ekranında ne görüneceği. Merak uyandırmak için her şey baştan gösterilmez:
+ *  - geçmiş seviyeler: 'past' (kapalı özet, istenirse açılır)
+ *  - şu anki seviye: 'current' (açık dersler + sıradaki en çok 2 kilitli ders adı gizli)
+ *  - sonraki seviyeler: 'future' (yalnızca ad, ders sayısı ve "neler var")
+ */
+export const PEEK = 2;
+export function courseView(course, S) {
+  const st = lessonStatus(course, S), nx = nextLesson(course, S);
+  const lvIdx = id => course.levels.findIndex(l => l.id === id);
+  const cur = nx ? lvIdx(nx.level) : course.levels.length - 1;
+  return course.levels.map((lv, i) => {
+    const ls = course.lessons.filter(l => l.level === lv.id);
+    const done = ls.filter(l => st[l.id].done).length;
+    const state = i < cur ? 'past' : i === cur ? 'current' : 'future';
+    let shown = [], hidden = 0;
+    if (state !== 'future') {
+      const open = ls.filter(l => st[l.id].open);
+      const locked = ls.filter(l => !st[l.id].open);
+      shown = open.map(l => ({ l, ...st[l.id], peek: false })).concat(locked.slice(0, PEEK).map(l => ({ l, ...st[l.id], peek: true })));
+      hidden = Math.max(0, locked.length - PEEK);
+    }
+    return { lv, state, total: ls.length, done, shown, hidden };
+  });
+}

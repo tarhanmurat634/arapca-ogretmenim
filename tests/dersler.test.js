@@ -72,3 +72,18 @@ test('Puan ve 2 → 3 kayıt dönüşümü', () => {
   C.addXp(S, 2, 'g1'); C.addXp(S, 10, 'g1'); C.addXp(S, 2, 'g2');
   assert.equal(C.xpOn(S, 'g1'), 12); assert.equal(C.totalXp(S), 14);
 });
+
+test('Dersler ekranı her şeyi göstermez: sonraki seviyeler ve uzak dersler gizli', () => {
+  const S = DEFAULTS();
+  let v = C.courseView(course, S);
+  assert.deepEqual(v.map(x => x.state), ['current', 'future', 'future']);
+  assert.equal(v[0].shown.filter(x => !x.peek).length, 1, 'yalnızca ilk ders açık');
+  assert.equal(v[0].shown.filter(x => x.peek).length, C.PEEK, 'sıradaki 2 ders adı gizli görünür');
+  assert.equal(v[0].hidden, v[0].total - 1 - C.PEEK);
+  assert.equal(v[1].shown.length, 0, 'sonraki seviyenin dersleri gösterilmez');
+  // Başlangıç bitince Orta şu anki seviye olur
+  course.lessons.filter(l => l.level === 'bas').forEach(l => C.recordLesson(S, l.id, 10, 10, 'g'));
+  v = C.courseView(course, S);
+  assert.deepEqual(v.map(x => x.state), ['past', 'current', 'future']);
+  assert.equal(v[0].done, v[0].total);
+});

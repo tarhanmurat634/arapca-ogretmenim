@@ -8,10 +8,12 @@ PKG=com.arapcaogretmenim.app
 if gh release download --repo "$GITHUB_REPOSITORY" --pattern '*-test.apk' --output prev.apk --clobber; then
   adb install prev.apk || { echo "SMOKE: HATA önceki sürüm kurulamadı"; exit 1; }
   adb shell am start -W -n $PKG/.MainActivity; sleep 15
-  adb shell run-as $PKG sh -c 'mkdir -p files && echo korunuyor > files/guncelleme-isareti'
+  # Komutun tamamı tek tırnak içinde telefona gider (yoksa && ve > telefonda değil, run-as dışında çalışır).
+  adb shell "run-as $PKG sh -c 'mkdir -p files && echo korunuyor > files/guncelleme-isareti'"
+  adb shell "run-as $PKG cat files/guncelleme-isareti" | grep -q korunuyor || { echo "SMOKE: HATA işaret dosyası yazılamadı (test sorunu)"; exit 1; }
   adb shell am force-stop $PKG
   adb install -r "$APK" || { echo "SMOKE: HATA yeni sürüm eskinin üstüne kurulamadı"; exit 1; }
-  adb shell run-as $PKG cat files/guncelleme-isareti | grep -q korunuyor \
+  adb shell "run-as $PKG cat files/guncelleme-isareti" | grep -q korunuyor \
     && echo "SMOKE: GÜNCELLEME BAŞARILI, veriler korundu" \
     || { echo "SMOKE: HATA güncellemede veriler silindi"; exit 1; }
 else
