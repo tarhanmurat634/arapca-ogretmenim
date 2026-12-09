@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.7.5 (2026-12-09)
+- Ayarlar'a Gizlilik bölümü eklendi: verilerin yalnızca telefonda kaldığı, mikrofonun ve çevirinin nasıl çalıştığı kısaca anlatılıyor.
+- Mağaza hazırlığı belgeleri: docs/gizlilik.md (gizlilik politikası), docs/magaza.md (mağaza metinleri), docs/play-beyanlar.md (Play Console beyanları). Taslaktır.
+
 ## 1.7.4 (2026-12-09)
 - Umre ve Hac rehberinde son öneri sadeleştirildi: "Bir hata ya da şüphe olursa kendinize göre karar vermeyin; bir din görevlisine sorun."
 

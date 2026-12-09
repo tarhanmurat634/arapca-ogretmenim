@@ -1,0 +1,78 @@
+# Google Play Console beyanları (taslak)
+
+Play Console > Uygulama içeriği bölümündeki her beyan için önerilen cevaplar. Son kararı uygulama sahibi verir.
+
+## 1. Gizlilik politikası
+
+Adres: https://github.com/tarhanmurat634/arapca-ogretmenim/blob/main/docs/gizlilik.md
+
+## 2. Reklamlar
+
+Uygulamada reklam var mı? **Hayır.**
+
+## 3. Uygulama erişimi
+
+Bütün işlevler özel erişim olmadan kullanılabilir mi? **Evet.** Giriş ya da hesap yok.
+
+## 4. İçerik derecelendirmesi (IARC anketi)
+
+- Kategori: Referans, Haber veya Eğitim
+- Şiddet, cinsellik, küfür, uyuşturucu, kumar: **Hayır**
+- Kullanıcılar birbiriyle iletişim kuruyor ya da içerik paylaşıyor mu? **Hayır** (paylaş düğmesi telefonun kendi paylaşım menüsünü açar; uygulamada sohbet ya da kullanıcı içeriği yok)
+- Konum paylaşımı: **Hayır** (namaz vakitleri için şehir elle seçilir, konum izni yok)
+- Dijital satın alma: **Hayır**
+
+Beklenen sonuç: Herkes / 3+.
+
+## 5. Hedef kitle ve içerik
+
+Öneri: **13 yaş ve üzeri** (13–15, 16–17, 18+).
+
+- 13 yaş altını seçmek Google Play'in Aileler politikasını devreye sokar (ek şartlar, ek inceleme). Uygulama çocuklara da zarar vermez; ama yayın sürecini sadeleştirmek için önce 13+ ile başlamak önerilir.
+- "Uygulama çocukların ilgisini çekebilir mi?" sorusu çıkarsa: **Hayır** (yetişkin ve gençlere yönelik dil öğrenme ve dini rehber).
+- Karar uygulama sahibinindir.
+
+## 6. Veri güvenliği (Data safety)
+
+Uygulamanın kendi kodu veri toplamaz ve göndermez: sunucu, analitik, reklam ve kilitlenme raporlama aracı yoktur. Önerilen cevap:
+
+- Uygulama, gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? **Hayır**
+
+Dikkat edilecek noktalar:
+
+- **Konuşma tanıma:** Telefonun kendi konuşma tanıma hizmeti (Google uygulaması) tarafından yapılır. Ses bu hizmete gider; uygulama sesi almaz, saklamaz, göndermez.
+- **Google ML Kit (çeviri):** Çeviri telefonda yapılır, metin gönderilmez. Ancak Google, ML Kit'in kendi teşhis verileri için geliştiricilere ayrı bir "veri açıklaması" sayfası yayımlıyor. **Beyanı göndermeden önce bu sayfa kontrol edilmeli** (developers.google.com/ml-kit/android-data-disclosure). Orada ML Kit'in cihaz ya da uygulama bilgisi gönderdiği yazıyorsa, "Uygulama bilgileri ve performans > Teşhis" ve gerekirse "Cihaz veya diğer kimlikler" türleri "Toplanır, paylaşılmaz, amaç: Analiz" olarak işaretlenmeli. Bu sayfa bu oturumdan açılamadı; doğrulanmadı.
+- **Android yedeği:** `allowBackup="true"`. Bu, kullanıcının kendi Google yedeğidir; beyan gerektirmez.
+
+## 7. İzin beyanları
+
+### Tam saatli alarm (SCHEDULE_EXACT_ALARM)
+
+Kullanıcının kendi kurduğu alarmların ve çalışma hatırlatmalarının tam saatinde çalması için. İzin varsayılan olarak verilmez; kullanıcı telefon ayarlarından kendisi açar. Uygulama, izin yoksa alarmları yaklaşık saatte kurmaya devam eder.
+
+Not: Google Play, USE_EXACT_ALARM iznini yalnızca alarm ve takvim uygulamalarına veriyor; biz onu **kullanmıyoruz**. SCHEDULE_EXACT_ALARM için Play Console beyanı istenirse: "Kullanıcının kurduğu alarm ve hatırlatmalar".
+
+### Ön plan servisi: medya oynatma (FOREGROUND_SERVICE_MEDIA_PLAYBACK)
+
+Play Console > Uygulama içeriği > Ön plan servisi izinleri bölümünde:
+
+- Tür: **Medya oynatma**
+- Açıklama (önerilen metin): "Kullanıcının uygulama içinde kurduğu alarm çaldığında, alarm sesi kullanıcı bildirimdeki 'Sustur' düğmesine basana kadar (en çok 10 dakika) telefonun alarm ses kanalından çalınır. Servis yalnızca alarm çalarken çalışır ve kullanıcı susturunca hemen durur."
+- Kullanıcıya görünür mü? Evet, çalan alarm bildirimi ve 'Sustur' düğmesi görünür.
+- Google bir **video** isteyebilir: uygulamada alarm kurup çalmasını ve 'Sustur' ile durmasını gösteren kısa bir ekran kaydı (YouTube'a liste dışı yüklenmiş bağlantı). Ayarlar'daki "⏰ Alarmı dene" düğmesi bunu kolaylaştırır.
+
+### Mikrofon (RECORD_AUDIO)
+
+Ayrı beyan istenmez. Gizlilik politikasında açıklandı.
+
+### Bildirim (POST_NOTIFICATIONS), açılışta başlatma (RECEIVE_BOOT_COMPLETED)
+
+Ayrı beyan istenmez.
+
+## 8. Finans özellikleri, sağlık, devlet uygulaması, haber
+
+Hepsi: **Hayır / Yok.** (Zekât hesaplayıcı yalnızca hesaplama yapar; finansal hizmet değildir.)
+
+## 9. Dini içerik notu
+
+Kur'an metni güvenilir kaynaktan birebir alınmıştır, metin okuma (TTS) ile okunmaz. Dini içeriğin (sureler, dualar, zekât, umre ve hac) bir din görevlisi tarafından gözden geçirilmesi yayından önce önerilir.

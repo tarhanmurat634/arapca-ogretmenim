@@ -536,6 +536,9 @@ export function ayarlar(c) {
   <p class="muted" style="margin-top:0">${errs.length ? errs.length + ' hata kaydı var. Son: <span class="err">' + esc(errs[0].msg) + '</span>' : 'Kayıtlı hata yok.'}</p>
   <div class="btns" style="margin-top:0"><button class="btn alt" id="copyReport">Hata raporunu kopyala</button>${errs.length ? '<button class="btn alt" id="clearErr">Kayıtları temizle</button>' : ''}</div></div>
 
+  <h2>Gizlilik</h2><div class="card"><p style="margin-top:0">Hesap, reklam ve kullanım ölçümü yok. İlerlemeniz ve ayarlarınız yalnızca bu telefonda saklanır; bize ya da başka bir şirkete gönderilmez.</p>
+  <p class="muted">Mikrofon yalnızca siz düğmeye basınca açılır. Söyledikleriniz telefonun konuşma tanıma hizmetiyle (çoğu telefonda Google) yazıya çevrilir. Çeviri telefonda yapılır; dil paketleri bir kez Google'dan indirilir.</p></div>
+
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
   <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}</p>`;
 }
