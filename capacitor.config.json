@@ -1,0 +1,6 @@
+{
+  "appId": "com.arapcaogretmenim.app",
+  "appName": "Arapça Öğretmenim",
+  "webDir": "www",
+  "android": { "backgroundColor": "#075B46" }
+}
