@@ -8,6 +8,7 @@ import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
 import * as R from './srs.js';
+import * as W from './rewards.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -15,26 +16,24 @@ window.addEventListener('unhandledrejection', e => store.logError('Promise: ' + 
 
 let S = store.load();
 const save = () => store.save(S);
-S.days[dayKey()] = 1; save();
+// Dün çalışılmadıysa ve seri koruma hakkı varsa seri korunur (gün, cevap verilince işaretlenir).
+const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] } };
 let byId = {}, sById = {}, sentences = [];
 const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '' };
-let T = null;
+let T = null, G = null;
+const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
 /* ---------- Hesaplamalar ---------- */
 const U = () => C.unlocked(data.course, S);
 const openWords = () => { const u = U().words; return data.words.filter(w => u.has(w.id)); };
 const openSentences = () => { const u = U().sentences; return sentences.filter(s => u.has(s.id)); };
 const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace(/-/g, ''))).slice(0, 10);
-function streak() {
-  let n = 0; const d = new Date();
-  while (S.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
-  return n;
-}
+const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, byId, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, byId, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -97,10 +96,27 @@ function autoPlay() {
   const Q = T && T.qs[T.i];
   if (Q && (Q.kind === 'listen-tr' || Q.kind === 'sent-listen')) speech.speak(V.say(item(Q.src || T.src, Q.id), S).ar);
 }
+/* ---------- Hedef ve ödüller ---------- */
+/** Her ilerlemeden sonra: günü işaretle, hedefleri ve rozetleri denetle, tebrikleri sıraya koy. */
+function progress(xpBefore) {
+  const today = dayKey(), cheer = W.cheer(S);
+  W.markDay(S, today);
+  if (xpBefore < S.goal && C.xpOn(S, today) >= S.goal) queue.push({ icon: '🎯', title: cheer + ' Bugünkü hedefinizi tutturdunuz.', text: W.reasonLine(S) || 'Yarın görüşmek üzere!' });
+  if (W.checkWeek(S, today)) queue.push({ icon: '📅', title: cheer + ' Haftalık hedef tamam!', text: '+' + W.WEEK_XP + ' puan ve 1 seri koruma hakkı kazandınız.' });
+  W.evaluate(S, data.course, today).forEach(b => queue.push({ icon: b.icon, title: cheer + ' Yeni rozet: ' + b.title, text: b.hint + '.' }));
+}
+function showQueue() {
+  const m0 = document.querySelector('.modal.cele'); if (m0 || !queue.length) return;
+  const x = queue.shift(), m = document.createElement('div'); m.className = 'modal cele';
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true" style="text-align:center"><div style="font-size:64px">${x.icon}</div><h2 style="margin-top:0">${esc(x.title)}</h2><p>${esc(x.text)}</p><button class="btn gold" data-ok>Devam</button></div>`;
+  m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-ok]') || e.target === m) { m.remove(); showQueue(); } });
+  document.body.appendChild(m);
+}
+
 function finishQ(ok) {
   const Q = T.qs[T.i];
   Q.ok = ok;
-  const today = dayKey();
+  const today = dayKey(), xpBefore = C.xpOn(S, today);
   if (!T.placement) { R.stat(S, today, 'a'); if (ok) R.stat(S, today, 'ok'); if ((Q.src || T.src) === 'words') R.review(S, Q.id, ok, today); }
   if (ok) { T.ok++; if (!T.placement) C.addXp(S, C.XP.answer, dayKey()); }
   if (T.src === 'words' && !T.placement) {
@@ -125,8 +141,37 @@ function finishQ(ok) {
       T.result = { kind: 'placement', level: S.level, r };
     }
   }
+  if (!T.placement) progress(xpBefore);
   save(); render();
 }
+/* ---------- Eşleştirme oyunu ---------- */
+function startGame() {
+  const ids = shuffle(openWords().map(w => w.id)).filter((id, i, a) => a.findIndex(x => byId[x].tr === byId[id].tr) === i).slice(0, 6);
+  if (ids.length < 4) { toast('Oyun için daha fazla kelime açmalısınız.'); return; }
+  G = { ids, L: shuffle(ids), R: shuffle(ids), sel: null, done: new Set(), miss: 0, bad: null, t0: Date.now() };
+  go('oyun');
+}
+function matchTap(side, id) {
+  if (!G || G.done.has(id) || G.bad) return;
+  if (side === 'L') speech.speak(V.say(byId[id], S).ar);
+  if (!G.sel || G.sel.side === side) { G.sel = { side, id }; render(); return; }
+  const a = G.sel; G.sel = null;
+  if (a.id === id) {
+    G.done.add(id);
+    if (G.done.size === G.ids.length) {
+      const today = dayKey(), before = C.xpOn(S, today);
+      G.secs = Math.round((Date.now() - G.t0) / 1000);
+      G.xp = G.ids.length + (G.miss === 0 ? 5 : 0);
+      C.addXp(S, G.xp, today); S.games = (S.games || 0) + 1;
+      progress(before); save(); render(); showQueue(); return;
+    }
+    render();
+  } else {
+    G.miss++; G.bad = [a.side + a.id, side + id]; render();
+    setTimeout(() => { if (G) { G.bad = null; render(); } }, 600);
+  }
+}
+
 function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }  // '?' = Bilmiyorum
 function check(skip) {
   const w = byId[T.qs[T.i].id], el = $('#typed');
@@ -179,7 +224,7 @@ const actions = {
     const t = $('#bkText').value.trim(); if (!t) { toast('Önce yedek metnini yapıştırın.'); return; }
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
-  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: { [dayKey()]: 1 }, tests: [], lessons: {}, xp: {}, srs: {}, stat: {} }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
+  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: {}, tests: [], lessons: {}, xp: {}, srs: {}, stat: {}, badges: {}, weekDone: {}, freeze: 0, games: 0 }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
 };
 
 async function practice(target, out) {
@@ -203,15 +248,20 @@ document.addEventListener('click', e => {
   else if (d.ans != null && T && T.picked == null) answer(d.ans);
   else if (d.key != null && T && T.picked == null) typeKey(d.key);
   else if (d.check != null && T && T.picked == null) check(d.check === 'skip');
-  else if (d.next != null) { T.i++; T.picked = null; T.typed = ''; render(); autoPlay(); }
+  else if (d.next != null) { T.i++; T.picked = null; T.typed = ''; render(); autoPlay(); if (T.i >= T.qs.length) showQueue(); }
   else if (d.again != null && T) T.again();
   else if (d.ex) startExercise(d.ex);
   else if (d.lesson) { ui.lesson = d.lesson; go('ders'); }
   else if (d.start) startLesson(d.start);
   else if (d.place != null) startPlacement();
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
+  else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
+  else if (d.game != null) startGame();
+  else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) S.reason = d.reason; else S.weekDays = +d.week; save(); render(); }
+  else if (d.onboard != null) { const n = $('#nm'); S.name = W.cleanName(n ? n.value : S.name); S.onboarded = true; save(); render(); window.scrollTo(0, 0); if (S.name) toast('Memnun olduk ' + S.name + '!'); }
+  else if (d.peek) { const today = dayKey(); if (W.usePeek(S, d.peek, today, C.xpOn(S, today) >= S.goal)) { save(); render(); } else toast('Bugünkü bakma hakkınız bitti.'); }
   else if (d.openlv) { ui.openLv = d.openlv; render(); }
-  else if (d.goal) { S.goal = +d.goal; save(); render(); }
+  else if (d.goal) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); S.goal = +d.goal; save(); render(); }
   else if (d.xcat) { ui.xcat = d.xcat; render(); }
   else if (d.tq != null) { ui.tq = d.tq; render(); }
   else if (d.style) { S.style = d.style; save(); render(); }
@@ -232,6 +282,8 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
+  else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
+  else if (e.target.id === 'reasonSel') { S.reason = e.target.value; save(); }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
     e.target.files[0].text().then(t => { $('#bkText').value = t; actions.bkRestore(); });
   }
@@ -266,6 +318,7 @@ async function start() {
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
+  if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));
   let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
   if (!speech.NATIVE && !inFrame && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });

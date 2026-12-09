@@ -134,3 +134,19 @@ input[type=range]{width:100%;accent-color:var(--g);height:44px}
 .lesson.locked{opacity:.55;border-style:dashed}
 .lesson .stars{font-size:13px}
 .levelup{margin:10px 0;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 25%,var(--card));font-size:18px}
+/* 1.6: tanışma, rozetler, oyun, Çevir kilidi */
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+#nm,#nameIn{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font-size:17px;padding:8px 12px;margin-top:6px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.badge{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 6px;text-align:center;opacity:.55;display:flex;flex-direction:column;gap:2px}
+.badge span{font-size:30px}.badge b{font-size:13px}.badge small{font-size:11px;color:var(--mut)}
+.badge.on{opacity:1;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.match>div{display:grid;gap:8px}
+.tile{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-size:16px;padding:6px}
+.tile.ar{font-size:24px}
+.tile.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 20%,var(--card))}
+.tile.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.tile.done{opacity:.25;border-color:var(--ok)}
+.lockrow .pic{filter:grayscale(1);opacity:.7}
+.modal.cele .card{max-width:340px}

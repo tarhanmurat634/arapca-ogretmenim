@@ -5,6 +5,16 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.0 (2026-12-09)
+- Tanışma ekranı (ilk açılış): ad, öğrenme amacı (Umre/Hac, seyahat, iş, Kur'an'a giriş, merak), günlük hedef ve haftada kaç gün. Ad yalnızca telefonda saklanır, Ayarlar > Profil'den değiştirilir.
+- Kişiye özel tebrik: "Tebrikler Murat! Ders geçildi.", "Merhaba Murat!", amaca göre teşvik cümlesi.
+- Hedef tutturunca kutlama penceresi; haftalık hedef tutunca +20 puan ve 1 seri koruma hakkı (en çok 2). Bir gün çalışılamazsa hak kullanılır, seri bozulmaz.
+- 17 rozet (ilk ders, seri, hedef, kelime sayısı, seviye bitirme...). Rapor ekranında "Rozetlerim".
+- Seri artık uygulamayı açmakla değil, soru cevaplamakla sayılır.
+- Çevir: açılmamış kelime ve cümleler kilitli görünür ("23. derste sizi bekliyor"); günde 3 bakma hakkı, günlük hedef tutunca +2.
+- Eşleştirme oyunu: 5 ders geçince açılır; Arapça ile Türkçesini eşleştirin, hatasız bitirene +5 puan.
+- Kayıt biçimi 5: eski kullanıcılar tanışma ekranını görmez, ilerleme korunur.
+
 ## 1.5.2 (2026-12-09)
 - Keşif duygusu: Sözlük, Konuşma, Alıştırma, günün kelimeleri ve günlük test yalnızca açılmış derslerin içeriğini gösterir. Kalanlar "🔒 N kelime daha", "🔒 N konu daha" diye sayılır. Yanlış şıklar da açılmış kelimelerden seçilir. Çevir yine bütün kelime ve cümlelerde arar.
 

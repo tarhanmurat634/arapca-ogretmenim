@@ -22,6 +22,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/quiz.js            Soru üretici ve yazma kontrolü (DOM'suz, testli)
   js/search.js          Çevir araması (DOM'suz, testli)
   js/course.js          Dersler, seviye sınavı, puan (DOM'suz, testli)
+  js/rewards.js         Hedef, rozet, seri koruma, Çevir bakma hakkı (DOM'suz, testli)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)
   data/lessons.json     Ders listesi: seviye, başlık, kelime ya da cümle id'leri (sıra = öğretim sırası)
   js/speech.js          Ses: metin okuma ve mikrofon; Android'de yerel eklenti, web'de tarayıcı

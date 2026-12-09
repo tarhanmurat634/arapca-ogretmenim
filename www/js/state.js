@@ -8,7 +8,7 @@ import { APP_VERSION } from './version.js';
 import { dayKey } from './util.js';
 
 export const KEY = 'ao.v1';           // Ana kayıt anahtarı (değiştirmeyin)
-export const SCHEMA = 4;
+export const SCHEMA = 5;
 const SNAP_KEY = 'ao.otoyedek';        // Son 3 günün otomatik yedekleri
 const ERR_KEY = 'ao.hatalar';          // Son 20 hata kaydı
 
@@ -25,7 +25,16 @@ export const DEFAULTS = () => ({
   level: 'bas',  // başlangıç seviyesi (bas, orta, ileri)
   placed: '',    // seviye sınavının yapıldığı gün ('' = yapılmadı)
   srs: {},       // kelime id -> {b: kutu 0-5, due: tekrar günü}
-  stat: {}       // gün -> {a: cevap, ok: doğru, l: geçilen ders}
+  stat: {},      // gün -> {a: cevap, ok: doğru, l: geçilen ders}
+  name: '',      // tebriklerde kullanılan ad (yalnızca telefonda kalır)
+  reason: '',    // öğrenme amacı
+  weekDays: 5,   // haftalık hedef: kaç gün çalışılacak
+  weekDone: {},  // hafta başı -> 1 (haftalık hedef tuttu)
+  freeze: 0,     // seri koruma hakkı
+  badges: {},    // rozet id -> kazanıldığı gün
+  peek: { d: '', ids: [] },  // Çevir'de bugün bakılan kilitli kelimeler
+  games: 0,      // bitirilen oyun sayısı
+  onboarded: false
 });
 
 // Sürüm 1'de kelimeler sıra numarasıyla saklanıyordu. Bu liste o sırayı kalıcı id'lere çevirir.
@@ -53,6 +62,13 @@ export const MIGRATIONS = {
     Object.keys(s.learned || {}).forEach(id => { if (!s.srs[id]) s.srs[id] = { b: 0, due: today }; });
     s.stat = s.stat || {};
     s.schema = 4;
+    return s;
+  },
+  // 4 -> 5: ad, amaç, haftalık hedef, rozetler, seri koruma. Eski kullanıcı tanıtım ekranını görmez.
+  4: s => {
+    Object.assign(s, { name: s.name || '', reason: s.reason || '', weekDays: s.weekDays || 5, weekDone: s.weekDone || {}, freeze: s.freeze || 0,
+      badges: s.badges || {}, peek: s.peek || { d: '', ids: [] }, games: s.games || 0, onboarded: s.onboarded != null ? s.onboarded : !!s.placed });
+    s.schema = 5;
     return s;
   }
 };

@@ -26,10 +26,10 @@ Bu dosya, hangi özelliğin hangi sırayla yapılacağını gösterir. Yeni bir 
 | 1.3 ✅ | 264 resimli kelime, Çevir, Alıştırma (dinle, gör, resim, yaz) | Temel alıştırma motoru |
 | 1.4 ✅ | **İlk açılışta seviye sınavı** (Başlangıç, Orta, İleri). 49 **ders** sırayla açılır: önce tanı ve dinle, sonra seç ve yaz; %80 ile geçilir, yıldız alınır. **Günlük hedef ve puan** | Her şey öğrencinin seviyesine ve ders sırasına dayanır |
 | 1.5 ✅ | **Aralıklı tekrar** (her kelimenin bir sonraki tekrar günü), "Bugün tekrar edilecekler", **tekrar takvimi**, **haftalık rapor** | Ders sistemi olunca neyin ne zaman tekrar edileceği hesaplanabilir |
-| 1.6 | **Harf okuma ve yazma:** harekeler, harflerin birleşmesi, hece okuma, parmakla harf çizme | A0 öğrencilerin okuyabilmesi için |
-| 1.7 | **Kısa dilbilgisi dersleri (A1):** zamirler, eril ve dişil, "bu, şu", isim cümlesi, sıfat, soru kelimeleri, geçmiş ve şimdiki zaman | Kelimeleri cümleye dökmek için |
-| 1.8 | **Diyaloglar ve kısa hikâyeler:** seviyeye göre, sesli, rol oyunu (siz bir tarafı söylersiniz) | Kelime ve dilbilgisinden sonra gerçek kullanım |
-| 1.9 | **Oyunlar** (eşleştirme, hızlı tur), **rozetler**, haftalık lig yok (sunucu gerektirir) | Motivasyon. Öğrenme içeriği hazır olunca anlam kazanır |
+| 1.6 ✅ | **Hedef ve ödül:** ad ile tebrik, öğrenme amacı, günlük ve haftalık hedef, 17 rozet, seri koruma hakkı, Çevir'de günlük bakma hakkı, eşleştirme oyunu (5 dersten sonra açılır). İçerik öğrendikçe açılır | Kademeli açılan içerikte kişiyi uygulamada tutan şey ödüldür |
+| 1.7 | **Harf okuma ve yazma:** harekeler, harflerin birleşmesi, hece okuma, parmakla harf çizme | A0 öğrencilerin okuyabilmesi için |
+| 1.8 | **Kısa dilbilgisi dersleri (A1):** zamirler, eril ve dişil, "bu, şu", isim cümlesi, sıfat, soru kelimeleri, geçmiş ve şimdiki zaman | Kelimeleri cümleye dökmek için |
+| 1.9 | **Diyaloglar ve kısa hikâyeler:** seviyeye göre, sesli, rol oyunu (siz bir tarafı söylersiniz). Yeni oyunlar (hızlı tur) ödül olarak açılır | Kelime ve dilbilgisinden sonra gerçek kullanım |
 | 2.0 | **Google Play yayını** (önce kapalı test, sonra herkese). Yayından önce zorunlu olanlar: gizlilik politikası (mikrofon izni nedeniyle Play ister), Play yükleme anahtarı (sizde saklanır) | Dağıtım ve otomatik güncelleme |
 | 2.x | **Kişiselleştirme ve koruma** (kullanım başlayınca): görünüm ayarları, favoriler, kelimeye not, kendi kelimelerim, düzeltme önerisi; lisans ve telif satırı, Lisanslar sayfası, sahiplik kontrol listesi, depoyu gizleme, alan adı, marka tescili | Kullanıcı geri bildirimine göre şekillenir |
 | Sonra | Hesap ve bulut yedek, yapay zekâ öğretmen, web sürümü, abonelik | Sunucu ve maliyet gerektirir. Her biri ayrıca onay ister |

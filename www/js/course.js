@@ -127,3 +127,6 @@ export function unlocked(course, S) {
   });
   return { words, sentences };
 }
+
+/** Kelimenin ya da cümlenin geçtiği ilk ders (Çevir'de "şu derste açılır" demek için). */
+export const lessonOf = (course, id) => course.lessons.find(l => (l.words || l.sentences).includes(id)) || null;
