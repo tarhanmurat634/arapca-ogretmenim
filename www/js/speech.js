@@ -10,10 +10,20 @@ import { logError } from './state.js';
 
 const SS = typeof window !== 'undefined' ? window.speechSynthesis : null;
 const UA = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+// Capacitor çekirdeği js/vendor/capacitor.js ile yüklenir (index.html). Telefondaki köprü tek başına
+// registerPlugin sağlamaz; bu dosya olmadan eklentilere ulaşılamaz.
 const CAP = typeof window !== 'undefined' ? window.Capacitor : null;
-export const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
-const NTTS = NATIVE ? CAP.registerPlugin('TextToSpeech') : null;
-const NSR = NATIVE ? CAP.registerPlugin('SpeechRecognition') : null;
+export const NATIVE = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
+function plugin(name) {
+  try {
+    const reg = (typeof window !== 'undefined' && window.capacitorExports && window.capacitorExports.registerPlugin) || (CAP && CAP.registerPlugin);
+    if (!reg) throw new Error('registerPlugin yok (js/vendor/capacitor.js yüklenmemiş)');
+    return reg(name);
+  } catch (e) { logError('Eklenti yüklenemedi: ' + name + ': ' + e.message); return null; }
+}
+const NTTS = NATIVE ? plugin('TextToSpeech') : null;
+const NSR = NATIVE ? plugin('SpeechRecognition') : null;
+export const pluginProblem = () => NATIVE && (!NTTS || !NSR);
 const WebSR = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
 let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
 const isWebView = /; wv\)/.test(UA);
@@ -34,6 +44,7 @@ export const recLang = style => style === 'eg' ? 'ar-EG' : style === 'lev' ? 'ar
 export function initSpeech(getSettings, changed) {
   S = getSettings; onChange = changed || onChange;
   const t0 = Date.now();
+  if (NATIVE && !NTTS) { D.voicesWait = 'yerel ses eklentisi yüklenemedi'; return; }
   if (NATIVE) {
     NTTS.getSupportedVoices()
       .then(r => { voices = (r.voices || []).map((v, i) => Object.assign({}, v, { _i: i })); grabDone('yerel motor, ' + (Date.now() - t0) + ' ms'); })
@@ -82,6 +93,7 @@ export function speak(text, rate) {
   const t0 = Date.now();
   const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); };
 
+  if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return; }
   if (NATIVE) {
     const opt = { text, lang, rate: rate || s.rate, pitch: pitchFor(v), volume: 1 };
     if (v) opt.voice = v._i;
@@ -103,7 +115,7 @@ export function speak(text, rate) {
   if (SS.speaking || SS.pending) { SS.cancel(); setTimeout(go, 80); } else go();
 }
 
-export const openInstall = () => NATIVE ? NTTS.openInstall() : Promise.reject(new Error('yalnızca Android uygulamasında'));
+export const openInstall = () => NATIVE && NTTS ? NTTS.openInstall() : Promise.reject(new Error('yalnızca Android uygulamasında'));
 
 let recBusy = false;
 /**
@@ -115,6 +127,7 @@ export async function listen(onListening) {
   recBusy = true;
   const lang = recLang(S().style);
   try {
+    if (NATIVE && !NSR) return { error: 'Yerel mikrofon eklentisi yüklenemedi. Hata raporunu paylaşın.' };
     if (NATIVE) {
       const a = await NSR.available();
       if (!a.available) return { error: 'Bu telefonda konuşma tanıma hizmeti bulunamadı. Google uygulamasının yüklü ve güncel olduğundan emin olun.' };

@@ -15,4 +15,11 @@ adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpee
 echo "----- SMOKE LOGCAT SONU -----"
 adb exec-out screencap -p > smoke.png
 echo "SMOKE-PNG-BASLA"; base64 -w 0 smoke.png; echo; echo "SMOKE-PNG-BITTI"
-[ -n "$PID" ]
+LOG=$(adb logcat -d)
+OK=1
+[ -n "$PID" ] || { echo "SMOKE: HATA uygulama kapandı"; OK=0; }
+echo "$LOG" | grep -q "ARAPCA_BASLADI .* native" || { echo "SMOKE: HATA uygulama kodu başlamadı"; OK=0; }
+echo "$LOG" | grep -q "EKLENTI_SORUNU" && { echo "SMOKE: HATA ses/mikrofon eklentisi yüklenemedi"; OK=0; }
+echo "$LOG" | grep -q "JavaScript Error" && { echo "SMOKE: HATA JavaScript hatası var"; OK=0; }
+[ $OK = 1 ] && echo "SMOKE: BAŞARILI"
+[ $OK = 1 ]

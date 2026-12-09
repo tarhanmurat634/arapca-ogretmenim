@@ -156,6 +156,7 @@ async function loadData() {
 }
 
 async function start() {
+  window.__appStarted = true;
   $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34);
   try { await loadData(); }
   catch (e) {
@@ -173,6 +174,7 @@ async function start() {
   ui.cur = V[h] && h !== 'test' && typeof V[h] === 'function' && V.TABS.some(t => t[0] === h) ? h : 'home';
   render();
   setTimeout(() => $('#splash').classList.add('hide'), 900);
+  console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));
   let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
   if (!speech.NATIVE && !inFrame && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 }

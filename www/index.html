@@ -22,6 +22,13 @@
 <nav class="tabs" aria-label="Bölümler"><div id="tabs"></div></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:16px">Bu uygulama için JavaScript gereklidir.</p></noscript>
+<script src="js/vendor/capacitor.js"></script>
+<script>
+// Güvenlik ağı: uygulama 10 sn içinde açılmazsa donmak yerine hatayı gösterir.
+window.__bootErrors=[];
+addEventListener('error',function(e){__bootErrors.push((e.message||'hata')+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))});
+setTimeout(function(){if(window.__appStarted)return;var s=document.getElementById('splash');if(s)s.classList.add('hide');var v=document.getElementById('view');if(v)v.innerHTML='<div class="card"><p class="err"><b>Uygulama başlatılamadı.</b></p><p>Lütfen bu ekranın görüntüsünü paylaşın.</p><pre class="diag">'+(__bootErrors.join('\n')||'Hata mesajı yakalanamadı.').replace(/[<>&]/g,'')+'\n'+navigator.userAgent+'</pre></div>'},10000);
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

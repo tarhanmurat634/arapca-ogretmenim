@@ -4,6 +4,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 1.1.2 (2026-12-09)
+- DÜZELTME: Android uygulaması açılış ekranında takılıyordu (registerPlugin yok). Capacitor çekirdeği uygulamaya eklendi.
+- Uygulama 10 sn içinde başlamazsa donmak yerine hata ekranı gösterir.
+- Sanal telefon testi: uygulama kodunun gerçekten başladığını ve JavaScript hatası olmadığını denetler.
 - Yeni sürüm numarası main dalına gelince GitHub, Releases sayfasına APK ve AAB ile yayın ekler.
 
 ## 1.1.1 (2026-12-09)
