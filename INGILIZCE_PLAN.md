@@ -1,7 +1,10 @@
 # İngilizce Öğretmenim — Plan
 
 Karar: **Tamamen ayrı yeni depo.** Arapça Öğretmenim'in kodu başlangıç olarak kopyalanır, sonra iki
-uygulama bağımsız gelişir. Bu dosya henüz kod yazılmadan önce yapılacakları ve sırasını gösterir.
+uygulama bağımsız gelişir.
+
+**Durum:** Depo `tarhanmurat634/ingilizce-ogretmenim` (gizli) açıldı, **0.1.0** gönderildi. Bundan sonraki
+plan o deponun `YOL_HARITASI.md` dosyasında tutulur; bu dosya ilk kararın kaydıdır.
 
 ## Neden ayrı depo, bedeli ne?
 - **Artısı:** İki uygulama birbirini bozmaz; İngilizce kendi hızında, kendi sürüm numarasıyla ilerler.
@@ -78,7 +81,7 @@ edilir (`"reviewed": true`).
 ## Sürüm sırası
 | Sürüm | İçerik |
 |---|---|
-| 0.1 | Yeni depo, kod kopyası, Arapçaya özgü her şeyin çıkarılması, ad/paket/renk, testler yeşil, APK derleniyor |
+| 0.1 ✅ | Yeni depo, kod kopyası, Arapçaya özgü her şeyin çıkarılması, ad/paket/renk, testler yeşil, APK derleniyor |
 | 0.2 | `speech.js` ve `normEn`: İngilizce okuma ve telaffuz puanı **gerçek telefonda** denenir |
 | 0.3 | Başlangıç (A1) içeriği: kelimeler, konuşma cümleleri, 15 ders, seviye sınavı |
 | 0.4 | Sesler sekmesi (th, w/v, kısa–uzun ünlü), sahte dostlar |
