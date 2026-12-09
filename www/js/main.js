@@ -458,7 +458,14 @@ async function start() {
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
-  notify.syncStudy(S);
+  notify.syncStudy(S); notify.syncAlarms(S);
+  // Uygulamaya her dönüşte (ör. tam saat izni açıldıktan sonra) hatırlatma ve alarmlar yeniden kurulur.
+  let lastSync = Date.now();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
+    lastSync = Date.now(); notify.syncStudy(S); notify.syncAlarms(S);
+    if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
+  });
   tbGuide(false);
   // Namaz vakitleri ekranı açıkken kalan süre her 30 sn yenilenir (şehir listesi açıkken beklenir).
   setInterval(() => {
