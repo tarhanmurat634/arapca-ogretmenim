@@ -36,6 +36,7 @@ echo "SMOKE: PID=[$PID]"
 # Bildirim testi: uygulamanın kendi koduyla (notify.js) bildirim kurulur, telefonda görünüp görünmediğine bakılır.
 if [ -n "$PID" ]; then
   adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+  adb shell appops set $PKG SCHEDULE_EXACT_ALARM allow || true   # kullanıcının "Tam saat iznini aç" demesi gibi
   SOCK=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_$PID" | head -1)
   [ -n "$SOCK" ] || SOCK=$(adb shell cat /proc/net/unix | grep -o 'webview_devtools_remote_[0-9]*' | head -1)
   adb forward tcp:9222 localabstract:$SOCK
@@ -50,12 +51,18 @@ if [ -n "$PID" ]; then
   sleep 130
   NOTI=$(adb shell dumpsys notification --noredact)
   echo "$NOTI" | grep -q "CI alarmı" && echo "SMOKE: ALARM GELDİ" || echo "SMOKE: HATA alarm gelmedi"
-  echo "$NOTI" | grep -q "ao_alarm_v1" && echo "SMOKE: ALARM SUSTURANA KADAR ÇALAN KANALDA" || echo "SMOKE: HATA alarm çalan kanalda değil"
-  echo "$NOTI" | grep -E "ao_alarm_v1|flags=" | head -6
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: ALARM SERVİSİ ÇALIYOR (alarm ses kanalı)" || echo "SMOKE: HATA alarm servisi çalışmıyor"
+  adb shell dumpsys audio | grep -iE "USAGE_ALARM|usage=ALARM" | head -3
   # "Sustur": alarm bildirimi kapanır (ses durur)
   timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:9})"
   sleep 2
   adb shell dumpsys notification --noredact | grep -q "CI alarmı" && echo "SMOKE: HATA alarm susturulamadı" || echo "SMOKE: ALARM SUSTURULDU"
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: HATA alarm servisi durmadı" || echo "SMOKE: ALARM SERVİSİ DURDU"
+  # "Alarmı dene" düğmesinin yaptığı: hemen çalar
+  timeout 45 node .github/scripts/cdp.mjs 9222 "$N.ringTest())"
+  sleep 3
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: ALARMI DENE ÇALIYOR" || echo "SMOKE: HATA Alarmı dene çalmadı"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:0})"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
 fi

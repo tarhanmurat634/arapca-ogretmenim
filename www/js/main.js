@@ -433,7 +433,7 @@ async function showNotifStatus() {
   const today = !!S.days[dayKey()];
   el.innerHTML = `<b>Bildirim durumu</b><ul class="plain" style="margin-top:6px">
     <li>${st.perm ? '✅ Bildirim izni var' : '❌ Bildirim izni yok'}</li>
-    <li>${st.exact ? '✅ Tam saatinde çalabilir' : '⚠️ Tam saat izni yok: bildirimler birkaç dakika gecikebilir'}</li>
+    <li>${st.exact ? '✅ Tam saatinde çalabilir' : '⚠️ Tam saat izni yok: bildirimler birkaç dakika gecikebilir; alarm sessiz modda çalmayabilir'}</li>
     <li>Kurulu çalışma hatırlatması: <b>${st.study}</b>${S.remind.on && today ? ' (bugün çalıştığınız için bugünkü yok)' : ''} · Kurulu alarm: <b>${st.alarms}</b></li></ul>
     <div class="btns"><button class="btn alt" id="nTest">🔔 Deneme bildirimi</button>${st.ring ? '<button class="btn alt" id="nRing">⏰ Alarmı dene</button>' : ''}${st.exact ? '' : '<button class="btn alt" id="nExact">Tam saat iznini aç</button>'}</div>`;
 }

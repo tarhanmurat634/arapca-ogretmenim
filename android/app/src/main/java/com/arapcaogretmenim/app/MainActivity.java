@@ -1,5 +1,6 @@
 package com.arapcaogretmenim.app;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.webkit.WebView;
@@ -11,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AlarmPlugin.class);   // susturana kadar çalan alarmlar
         super.onCreate(savedInstanceState);
+        alarmSustur(getIntent());
         // Uygulama güncellenince WebView'in önbelleğindeki eski sürüm dosyaları temizlenir.
         // Böylece güncelleme sonrası eski (hatalı) JavaScript yüklenmez. Kullanıcı verisi (localStorage) korunur.
         SharedPreferences prefs = getSharedPreferences("arapca_ogretmenim", MODE_PRIVATE);
@@ -22,6 +24,20 @@ public class MainActivity extends BridgeActivity {
                 webView.reload();
             }
             prefs.edit().putString("webview_surum", current).apply();
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        alarmSustur(intent);
+    }
+
+    /** Çalan alarmın bildirimine dokunulunca alarm susar. */
+    private void alarmSustur(Intent i) {
+        if (i != null && i.getBooleanExtra("alarmSustur", false)) {
+            AlarmService.stop(this);
+            i.removeExtra("alarmSustur");
         }
     }
 }

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.7.2 (2026-12-09)
+- Alarm sesi artık uygulama tarafından telefonun alarm ses kanalından çalınır: sessiz modda da duyulur, kendiliğinden kesilmez (en fazla 10 dakika). Bildirime dokununca ya da Sustur'a basınca susar (Samsung'un kısa bildirim baloncuğunda düğme görünmese de dokunmak yeter). Bunun için tam saat izni açık olmalı; kapalıysa eski yöntemle bildirim sesiyle çalar.
+
 ## 1.7.1 (2026-12-09)
 - Zekât bilgilerinin altındaki kaynak notu kaldırıldı.
 
