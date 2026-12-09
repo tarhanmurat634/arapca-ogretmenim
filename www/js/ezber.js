@@ -35,7 +35,7 @@ export function review(S, n, ok, today) {
 }
 
 /** Bugün tekrar edilecek sureler. */
-export const due = (S, today) => Object.entries(S.hifz || {}).filter(([, h]) => h.s === 'done' && h.due <= today).map(([n]) => +n);
+export const due = (S, today) => Object.entries(S.hifz || {}).filter(([, h]) => h.s === 'done' && h.due <= today).map(([n]) => (/^\d+$/.test(n) ? +n : n));
 
 /** Tekrar aşaması adı (yeni / yakın / uzak). */
 export const phase = h => !h ? '' : h.s === 'learn' ? 'Ezberleniyor' : h.b <= 1 ? 'Yeni ezber' : h.b <= 3 ? 'Yakın tekrar' : 'Uzak tekrar';

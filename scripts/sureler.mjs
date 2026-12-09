@@ -18,3 +18,20 @@ const surahs = Object.keys(tr).map(Number).sort((a, b) => (a === 1 ? -1 : b === 
 const out = { reviewed: false, source: "Arapça metin: Kral Fahd Kur'an Basım Kompleksi, Osmanlı hattı (quran-json paketi, CC BY 4.0). Okunuş ve kelime anlamları: Arapça Öğretmenim (meal değildir).", surahs };
 writeFileSync(new URL('../www/data/rehber/sureler.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 console.log(surahs.length + ' sure yazıldı.');
+
+// Dualar: Kur'an'dan alınan parçalar yine kaynaktan birebir; ayet içeren duada anlam (meal) yazılmaz.
+const du = JSON.parse(readFileSync(new URL('../content/dualar.json', import.meta.url)));
+const cats = du.cats.map(c => ({ id: c.id, icon: c.icon, title: c.title, items: c.items.map(it => {
+  const parts = it.parts.map(p => {
+    if (p.ar) return { ar: p.ar };
+    const v = quran[p.q[0] - 1].verses[p.q[1] - 1].text.split(' ');
+    const i = p.from || 0;
+    if (i >= v.length) throw new Error(it.id + ': ayette bu kadar kelime yok');
+    return { ar: v.slice(i).join(' '), q: p.q[0] + ':' + p.q[1] };
+  });
+  const quranic = parts.some(p => p.q);
+  if (quranic && it.tr) throw new Error(it.id + ': ayet içeren duada anlam yazılmaz');
+  return Object.assign({ id: it.id, title: it.title, when: it.when, parts, tl: it.tl }, quranic ? {} : { tr: it.tr });
+}) }));
+writeFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url), JSON.stringify({ reviewed: false, cats }, null, 1) + '\n');
+console.log(cats.reduce((n, c) => n + c.items.length, 0) + ' dua yazıldı.');

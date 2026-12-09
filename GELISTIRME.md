@@ -110,7 +110,8 @@ npx cap sync android   # www değişikliklerini Android projesine kopyalar
 npx cap open android   # Android Studio ile açar (bilgisayarda Android Studio gerekir)
 ```
 
-## Kısa sureler
+## Kısa sureler ve dualar
+- Dualar `content/dualar.json` dosyasındadır; düzenledikten sonra `node scripts/sureler.mjs` çalıştırın (www/data/rehber/dualar.json üretilir). Ayet içeren parçalar `{"q": [sure, ayet], "from": kelime sırası}` biçiminde kaynaktan alınır; bu dualara anlam yazılmaz.
 - Arapça metin `quran-json` paketinden (Kral Fahd Kompleksi, Osmanlı hattı) **değiştirilmeden** alınır. Test, metnin kaynakla birebir aynı olduğunu denetler.
 - Okunuş ve kelime kelime anlam `content/sureler-tr.json` dosyasındadır (meal yoktur). Her ayette anlam sayısı kelime sayısına eşit olmalıdır.
 - Yeni sure eklemek ya da düzeltmek: `content/sureler-tr.json` dosyasını düzenleyin, sonra `node scripts/sureler.mjs` ve `npm test`.

@@ -52,3 +52,23 @@ test('ezber tekrar programı: yeni, yakın, uzak', () => {
   assert.equal(E.phase(S.hifz[112]), 'Uzak tekrar');
   E.review(S, 112, false, '2027-01-30'); assert.equal(S.hifz[112].b, 0);
 });
+
+test('dualar: ayet parçaları kaynakta birebir var, ayet içeren duada anlam yok', () => {
+  const du = JSON.parse(readFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url)));
+  const ids = du.cats.flatMap(c => c.items.map(i => i.id));
+  assert.equal(new Set(ids).size, ids.length);
+  du.cats.forEach(c => c.items.forEach(it => {
+    assert.ok(it.title && it.when && it.tl && it.parts.length, it.id);
+    it.parts.forEach(p => {
+      if (!p.q) return assert.ok(/[؀-ۿ]/.test(p.ar), it.id);
+      const [s, a] = p.q.split(':').map(Number);
+      assert.ok(quran[s - 1].verses[a - 1].text.endsWith(p.ar), it.id + ' ayet metni kaynakla aynı değil');
+    });
+    if (it.parts.some(p => p.q)) assert.equal(it.tr, undefined, it.id + ': ayet içeren duada anlam olmamalı');
+  }));
+});
+
+test('ezber programı dua anahtarlarıyla da çalışır', () => {
+  const S = {}; E.memorized(S, 'd:salli', '2026-12-09');
+  assert.deepEqual(E.due(S, '2026-12-10'), ['d:salli']);
+});

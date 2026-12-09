@@ -329,6 +329,11 @@ document.addEventListener('click', e => {
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; render(); }
+  else if (d.dc) { ui.dc = d.dc; render(); }
+  else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }
+  else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
+  else if (d.ddone) { E.memorized(S, 'd:' + d.ddone, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue(); }
+  else if (d.drev) { const [id, ok] = d.drev.split(':'); E.review(S, 'd:' + id, ok === '1', dayKey()); save(); render(); toast(ok === '1' ? W.cheer(S) : 'Sorun değil, yarın tekrar soracağım.'); }
   else if (d.sure) { ui.sure = +d.sure; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
   else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }
   else if (d.wm) { const [a, i] = d.wm.split(':').map(Number), s = data.sureler.surahs.find(x => x.n === ui.sure); toast(s.ayahs[a].w[i]); }
@@ -430,7 +435,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler] = await Promise.all(['zekat', 'umre', 'sureler'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar] = await Promise.all(['zekat', 'umre', 'sureler', 'dualar'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

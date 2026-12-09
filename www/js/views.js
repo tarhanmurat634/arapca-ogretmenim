@@ -38,10 +38,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -284,7 +284,8 @@ export function rehber(c) {
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
   <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Yolculukta lazım olacak cümleler, tabelalar, “Göster” kartları, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
-  <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button></div>`;
+  <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
+  <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
 }
 
 const vakitLine = c => { const ct = c.S.city && P.city(c.data.cities, c.S.city); if (!ct) return 'Şehrinizi seçin, internetsiz görün.'; const s = P.status(ct); return esc(ct.name) + ' · ' + (s.next ? s.next.label + ' ' + P.hm(ct, s.next.at) : ''); };
@@ -376,6 +377,28 @@ export function sureler(c) {
   <li><b>Yeni, yakın, uzak tekrar:</b> Ezberlediğiniz sureyi ertesi gün, 3 gün, 1 hafta, 2 hafta, 1 ay ve 2 ay sonra tekrar edin. Uygulama günü gelince hatırlatır.</li>
   <li><b>Namazda okuyun:</b> Ezberlediğiniz sureyi namazda okumak en güzel tekrardır.</li></ul></details>
   <p class="muted" style="font-size:13px">${esc(d.source)}</p>`;
+}
+
+export function dualar(c) {
+  const { S, ui, data } = c, d = data.dualar, today = dayKey();
+  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Dualar</h1>`;
+  if (!d) return head + '<p class="err">Dualar yüklenemedi.</p>';
+  const cur = ui.dc || d.cats[0].id, cat = d.cats.find(x => x.id === cur) || d.cats[0], dh = ui.dh || {};
+  const due = E.due(S, today).filter(x => typeof x === 'string' && x.startsWith('d:')).map(x => x.slice(2));
+  const all = d.cats.flatMap(x => x.items);
+  return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>')
+    + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek dualar</b><p class="muted" style="margin:4px 0 0">${due.map(id => esc((all.find(x => x.id === id) || {}).title || id)).join(', ')}</p></div>` : '')
+    + `<div class="chips">${d.cats.map(x => `<button data-dc="${x.id}" aria-pressed="${x.id === cat.id}">${x.icon} ${esc(x.title)}</button>`).join('')}</div>`
+    + cat.items.map(it => {
+      const lv = dh[it.id] || 0, h = E.st(S, 'd:' + it.id), q = it.parts.some(p => p.q);
+      const txt = it.parts.map(p => { const ws = p.ar.split(' '), mask = E.hideMask(ws.length, lv);
+        return `<div class="${p.q ? 'qtext' : 'dtext'}" dir="rtl">${ws.map((w, i) => mask[i] ? `<span class="qh">${'•'.repeat(3)}</span>` : esc(w)).join(' ')}${p.q ? ` <small class="qref">(${esc(p.q)})</small>` : ''}</div>`; }).join('');
+      const done = h && h.s === 'done', isDue = done && h.due <= today;
+      return `<div class="card dua"><div class="row"><b class="grow">${esc(it.title)}</b>${done ? `<small class="ok">✅ ${esc(E.phase(h))}</small>` : ''}</div><div class="muted" style="font-size:14px">${esc(it.when)}</div>${txt}
+      ${lv < 4 ? `<div class="tl">${esc(it.tl)}</div>` : ''}${it.tr && lv === 0 ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}
+      <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '🙈 Ezberden oku' : lv < 4 ? '🙈 Daha çok gizle' : '👁️ Hepsini göster'}</button>
+      ${!done ? `<button class="btn" data-ddone="${it.id}">✓ Ezberledim</button>` : isDue ? `<button class="btn" data-drev="${it.id}:1">Hatasız okudum</button><button class="btn alt" data-drev="${it.id}:0">Zorlandım</button>` : ''}</div></div>`;
+    }).join('') + '<p class="muted" style="font-size:13px">Kur\'an ayeti içeren dualarda yalnızca Arapça metin ve okunuş verilir. Ayet metinleri Kral Fahd Kur\'an Basım Kompleksi metninden birebir alınmıştır.</p>';
 }
 
 export function sure(c) {

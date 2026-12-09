@@ -4,6 +4,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- Dualar (Rehber): Sübhâneke, Ettehiyyâtü, Allâhümme salli, Allâhümme bârik, Rabbenâ âtinâ, Rabbenağfirlî; yemek, yolculuk, abdest, evden çıkış, camiye giriş, uyku ve uyanma duaları. Arapça, okunuş ve anlam (ayet içeren dualarda anlam yok; ayet metni Kral Fahd metninden birebir). Göster, ezberden oku (kelime gizleme), Ezberledim ve tekrar programı. Metinler kontrol aşamasında; yeni dua content/dualar.json dosyasına eklenir.
+- Deneme bildirimi: biri hemen, biri 1 dakika sonra gelir.
+- Alarmlar, tam saat izni yoksa her kurulumda telefonun ayar ekranını açmaz.
+- Test güvenliği: bütün kod dosyaları sözdizimi açısından denetlenir; sanal telefonda bildirim, alarm ve hatırlatmanın gerçekten geldiği denetlenir.
 
 ## 1.6.8 (2026-12-09)
 - Kısa sureler (Rehber): Fâtiha ve Fîl'den Nâs'a 10 sure. Arapça metin Kral Fahd Kur'an Basım Kompleksi'nin Osmanlı hattı metninden birebir (testle denetlenir), Kur'an için tasarlanmış Amiri Quran yazı tipiyle. Okunuş ve kelime kelime anlam; meal yok. Metinler kontrol aşamasında.
