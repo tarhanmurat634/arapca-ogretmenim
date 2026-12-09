@@ -30,7 +30,8 @@ Bu dosya, hangi özelliğin hangi sırayla yapılacağını gösterir. Yeni bir 
 | 1.7 | **Kısa dilbilgisi dersleri (A1):** zamirler, eril ve dişil, "bu, şu", isim cümlesi, sıfat, soru kelimeleri, geçmiş ve şimdiki zaman | Kelimeleri cümleye dökmek için |
 | 1.8 | **Diyaloglar ve kısa hikâyeler:** seviyeye göre, sesli, rol oyunu (siz bir tarafı söylersiniz) | Kelime ve dilbilgisinden sonra gerçek kullanım |
 | 1.9 | **Oyunlar** (eşleştirme, hızlı tur), **rozetler**, haftalık lig yok (sunucu gerektirir) | Motivasyon. Öğrenme içeriği hazır olunca anlam kazanır |
-| 2.0 | **Google Play yayını** (önce kapalı test, sonra herkese) | Dağıtım ve otomatik güncelleme |
+| 2.0 | **Google Play yayını** (önce kapalı test, sonra herkese). Yayından önce zorunlu olanlar: gizlilik politikası (mikrofon izni nedeniyle Play ister), Play yükleme anahtarı (sizde saklanır) | Dağıtım ve otomatik güncelleme |
+| 2.x | **Kişiselleştirme ve koruma** (kullanım başlayınca): görünüm ayarları, favoriler, kelimeye not, kendi kelimelerim, düzeltme önerisi; lisans ve telif satırı, Lisanslar sayfası, sahiplik kontrol listesi, depoyu gizleme, alan adı, marka tescili | Kullanıcı geri bildirimine göre şekillenir |
 | Sonra | Hesap ve bulut yedek, yapay zekâ öğretmen, web sürümü, abonelik | Sunucu ve maliyet gerektirir. Her biri ayrıca onay ister |
 
 Ara sürümlerde (1.4.1, 1.4.2...) hata düzeltmeleri ve içerik eklemeleri yapılır.
