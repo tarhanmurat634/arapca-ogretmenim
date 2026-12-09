@@ -1,0 +1,18 @@
+# Değişiklik günlüğü
+
+Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Yayınlanmamış" başlığının altına eklenir;
+`npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
+
+## Yayınlanmamış
+
+## 1.1.0 (2026-12-09)
+- Proje bakımı kolay bir yapıya geçirildi: içerik `www/data/*.json`, kod `www/js/` modülleri.
+- Kayıt biçimi sürümlendi (şema 2); 1.0 kayıtları otomatik ve kayıpsız dönüştürülür, eski hâli yedeklenir.
+- Ayarlar > Yedekleme: yedeği kopyala, dosyaya kaydet, geri yükle; son 3 günün otomatik yedeği.
+- Ayarlar > Hata bildirimi: uygulama hataları kaydedilir, rapor tek dokunuşla kopyalanır.
+- Otomatik testler (`npm test`) ve GitHub'da her gönderimde test.
+- Tarayıcıda mikrofon için 12 sn zaman aşımı.
+
+## 1.0.0 (2026-12-09)
+- İlk sürüm: harfler, sözlük, günün kelimeleri, günlük test, cümle ve telaffuz pratiği, ayarlar ve ses tanı ekranı.
+- Android (Capacitor) projesi; yerel ses ve konuşma tanıma eklentileri.

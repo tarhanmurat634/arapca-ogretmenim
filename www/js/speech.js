@@ -1,0 +1,170 @@
+// Ses sistemi: metin okuma (TTS) ve konuşma tanıma.
+//
+// - Android uygulamasında (Capacitor) telefonun yerel motoru eklentilerle kullanılır.
+//   Android WebView tarayıcı sesli okumayı desteklemediği için bu şarttır.
+// - Tarayıcıda Web Speech API kullanılır.
+// Her okuma denemesi `D.last` içine kaydedilir; Ayarlar > Cihaz testi bunu gösterir.
+
+import { toast } from './util.js';
+import { logError } from './state.js';
+
+const SS = typeof window !== 'undefined' ? window.speechSynthesis : null;
+const UA = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+const CAP = typeof window !== 'undefined' ? window.Capacitor : null;
+export const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const NTTS = NATIVE ? CAP.registerPlugin('TextToSpeech') : null;
+const NSR = NATIVE ? CAP.registerPlugin('SpeechRecognition') : null;
+const WebSR = typeof window !== 'undefined' ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
+const isWebView = /; wv\)/.test(UA);
+
+export const D = { voicesWait: 'bekleniyor', all: 0, ar: [], last: null };
+let voices = [];
+const keep = [];      // Chrome'da konuşma nesnesi silinirse onend gelmez; referansı tutuyoruz.
+let S = () => ({});   // Ayarları veren fonksiyon (main.js verir)
+let onChange = () => { };
+
+const isAr = v => /^ar([-_]|$)/i.test(v.lang || '');
+// Ses adlarından cinsiyet tahmini. Android Google adları (ar-xa-x-arc ...) tahminidir; cihazda doğrulanmalı.
+const FEM = /female|kadın|woman|hoda|salma|zariyah|laila|layla|amira|fatima|sana|mariam|maryam|noura|reem|hala|-arc-|arc-local/i;
+const MAL = /\bmale\b|erkek|naayf|hamed|shakir|tarik|maged|majed|omar|hamdan|bassel|taim|-ard-|-are-/i;
+const LANGS = { fasih: ['ar-sa', 'ar-xa', 'ar-001', 'ar-ae', 'ar'], eg: ['ar-eg'], lev: ['ar-jo', 'ar-lb', 'ar-sy', 'ar-ps'] };
+export const recLang = style => style === 'eg' ? 'ar-EG' : style === 'lev' ? 'ar-JO' : 'ar-SA';
+
+export function initSpeech(getSettings, changed) {
+  S = getSettings; onChange = changed || onChange;
+  const t0 = Date.now();
+  if (NATIVE) {
+    NTTS.getSupportedVoices()
+      .then(r => { voices = (r.voices || []).map((v, i) => Object.assign({}, v, { _i: i })); grabDone('yerel motor, ' + (Date.now() - t0) + ' ms'); })
+      .catch(e => { D.voicesWait = 'yerel ses listesi alınamadı: ' + (e && e.message || e); logError(D.voicesWait); });
+    return;
+  }
+  if (!SS) { D.voicesWait = 'speechSynthesis yok'; return; }
+  const grab = () => { voices = SS.getVoices() || []; D.all = voices.length; D.ar = voices.filter(isAr); };
+  SS.addEventListener && SS.addEventListener('voiceschanged', () => { grab(); grabDone('voiceschanged olayı (' + (Date.now() - t0) + ' ms)'); });
+  const poll = () => {
+    grab();
+    if (voices.length) { if (D.voicesWait === 'bekleniyor') grabDone((Date.now() - t0) + ' ms içinde yüklendi'); }
+    else if (Date.now() - t0 < 4000) setTimeout(poll, 250);
+    else D.voicesWait = '4 sn sonra hâlâ boş';
+  };
+  poll();
+}
+function grabDone(msg) { D.all = voices.length; D.ar = voices.filter(isAr); D.voicesWait = msg; onChange(); }
+
+export const arVoices = () => voices.filter(isAr);
+
+export function pickVoice() {
+  const s = S(), ar = arVoices();
+  if (s.voice) { const v = ar.find(x => x.name === s.voice); if (v) return v; }
+  if (!ar.length) return null;
+  const pref = LANGS[s.style] || LANGS.fasih;
+  let best = null, bs = -1;
+  for (const v of ar) {
+    const l = v.lang.toLowerCase().replace('_', '-');
+    let sc = 0; const i = pref.indexOf(l); if (i >= 0) sc += 10 - i;
+    if (s.gender === 'f' && FEM.test(v.name)) sc += 5;
+    if (s.gender === 'm' && MAL.test(v.name)) sc += 5;
+    if (v.localService) sc += 1;
+    if (sc > bs) { bs = sc; best = v; }
+  }
+  return best;
+}
+const genderKnown = v => { const s = S(); return v && ((s.gender === 'f' && FEM.test(v.name)) || (s.gender === 'm' && MAL.test(v.name))); };
+const pitchFor = v => genderKnown(v) ? 1 : (S().gender === 'm' ? 0.8 : 1.1);
+
+export function speak(text, rate) {
+  const s = S(), v = pickVoice();
+  const lang = v ? v.lang : (s.style === 'eg' ? 'ar-EG' : 'ar-SA');
+  const L = { text, voice: v ? v.name + ' (' + v.lang + ')' : 'seçilmedi, yalnızca dil kodu ' + lang, started: false, ended: false, error: '', delay: null };
+  D.last = L;
+  const t0 = Date.now();
+  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); };
+
+  if (NATIVE) {
+    const opt = { text, lang, rate: rate || s.rate, pitch: pitchFor(v), volume: 1 };
+    if (v) opt.voice = v._i;
+    L.started = true; onChange();
+    NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
+    return;
+  }
+  if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang; if (v) u.voice = v; u.rate = rate || s.rate; u.pitch = pitchFor(v);
+  u.onstart = () => { L.started = true; L.delay = Date.now() - t0; onChange(); };
+  u.onend = () => { L.ended = true; onChange(); };
+  u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); } else fail(e.error || 'bilinmeyen hata'); };
+  keep.push(u); if (keep.length > 6) keep.shift();
+  const go = () => {
+    SS.speak(u); if (SS.paused) SS.resume();
+    setTimeout(() => { if (!L.started && !L.error && D.last === L) fail('3 sn içinde başlamadı'); }, 3000);
+  };
+  if (SS.speaking || SS.pending) { SS.cancel(); setTimeout(go, 80); } else go();
+}
+
+export const openInstall = () => NATIVE ? NTTS.openInstall() : Promise.reject(new Error('yalnızca Android uygulamasında'));
+
+let recBusy = false;
+/**
+ * Mikrofondan bir cümle dinler.
+ * Dönüş: { alts: string[] } veya { error: 'kullanıcıya gösterilecek açıklama' }
+ */
+export async function listen(onListening) {
+  if (recBusy) return { error: 'Zaten dinleniyor.' };
+  recBusy = true;
+  const lang = recLang(S().style);
+  try {
+    if (NATIVE) {
+      const a = await NSR.available();
+      if (!a.available) return { error: 'Bu telefonda konuşma tanıma hizmeti bulunamadı. Google uygulamasının yüklü ve güncel olduğundan emin olun.' };
+      let p = await NSR.checkPermissions();
+      if (p.speechRecognition !== 'granted') p = await NSR.requestPermissions();
+      if (p.speechRecognition !== 'granted') return { error: 'Mikrofon izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > İzinler bölümünden mikrofonu açın.' };
+      onListening && onListening();
+      const r = await NSR.start({ language: lang, maxResults: 3, partialResults: false, popup: false });
+      const m = (r && r.matches) || [];
+      return m.length ? { alts: m } : { error: 'Ses algılanmadı, tekrar deneyin.' };
+    }
+    if (!WebSR) return { error: 'Bu ortamda mikrofonla konuşma tanıma yok. Telefonda Chrome ile açın. (Önizleme penceresi mikrofonu engeller.)' };
+    return await new Promise(res => {
+      const r = new WebSR();
+      r.lang = lang; r.maxAlternatives = 3; r.interimResults = false;
+      let done = false;
+      r.onresult = e => { done = true; res({ alts: [...e.results[0]].map(a => a.transcript) }); };
+      r.onerror = e => { done = true; res({ error: 'Mikrofon hatası: ' + e.error + (e.error === 'not-allowed' ? ' (mikrofon izni verilmedi)' : '') }); };
+      r.onend = () => { if (!done) res({ error: 'Ses algılanmadı, tekrar deneyin.' }); };
+      try { r.start(); onListening && onListening(); } catch (err) { done = true; res({ error: 'Başlatılamadı: ' + err.message }); }
+      // Bazı tarayıcılarda dinleme hiç bitmeyebilir; 12 sn sonra durdurulur.
+      setTimeout(() => { if (!done) { done = true; try { r.abort(); } catch (e) { } res({ error: 'Süre doldu, ses algılanmadı. Tekrar deneyin.' }); } }, 12000);
+    });
+  } catch (e) {
+    logError('Mikrofon: ' + ((e && e.message) || e));
+    return { error: 'Mikrofon: ' + ((e && e.message) || e) + '. Tekrar deneyin.' };
+  } finally { recBusy = false; }
+}
+
+export function diagText() {
+  const l = D.last, v = pickVoice();
+  return [
+    'Ortam: ' + (NATIVE ? 'Android uygulaması (yerel ses ve mikrofon motoru)' : isWebView ? 'Android WebView (uygulama içi)' : /Android/.test(UA) ? 'Android tarayıcı' : 'masaüstü/diğer') + (inFrame ? ', çerçeve içinde' : ''),
+    NATIVE ? 'Metin okuma: yerel eklenti' : 'speechSynthesis: ' + (SS ? 'var' : 'YOK'),
+    'Ses listesi: ' + D.all + ' ses, ' + D.ar.length + ' Arapça (' + D.voicesWait + ')',
+    'Arapça sesler: ' + (D.ar.length ? D.ar.map(v => v.name + ' [' + v.lang + (v.localService ? ', cihazda' : ', ağ') + ']').join('; ') : 'yok'),
+    'Seçilen ses: ' + (v ? v.name : 'yok'),
+    'Konuşma tanıma: ' + (NATIVE ? 'yerel eklenti' : WebSR ? 'var' : 'YOK'),
+    l ? 'Son okuma: "' + l.text + '"\n  ses: ' + l.voice + '\n  başladı: ' + (l.started ? 'evet' + (l.delay != null ? ' (' + l.delay + ' ms)' : '') : 'hayır') + ', bitti: ' + (l.ended ? 'evet' : 'hayır') + (l.error ? '\n  hata: ' + l.error : '') : 'Son okuma: henüz yok',
+    'Tarayıcı: ' + UA].join('\n');
+}
+
+/** Tanı sonucunu kullanıcıya bir cümleyle açıklar. */
+export function verdict() {
+  const l = D.last; if (!l) return '';
+  if (NATIVE && l.error) return 'Yerel ses motoru hata verdi. "Arapça ses verisini yükle" düğmesiyle ses paketini kontrol edin, sonra Tanı metnini paylaşın.';
+  if (NATIVE && !D.ar.length) return 'Telefonda Arapça ses bulunamadı. "Arapça ses verisini yükle" düğmesine basıp Arapça paketi indirin.';
+  if (l.started) return 'Ses motoru çalıştı. Ses gelmiyorsa telefonun medya ses seviyesini ve sessiz modu kontrol edin.';
+  if (!SS) return 'Bu ortamda tarayıcı sesli okuma sunmuyor.';
+  if (isWebView) return 'Uygulama Android WebView içinde çalışıyor; WebView tarayıcı sesli okumayı genellikle desteklemez. Android uygulaması yerel eklentiyle derlenmeli.';
+  if (!D.ar.length) return 'Arapça ses bulunamadı. Telefonda Ayarlar > Metin okuma çıkışı > Google > Arapça ses verisini indirin, sonra sayfayı yenileyin.';
+  return 'Ses motoru yanıt vermedi. Sayfayı yenileyip tekrar deneyin; sürerse Tanı metnini kopyalayıp paylaşın.';
+}

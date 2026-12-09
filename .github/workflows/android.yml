@@ -4,6 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -25,6 +29,7 @@ jobs:
       - name: Paketleri yükle ve web dosyalarını Android'e kopyala
         run: |
           npm ci
+          npm test
           npx cap sync android
 
       - name: Test APK (telefona doğrudan kurulur)
@@ -60,3 +65,12 @@ jobs:
         with:
           name: arapca-ogretmenim-aab
           path: android/app/build/outputs/bundle/release/*.aab
+
+      # Sürüm etiketi (v1.2.0 gibi) gönderilince GitHub "Releases" sayfasına APK ve AAB eklenir: kalıcı arşiv.
+      - name: Sürüm arşivi
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            android/app/build/outputs/apk/debug/*.apk
+            android/app/build/outputs/bundle/release/*.aab

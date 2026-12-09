@@ -1,12 +1,14 @@
 {
   "name": "arapca-ogretmenim",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Arapça Öğretmenim - Konuşarak Arapça öğren.",
   "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
     "serve": "npx --yes http-server www -p 8080 -c-1",
     "sync": "npx cap sync android",
-    "open": "npx cap open android"
+    "open": "npx cap open android",
+    "surum": "node scripts/surum.mjs"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
@@ -16,5 +18,6 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.3"
-  }
+  },
+  "type": "module"
 }

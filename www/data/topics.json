@@ -1,0 +1,42 @@
+[
+  {"id":"selamlasma","title":"Selamlaşma","items":[
+    {"id":"selamlasma-1","tr":"Günaydın.","fasih":{"ar":"صَبَاحُ الْخَيْرِ.","tl":"sabâhu'l-hayr"},"eg":{"ar":"صباح الخير.","tl":"sabâh il-heir"},"lev":{"ar":"صباح الخير.","tl":"sabâh il-heir"}},
+    {"id":"selamlasma-2","tr":"Nasılsın?","fasih":{"ar":"كَيْفَ حَالُكَ؟","tl":"keyfe hâluk?"},"eg":{"ar":"إزيّك؟","tl":"izzayyak?"},"lev":{"ar":"كيفك؟","tl":"kîfak?"}},
+    {"id":"selamlasma-3","tr":"İyiyim, teşekkürler.","fasih":{"ar":"أَنَا بِخَيْرٍ، شُكْرًا.","tl":"ene bi-hayr, şükran"},"eg":{"ar":"أنا كويّس، شكراً.","tl":"ana kuwayyis, şokran"},"lev":{"ar":"أنا منيح، شكراً.","tl":"ana mnîh, şukran"}},
+    {"id":"selamlasma-4","tr":"Hoş geldin.","fasih":{"ar":"أَهْلًا وَسَهْلًا.","tl":"ehlen ve sehlen"},"eg":{"ar":"أهلاً وسهلاً.","tl":"ahlan wa sahlan"},"lev":{"ar":"أهلا وسهلا.","tl":"ahlan wa sahlan"}},
+    {"id":"selamlasma-5","tr":"Sonra görüşürüz.","fasih":{"ar":"إِلَى اللِّقَاءِ.","tl":"ile'l-likâ'"},"eg":{"ar":"أشوفك بعدين.","tl":"aşûfak ba'deyn"},"lev":{"ar":"بشوفك بعدين.","tl":"bşûfak ba'dên"}},
+    {"id":"selamlasma-6","tr":"İyi geceler.","fasih":{"ar":"تُصْبِحُ عَلَى خَيْرٍ.","tl":"tusbihu alâ hayr"},"eg":{"ar":"تصبح على خير.","tl":"tisbah 'ala heir"},"lev":{"ar":"تصبح على خير.","tl":"tisbah 'ala heir"}}
+  ]},
+  {"id":"tanisma","title":"Tanışma","items":[
+    {"id":"tanisma-1","tr":"Adın ne?","fasih":{"ar":"مَا اسْمُكَ؟","tl":"me'smuk?"},"eg":{"ar":"اسمك إيه؟","tl":"ismak eh?"},"lev":{"ar":"شو اسمك؟","tl":"şu ismak?"}},
+    {"id":"tanisma-2","tr":"Benim adım Ahmet.","fasih":{"ar":"اِسْمِي أَحْمَدُ.","tl":"ismî ahmed"},"eg":{"ar":"اسمي أحمد.","tl":"ismi ahmad"},"lev":{"ar":"اسمي أحمد.","tl":"ismi ahmad"}},
+    {"id":"tanisma-3","tr":"Nerelisin?","fasih":{"ar":"مِنْ أَيْنَ أَنْتَ؟","tl":"min eyne ent?"},"eg":{"ar":"إنت منين؟","tl":"inta mineyn?"},"lev":{"ar":"من وين إنت؟","tl":"min wên inte?"}},
+    {"id":"tanisma-4","tr":"Türkiyeliyim.","fasih":{"ar":"أَنَا مِنْ تُرْكِيَا.","tl":"ene min turkiyâ"},"eg":{"ar":"أنا من تركيا.","tl":"ana min turkiya"},"lev":{"ar":"أنا من تركيا.","tl":"ana min turkiya"}},
+    {"id":"tanisma-5","tr":"Memnun oldum.","fasih":{"ar":"تَشَرَّفْنَا.","tl":"teşerrefnâ"},"eg":{"ar":"اتشرّفنا.","tl":"itşarrafna"},"lev":{"ar":"تشرّفنا.","tl":"tşarrafna"}},
+    {"id":"tanisma-6","tr":"Biraz Arapça konuşuyorum.","fasih":{"ar":"أَتَكَلَّمُ الْعَرَبِيَّةَ قَلِيلًا.","tl":"etekellemu'l-arabiyye kalîlen"},"eg":{"ar":"بتكلّم عربي شويّة.","tl":"batkallim 'arabi şuwayya"},"lev":{"ar":"بحكي عربي شوي.","tl":"bahki 'arabi şwayy"}}
+  ]},
+  {"id":"alisveris","title":"Alışveriş","items":[
+    {"id":"alisveris-1","tr":"Bu kaç para?","fasih":{"ar":"بِكَمْ هَذَا؟","tl":"bikem hâzâ?"},"eg":{"ar":"ده بكام؟","tl":"da bikâm?"},"lev":{"ar":"قدّيش هاد؟","tl":"addeiş hâd?"}},
+    {"id":"alisveris-2","tr":"Bu çok pahalı.","fasih":{"ar":"هَذَا غَالٍ جِدًّا.","tl":"hâzâ ğâlin ciddan"},"eg":{"ar":"ده غالي أوي.","tl":"da ğâli awi"},"lev":{"ar":"هاد غالي كتير.","tl":"hâd ğâli ktîr"}},
+    {"id":"alisveris-3","tr":"Bunu istiyorum.","fasih":{"ar":"أُرِيدُ هَذَا.","tl":"urîdu hâzâ"},"eg":{"ar":"أنا عايز ده.","tl":"ana âyiz da"},"lev":{"ar":"بدّي هاد.","tl":"biddi hâd"}},
+    {"id":"alisveris-4","tr":"İndirim var mı?","fasih":{"ar":"هَلْ يُوجَدُ تَخْفِيضٌ؟","tl":"hel yûcedu tahfîd?"},"eg":{"ar":"فيه خصم؟","tl":"fîh khasm?"},"lev":{"ar":"في خصم؟","tl":"fi khasm?"}},
+    {"id":"alisveris-5","tr":"Kartla ödeyebilir miyim?","fasih":{"ar":"هَلْ يُمْكِنُنِي الدَّفْعُ بِالْبِطَاقَةِ؟","tl":"hel yumkinuni'd-def'u bi'l-bitâka?"},"eg":{"ar":"ممكن أدفع بالكارت؟","tl":"mumkin adfa' bil-kart?"},"lev":{"ar":"فيني إدفع بالبطاقة؟","tl":"fîni idfa' bil-bitâ'a?"}},
+    {"id":"alisveris-6","tr":"Sadece bakıyorum.","fasih":{"ar":"أَنَا أَتَفَرَّجُ فَقَطْ.","tl":"ene etaferracu fakat"},"eg":{"ar":"أنا بتفرّج بس.","tl":"ana batfarrag bass"},"lev":{"ar":"عم إتفرّج بس.","tl":"am itfarraj bass"}}
+  ]},
+  {"id":"restoran","title":"Restoran","items":[
+    {"id":"restoran-1","tr":"Menü lütfen.","fasih":{"ar":"الْقَائِمَةُ مِنْ فَضْلِكَ.","tl":"el-kâimetu min fadlik"},"eg":{"ar":"المنيو لو سمحت.","tl":"il-menyu law samaht"},"lev":{"ar":"المنيو لو سمحت.","tl":"il-menyu law samaht"}},
+    {"id":"restoran-2","tr":"Bir çay istiyorum.","fasih":{"ar":"أُرِيدُ كُوبَ شَايٍ.","tl":"urîdu kûbe şây"},"eg":{"ar":"عايز كوباية شاي.","tl":"âyiz kubbâyet şây"},"lev":{"ar":"بدّي كاسة شاي.","tl":"biddi kâset şây"}},
+    {"id":"restoran-3","tr":"Su var mı?","fasih":{"ar":"هَلْ عِنْدَكُمْ مَاءٌ؟","tl":"hel indekum mâ'?"},"eg":{"ar":"عندكم ميّة؟","tl":"andukum mayya?"},"lev":{"ar":"عندكن ميّ؟","tl":"andkon mayy?"}},
+    {"id":"restoran-4","tr":"Yemek çok lezzetli.","fasih":{"ar":"الطَّعَامُ لَذِيذٌ جِدًّا.","tl":"et-taâmu lezîzun ciddan"},"eg":{"ar":"الأكل حلو أوي.","tl":"il-akl hilw awi"},"lev":{"ar":"الأكل طيّب كتير.","tl":"il-akl tayyib ktîr"}},
+    {"id":"restoran-5","tr":"Hesap lütfen.","fasih":{"ar":"الْحِسَابُ مِنْ فَضْلِكَ.","tl":"el-hisâbu min fadlik"},"eg":{"ar":"الحساب لو سمحت.","tl":"il-hisâb law samaht"},"lev":{"ar":"الحساب لو سمحت.","tl":"il-hisâb law samaht"}},
+    {"id":"restoran-6","tr":"Afiyet olsun.","fasih":{"ar":"بِالْهَنَاءِ وَالشِّفَاءِ.","tl":"bi'l-henâi ve'ş-şifâ'"},"eg":{"ar":"بالهنا والشفا.","tl":"bil-hana wiş-şifa"},"lev":{"ar":"صحتين.","tl":"sahtên"}}
+  ]},
+  {"id":"yol-sorma","title":"Yol sorma","items":[
+    {"id":"yol-sorma-1","tr":"Tuvalet nerede?","fasih":{"ar":"أَيْنَ الْحَمَّامُ؟","tl":"eyne'l-hammâm?"},"eg":{"ar":"الحمّام فين؟","tl":"il-hammâm fein?"},"lev":{"ar":"وين الحمّام؟","tl":"wên il-hammâm?"}},
+    {"id":"yol-sorma-2","tr":"Otel nerede?","fasih":{"ar":"أَيْنَ الْفُنْدُقُ؟","tl":"eyne'l-funduk?"},"eg":{"ar":"الفندق فين؟","tl":"il-fundu' fein?"},"lev":{"ar":"وين الفندق؟","tl":"wên il-fundu'?"}},
+    {"id":"yol-sorma-3","tr":"Uzak mı?","fasih":{"ar":"هَلْ هُوَ بَعِيدٌ؟","tl":"hel huve baîd?"},"eg":{"ar":"هو بعيد؟","tl":"huwwa be'îd?"},"lev":{"ar":"بعيد؟","tl":"ba'îd?"}},
+    {"id":"yol-sorma-4","tr":"Sağa dön.","fasih":{"ar":"اِتَّجِهْ يَمِينًا.","tl":"ittecih yemînen"},"eg":{"ar":"خُش يمين.","tl":"khuşş yemîn"},"lev":{"ar":"لِف يمين.","tl":"liff yamîn"}},
+    {"id":"yol-sorma-5","tr":"Dümdüz git.","fasih":{"ar":"اِذْهَبْ مُبَاشَرَةً.","tl":"izheb mubâşeraten"},"eg":{"ar":"امشي على طول.","tl":"imşi 'ala tûl"},"lev":{"ar":"روح دُغري.","tl":"rûh duğri"}},
+    {"id":"yol-sorma-6","tr":"Anlamadım, tekrar eder misin?","fasih":{"ar":"لَمْ أَفْهَمْ، هَلْ يُمْكِنُكَ أَنْ تُعِيدَ؟","tl":"lem efhem, hel yumkinuke en tuîd?"},"eg":{"ar":"مش فاهم، ممكن تعيد؟","tl":"muş fâhim, mumkin ti'îd?"},"lev":{"ar":"ما فهمت، فيك تعيد؟","tl":"ma fhimt, fîk t'îd?"}}
+  ]}
+]

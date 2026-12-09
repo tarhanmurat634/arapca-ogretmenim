@@ -1,0 +1,111 @@
+// Kullanıcı verisi: ayarlar ve ilerleme. Telefonda (localStorage) saklanır.
+//
+// KURAL: Kayıt biçimi değişirse SCHEMA bir artırılır ve MIGRATIONS'a dönüştürme eklenir.
+// Böylece güncelleme sonrası eski kullanıcıların ilerlemesi kaybolmaz.
+// Göçten önce eski veri 'ao.yedek.sema<N>' anahtarına kopyalanır.
+
+import { APP_VERSION } from './version.js';
+import { dayKey } from './util.js';
+
+export const KEY = 'ao.v1';           // Ana kayıt anahtarı (değiştirmeyin)
+export const SCHEMA = 2;
+const SNAP_KEY = 'ao.otoyedek';        // Son 3 günün otomatik yedekleri
+const ERR_KEY = 'ao.hatalar';          // Son 20 hata kaydı
+
+export const DEFAULTS = () => ({
+  schema: SCHEMA,
+  style: 'fasih', gender: 'f', rate: 0.85, voice: '',
+  learned: {},   // kelime id -> öğrenildiği gün
+  wrong: {},     // kelime id -> kalan tekrar sayısı
+  days: {},      // çalışılan günler
+  tests: []      // {d, m, ok, n}
+});
+
+// Sürüm 1'de kelimeler sıra numarasıyla saklanıyordu. Bu liste o sırayı kalıcı id'lere çevirir.
+const V1_WORD_ORDER = ['merhaba', 'nasilsin', 'tesekkurler', 'rica-ederim', 'lutfen', 'evet', 'hayir', 'ne', 'nerede', 'ne-zaman', 'neden', 'kac-para', 'simdi', 'bugun', 'yarin', 'istiyorum', 'anlamiyorum', 'konusuyorum', 'git', 'gel', 'bak', 'su', 'ekmek', 'cay', 'kahve', 'ev', 'anne', 'baba', 'arkadas', 'araba', 'para', 'okul', 'guzel', 'iyi', 'buyuk', 'kucuk', 'cok', 'biraz'];
+
+export const MIGRATIONS = {
+  // 1 -> 2: kelime sıra numaraları kalıcı id'lere çevrilir.
+  1: s => {
+    const map = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [/^\d+$/.test(k) ? V1_WORD_ORDER[+k] : k, v]).filter(([k]) => k));
+    s.learned = map(s.learned);
+    s.wrong = map(s.wrong);
+    s.schema = 2;
+    return s;
+  }
+};
+
+/** Ham kaydı güncel biçime getirir. Saf fonksiyon: testlerde de kullanılır. */
+export function migrate(raw, onBeforeStep) {
+  const s = Object.assign({}, raw);
+  if (!s.schema) s.schema = 1;
+  if (s.schema > SCHEMA) throw new Error('Bu kayıt uygulamanın daha yeni bir sürümünden geliyor (biçim ' + s.schema + ').');
+  while (s.schema < SCHEMA) {
+    const step = MIGRATIONS[s.schema];
+    if (!step) throw new Error('Kayıt biçimi ' + s.schema + ' için dönüştürme yok.');
+    onBeforeStep && onBeforeStep(s.schema, JSON.parse(JSON.stringify(s)));
+    step(s);
+  }
+  return Object.assign(DEFAULTS(), s);
+}
+
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+};
+
+export function load() {
+  let raw = null;
+  try { raw = JSON.parse(ls.get(KEY) || 'null'); } catch (e) { logError('Kayıt okunamadı: ' + e.message); }
+  if (!raw) return DEFAULTS();
+  try {
+    return migrate(raw, (n, copy) => ls.set('ao.yedek.sema' + n, JSON.stringify(copy)));
+  } catch (e) {
+    logError('Kayıt dönüştürülemedi: ' + e.message);
+    ls.set('ao.yedek.bozuk', JSON.stringify(raw));
+    return DEFAULTS();
+  }
+}
+
+export function save(S) {
+  ls.set(KEY, JSON.stringify(S));
+  autoSnapshot(S);
+}
+
+/** Günde bir kez yerel otomatik yedek; son 3 gün tutulur. */
+function autoSnapshot(S) {
+  let list = [];
+  try { list = JSON.parse(ls.get(SNAP_KEY) || '[]'); } catch (e) { }
+  const d = dayKey();
+  list = list.filter(x => x.d !== d);
+  list.unshift({ d, data: S });
+  ls.set(SNAP_KEY, JSON.stringify(list.slice(0, 3)));
+}
+export function snapshots() {
+  try { return JSON.parse(ls.get(SNAP_KEY) || '[]'); } catch (e) { return []; }
+}
+
+/** Kullanıcının saklayabileceği yedek metni. */
+export function exportBackup(S) {
+  return JSON.stringify({ app: 'arapca-ogretmenim', version: APP_VERSION, exported: new Date().toISOString(), data: S }, null, 1);
+}
+
+/** Yedek metnini doğrular ve güncel biçime çevirir. Hata varsa açıklayıcı Error fırlatır. */
+export function parseBackup(text) {
+  let o;
+  try { o = JSON.parse(text); } catch (e) { throw new Error('Yedek metni okunamadı. Tamamını kopyaladığınızdan emin olun.'); }
+  if (!o || o.app !== 'arapca-ogretmenim' || typeof o.data !== 'object') throw new Error('Bu metin bir Arapça Öğretmenim yedeği değil.');
+  return migrate(o.data);
+}
+
+/* ---------- Hata kaydı ---------- */
+export function logError(msg, extra = '') {
+  let list = [];
+  try { list = JSON.parse(ls.get(ERR_KEY) || '[]'); } catch (e) { }
+  list.unshift({ t: new Date().toISOString(), v: APP_VERSION, msg: String(msg).slice(0, 300), extra: String(extra).slice(0, 300) });
+  ls.set(ERR_KEY, JSON.stringify(list.slice(0, 20)));
+}
+export function errors() {
+  try { return JSON.parse(ls.get(ERR_KEY) || '[]'); } catch (e) { return []; }
+}
+export function clearErrors() { ls.set(ERR_KEY, '[]'); }
