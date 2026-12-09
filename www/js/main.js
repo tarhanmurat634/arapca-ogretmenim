@@ -5,6 +5,7 @@ import * as store from './state.js';
 import * as speech from './speech.js';
 import * as V from './views.js';
 import { APP_VERSION } from './version.js';
+import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -15,8 +16,8 @@ const save = () => store.save(S);
 S.days[dayKey()] = 1; save();
 
 const data = { words: [], letters: [], topics: [] };
-let byId = {};
-const ui = { cur: 'home', letter: 0, cat: 'Tümü', q: '', topic: '' };
+let byId = {}, sById = {}, sentences = [];
+const ui = { cur: 'home', learn: 'kelimeler', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '' };
 let T = null;
 
 /* ---------- Hesaplamalar ---------- */
@@ -26,14 +27,15 @@ function streak() {
   while (S.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
-const ctx = () => ({ S, data, ui, T, byId, daily: daily(), streak: streak() });
+const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
+const ctx = () => ({ S, data, ui, T, byId, item, daily: daily(), streak: streak() });
 
 /* ---------- Ekran ---------- */
 function render() {
   const view = V[ui.cur] || V.home;
   try { $('#view').innerHTML = view(ctx()); }
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
-  $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${ui.cur === t[0] || (ui.cur === 'test' && t[0] === 'home') ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
+  $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
@@ -44,32 +46,64 @@ function diag() {
   const vd = $('#verdict'); if (vd) vd.textContent = speech.verdict();
 }
 function go(v) {
+  if (v === 'ogren') v = ui.learn;
+  if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
   ui.cur = v; render(); window.scrollTo(0, 0);
   try { history.replaceState(null, '', '#' + v); } catch (e) { }
 }
 
-/* ---------- Test ---------- */
+/* ---------- Test ve alıştırmalar (tek soru motoru: quiz.js) ---------- */
 function startTest(mode) {
-  const ids = data.words.map(w => w.id), wrong = Object.keys(S.wrong).filter(id => byId[id]);
-  let pool;
-  if (mode === 'wrong') pool = wrong;
+  const wrong = Object.keys(S.wrong).filter(id => byId[id]);
+  let ids;
+  if (mode === 'wrong') ids = wrong;
   else {
     const d = daily();
-    pool = d.slice(0, 7).concat(wrong.filter(id => !d.includes(id)).slice(0, 3));
-    const extra = shuffle(ids.filter(id => !pool.includes(id)));
-    while (pool.length < 10 && extra.length) pool.push(extra.pop());
+    ids = d.slice(0, 7).concat(wrong.filter(id => !d.includes(id)).slice(0, 3));
+    const extra = shuffle(data.words.map(w => w.id).filter(id => !ids.includes(id)));
+    while (ids.length < 10 && extra.length) ids.push(extra.pop());
   }
-  pool = shuffle(pool).slice(0, 10);
-  const types = ['ar', 'listen', 'tr'];
-  T = { mode, i: 0, ok: 0, picked: null, qs: pool.map((w, n) => ({ w, t: types[n % 3], o: shuffle([w, ...shuffle(ids.filter(i => i !== w)).slice(0, 3)]) })) };
-  go('test');
+  run({ title: mode === 'wrong' ? 'Tekrar testi' : 'Günlük test', from: 'home', src: 'words', kinds: MIXED, items: ids.map(id => byId[id]), again: () => startTest(mode) });
 }
-function answer(o) {
-  const Q = T.qs[T.i]; T.picked = o;
-  if (o === Q.w) { T.ok++; if (S.wrong[Q.w]) { S.wrong[Q.w]--; if (S.wrong[Q.w] <= 0) delete S.wrong[Q.w]; } }
-  else S.wrong[Q.w] = 2;
-  if (T.i === T.qs.length - 1) S.tests.push({ d: dayKey(), m: T.mode, ok: T.ok, n: T.qs.length });
+function startExercise(kind) {
+  const kinds = kind === 'mixed' ? MIXED.concat('write') : [kind];
+  const src = KINDS[kinds[0]].src;
+  const items = src === 'sentences' ? sentences : data.words.filter(w => ui.xcat === 'Tümü' || w.cat === ui.xcat);
+  run({ title: kind === 'mixed' ? 'Karışık alıştırma' : KINDS[kind].title, from: 'alistirma', src, kinds, items, again: () => startExercise(kind) });
+}
+function run(o) {
+  const pool = o.src === 'sentences' ? sentences : data.words;
+  const qs = buildQuiz(o.items, pool, o.kinds, 10);
+  if (!qs.length) { toast(o.kinds.includes('img-ar') ? 'Bu kategoride resimli kelime yok. Başka bir kategori seçin.' : 'Bu bölümde soru yok.'); return; }
+  T = { title: o.title, from: o.from, src: o.src, again: o.again, i: 0, ok: 0, picked: null, typed: '', qs };
+  go('test'); autoPlay();
+}
+function autoPlay() {
+  const Q = T && T.qs[T.i];
+  if (Q && (Q.kind === 'listen-tr' || Q.kind === 'sent-listen')) speech.speak(V.say(item(T.src, Q.id), S).ar);
+}
+function finishQ(ok) {
+  const Q = T.qs[T.i];
+  if (ok) T.ok++;
+  if (T.src === 'words') {
+    if (ok) { if (S.wrong[Q.id]) { S.wrong[Q.id]--; if (S.wrong[Q.id] <= 0) delete S.wrong[Q.id]; } }
+    else S.wrong[Q.id] = 2;
+  }
+  if (T.i === T.qs.length - 1) S.tests.push({ d: dayKey(), m: T.title, ok: T.ok, n: T.qs.length });
   save(); render();
+}
+function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }
+function check(skip) {
+  const w = byId[T.qs[T.i].id], el = $('#typed');
+  if (el) T.typed = el.value;
+  if (!skip && !T.typed.trim()) { toast('Önce cevabı yazın.'); return; }
+  T.picked = skip ? 'bad' : checkTyped(T.typed, [V.say(w, S).ar, w.fasih.ar]);
+  finishQ(T.picked !== 'bad');
+}
+function typeKey(k) {
+  const el = $('#typed'); if (!el) return;
+  el.value = k === '⌫' ? [...el.value].slice(0, -1).join('') : el.value + k;
+  T.typed = el.value;
 }
 
 /* ---------- Diyalog ---------- */
@@ -132,15 +166,28 @@ document.addEventListener('click', e => {
   else if (d.topic) { ui.topic = d.topic; render(); }
   else if (d.rec) { const t = data.topics.find(x => x.id === ui.topic) || data.topics[0]; const s = t.items.find(x => x.id === d.rec); if (s) practice(V.say(s, S).ar, document.getElementById('res-' + d.rec)); }
   else if (d.ans != null && T && T.picked == null) answer(d.ans);
-  else if (d.next != null) { T.i++; T.picked = null; render(); const Q = T.qs[T.i]; if (Q && Q.t === 'listen') speech.speak(V.say(byId[Q.w], S).ar); }
+  else if (d.key != null && T && T.picked == null) typeKey(d.key);
+  else if (d.check != null && T && T.picked == null) check(d.check === 'skip');
+  else if (d.next != null) { T.i++; T.picked = null; T.typed = ''; render(); autoPlay(); }
+  else if (d.again != null && T) T.again();
+  else if (d.ex) startExercise(d.ex);
+  else if (d.xcat) { ui.xcat = d.xcat; render(); }
+  else if (d.tq != null) { ui.tq = d.tq; render(); }
   else if (d.style) { S.style = d.style; save(); render(); }
   else if (d.gender) { S.gender = d.gender; save(); render(); }
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
   else if (actions[b.id]) actions[b.id]();
 });
 document.addEventListener('input', e => {
-  if (e.target.id === 'q') { ui.q = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { } }
+  if (e.target.id === 'q' || e.target.id === 'tq') {
+    const id = e.target.id; ui[id] = e.target.value; const pos = e.target.selectionStart; render();
+    const n = $('#' + id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { }
+  }
+  else if (e.target.id === 'typed' && T) T.typed = e.target.value;
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'typed' && T && T.picked == null) { e.preventDefault(); check(false); }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
@@ -154,6 +201,8 @@ async function loadData() {
   const get = f => fetch('data/' + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ' yüklenemedi (' + r.status + ')'); return r.json(); });
   [data.words, data.letters, data.topics] = await Promise.all([get('words.json'), get('letters.json'), get('topics.json')]);
   byId = Object.fromEntries(data.words.map(w => [w.id, w]));
+  sentences = data.topics.flatMap(t => t.items.map(s => Object.assign({ cat: t.id }, s)));
+  sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
 }
 
@@ -170,11 +219,11 @@ async function start() {
   speech.initSpeech(() => S, () => {
     diag();
     const sel = $('#voiceSel');
-    if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('');
+    if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(speech.voiceLabel(v))}</option>`).join('');
   });
   const h = location.hash.slice(1);
-  ui.cur = V[h] && h !== 'test' && typeof V[h] === 'function' && V.TABS.some(t => t[0] === h) ? h : 'home';
-  render();
+  const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h);
+  go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));
   let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }

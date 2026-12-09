@@ -5,6 +5,14 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.3.0 (2026-12-09)
+- Sözlük 264 kelimeye çıktı (21 kategori); 199 kelimede resim var.
+- Yeni "Çevir" bölümü: Türkçe (ya da Arapça) yazın, uygulamadaki kelime ve cümlelerden Arapçasını, okunuşunu görün ve dinleyin. Türkçe harfsiz yazım da bulunur (tesekkur → teşekkür).
+- Yeni "Alıştırma" bölümü: Dinle → Türkçesini seç, Türkçe gör → Arapçasını seç, Arapça gör → Türkçesini seç, Resme bak → Arapçasını seç, Yaz (Arapça ekran klavyesi), Cümle dinle, Türkçe cümle → Arapçası, Karışık. Kategori seçilebilir.
+- Alt menü yeni düzen: Ana sayfa · Öğren (Kelimeler/Harfler/Cümleler) · Alıştırma · Çevir · Ayarlar.
+- Her soruda cevaptan sonra doğru kelime okunuşu ve ses düğmesiyle gösterilir.
+- DÜZELTME: Ayarlar'da ses listesi yenilenirken oluşabilecek hata giderildi.
+
 ## 1.2.0 (2026-12-09)
 - İçerik: 10 konu (yeni: Aile, Ev, Ulaşım, Otel, Sağlık), 80 cümle; sözlük 80 kelime (sayılar, renkler, yemek, ev, fiiller).
 - Konu ve kategori şeridinde seçili düğme görünür alana kayar.

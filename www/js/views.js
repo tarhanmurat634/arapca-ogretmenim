@@ -4,6 +4,8 @@
 import { esc, normAr } from './util.js';
 import { arVoices, verdict, NATIVE, voiceLabel } from './speech.js';
 import { APP_VERSION } from './version.js';
+import { KINDS } from './quiz.js';
+import { search } from './search.js';
 import { errors, snapshots } from './state.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
@@ -17,17 +19,24 @@ export const I = {
   abc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18c3 0 4-2 4-5V6M12 12c0 4 1 6 4 6s4-2 4-6M16 6v2"/></svg>',
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>',
+  swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
   cog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'
 };
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
-export const TABS = [['home', 'Ana sayfa', 'home'], ['harfler', 'Harfler', 'abc'], ['kelimeler', 'Kelimeler', 'book'], ['cumleler', 'Cümleler', 'chat'], ['ayarlar', 'Ayarlar', 'cog']];
+export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Öğren', 'book'], ['alistirma', 'Alıştırma', 'pen'], ['cevir', 'Çevir', 'swap'], ['ayarlar', 'Ayarlar', 'cog']];
+export const LEARN = [['kelimeler', 'Kelimeler'], ['harfler', 'Harfler'], ['cumleler', 'Cümleler']];
+/** Alt alt ekranların hangi sekmede sayıldığı. */
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) ? 'ogren' : v === 'test' ? (T && T.from) || 'home' : v;
+const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
 /** Seçili konuşma tarzındaki Arapça metin ve okunuş. */
 export const say = (item, S) => item[S.style] || item.fasih;
 
 const wordRow = (w, S) => {
   const t = say(w, S), on = !!S.learned[w.id];
-  return `<div class="card word row"><div class="grow"><div class="ar">${esc(t.ar)}</div><div class="tl">${esc(t.tl)}</div><div class="tr">${esc(w.tr)}</div></div>`
+  return `<div class="card word row">${pic(w.img)}<div class="grow"><div class="ar">${esc(t.ar)}</div><div class="tl">${esc(t.tl)}</div><div class="tr">${esc(w.tr)}</div></div>`
     + `<button class="ib ghost" data-say="${esc(t.ar)}" aria-label="Dinle">${I.spk}</button>`
     + `<button class="ib ${on ? 'on' : 'ghost'}" data-learn="${esc(w.id)}" aria-label="Öğrendim" aria-pressed="${on}">${I.chk}</button></div>`;
 };
@@ -40,13 +49,14 @@ export function home(c) {
   <div class="hero"><div><b>${c.streak}</b><span>gün seri</span></div><div><b>${learned}</b><span>öğrenilen kelime</span></div><div><b>${daily.filter(id => S.learned[id]).length}/10</b><span>bugünün kelimeleri</span></div></div>
   <div class="btns"><button class="btn gold big" data-go="test" data-mode="daily">Günlük test<small>10 soru: anlam, dinleme ve yazılış</small></button>
   <button class="btn alt big" data-go="test" data-mode="wrong" ${wc ? '' : 'disabled'}>Yanlışları tekrar et<small>${wc ? wc + ' kelime bekliyor' : 'Şu an tekrar edilecek kelime yok'}</small></button></div>
+  <div class="btns"><button class="btn alt" data-go="alistirma">${I.pen}Alıştırma yap</button><button class="btn alt" data-go="cevir">${I.swap}Türkçe yaz, Arapçasını bul</button></div>
   <h2>Günün 10 kelimesi (${STYLES[S.style]})</h2>${daily.map(id => byId[id]).filter(Boolean).map(w => wordRow(w, S)).join('')}`;
 }
 
 export function harfler(c) {
   const L = c.data.letters[c.ui.letter], h = L.ch, j = !NOJOIN.includes(h);
   const forms = [['Tek', h], ['Başta', j ? h + 'ـ' : h], ['Ortada', j ? 'ـ' + h + 'ـ' : 'ـ' + h], ['Sonda', 'ـ' + h]];
-  return `<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
+  return `${subnav('harfler')}<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
   <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button></div></div></div>
   <div class="forms">${forms.map(f => `<div><div class="ar">${esc(f[1])}</div><small>${f[0]}</small></div>`).join('')}</div>
   <div class="row" style="margin-top:12px"><div class="grow"><span class="ar" style="font-size:28px">${esc(L.ex.ar)}</span> <span class="tl">${esc(L.ex.tl)}</span> · <b>${esc(L.ex.tr)}</b></div><button class="ib" data-say="${esc(L.ex.ar)}" aria-label="Örneği dinle">${I.spk}</button></div></div>
@@ -61,14 +71,14 @@ export function kelimeler(c) {
     || w.tr.toLocaleLowerCase('tr').includes(ql)
     || (nq && normAr(w.fasih.ar + ' ' + w.eg.ar + ' ' + w.lev.ar).join(' ').includes(nq))
     || [w.fasih.tl, w.eg.tl, w.lev.tl].some(t => t.toLowerCase().includes(ql))));
-  return `<h1>Sözlük</h1><input type="search" id="q" placeholder="Türkçe ya da Arapça ara" value="${esc(ui.q)}" aria-label="Ara">
+  return `${subnav('kelimeler')}<h1>Sözlük</h1><input type="search" id="q" placeholder="Türkçe ya da Arapça ara" value="${esc(ui.q)}" aria-label="Ara">
   <div class="chips" style="margin-top:10px">${cats.map(x => `<button data-cat="${esc(x)}" aria-pressed="${x === ui.cat}">${esc(x)}</button>`).join('')}</div>
   ${list.length ? list.map(w => wordRow(w, S)).join('') : '<p class="muted">Sonuç bulunamadı.</p>'}`;
 }
 
 export function cumleler(c) {
   const { S, ui } = c, t = c.data.topics.find(x => x.id === ui.topic) || c.data.topics[0];
-  return `<h1>Konuşma pratiği</h1><p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>
+  return `${subnav('cumleler')}<h1>Konuşma pratiği</h1><p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>
   <div class="chips">${c.data.topics.map(x => `<button data-topic="${esc(x.id)}" aria-pressed="${x.id === t.id}">${esc(x.title)}</button>`).join('')}</div>
   ${t.items.map(s => { const v = say(s, S); return `<div class="card sent"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(s.tr)}</div>
   <div class="btns"><button class="ib" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-slow="${esc(v.ar)}">Yavaş dinle</button><button class="btn" data-rec="${esc(s.id)}">${I.mic}Söyle</button></div><div class="res" id="res-${esc(s.id)}"></div></div>`; }).join('')}`;
@@ -81,21 +91,64 @@ export function scoreHtml(r) {
   <p class="muted">Duyulan: <span class="ar">${esc(r.heard)}</span></p>`;
 }
 
+const KEYS = ['ض ص ث ق ف غ ع ه خ ح ج', 'ش س ي ب ل ا ت ن م ك ط', 'ذ ئ ء ؤ ر ى ة و ز ظ د', 'أ إ آ'];
+const arOpt = k => k === 'tr-ar' || k === 'img-ar' || k === 'sent-tr-ar';
+
 export function test(c) {
-  const { S, T, byId } = c;
+  const { S, T } = c;
   if (!T) return '<p>Test bulunamadı.</p>';
   if (T.i >= T.qs.length) {
     const n = T.ok;
-    return `<h1>Test bitti</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><p>${n === T.qs.length ? 'Mükemmel!' : n >= 7 ? 'Çok iyi gidiyorsunuz.' : 'Yanlışlar tekrar listesine eklendi.'}</p><div class="btns" style="justify-content:center"><button class="btn" data-go="home">Ana sayfa</button>${Object.keys(S.wrong).length ? '<button class="btn alt" data-go="test" data-mode="wrong">Yanlışları tekrar et</button>' : ''}</div></div>`;
+    return `<h1>${esc(T.title)} bitti</h1><div class="card q"><div style="font-size:52px;font-weight:800;color:var(--g)">${n}/${T.qs.length}</div><p>${n === T.qs.length ? 'Mükemmel!' : n >= T.qs.length * 0.7 ? 'Çok iyi gidiyorsunuz.' : T.src === 'words' ? 'Yanlışlar tekrar listesine eklendi.' : 'Cümleleri bir kez daha dinleyip tekrar deneyin.'}</p>
+    <div class="btns" style="justify-content:center"><button class="btn" data-again>Yeniden</button><button class="btn alt" data-go="${esc(T.from)}">${T.from === 'home' ? 'Ana sayfa' : 'Alıştırmalar'}</button>${T.src === 'words' && Object.keys(S.wrong).length ? '<button class="btn alt" data-go="test" data-mode="wrong">Yanlışları tekrar et</button>' : ''}</div></div>`;
   }
-  const Q = T.qs[T.i], w = byId[Q.w], v = say(w, S);
-  const prompt = Q.t === 'ar' ? `<div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><p class="muted">Anlamı nedir?</p>`
-    : Q.t === 'listen' ? `<button class="ib" style="width:84px;height:84px;margin:10px auto" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button><p class="muted">Dinleyin. Duyduğunuz kelimenin anlamı nedir?</p>`
-      : `<div style="font-size:30px;font-weight:800">${esc(w.tr)}</div><p class="muted">Arapçası hangisi?</p>`;
-  const cls = o => T.picked == null ? '' : o === Q.w ? 'ok' : o === T.picked ? 'bad' : '';
-  return `<h1>${T.mode === 'wrong' ? 'Tekrar testi' : 'Günlük test'}</h1><div class="muted">Soru ${T.i + 1} / ${T.qs.length} · ${T.ok} doğru</div><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div>
-  <div class="card q">${prompt}<div class="opts">${Q.o.map(o => `<button data-ans="${esc(o)}" ${T.picked != null ? 'disabled' : ''} class="${cls(o)}">${Q.t === 'tr' ? `<span class="ar" style="font-size:24px">${esc(say(byId[o], S).ar)}</span>` : esc(byId[o].tr)}</button>`).join('')}</div>
-  ${T.picked != null ? '<div class="btns" style="justify-content:center"><button class="btn" data-next>Devam</button></div>' : ''}</div>`;
+  const Q = T.qs[T.i], get = id => c.item(T.src, id), it = get(Q.id), v = say(it, S), sent = T.src === 'sentences';
+  const big = `<button class="ib" style="width:84px;height:84px;margin:10px auto" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button>`;
+  const trBig = `<div style="font-size:${sent ? 24 : 30}px;font-weight:800">${esc(it.tr)}</div>`;
+  const prompt = {
+    'ar-tr': `<div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><p class="muted">Anlamı nedir?</p>`,
+    'listen-tr': `${big}<p class="muted">Dinleyin. Duyduğunuz kelimenin anlamı nedir?</p>`,
+    'sent-listen': `${big}<div><button class="btn alt" data-slow="${esc(v.ar)}">Yavaş dinle</button></div><p class="muted">Dinleyin. Cümlenin anlamı nedir?</p>`,
+    'tr-ar': `${trBig}<p class="muted">Arapçası hangisi?</p>`,
+    'sent-tr-ar': `${trBig}<p class="muted">Arapçası hangisi?</p>`,
+    'img-ar': `<div class="pic big" aria-label="Resim">${esc(it.img || '')}</div><p class="muted">Bu nedir? Arapçası hangisi?</p>`,
+    'write': `${it.img ? `<div class="pic big" aria-hidden="true">${esc(it.img)}</div>` : ''}${trBig}<p class="muted">Arapçasını yazın (${esc(STYLES[S.style])})</p>`
+  }[Q.kind];
+  let body;
+  if (Q.kind === 'write') {
+    body = `<input id="typed" class="ar typed" dir="rtl" inputmode="none" autocomplete="off" spellcheck="false" value="${esc(T.typed || '')}" aria-label="Arapça cevap" ${T.picked != null ? 'readonly' : ''}>`
+      + (T.picked == null ? `<div class="kbd ar" dir="rtl">${KEYS.map(r => `<div>${r.split(' ').map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}<div><button class="wide" data-key=" " aria-label="Boşluk">boşluk</button><button data-key="⌫" aria-label="Sil">⌫</button></div></div>
+      <div class="btns" style="justify-content:center"><button class="btn" data-check>Kontrol et</button><button class="btn alt" data-check="skip">Bilmiyorum</button></div>`
+        : `<p class="${T.picked === 'bad' ? 'err' : ''}" style="font-weight:700">${T.picked === 'ok' ? 'Doğru!' : T.picked === 'near' ? 'Neredeyse doğru, bir harf farklı.' : 'Doğrusu:'}</p>`);
+  } else {
+    const cls = o => T.picked == null ? '' : o === Q.id ? 'ok' : o === T.picked ? 'bad' : '';
+    body = `<div class="opts">${Q.options.map(o => `<button data-ans="${esc(o)}" ${T.picked != null ? 'disabled' : ''} class="${cls(o)}">${arOpt(Q.kind) ? `<span class="ar" style="font-size:${sent ? 20 : 24}px">${esc(say(get(o), S).ar)}</span>` : esc(get(o).tr)}</button>`).join('')}</div>`;
+  }
+  const after = T.picked == null ? '' : `<div class="card row answer"><div class="grow"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(it.tr)}</div></div><button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>
+  <div class="btns" style="justify-content:center"><button class="btn" data-next>Devam</button></div>`;
+  return `<h1>${esc(T.title)}</h1><div class="muted">Soru ${T.i + 1} / ${T.qs.length} · ${T.ok} doğru</div><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div>
+  <div class="card q">${prompt}${body}${after}</div>`;
+}
+
+export function alistirma(c) {
+  const { ui, data } = c, cats = ['Tümü', ...new Set(data.words.map(w => w.cat))];
+  const card = k => `<button class="mode" data-ex="${k}"><b>${esc(KINDS[k].title)}</b><small>${esc(KINDS[k].hint)}</small></button>`;
+  return `<h1>Alıştırma</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
+  <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
+  <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
+  <h2>Cümleler</h2><div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>`;
+}
+
+export function cevir(c) {
+  const { S, ui, data } = c, r = search(ui.tq, data), q = ui.tq.trim();
+  const row = (x, isWord) => { const v = say(x, S); return `<div class="card word row">${isWord ? pic(x.img) : ''}<div class="grow"><div class="ar"${isWord ? '' : ' style="font-size:22px"'}>${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(x.tr)}${x.topic ? ' <span class="muted">· ' + esc(x.topic) + '</span>' : ''}</div></div>`
+    + `<button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; };
+  const ex = ['su', 'teşekkür ederim', 'ne kadar', 'hastane', 'kahve'];
+  return `<h1>Çevir</h1><p class="muted" style="margin-top:-6px">Türkçe bir kelime ya da cümle yazın, Arapçasını ve okunuşunu görün, dinleyin. Arapça da yazabilirsiniz.</p>
+  <input type="search" id="tq" placeholder="Örn: su, teşekkür ederim" value="${esc(ui.tq)}" aria-label="Çevrilecek metin">
+  ${!q ? `<div class="chips" style="margin-top:10px">${ex.map(x => `<button data-tq="${esc(x)}">${esc(x)}</button>`).join('')}</div>`
+    : r.words.length + r.sentences.length === 0 ? `<div class="card"><p style="margin:0"><b>“${esc(q)}”</b> için kayıtlı bir karşılık bulunamadı.</p><p class="muted">Şimdilik uygulamadaki ${data.words.length} kelime ve ${data.topics.reduce((n, t) => n + t.items.length, 0)} cümle içinde arıyoruz. Daha kısa ya da farklı bir kelime deneyin. Serbest çeviri ileride yapay zekâ öğretmenle gelecek.</p></div>`
+      : (r.words.length ? `<h2>Kelimeler</h2>${r.words.map(w => row(w, true)).join('')}` : '') + (r.sentences.length ? `<h2>Cümleler</h2>${r.sentences.map(s => row(s, false)).join('')}` : '')}`;
 }
 
 export function ayarlar(c) {

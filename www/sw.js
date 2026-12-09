@@ -1,9 +1,9 @@
 // Çevrimdışı çalışma için önbellek (yalnızca web sürümü; Android uygulaması dosyaları zaten içinde taşır).
 // Strateji: önce ağ, ağ yoksa önbellek. Böylece güncellemeler hemen gelir.
 // CACHE adı `npm run surum` ile otomatik güncellenir.
-const CACHE = 'ao-1.2.0';
+const CACHE = 'ao-1.3.0';
 const FILES = ['./', './index.html', './css/app.css', './manifest.webmanifest',
-  './js/main.js', './js/util.js', './js/state.js', './js/speech.js', './js/views.js', './js/version.js', './js/vendor/capacitor.js',
+  './js/main.js', './js/util.js', './js/state.js', './js/speech.js', './js/views.js', './js/version.js', './js/quiz.js', './js/search.js', './js/vendor/capacitor.js',
   './data/words.json', './data/letters.json', './data/topics.json',
   './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

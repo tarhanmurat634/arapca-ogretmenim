@@ -18,7 +18,9 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   index.html            Sayfa iskeleti
   css/app.css           Görünüm (renkler en üstte: --g yeşil, --gold altın)
   js/main.js            Başlangıç, ekran geçişleri, düğme olayları
-  js/views.js           Ekranlar (Ana sayfa, Harfler, Kelimeler, Cümleler, Test, Ayarlar)
+  js/views.js           Ekranlar (Ana sayfa, Öğren, Alıştırma, Çevir, Test, Ayarlar)
+  js/quiz.js            Soru üretici ve yazma kontrolü (DOM'suz, testli)
+  js/search.js          Çevir araması (DOM'suz, testli)
   js/speech.js          Ses: metin okuma ve mikrofon; Android'de yerel eklenti, web'de tarayıcı
   js/state.js           Kullanıcı verisi, kayıt göçleri, yedekleme, hata kaydı
   js/util.js            Yardımcılar (puanlama, Arapça sadeleştirme, tarih)
