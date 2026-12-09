@@ -25,6 +25,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/rewards.js         Hedef, rozet, seri koruma, Çevir bakma hakkı (DOM'suz, testli)
   js/fx.js              Konfeti, ses, titreşim, sayaç
   js/reminders.js       Hatırlatma ve alarm listesi (DOM'suz, testli)
+  js/ceviri.js          Konuşarak çeviri (Google ML Kit, telefonda; dil paketleri ilk kullanımda indirilir)
   js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi); alarmlar AoAlarm ile
   android/.../AlarmStore.java, AlarmReceiver.java, AlarmPlugin.java
                         Uygulamanın kendi Android kodu (AoAlarm): susturana kadar çalan alarm (alarm sesi,

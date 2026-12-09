@@ -92,9 +92,9 @@ export function pickVoice() {
 const genderKnown = v => { const s = S(); return v && ((s.gender === 'f' && FEM.test(v.name)) || (s.gender === 'm' && MAL.test(v.name))); };
 const pitchFor = v => genderKnown(v) ? 1 : (S().gender === 'm' ? 0.8 : 1.1);
 
-export function speak(text, rate) {
-  const s = S(), v = pickVoice();
-  const lang = v ? v.lang : (s.style === 'eg' ? 'ar-EG' : 'ar-SA');
+export function speak(text, rate, other) {
+  const s = S(), v = other ? null : pickVoice();   // other: Arapça dışı dil kodu (ör. 'tr-TR'), o dilin varsayılan sesi
+  const lang = other || (v ? v.lang : (s.style === 'eg' ? 'ar-EG' : 'ar-SA'));
   const L = { text, voice: v ? v.name + ' (' + v.lang + ')' : 'seçilmedi, yalnızca dil kodu ' + lang, started: false, ended: false, error: '', delay: null };
   D.last = L;
   const t0 = Date.now();
@@ -102,7 +102,7 @@ export function speak(text, rate) {
 
   if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return; }
   if (NATIVE) {
-    const opt = { text, lang, rate: rate || s.rate, pitch: pitchFor(v), volume: 1 };
+    const opt = { text, lang, rate: rate || (other ? 1 : s.rate), pitch: other ? 1 : pitchFor(v), volume: 1 };
     if (v) opt.voice = v._i;
     L.started = true; onChange();
     NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
@@ -110,7 +110,7 @@ export function speak(text, rate) {
   }
   if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); return; }
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang; if (v) u.voice = v; u.rate = rate || s.rate; u.pitch = pitchFor(v);
+  u.lang = lang; if (v) u.voice = v; u.rate = rate || (other ? 1 : s.rate); u.pitch = other ? 1 : pitchFor(v);
   u.onstart = () => { L.started = true; L.delay = Date.now() - t0; onChange(); };
   u.onend = () => { L.ended = true; onChange(); };
   u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); } else fail(e.error || 'bilinmeyen hata'); };
@@ -129,10 +129,10 @@ let recBusy = false;
  * Mikrofondan bir cümle dinler.
  * Dönüş: { alts: string[] } veya { error: 'kullanıcıya gösterilecek açıklama' }
  */
-export async function listen(onListening) {
+export async function listen(onListening, other) {
   if (recBusy) return { error: 'Zaten dinleniyor.' };
   recBusy = true;
-  const lang = recLang(S().style);
+  const lang = other || recLang(S().style);   // other: Arapça dışı dil kodu (ör. 'tr-TR')
   try {
     if (NATIVE && !NSR) return { error: 'Yerel mikrofon eklentisi yüklenemedi. Hata raporunu paylaşın.' };
     if (NATIVE) {

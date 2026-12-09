@@ -65,6 +65,10 @@ if [ -n "$PID" ]; then
   timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:0})"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
+  # Konuşarak çeviri: Türkçe ve Arapça paketleri indirilir (ilk kullanımdaki gibi), sonra gerçekten çevrilir.
+  CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar')}})()")
+  echo "$CV"
+  echo "$CV" | grep -q '[ء-ي]' && echo "SMOKE: ÇEVİRİ ÇALIŞIYOR (Türkçe → Arapça)" || echo "SMOKE: HATA çeviri yapılamadı"
 fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150

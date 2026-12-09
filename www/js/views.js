@@ -18,6 +18,7 @@ import * as Z from './zekat.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
+import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -39,10 +40,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : v === 'dinle' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -269,7 +270,9 @@ export function cevir(c) {
   const row = (x, isWord) => { if (!isOpen(x, isWord)) return lockedRow(x, isWord); const v = say(x, S); return `<div class="card word row">${isWord ? pic(x.img) : ''}<div class="grow"><div class="ar"${isWord ? '' : ' style="font-size:22px"'}>${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(x.tr)}${x.topic ? ' <span class="muted">· ' + esc(x.topic) + '</span>' : ''}</div></div>`
     + `<button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; };
   const ex = ['su', 'teşekkür ederim', 'ne kadar', 'hastane', 'kahve'];
-  return `<h1>Çevir</h1><p class="muted" style="margin-top:-6px">Türkçe bir kelime ya da cümle yazın, Arapçasını ve okunuşunu görün, dinleyin. Arapça da yazabilirsiniz.</p>
+  return `<h1>Çevir</h1>
+  <div class="modes" style="margin-bottom:12px"><button class="mode" data-go="dinle"><b>🎙️ Konuşarak çevir</b><small>Türkçe, Arapça ya da İngilizce konuşun ya da yazın; telefon çevirip sesli okusun. Karşılıklı konuşma modu da var.</small></button></div>
+  <p class="muted">Uygulamadaki kelime ve cümlelerde arayın: Türkçe bir kelime ya da cümle yazın, Arapçasını ve okunuşunu görün, dinleyin. Arapça da yazabilirsiniz.</p>
   <input type="search" id="tq" placeholder="Örn: su, teşekkür ederim" value="${esc(ui.tq)}" aria-label="Çevrilecek metin">
   ${!q ? `<div class="chips" style="margin-top:10px">${ex.map(x => `<button data-tq="${esc(x)}">${esc(x)}</button>`).join('')}</div>`
     : r.words.length + r.sentences.length === 0 ? `<div class="card"><p style="margin:0"><b>“${esc(q)}”</b> için kayıtlı bir karşılık bulunamadı.</p><p class="muted">Şimdilik uygulamadaki ${data.words.length} kelime ve ${data.topics.reduce((n, t) => n + t.items.length, 0)} cümle içinde arıyoruz. Daha kısa ya da farklı bir kelime deneyin. Serbest çeviri ileride yapay zekâ öğretmenle gelecek.</p></div>`
@@ -571,4 +574,38 @@ export function oyun(c) {
     return `<button class="tile ${side === 'L' ? 'ar' : ''} ${done ? 'done' : ''} ${sel ? 'sel' : ''} ${bad ? 'bad' : ''}" data-mt="${side}:${esc(id)}" ${done ? 'disabled' : ''}>${esc(side === 'L' ? say(w, S).ar : w.tr)}</button>`; };
   return `<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
   <div class="match"><div>${G.L.map(id => tile('L', id)).join('')}</div><div>${G.R.map(id => tile('R', id)).join('')}</div></div>`;
+}
+
+/* ---------- Konuşarak çevir (Dinle-Çevir) ---------- */
+export function dinle(c) {
+  const v = c.ui.cv, L = CV.LANGS;
+  const head = `<button class="btn alt" data-go="cevir">‹ Çevir</button><h1>Konuşarak çevir</h1>`;
+  if (!NATIVE || !CV.available()) return head + '<div class="card welcome"><p style="margin:0">Konuşarak çeviri yalnızca Android uygulamasında çalışır.</p></div>';
+  const pair = v.mode === 'konus' ? [v.mine, 'ar'] : [v.from, v.to];
+  const miss = v.have ? CV.missing(v.have, pair[0], pair[1]) : [];
+  const chips = (attr, sel, list) => `<div class="chips">${list.map(l => `<button ${attr}="${l}" aria-pressed="${l === sel}">${L[l].name}</button>`).join('')}</div>`;
+  const txt = (t, l, cls = '') => `<div class="${l === 'ar' ? 'ar' : 'tr'} ${cls}" dir="${CV.rtl(l) ? 'rtl' : 'ltr'}">${esc(t)}</div>`;
+  let h = head + `<div class="seg" style="margin-bottom:12px"><button data-cvm="tek" aria-pressed="${v.mode !== 'konus'}">Çeviri</button><button data-cvm="konus" aria-pressed="${v.mode === 'konus'}">Karşılıklı konuşma</button></div>`;
+  if (!v.have) h += '<p class="muted">Dil paketleri kontrol ediliyor…</p>';
+  else if (miss.length) h += `<div class="card"><b>Dil paketi gerekli: ${miss.map(l => L[l].name).join(', ')}</b>
+    <p class="muted" style="margin:6px 0 10px">Her biri yaklaşık 30 MB. Yalnızca bir kez, <b>Wi-Fi bağlıyken</b> Google'dan indirilir; sonra çeviri internetsiz çalışır.</p>
+    ${v.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${L[v.dl].name}</b>… Wi-Fi bağlı değilse indirme bekler.</p>` : '<button class="btn" id="cvDl">⬇️ Dil paketlerini indir</button>'}</div>`;
+  if (v.mode === 'konus') {
+    h += `<p class="muted">Siz kendi dilinizde, karşınızdaki Arapça konuşur. Telefon her konuşmayı diğer dile çevirip sesli okur.</p>
+    <label class="muted">Sizin diliniz</label>${chips('data-cvmine', v.mine, ['tr', 'en'])}
+    <div class="btns" style="margin:12px 0"><button class="btn" data-cvwho="ben"${v.busy ? ' disabled' : ''}>🎙️ Ben konuşuyorum (${L[v.mine].name})</button>
+    <button class="btn" data-cvwho="o"${v.busy ? ' disabled' : ''}>🎙️ Karşı taraf (العربية)</button></div>
+    ${v.busy ? '<p class="muted">Dinliyorum / çeviriyorum…</p>' : ''}
+    ${v.conv.slice().reverse().map((m, i) => `<div class="card cvb ${m.who === 'ben' ? 'ben' : 'o'}"><div class="muted" style="font-size:14px">${m.who === 'ben' ? 'Siz' : 'Karşı taraf'}: ${esc(m.src)}</div>${txt(m.out || '—', m.to)}
+      ${m.out ? `<div class="btns"><button class="ib ghost" data-cvsp="${v.conv.length - 1 - i}" aria-label="Dinle">${I.spk}</button></div>` : ''}</div>`).join('')}
+    ${v.conv.length ? '<button class="btn alt" id="cvClear">Konuşmayı temizle</button>' : ''}`;
+  } else {
+    h += `<label class="muted">Konuşulan / yazılan dil</label>${chips('data-cvf', v.from, ['tr', 'ar', 'en'])}
+    <div style="text-align:center;margin:4px 0"><button class="ib ghost" id="cvSwap" aria-label="Dilleri değiştir">⇅</button></div>
+    <label class="muted">Çevrilecek dil</label>${chips('data-cvt', v.to, ['tr', 'ar', 'en'].filter(l => l !== v.from))}
+    <textarea id="cvText" dir="auto" rows="3" placeholder="Yazın ya da mikrofona dokunup konuşun" style="width:100%;margin-top:12px">${esc(v.text)}</textarea>
+    <div class="btns"><button class="btn alt" id="cvMic"${v.busy ? ' disabled' : ''}>🎙️ Konuş</button><button class="btn" id="cvGo"${v.busy ? ' disabled' : ''}>${v.busy ? 'Çevriliyor…' : 'Çevir'}</button></div>
+    ${v.out ? `<div class="card" style="margin-top:12px">${txt(v.out, v.to, 'cvout')}<div class="btns"><button class="ib ghost" id="cvSay" aria-label="Dinle">${I.spk}</button>${v.to === 'ar' ? '<button class="btn alt" id="cvShow">Büyük göster</button>' : ''}</div></div>` : ''}`;
+  }
+  return h + '<p class="muted" style="font-size:14px;margin-top:14px">Makine çevirisidir, hatalı olabilir. Önemli konularda bir bilene danışın. Çeviri telefonunuzda yapılır, yazdıklarınız bir yere gönderilmez.</p>';
 }

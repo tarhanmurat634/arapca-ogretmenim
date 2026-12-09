@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.7.3 (2026-12-09)
+- Konuşarak çevir (Çevir sekmesi): Türkçe, Arapça ya da İngilizce konuşun veya yazın; çeviri ekranda görünür ve sesli okunur. Karşılıklı konuşma modu: siz kendi dilinizde, karşınızdaki Arapça konuşur. Çeviri telefonda Google ML Kit ile yapılır, metin bir yere gönderilmez. Dil paketleri (Türkçe, Arapça; her biri ~30 MB) ilk kullanımda bir kez Wi-Fi ile indirilir, sonra internetsiz çalışır. Makine çevirisi uyarısı gösterilir.
+
 ## 1.7.2 (2026-12-09)
 - Alarm sesi artık uygulama tarafından telefonun alarm ses kanalından çalınır: sessiz modda da duyulur, kendiliğinden kesilmez (en fazla 10 dakika). Bildirime dokununca ya da Sustur'a basınca susar (Samsung'un kısa bildirim baloncuğunda düğme görünmese de dokunmak yeter). Bunun için tam saat izni açık olmalı; kapalıysa eski yöntemle bildirim sesiyle çalar.
 

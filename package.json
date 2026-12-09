@@ -1,6 +1,6 @@
 {
   "name": "arapca-ogretmenim",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "private": true,
   "description": "Arapça Öğretmenim - Konuşarak Arapça öğren.",
   "scripts": {
@@ -13,6 +13,7 @@
   "dependencies": {
     "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor-mlkit/translation": "^8.2.2",
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",
