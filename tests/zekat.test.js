@@ -51,6 +51,7 @@ test('Umre ve Hac dosyası düzgün: her cümlede Arapça ve Türkçe var', () =
   assert.equal(new Set(ids).size, ids.length);
   d.sections.forEach(s => {
     assert.ok(['phrases', 'signs', 'info', 'steps', 'check'].includes(s.kind), s.id);
+    if (s.kind === 'steps') (s.flow || []).forEach(f => assert.ok(f[0] && f[1], s.id + ': flow'));
     if (s.kind === 'steps') return s.items.forEach(st => {
       assert.ok(st.t && st.p.length && st.p.every(x => typeof x === 'string' && x), s.id + ': ' + st.t);
       (st.dua || []).forEach(x => assert.ok(/[؀-ۿ]/.test(x.ar) && x.tl && x.tr, st.t + ': ' + JSON.stringify(x)));

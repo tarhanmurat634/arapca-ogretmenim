@@ -282,7 +282,7 @@ export function rehber(c) {
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
-  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
+  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre ve hac rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
@@ -360,11 +360,10 @@ export function umre(c) {
   return head + chips + warn + (s.note ? `<p class="muted">${esc(s.note)}</p>` : '') + (s.kind === 'phrases' ? '<p class="muted" style="font-size:14px">“Göster”e basınca cümle büyük yazıyla ekranı kaplar; karşınızdakine telefonu gösterin.</p>' : '') + body;
 }
 
-const FLOW = [['🤍', 'İhram'], ['🕋', 'Tavaf'], ['⛰️', "Sa'y"], ['✂️', 'Tıraş']];
-/** Umre: adım adım rehber (açılır kartlar; dualar dinlenir ve "Göster"le büyütülür). */
+/** Umre ve Hac: adım adım rehber (açılır kartlar; dualar dinlenir ve "Göster"le büyütülür). */
 function umreSteps(s, ui) {
   const open = ui.ust == null ? 0 : ui.ust;
-  return `<div class="uflow">${FLOW.map(([i, t], k) => `<span><b>${i}</b>${k + 1}. ${t}</span>`).join('<i>›</i>')}</div>`
+  return (s.flow ? `<div class="uflow">${s.flow.map(([i, t]) => `<span><b>${esc(i)}</b>${esc(t)}</span>`).join('<i>›</i>')}</div>` : '')
     + s.items.map((st, i) => `<details class="card info ustep"${i === open ? ' open' : ''} data-ust="${i}"><summary><b>${esc(st.t)}</b></summary><ul>${st.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
       + (st.dua || []).map((x, j) => `<div class="udua"><div class="ar">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div>`
         + `<div class="btns"><button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}:${j}">Göster</button></div></div>`).join('')
