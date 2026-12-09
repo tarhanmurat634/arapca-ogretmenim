@@ -59,7 +59,7 @@ Play Console > Uygulama içeriği > Ön plan servisi izinleri bölümünde:
 - Tür: **Medya oynatma**
 - Açıklama (önerilen metin): "Kullanıcının uygulama içinde kurduğu alarm çaldığında, alarm sesi kullanıcı bildirimdeki 'Sustur' düğmesine basana kadar (en çok 10 dakika) telefonun alarm ses kanalından çalınır. Servis yalnızca alarm çalarken çalışır ve kullanıcı susturunca hemen durur."
 - Kullanıcıya görünür mü? Evet, çalan alarm bildirimi ve 'Sustur' düğmesi görünür.
-- Google bir **video** isteyebilir: uygulamada alarm kurup çalmasını ve 'Sustur' ile durmasını gösteren kısa bir ekran kaydı (YouTube'a liste dışı yüklenmiş bağlantı). Ayarlar'daki "⏰ Alarmı dene" düğmesi bunu kolaylaştırır.
+- Google bir **video** isteyebilir: uygulamada alarm kurup çalmasını ve 'Sustur' ile durmasını gösteren kısa bir ekran kaydı (YouTube'a liste dışı yüklenmiş bağlantı). Rehber > Hatırlatmalar ve alarmlar ekranındaki "⏰ Alarmı dene" düğmesi bunu kolaylaştırır.
 
 ### Mikrofon (RECORD_AUDIO)
 
