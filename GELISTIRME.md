@@ -24,6 +24,8 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/course.js          Dersler, seviye sınavı, puan (DOM'suz, testli)
   js/rewards.js         Hedef, rozet, seri koruma, Çevir bakma hakkı (DOM'suz, testli)
   js/fx.js              Konfeti, ses, titreşim, sayaç
+  js/reminders.js       Hatırlatma ve alarm listesi (DOM'suz, testli)
+  js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)

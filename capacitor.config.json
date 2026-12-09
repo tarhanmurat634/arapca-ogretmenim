@@ -2,5 +2,8 @@
   "appId": "com.arapcaogretmenim.app",
   "appName": "Arapça Öğretmenim",
   "webDir": "www",
-  "android": { "backgroundColor": "#075B46" }
+  "android": { "backgroundColor": "#075B46" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_ao", "iconColor": "#075B46" }
+  }
 }

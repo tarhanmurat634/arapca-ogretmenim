@@ -11,6 +11,8 @@ import * as R from './srs.js';
 import * as W from './rewards.js';
 import * as FX from './fx.js';
 import { shareCard } from './share.js';
+import * as N from './reminders.js';
+import * as notify from './notify.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -23,7 +25,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] } };
 let byId = {}, sById = {}, sentences = [];
-const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '' };
+const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00' };
 let T = null, G = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
@@ -44,6 +46,7 @@ function render() {
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
   $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
+  if (ui.cur === 'ayarlar') $('#gear').setAttribute('aria-current', 'page'); else $('#gear').removeAttribute('aria-current');
   const root = document.documentElement;
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
@@ -105,8 +108,9 @@ function autoPlay() {
 /* ---------- Hedef ve ödüller ---------- */
 /** Her ilerlemeden sonra: günü işaretle, hedefleri ve rozetleri denetle, tebrikleri sıraya koy. */
 function progress(xpBefore) {
-  const today = dayKey(), cheer = W.cheer(S);
+  const today = dayKey(), cheer = W.cheer(S), first = !S.days[today];
   W.markDay(S, today);
+  if (first) notify.syncStudy(S);  // bugün çalışıldı: bugünkü hatırlatma kalkar
   if (xpBefore < S.goal && C.xpOn(S, today) >= S.goal) queue.push({ icon: '🎯', title: cheer + ' Bugünkü hedefinizi tutturdunuz.', text: W.reasonLine(S) || 'Yarın görüşmek üzere!' });
   if (W.checkWeek(S, today)) queue.push({ icon: '📅', title: cheer + ' Haftalık hedef tamam!', text: '+' + W.WEEK_XP + ' puan ve 1 seri koruma hakkı kazandınız.', share: { icon: '📅', title: 'Haftalık hedefimi tutturdum!', sub: S.weekDays + ' gün Arapça çalıştım.' } });
   W.evaluate(S, data.course, today).forEach(b => queue.push({ icon: b.icon, title: cheer + ' Yeni rozet: ' + b.title, text: b.hint + '.', share: { icon: b.icon, title: '“' + b.title + '” rozetini kazandım!', sub: b.hint + '.' } }));
@@ -237,6 +241,19 @@ const actions = {
     const t = $('#bkText').value.trim(); if (!t) { toast('Önce yedek metnini yapıştırın.'); return; }
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
+  gear() { go('ayarlar'); },
+  async remToggle() {
+    if (!S.remind.on && notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); return; }
+    S.remind.on = !S.remind.on; save(); render(); notify.syncStudy(S);
+    toast(S.remind.on ? 'Her gün ' + S.remind.time + ' saatinde hatırlatacağım' + (S.name ? ', ' + S.name : '') + '.' : 'Hatırlatma kapatıldı.');
+  },
+  alAdd() {
+    if (!ui.alDays.length) { toast('En az bir gün seçin.'); return; }
+    const a = N.newAlarm(S.alarms, ui.alLabel, ui.alTime, ui.alDays);
+    if (!a) { toast('Geçerli bir saat seçin.'); return; }
+    S.alarms.push(a); ui.alLabel = ''; save(); render(); alarmsOn();
+    toast('Alarm kuruldu: ' + a.time);
+  },
   reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: {}, tests: [], lessons: {}, xp: {}, srs: {}, stat: {}, badges: {}, weekDone: {}, freeze: 0, games: 0 }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
 };
 
@@ -270,7 +287,10 @@ document.addEventListener('click', e => {
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();
-  else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) S.reason = d.reason; else S.weekDays = +d.week; save(); render(); }
+  else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
+  else if (d.alday != null) { const i = +d.alday, a = ui.alDays; ui.alDays = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); render(); }
+  else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else notify.syncAlarms(S); } }
+  else if (d.aldel) { const a = S.alarms.find(x => x.id === +d.aldel); if (a) confirmBox('“' + (a.label || 'Alarm') + ' ' + a.time + '” silinsin mi?', () => { S.alarms = S.alarms.filter(x => x !== a); save(); render(); notify.syncAlarms(S, [a]); }); }
   else if (d.onboard != null) { const n = $('#nm'); S.name = W.cleanName(n ? n.value : S.name); S.onboarded = true; save(); render(); window.scrollTo(0, 0); if (S.name) toast('Memnun olduk ' + S.name + '!'); }
   else if (d.peek) { const today = dayKey(); if (W.usePeek(S, d.peek, today, C.xpOn(S, today) >= S.goal)) { save(); render(); } else toast('Bugünkü bakma hakkınız bitti.'); }
   else if (d.share) { const R0 = T && T.result; if (d.share === 'level' && R0) doShare({ icon: '🎓', title: R0.levelUp + ' seviyesine geçtim!', sub: 'Arapça yolculuğumda yeni bir kapı açıldı.' }); else if (d.share === 'streak') doShare({ icon: '🔥', title: streak() + ' gündür her gün Arapça çalışıyorum!', sub: 'Serimi bozmuyorum.' }); else if (d.share === 'badges') doShare({ icon: '🏅', title: Object.keys(S.badges).length + ' rozet kazandım!', sub: 'Arapça öğrenirken hedeflerimi tutturuyorum.' }); }
@@ -293,6 +313,7 @@ document.addEventListener('input', e => {
     const n = $('#' + id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { }
   }
   else if (e.target.id === 'typed' && T) T.typed = e.target.value;
+  else if (e.target.id === 'alLabel' || e.target.id === 'alTime') ui[e.target.id] = e.target.value;
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
 });
 document.addEventListener('keydown', e => {
@@ -301,11 +322,17 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
-  else if (e.target.id === 'reasonSel') { S.reason = e.target.value; save(); }
+  else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
     e.target.files[0].text().then(t => { $('#bkText').value = t; actions.bkRestore(); });
   }
 });
+
+/** Alarm açıldığında: izin iste, sonra kur. */
+async function alarmsOn() {
+  if (notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi; alarm çalmayacak.'); return; }
+  notify.syncAlarms(S);
+}
 
 /* ---------- Başlangıç ---------- */
 async function loadData() {
@@ -319,7 +346,7 @@ async function loadData() {
 
 async function start() {
   window.__appStarted = true;
-  $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34);
+  $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34); $('#gear').innerHTML = V.I.cog;
   try { await loadData(); }
   catch (e) {
     store.logError('Veri yüklenemedi: ' + e.message);
@@ -334,9 +361,10 @@ async function start() {
     if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(speech.voiceLabel(v))}</option>`).join('');
   });
   const h = location.hash.slice(1);
-  const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h);
+  const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
+  notify.syncStudy(S);
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));
   let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }

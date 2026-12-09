@@ -5,6 +5,13 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.2 (2026-12-09)
+- Yeni sekme düzeni: Ana sayfa · Dersler · Pratik · Çevir · Rehber. Ayarlar sağ üstteki dişli simgesinde.
+- Öğrenme amacı listesi genişledi (13 amaç: Umre/Hac, Kur'an, okul/sınav, turizm, sağlık, ticaret, komşu, seyahat, Arap ülkesinde yaşam, aile, çocuğa öğretme, iş, merak). Birden fazla seçilebilir; seçime göre konuşma tarzı önerilir.
+- Rehber bölümü: Hatırlatmalar ve alarmlar açık; Namaz vakitleri, Umre ve Hac, Zekât ve fitre, Kısa sureler "Yakında".
+- Günlük çalışma hatırlatması: seçtiğiniz saatte adınızla bildirim; o gün çalıştıysanız gelmez.
+- Alarmlar: ad, saat ve günleri seçerek haftalık tekrarlanan alarm kurma, açma/kapama, silme (en çok 20).
+
 ## 1.6.1 (2026-12-09)
 - Yeni görünüm: arka planda hafif Arapça geometrik desen, gölgeli kartlar, yumuşak ekran geçişleri, altın ve zümrüt düğmeler. Açık, koyu ya da otomatik tema seçilebilir.
 - Doğru cevapta şık "zıplar", yanlışta hafifçe sallanır; kısa ses ve titreşim (Ayarlar'dan kapatılabilir). Ders geçince, rozet ve hedefte konfeti.

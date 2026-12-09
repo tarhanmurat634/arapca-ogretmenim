@@ -12,6 +12,7 @@ import * as W from './rewards.js';
 import { lessonOf } from './course.js';
 import { dayKey } from './util.js';
 import { errors, snapshots } from './state.js';
+import * as N from './reminders.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -27,13 +28,16 @@ export const I = {
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>',
   swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
   cog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'
 };
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
-export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Alıştırma', 'pen'], ['cevir', 'Çevir', 'swap'], ['ayarlar', 'Ayarlar', 'cog']];
+export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
+/** Sekmesi olmayan ama adresle açılabilen ekranlar. */
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : v === 'hatirlat' ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -51,13 +55,20 @@ const STAR = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const levelName = (c, id) => (c.data.course.levels.find(l => l.id === id) || {}).title || '';
 const goalBar = c => { const x = xpOn(c.S, dayKey()), g = c.S.goal; return `<div class="goal"><div class="row"><b class="grow">Günlük hedef</b><span>${Math.min(x, g)}/${g} puan${x >= g ? ' ✓' : ''}</span></div><div class="bar"><i style="width:${Math.min(100, x / g * 100)}%"></i></div></div>`; };
 
+/** Amaç seçimi (çoklu) ve önerilen konuşma tarzı. */
+const reasonChips = S => {
+  const rs = S.reasons && S.reasons.length ? S.reasons : S.reason ? [S.reason] : [], st = W.suggestStyle(S);
+  return `<div class="chips wrap">${W.REASONS.map(r => `<button data-reason="${r.id}" aria-pressed="${rs.includes(r.id)}">${r.icon} ${esc(r.title)}</button>`).join('')}</div>`
+    + (st ? `<p class="muted">Önerilen konuşma tarzı: <b>${STYLES[st]}</b>${st === S.style ? ' ✓' : ` <button class="btn alt" style="min-height:36px;padding:4px 12px" data-style="${st}">Bunu seç</button>`}</p>` : '');
+};
+
 export function tanis(c) {
   const { S } = c;
   return `<div class="card welcome"><div style="text-align:center">${LOGO(72)}</div><h1 style="text-align:center">Hoş geldiniz!</h1>
   <p>Arapça yolculuğunuza başlamadan önce sizi biraz tanıyalım. Bunlar yalnızca bu telefonda saklanır.</p>
   <label for="nm"><b>Size nasıl hitap edelim?</b></label>
   <input id="nm" maxlength="${W.NAME_MAX}" autocomplete="given-name" placeholder="Adınız (isteğe bağlı)" value="${esc(S.name)}">
-  <h2>Neden Arapça öğreniyorsunuz?</h2><div class="chips wrap">${W.REASONS.map(([k, t]) => `<button data-reason="${k}" aria-pressed="${S.reason === k}">${esc(t)}</button>`).join('')}</div>
+  <h2>Neden Arapça öğreniyorsunuz?</h2><p class="muted" style="margin-top:-8px">Birden fazla seçebilirsiniz.</p>${reasonChips(S)}
   <h2>Günlük hedefiniz</h2><div class="seg">${GOALS.map(([g, t]) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${t}<br><small>${g / 2} soru</small></button>`).join('')}</div>
   <h2>Haftada kaç gün?</h2><div class="seg">${W.WEEK_DAYS.map(n => `<button data-week="${n}" aria-pressed="${S.weekDays === n}">${n} gün</button>`).join('')}</div>
   <p class="muted">Haftalık hedefi tutturunca puan ve “seri koruma” hakkı kazanırsınız: bir gün çalışamazsanız seriniz bozulmaz.</p>
@@ -234,7 +245,7 @@ export function test(c) {
 export function alistirma(c) {
   const { S, ui, data } = c, cats = ['Tümü', ...new Set(data.words.filter(w => c.open.words.has(w.id)).map(w => w.cat))], ns = c.open.sentences.size;
   const card = k => `<button class="mode" data-ex="${k}"><b>${esc(KINDS[k].title)}</b><small>${esc(KINDS[k].hint)}</small></button>`;
-  return `<h1>Alıştırma</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
+  return `<h1>Pratik</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
   <h2>Oyunlar</h2>${W.gameOpen(S) ? '<div class="modes"><button class="mode" data-game><b>🎮 Eşleştirme</b><small>Arapça ile Türkçesini en hızlı şekilde eşleştirin.</small></button></div>'
@@ -260,6 +271,38 @@ export function cevir(c) {
       + (r.words.length ? `<h2>Kelimeler</h2>${r.words.map(w => row(w, true)).join('')}` : '') + (r.sentences.length ? `<h2>Cümleler</h2>${r.sentences.map(s => row(s, false)).join('')}` : '')}`;
 }
 
+const soon = (icon, t, d) => `<div class="mode soon"><b>${icon} ${t}</b><small>${d}</small><span class="tag">Yakında</span></div>`;
+export function rehber(c) {
+  const { S } = c, on = S.alarms.filter(a => a.on).length;
+  return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
+  <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
+  ${soon('🕌', 'Namaz vakitleri', 'Şehrinizin vakitlerini internetsiz görün.')}
+  ${soon('🕋', 'Umre ve Hac', 'Yolculukta lazım olacak cümleler, işaretler, “göster” kartları.')}
+  ${soon('💰', 'Zekât ve fitre', 'Kimler verir, kimlere verilir, hesaplama.')}
+  ${soon('📖', 'Kısa sureler', 'Kelime kelime anlam ve ezber yöntemleri.')}</div>`;
+}
+
+export function hatirlat(c) {
+  const { S, ui } = c, R = S.remind, nat = NATIVE;
+  const days = (sel, attr) => `<div class="wd">${N.DAY_NAMES.map((n, i) => `<button ${attr}="${i}" aria-pressed="${sel.includes(i)}">${n}</button>`).join('')}</div>`;
+  const nd = ui.alDays || [0, 1, 2, 3, 4, 5, 6];
+  return `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Hatırlatmalar ve alarmlar</h1>
+  ${nat ? '' : '<div class="card welcome"><p style="margin:0">Hatırlatma ve alarmlar yalnızca Android uygulamasında çalışır. Burada ayarlayabilirsiniz, telefonda etkin olur.</p></div>'}
+  <h2>Günlük çalışma hatırlatması</h2><div class="card">
+  <div class="row"><div class="grow"><b>Her gün hatırlat</b><div class="muted" style="font-size:14px">O gün çalıştıysanız hatırlatma gelmez.</div></div>
+  <button class="btn ${R.on ? '' : 'alt'}" id="remToggle" aria-pressed="${R.on}">${R.on ? 'Açık' : 'Kapalı'}</button></div>
+  <label for="remTime" class="muted" style="display:block;margin-top:10px">Saat</label><input type="time" id="remTime" value="${esc(R.time)}"></div>
+  <h2>Alarmlar</h2>
+  ${S.alarms.length ? S.alarms.map(a => `<div class="card row alarm${a.on ? '' : ' off'}"><div class="grow"><div class="atime">${esc(a.time)}</div><div>${esc(a.label || 'Alarm')}</div><div class="muted" style="font-size:14px">${a.days.length === 7 ? 'Her gün' : a.days.map(d => N.DAY_NAMES[d]).join(', ')}</div></div>
+    <button class="btn ${a.on ? '' : 'alt'}" data-alon="${a.id}">${a.on ? 'Açık' : 'Kapalı'}</button><button class="ib ghost" data-aldel="${a.id}" aria-label="Sil">✕</button></div>`).join('') : '<p class="muted">Henüz alarm yok. Ör. sabah kelime tekrarı, Cuma günü sure ezberi.</p>'}
+  ${S.alarms.length < N.MAX_ALARMS ? `<div class="card"><b>Yeni alarm</b>
+  <input id="alLabel" maxlength="40" placeholder="Ad (ör. Kelime tekrarı)" value="${esc(ui.alLabel)}" style="margin-top:8px">
+  <input type="time" id="alTime" value="${esc(ui.alTime)}" style="margin-top:8px">
+  ${days(nd, 'data-alday')}
+  <div class="btns"><button class="btn" id="alAdd">Alarm kur</button></div></div>` : ''}
+  <p class="muted">Alarmlar bildirim olarak gelir; telefonun sessiz modunu ve “Rahatsız etmeyin” ayarını dikkate alır. Bildirim izni sorulursa “İzin ver” deyin.</p>`;
+}
+
 export function ayarlar(c) {
   const { S } = c, ar = arVoices(), errs = errors(), snaps = snapshots();
   return `<h1>Ayarlar</h1>
@@ -270,8 +313,7 @@ export function ayarlar(c) {
   <p class="muted">Fasih: standart Arapça. Mısır ve Şam: günlük konuşma dili.</p>
   <h2>Profil</h2><label for="nameIn" class="muted">Adınız (tebriklerde kullanılır, yalnızca bu telefonda kalır)</label>
   <input id="nameIn" maxlength="${W.NAME_MAX}" value="${esc(S.name)}" placeholder="Adınız">
-  <label for="reasonSel" class="muted" style="display:block;margin-top:10px">Öğrenme amacınız</label>
-  <select id="reasonSel"><option value="">Seçilmedi</option>${W.REASONS.map(([k, t]) => `<option value="${k}" ${S.reason === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+  <p class="muted" style="margin:12px 0 6px">Öğrenme amaçlarınız (birden fazla seçebilirsiniz)</p>${reasonChips(S)}
   <h2>Günlük hedef</h2><div class="seg">${GOALS.map(([g, t]) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${t} · ${g}</button>`).join('')}</div>
   <h2>Haftalık hedef</h2><div class="seg">${W.WEEK_DAYS.map(n => `<button data-week="${n}" aria-pressed="${S.weekDays === n}">${n} gün</button>`).join('')}</div>
   <p class="muted">Seri koruma hakkınız: ${S.freeze}/${W.MAX_FREEZE}. Haftalık hedefi tutturunca 1 hak kazanırsınız.</p>

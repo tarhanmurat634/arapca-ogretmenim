@@ -2,7 +2,38 @@
 
 import { addDays } from './srs.js';
 
-export const REASONS = [['umre', 'Umre / Hac'], ['seyahat', 'Seyahat'], ['is', 'İş'], ['kuran', "Kur'an'a giriş"], ['merak', 'Merak, kendimi geliştirmek']];
+// Öğrenme amaçları: [id, simge, ad, önerilen konuşma tarzı, teşvik cümlesi]. Birden fazlası seçilebilir.
+export const REASONS = [
+  ['umre', '🕋', 'Umre / Hac', 'fasih', 'Umre ve Hac yolculuğunuza bir adım daha yaklaştınız.'],
+  ['kuran', '📖', "Kur'an ve dini metinler", 'fasih', "Kur'an'ın diline bir adım daha yaklaştınız."],
+  ['okul', '🎓', 'Okul / sınav (İHL, ilahiyat, YDS)', 'fasih', 'Sınavınıza bir adım daha hazırsınız.'],
+  ['turizm', '🏨', 'Turizm ve otelcilik', 'fasih', 'Misafirlerinizi kendi dilinde karşılamaya bir adım daha yakınsınız.'],
+  ['saglik', '🏥', 'Sağlık çalışanı', 'lev', 'Hastalarınızla anlaşmaya bir adım daha yakınsınız.'],
+  ['ticaret', '🛍️', 'Ticaret ve emlak', 'eg', 'Müşterilerinizle kendi dillerinde konuşmaya bir adım daha yakınsınız.'],
+  ['komsu', '🤝', 'Komşu ve iş arkadaşı', 'lev', 'Komşularınızla sohbete bir adım daha yakınsınız.'],
+  ['seyahat', '✈️', 'Seyahat', 'eg', 'Seyahatinizde konuşabileceğiniz bir cümle daha.'],
+  ['yasam', '🏠', 'Arap ülkesinde yaşamak / çalışmak', 'fasih', 'Yeni hayatınıza bir adım daha hazırsınız.'],
+  ['aile', '💍', 'Aile ve akraba', 'lev', 'Sevdiklerinizle aynı dilde konuşmaya bir adım daha yakınsınız.'],
+  ['cocuk', '👶', 'Çocuğuma öğretmek', 'fasih', 'Çocuğunuza öğreteceğiniz bir kelime daha.'],
+  ['is', '💼', 'İş', 'fasih', 'İş hayatınız için bir adım daha.'],
+  ['merak', '💡', 'Merak, kendimi geliştirmek', 'fasih', 'Her gün biraz daha ilerliyorsunuz.']
+].map(([id, icon, title, style, line]) => ({ id, icon, title, style, line }));
+const reasonsOf = S => (S.reasons && S.reasons.length ? S.reasons : S.reason ? [S.reason] : []);
+/** Seçilen ilk amaca göre önerilen konuşma tarzı ('' = öneri yok). */
+export const suggestStyle = S => { const r = REASONS.find(x => x.id === reasonsOf(S)[0]); return r ? r.style : ''; };
+/** Seçili amaçlar arasında gün gün dönen teşvik cümlesi. */
+export const reasonLine = (S, day = '') => {
+  const rs = reasonsOf(S).map(id => REASONS.find(x => x.id === id)).filter(Boolean);
+  if (!rs.length) return '';
+  const n = day ? +day.replace(/-/g, '') : 0;
+  return rs[n % rs.length].line;
+};
+export function toggleReason(S, id) {
+  if (!REASONS.some(r => r.id === id)) return;
+  const rs = reasonsOf(S).slice(), i = rs.indexOf(id);
+  if (i >= 0) rs.splice(i, 1); else rs.push(id);
+  S.reasons = rs; S.reason = rs[0] || '';
+}
 export const WEEK_DAYS = [3, 5, 7];
 export const FREE_PEEKS = 3, GOAL_PEEKS = 2, MAX_FREEZE = 2, WEEK_XP = 20;
 export const NAME_MAX = 24;
@@ -11,13 +42,7 @@ export const NAME_MAX = 24;
 export const cleanName = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 /** "Tebrikler Ayşe!" ya da ad yoksa "Tebrikler!" */
 export const cheer = S => S.name ? `Tebrikler ${S.name}!` : 'Tebrikler!';
-export const reasonLine = S => ({
-  umre: 'Umre ve Hac yolculuğunuza bir adım daha yaklaştınız.',
-  seyahat: 'Seyahatinizde konuşabileceğiniz bir cümle daha.',
-  is: 'İş hayatınız için bir adım daha.',
-  kuran: "Kur'an'ın diline bir adım daha yaklaştınız.",
-  merak: 'Her gün biraz daha ilerliyorsunuz.'
-})[S.reason] || '';
+
 
 /** Çalışılan gün işareti (cevap verilince). 'f' = seri koruma ile kurtarılan gün. */
 export const markDay = (S, today) => { if (S.days[today] !== 1) S.days[today] = 1; };

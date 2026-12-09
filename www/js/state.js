@@ -27,7 +27,8 @@ export const DEFAULTS = () => ({
   srs: {},       // kelime id -> {b: kutu 0-5, due: tekrar günü}
   stat: {},      // gün -> {a: cevap, ok: doğru, l: geçilen ders}
   name: '',      // tebriklerde kullanılan ad (yalnızca telefonda kalır)
-  reason: '',    // öğrenme amacı
+  reason: '',    // ilk öğrenme amacı (eski sürümlerle uyum için)
+  reasons: [],   // seçilen öğrenme amaçları (birden fazla olabilir)
   weekDays: 5,   // haftalık hedef: kaç gün çalışılacak
   weekDone: {},  // hafta başı -> 1 (haftalık hedef tuttu)
   freeze: 0,     // seri koruma hakkı
@@ -38,7 +39,9 @@ export const DEFAULTS = () => ({
   fx: { snd: true, vib: true },  // ses efekti, titreşim
   fs: 'm',       // yazı boyutu: m, l, xl
   theme: '',     // '' otomatik, light, dark
-  lastBackup: '' // son elle yedek günü (hatırlatma için)
+  lastBackup: '', // son elle yedek günü (hatırlatma için)
+  remind: { on: false, time: '20:00' },  // günlük çalışma hatırlatması
+  alarms: []     // kullanıcının kurduğu alarmlar: {id, label, time, days:[0..6 Pzt..Paz], on}
 });
 
 // Sürüm 1'de kelimeler sıra numarasıyla saklanıyordu. Bu liste o sırayı kalıcı id'lere çevirir.

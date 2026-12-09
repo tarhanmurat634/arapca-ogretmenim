@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bildirim simgesi: açık kitap ve konuşma balonu (tek renk, Android bildirim çubuğu için). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M7,2h10a2,2 0,0 1,2 2v3a2,2 0,0 1,-2 2h-3.5l-1.5,2 -1.5,-2H7a2,2 0,0 1,-2 -2V4a2,2 0,0 1,2 -2z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12,14.2C9.6,12.6 6.6,12.3 3,13v8c3.6,-0.7 6.6,-0.4 9,1.2 2.4,-1.6 5.4,-1.9 9,-1.2v-8c-3.6,-0.7 -6.6,-0.4 -9,1.2z"/>
+</vector>
