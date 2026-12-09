@@ -3,6 +3,337 @@
  "note": "Umre ve Hac paketi. Arapça metinler fasih (standart) Arapçadır. Kontrol eden kişi 'reviewed' değerini true yapar.",
  "sections": [
   {
+   "id": "adim",
+   "icon": "🧭",
+   "title": "Adım adım Umre",
+   "kind": "steps",
+   "note": "Umre dört adımdır: ihrama girmek, Kâbe'yi tavaf etmek, Safa ile Merve arasında sa'y yapmak, tıraş olup ihramdan çıkmak. Açıklamalar Diyanet İşleri Başkanlığı'nın Hanefî mezhebine göre yaptığı açıklamalar esas alınarak hazırlanmıştır.",
+   "items": [
+    {
+     "t": "Umre nedir? Yola çıkmadan önce",
+     "p": [
+      "Umre; ihrama girip Kâbe'yi tavaf etmek, Safa ile Merve arasında sa'y yapmak ve tıraş olup ihramdan çıkmaktan ibaret bir ibadettir. Hanefîlere göre ömürde bir kez yapılması müekked sünnettir. Hac mevsiminin yoğun günleri dışında yılın her zamanı yapılabilir.",
+      "Umrenin iki farzı vardır: ihram (şartı) ve tavaf (rüknü). Sa'y ve tıraş vaciptir.",
+      "Yola çıkmadan tövbe edin, kul hakkı varsa helalleşin, borçlarınızı ödeyin ya da yakınlarınıza bildirin.",
+      "Pasaport, vize ve Suudi Arabistan'ın istediği aşıları (ör. menenjit) kafile görevlinize sorarak tamamlayın. Ravza ziyareti randevusu için Nusuk uygulamasını telefonunuza kurun.",
+      "Bu bölümün sonundaki “Hazırlık listesi”ni işaretleyerek çantanızı hazırlayın; “Benim kartım”ı doldurun."
+     ]
+    },
+    {
+     "t": "1. Mîkât ve ihrama girmek",
+     "p": [
+      "Mîkât, Mekke'ye gelenlerin ihramsız geçmemesi gereken sınırdır. Medine'den gelenlerin mîkâtı Zülhuleyfe'dir (bugünkü adı Ebyâr-ı Ali); otobüs burada mescitte durur.",
+      "Türkiye'den doğrudan Cidde'ye uçanlar için Cidde mîkâtın içinde kalır. Bu yüzden ihram uçakta, mîkât hizası geçilmeden giyilir; görevliler genellikle anons eder. Gusül ve ihram elbisesi giyme hazırlığı evde ya da havalimanında yapılabilir.",
+      "Sünnet olan hazırlık: tırnakları kesmek, gerekiyorsa tıraş olmak, gusül abdesti almak (olmazsa abdest), bedene güzel koku sürmek (elbiseye değil).",
+      "Erkekler dikişli bütün elbiselerini (iç çamaşırı dahil) çıkarır, belden aşağıya izar, omuzlara rida denilen iki beyaz örtüyü sarar; topuğu ve ayağın üstünü açıkta bırakan terlik ya da sandalet giyer. Baş açık kalır.",
+      "Kadınlar için özel ihram elbisesi yoktur: her zamanki tesettürlü kıyafetlerini giyerler; yüz ve eller açık kalır. Çorap ve ayakkabı giyebilirler.",
+      "Kerahat vakti değilse iki rekât ihram namazı kılınır (birinci rekâtta Kâfirûn, ikincide İhlâs okunması güzeldir).",
+      "Ardından umreye niyet edilir ve en az bir kez telbiye söylenir. İhram, niyet ile telbiyenin birlikte yapılmasıyla başlar. Telbiye Mekke'ye varıp tavafa başlayana kadar sık sık tekrarlanır; erkekler sesli, kadınlar kendilerinin duyacağı kadar söyler."
+     ],
+     "dua": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ الْعُمْرَةَ فَيَسِّرْهَا لِي وَتَقَبَّلْهَا مِنِّي",
+       "tl": "Allâhümme innî ürîdü'l-umrate fe yessirhâ lî ve tekabbelhâ minnî.",
+       "tr": "Allahım, umre yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle. (Niyet)"
+      },
+      {
+       "ar": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+       "tl": "Lebbeyk allâhumme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.",
+       "tr": "Buyur Allahım, buyur! Buyur, senin hiçbir ortağın yoktur, buyur! Hamd de nimet de mülk de senindir. Senin hiçbir ortağın yoktur. (Telbiye)"
+      }
+     ]
+    },
+    {
+     "t": "2. İhram yasakları",
+     "p": [
+      "İhrama girdikten sonra tıraş olup ihramdan çıkana kadar şunlar yasaktır:",
+      "Saç, sakal, bıyık ve vücuttaki kılları kesmek ya da koparmak; tırnak kesmek.",
+      "Bedene ya da elbiseye koku sürmek; kokulu sabun, şampuan, krem ve ıslak mendil kullanmak. Kokusuz olanları kullanın.",
+      "Erkekler için: dikişli elbise (gömlek, pantolon, iç çamaşırı, çorap) giymek, başı ve yüzü örtmek.",
+      "Kadınlar için: yüze değen peçe ve eldiven takmak.",
+      "Eşler arası cinsel ilişki ve ona götüren davranışlar; kavga etmek, tartışmak, kötü söz söylemek.",
+      "Kara hayvanlarını avlamak; Harem bölgesinde ağaç ve yeşil bitki koparmak.",
+      "Serbest olanlar: kokusuz sabunla yıkanmak, ihramı değiştirip yıkamak, saat, gözlük, yüzük takmak, para kemeri ya da bel çantası kullanmak, şemsiyeyle gölgelenmek.",
+      "Bir yasak bilmeden ya da mecburen yapılsa bile ceza (kurban ya da sadaka) gerekebilir. Hemen kafilenizin din görevlisine sorun."
+     ]
+    },
+    {
+     "t": "3. Mescid-i Haram'a giriş",
+     "p": [
+      "Otele yerleştikten sonra biraz dinlenin ve abdest alın. Yanınızdakilerle mescitte kaybolursanız buluşacağınız yeri (kapı adı ve numarası) önceden kararlaştırın.",
+      "Mescide sağ ayakla, giriş duasını okuyarak girin.",
+      "Kâbe'yi ilk gördüğünüzde durup tekbir ve tehlil getirin, dilediğiniz gibi dua edin."
+     ],
+     "dua": [
+      {
+       "ar": "بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللّٰهِ، اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+       "tl": "Bismillâhi ve's-salâtü ve's-selâmü alâ Rasûlillâh. Allâhümmeftah lî ebvâbe rahmetik.",
+       "tr": "Allah'ın adıyla. Salât ve selam Allah'ın Resûlüne olsun. Allahım, bana rahmetinin kapılarını aç. (Mescide giriş)"
+      },
+      {
+       "ar": "اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ",
+       "tl": "Allâhu ekber, lâ ilâhe illallâh.",
+       "tr": "Allah en büyüktür. Allah'tan başka ilah yoktur. (Kâbe'yi görünce)"
+      }
+     ]
+    },
+    {
+     "t": "4. Umre tavafı",
+     "p": [
+      "Tavafta abdestli olmak gerekir. Abdest bozulursa tavafa ara verilir, abdest alınıp kalınan yerden devam edilir.",
+      "Erkekler tavafa başlamadan ridayı sağ koltuk altından geçirip sol omuz üzerine atar; sağ omuz tavaf boyunca açık kalır (ıztıbâ).",
+      "Hacerülesved'in hizasına gelin; bu hiza duvardaki yeşil ışıkla gösterilir. Kâbe sol tarafınızda kalacak şekilde durup tavafa niyet edin.",
+      "İstilâm: Yüzünüzü Hacerülesved'e çevirip ellerinizi namaza başlar gibi kaldırın ve istilâm duasını söyleyin; sonra avuç içlerinizi Hacerülesved'e doğru tutup öpün. Kalabalıkta Hacerülesved'e dokunmaya çalışmayın; uzaktan işaret yeterlidir. Telbiye burada bırakılır.",
+      "Kâbe solunuzda kalacak şekilde yedi tur (şavt) dönün. Her tur Hacerülesved hizasında biter; her turun başında istilâm yapılır.",
+      "Hatîm (Hicr) denilen yarım daire duvarın dışından dolaşın; içinden geçilen tur sayılmaz.",
+      "Erkekler ilk üç turda kısa adımlarla, omuzları silkerek çabuk yürür (remel); son dört turda normal yürür.",
+      "Tavafta okunması şart olan belirli bir dua yoktur; bildiğiniz dualarla, Türkçe de dua edebilir, zikir yapabilirsiniz. Rükn-i Yemânî ile Hacerülesved arasında “Rabbenâ âtinâ” duasını okumak sünnettir (Dualar bölümünde).",
+      "Tur sayısında şüpheye düşerseniz az olanı esas alıp tamamlayın.",
+      "Tavaf bitince erkekler sağ omuzlarını örter."
+     ],
+     "dua": [
+      {
+       "ar": "بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ",
+       "tl": "Bismillâhi, Allâhu ekber.",
+       "tr": "Allah'ın adıyla, Allah en büyüktür. (İstilâm, her turun başında)"
+      },
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ طَوَافَ الْعُمْرَةِ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي",
+       "tl": "Allâhümme innî ürîdü tavâfe'l-umrati fe yessirhü lî ve tekabbelhü minnî.",
+       "tr": "Allahım, umre tavafını yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle. (Tavafa niyet)"
+      }
+     ],
+     "link": "dualar"
+    },
+    {
+     "t": "5. Tavaf namazı, zemzem, Mültezem",
+     "p": [
+      "Tavaftan sonra kerahat vakti değilse iki rekât tavaf namazı kılınır (vaciptir). Mümkünse Makam-ı İbrahim'in arkasında kılınır; kalabalıksa mescidin herhangi bir yerinde kılmak yeterlidir. Tavaf edenlerin önünü kesmeyin.",
+      "Zemzem suyunu Kâbe'ye dönerek, besmele çekip üç yudumda doyasıya için ve dua edin. Mescitte zemzem musluk ve tanklarla her yerde bulunur.",
+      "Hacerülesved ile Kâbe kapısı arasındaki bölüme Mültezem denir; burada dua etmek sünnettir. Kalabalıkta uzaktan Mültezem'e dönerek dua edebilirsiniz."
+     ],
+     "dua": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ",
+       "tl": "Allâhümme innî es'elüke ilmen nâfian ve rızkan vâsian ve şifâen min külli dâ'.",
+       "tr": "Allahım, senden faydalı ilim, geniş rızık ve her derde şifa istiyorum. (Zemzem içerken)"
+      }
+     ]
+    },
+    {
+     "t": "6. Sa'y: Safa ile Merve arası",
+     "p": [
+      "Sa'y tavaftan sonra yapılır; tavaf yapılmadan sa'y yapılmaz. Sa'yde abdest şart değildir ama abdestli olmak güzeldir.",
+      "Sa'ye başlamadan Hacerülesved'i bir kez daha istilâm etmek sünnettir. Ardından “Safa” tabelalarını takip edin.",
+      "Safa tepesine çıkın, Kâbe'ye dönüp ellerinizi dua için kaldırın; tekbir, tehlil ve salavat getirip dua edin, sa'ye niyet edin.",
+      "Safa'dan Merve'ye yürümek bir tur, Merve'den Safa'ya dönmek ikinci turdur. Yedinci tur Merve'de biter; toplam yedi tur.",
+      "Erkekler iki yeşil ışık arasında (mîleyn-i ahdareyn) hızlıca yürür (hervele); kadınlar normal yürür.",
+      "Merve'ye her varışta da Kâbe'ye dönüp Safa'daki gibi dua edilir.",
+      "Yorulursanız dinlenebilirsiniz. Üst katlar ve tekerlekli sandalye yolu da kullanılabilir."
+     ],
+     "dua": [
+      {
+       "ar": "اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+       "tl": "Allâhu ekber. Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+       "tr": "Allah en büyüktür. Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır. O her şeye gücü yetendir. (Safa ve Merve'de)"
+      },
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ السَّعْيَ بَيْنَ الصَّفَا وَالْمَرْوَةِ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي",
+       "tl": "Allâhümme innî ürîdü's-sa'ye beyne's-Safâ ve'l-Merveti fe yessirhü lî ve tekabbelhü minnî.",
+       "tr": "Allahım, Safa ile Merve arasında sa'y yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle. (Sa'ye niyet)"
+      }
+     ]
+    },
+    {
+     "t": "7. Tıraş ve ihramdan çıkış",
+     "p": [
+      "Sa'y bitince tıraş olunur. Tıraş Harem sınırları içinde yapılır; Merve'nin çevresinde berberler vardır.",
+      "Erkekler saçlarını usturayla kazıtır (halk, daha faziletlidir) ya da kısaltır (taksîr). Kısaltmada Hanefîlere göre başın en az dörtte birindeki saçlar parmak ucu boğumu kadar kesilir.",
+      "Kadınlar saçlarının uçlarından parmak ucu boğumu kadar keser. Bunu kendileri, bir kadın ya da mahremleri yapabilir.",
+      "Tıraşla ihram yasakları sona erer ve umre tamamlanmış olur. Allah kabul etsin!",
+      "Tıraş olmadan ihram yasakları devam eder: önce tırnak kesmek, giyinmek ya da koku sürmek gibi şeyler yapmayın."
+     ]
+    },
+    {
+     "t": "Mekke'de kalırken",
+     "p": [
+      "Vakit namazlarını mümkün olduğunca Mescid-i Haram'da cemaatle kılın.",
+      "Mekke'de en faziletli nafile ibadet tavaftır. Nafile tavaf ihramsız yapılır; ardından sa'y ve tıraş gerekmez, iki rekât tavaf namazı kılınır.",
+      "Yeniden umre yapmak isteyenler Harem sınırının dışına, genellikle Ten'îm'deki Hz. Âişe Mescidi'ne gidip orada ihrama girer.",
+      "Kalabalıkta kimseyi itmeyin, yaşlılara ve engellilere yol verin. Sıcakta bol su için, güneşte uzun süre kalmayın.",
+      "Umre yapanlara veda tavafı vacip değildir; ancak Mekke'den ayrılırken bir tavaf yapmak güzeldir."
+     ]
+    },
+    {
+     "t": "Medine ziyareti",
+     "p": [
+      "Medine ziyareti umrenin bir parçası değildir; ancak Peygamberimizin mescidini ziyaret etmek büyük bir fazilettir. Medine'ye ihramsız gidilir.",
+      "Mescid-i Nebevî'de kılınan namaz, Mescid-i Haram dışındaki mescitlerde kılınan bin namazdan daha hayırlıdır.",
+      "Ravza'da namaz kılmak için Nusuk uygulamasından randevu alın; kadınlar ve erkekler için ayrı saatler verilir.",
+      "Peygamberimizin kabri önünde edeple, sesinizi yükseltmeden selam verin. Ardından Hz. Ebû Bekir'e ve Hz. Ömer'e selam verin.",
+      "Kuba Mescidi'ne abdestli gidip iki rekât namaz kılmak, Uhud'da Hz. Hamza ve şehitleri, Cennetü'l-Bakî kabristanını ziyaret etmek güzeldir."
+     ],
+     "dua": [
+      {
+       "ar": "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللّٰهِ",
+       "tl": "Es-selâmu aleyke yâ Rasûlallâh.",
+       "tr": "Selam sana ey Allah'ın Resûlü."
+      },
+      {
+       "ar": "السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ الصِّدِّيقَ، السَّلَامُ عَلَيْكَ يَا عُمَرَ الْفَارُوقَ",
+       "tl": "Es-selâmu aleyke yâ Ebâ Bekri's-Sıddîk. Es-selâmu aleyke yâ Ömere'l-Fârûk.",
+       "tr": "Selam sana ey Sıddîk Ebû Bekir. Selam sana ey Fârûk Ömer."
+      }
+     ]
+    },
+    {
+     "t": "Kadınlar için notlar",
+     "p": [
+      "Kadınlar ihramda normal tesettürlü kıyafetlerini giyer; yüz ve eller açık kalır.",
+      "Telbiyeyi sesli söylemez; tavafta remel, ıztıbâ ve sa'yde hervele yapmazlar.",
+      "Âdet ya da lohusalık hâlinde ihrama girilebilir; telbiye, dua ve zikir yapılabilir. Ancak temizlenmeden mescide girilmez ve tavaf yapılmaz; temizlendikten sonra tavaf ve ardından sa'y yapılır.",
+      "Dönüş tarihine kadar temizlenmeme ihtimali varsa yola çıkmadan ve orada kafilenizin din görevlisine danışın."
+     ]
+    },
+    {
+     "t": "Bilmeniz gerekenler ve sık yapılan hatalar",
+     "p": [
+      "İhramsız mîkâtı geçmek: Uçakta anonsu kaçırmayın; ihram hazırlığını önceden yapın.",
+      "Tavafı Hatîm'in içinden geçerek yapmak: O tur sayılmaz, yeniden yapılır.",
+      "Hacerülesved'e dokunmak için itişmek: İstilâm uzaktan işaretle yapılır; kimseye eziyet etmeyin.",
+      "Sa'ye Merve'den başlamak: Sa'y Safa'dan başlar, Merve'de biter.",
+      "Saçın birkaç teline dokunup tıraş olmuş saymak: Erkeklerde başın en az dörtte biri kısaltılmalıdır.",
+      "Tıraştan önce ihram yasaklarını çiğnemek.",
+      "Bir hata ya da şüphe olursa kendinize göre karar vermeyin; kafilenizin din görevlisine ya da Diyanet'in ALO 190 Dini Danışma Hattı'na sorun."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "liste",
+   "icon": "🧳",
+   "title": "Hazırlık listesi",
+   "kind": "check",
+   "note": "Hazırladıklarınızı işaretleyin; işaretler yalnızca bu telefonda saklanır.",
+   "items": [
+    {
+     "g": "Belgeler",
+     "id": "pasaport",
+     "t": "Pasaport (dönüşten sonra en az 6 ay geçerli)"
+    },
+    {
+     "g": "Belgeler",
+     "id": "vize",
+     "t": "Umre vizesi"
+    },
+    {
+     "g": "Belgeler",
+     "id": "bilet",
+     "t": "Uçak bileti ve otel bilgileri"
+    },
+    {
+     "g": "Belgeler",
+     "id": "asi",
+     "t": "Aşı kartı ve sağlık belgeleri"
+    },
+    {
+     "g": "Belgeler",
+     "id": "kopya",
+     "t": "Pasaport ve vizenin fotokopisi, telefonda fotoğrafı"
+    },
+    {
+     "g": "Belgeler",
+     "id": "para",
+     "t": "Suudi riyali ve kart"
+    },
+    {
+     "g": "İhram ve giyim",
+     "id": "ihram",
+     "t": "Erkekler: iki takım ihram örtüsü"
+    },
+    {
+     "g": "İhram ve giyim",
+     "id": "kemer",
+     "t": "İhram kemeri ya da bel çantası"
+    },
+    {
+     "g": "İhram ve giyim",
+     "id": "terlik",
+     "t": "Ayağın üstünü açık bırakan terlik ya da sandalet"
+    },
+    {
+     "g": "İhram ve giyim",
+     "id": "tesettur",
+     "t": "Kadınlar: geniş, rahat tesettür kıyafetleri ve yedek başörtüsü"
+    },
+    {
+     "g": "İhram ve giyim",
+     "id": "ayakkabi",
+     "t": "Rahat yürüyüş ayakkabısı ve ayakkabı torbası (mescitte yanınızda taşımak için)"
+    },
+    {
+     "g": "Temizlik ve sağlık",
+     "id": "kokusuz",
+     "t": "Kokusuz sabun, şampuan, ıslak mendil ve krem"
+    },
+    {
+     "g": "Temizlik ve sağlık",
+     "id": "ilac",
+     "t": "Düzenli kullandığınız ilaçlar ve reçeteleri"
+    },
+    {
+     "g": "Temizlik ve sağlık",
+     "id": "pisik",
+     "t": "Pişik kremi ya da vazelin (kokusuz), ağrı kesici, yara bandı"
+    },
+    {
+     "g": "Temizlik ve sağlık",
+     "id": "gunes",
+     "t": "Kokusuz güneş kremi, şemsiye, maske"
+    },
+    {
+     "g": "Temizlik ve sağlık",
+     "id": "makas",
+     "t": "Tırnak makası (ihramdan önce kullanmak için)"
+    },
+    {
+     "g": "Diğer",
+     "id": "canta",
+     "t": "Küçük sırt çantası"
+    },
+    {
+     "g": "Diğer",
+     "id": "matara",
+     "t": "Su şişesi (zemzem için)"
+    },
+    {
+     "g": "Diğer",
+     "id": "sarj",
+     "t": "Şarj aleti, taşınabilir şarj cihazı ve priz dönüştürücü (çoğunlukla 3 uçlu İngiliz tipi)"
+    },
+    {
+     "g": "Diğer",
+     "id": "tesbih",
+     "t": "Tesbih, cep Kur'an'ı ya da dua kitapçığı"
+    },
+    {
+     "g": "Telefonda",
+     "id": "nusuk",
+     "t": "Nusuk uygulaması kuruldu (Ravza randevusu)"
+    },
+    {
+     "g": "Telefonda",
+     "id": "kart",
+     "t": "“Benim kartım” dolduruldu"
+    },
+    {
+     "g": "Telefonda",
+     "id": "konum",
+     "t": "Otelin konumu ve kafile görevlisinin numarası kaydedildi"
+    }
+   ]
+  },
+  {
    "id": "selam",
    "icon": "👋",
    "title": "Selamlaşma ve nezaket",

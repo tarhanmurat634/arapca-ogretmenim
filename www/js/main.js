@@ -281,6 +281,7 @@ const actions = {
     }, 1400);
   },
   cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
+  uchkClear() { confirmBox('Hazırlık listesindeki işaretler silinsin mi?', () => { S.uchk = {}; save(); render(); }); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
   async remToggle() {
     if (!S.remind.on && notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); return; }
@@ -329,7 +330,7 @@ document.addEventListener('click', e => {
   else if (d.game != null) startGame();
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
-  else if (d.us) { ui.us = d.us; render(); }
+  else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
   else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }
   else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
@@ -349,7 +350,8 @@ document.addEventListener('click', e => {
   else if (d.tbf != null) { ui.tb.f = +d.tbf; tbGuide(true); render(); }
   else if (d.tbc) { Board.B.color = d.tbc; Board.B.erase = false; render(); }
   else if (d.tbs) { Board.B.size = +d.tbs; render(); }
-  else if (d.show) { const [sid, i] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it = sec && sec.items[+i]; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
+  else if (d.ustn != null) { ui.ust = +d.ustn; render(); const el = document.querySelector(`[data-ust="${ui.ust}"]`); if (el) el.scrollIntoView({ block: 'start' }); }
+  else if (d.show) { const [sid, i, j] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it0 = sec && sec.items[+i], it = j != null ? it0 && it0.dua && it0.dua[+j] : it0; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
   else if (d.alday != null) { const i = +d.alday, a = ui.alDays; ui.alDays = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); render(); }
   else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else notify.syncAlarms(S); } }
   else if (d.aldel) { const a = S.alarms.find(x => x.id === +d.aldel); if (a) confirmBox('“' + (a.label || 'Alarm') + ' ' + a.time + '” silinsin mi?', () => { S.alarms = S.alarms.filter(x => x !== a); save(); render(); notify.syncAlarms(S, [a]); }); }
@@ -387,6 +389,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
   else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); }
+  else if (e.target.dataset.uchk) { if (e.target.checked) S.uchk[e.target.dataset.uchk] = 1; else delete S.uchk[e.target.dataset.uchk]; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
     e.target.files[0].text().then(t => { $('#bkText').value = t; actions.bkRestore(); });

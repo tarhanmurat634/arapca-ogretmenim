@@ -262,3 +262,10 @@ button.qw{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit
 .dua .qtext{font-size:28px;margin-top:8px}.qref{font-family:Figtree,sans-serif;font-size:12px;color:var(--mut)}
 .dua .qh{font-size:16px;padding:0 6px}
 .dua small.ok{color:var(--g)}
+
+/* Umre: adım adım rehber ve hazırlık listesi */
+.uflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px}.uflow span{background:var(--card,#fff);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px}.uflow b{margin-right:4px}.uflow i{color:var(--mut);font-style:normal}
+.ustep{scroll-margin-top:84px}.ustep summary b{font-size:17px}
+.udua{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.udua .ar{font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;text-align:right;direction:rtl}.udua .tl{margin-top:4px}.udua .tr{color:var(--mut);margin-top:4px}
+label.uchk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.45}label.uchk:last-child{border-bottom:0}
+label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--g)}label.uchk input:checked+span{color:var(--mut);text-decoration:line-through}

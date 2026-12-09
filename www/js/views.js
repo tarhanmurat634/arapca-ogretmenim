@@ -282,7 +282,7 @@ export function rehber(c) {
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
-  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Yolculukta lazım olacak cümleler, tabelalar, “Göster” kartları, Benim kartım.</small></button>
+  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
@@ -341,7 +341,7 @@ export const cardHtml = S => `<div class="ar" style="font-size:26px;text-align:c
   + CARD.filter(([k]) => S.card[k]).map(([k, t, a]) => `<div class="crow"><div class="ar">${a}</div><div class="cv">${esc(S.card[k])}</div><small>${t}</small></div>`).join('');
 
 export function umre(c) {
-  const { S, ui, data } = c, d = data.umre, cur = ui.us || 'selam';
+  const { S, ui, data } = c, d = data.umre, cur = ui.us || 'adim';
   const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Umre ve Hac</h1>`;
   if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
   const chips = `<div class="chips">${d.sections.map(s => `<button data-us="${s.id}" aria-pressed="${cur === s.id}">${s.icon} ${esc(s.title)}</button>`).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
@@ -351,11 +351,32 @@ export function umre(c) {
     <div class="btns"><button class="btn gold big" id="cardShow">🪪 Kartı göster</button></div>`;
   const s = d.sections.find(x => x.id === cur) || d.sections[0];
   let body;
-  if (s.kind === 'info') body = `<div class="card"><ul class="plain">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  if (s.kind === 'steps') body = umreSteps(s, ui);
+  else if (s.kind === 'check') body = umreCheck(s, S);
+  else if (s.kind === 'info') body = `<div class="card"><ul class="plain">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   else if (s.kind === 'signs') body = `<div class="signs">${s.items.map((x, i) => `<button class="sign" data-show="${s.id}:${i}"><span class="ar">${esc(x.ar)}</span><small>${esc(x.tr)}</small></button>`).join('')}</div>`;
   else body = s.items.map((x, i) => `<div class="card word row"><div class="grow"><div class="ar" style="font-size:24px">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div></div>`
     + `<button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}">Göster</button></div>`).join('');
   return head + chips + warn + (s.note ? `<p class="muted">${esc(s.note)}</p>` : '') + (s.kind === 'phrases' ? '<p class="muted" style="font-size:14px">“Göster”e basınca cümle büyük yazıyla ekranı kaplar; karşınızdakine telefonu gösterin.</p>' : '') + body;
+}
+
+const FLOW = [['🤍', 'İhram'], ['🕋', 'Tavaf'], ['⛰️', "Sa'y"], ['✂️', 'Tıraş']];
+/** Umre: adım adım rehber (açılır kartlar; dualar dinlenir ve "Göster"le büyütülür). */
+function umreSteps(s, ui) {
+  const open = ui.ust == null ? 0 : ui.ust;
+  return `<div class="uflow">${FLOW.map(([i, t], k) => `<span><b>${i}</b>${k + 1}. ${t}</span>`).join('<i>›</i>')}</div>`
+    + s.items.map((st, i) => `<details class="card info ustep"${i === open ? ' open' : ''} data-ust="${i}"><summary><b>${esc(st.t)}</b></summary><ul>${st.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+      + (st.dua || []).map((x, j) => `<div class="udua"><div class="ar">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div>`
+        + `<div class="btns"><button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}:${j}">Göster</button></div></div>`).join('')
+      + (st.link ? `<div class="btns"><button class="btn alt" data-go="${esc(st.link)}">🤲 Dualar bölümüne git</button></div>` : '')
+      + (i < s.items.length - 1 ? `<div class="btns"><button class="btn" data-ustn="${i + 1}">Sonraki: ${esc(s.items[i + 1].t)} ›</button></div>` : '') + '</details>').join('');
+}
+/** Umre: hazırlık listesi (işaretler S.uchk içinde, yalnızca telefonda). */
+function umreCheck(s, S) {
+  const done = s.items.filter(x => S.uchk[x.id]).length, groups = [...new Set(s.items.map(x => x.g))];
+  return `<div class="card"><div class="row"><b class="grow">${done} / ${s.items.length} hazır</b>${done === s.items.length ? '<span>🎉</span>' : ''}</div><div class="bar"><i style="width:${Math.round(done * 100 / s.items.length)}%"></i></div></div>`
+    + groups.map(g => `<h2>${esc(g)}</h2><div class="card">${s.items.filter(x => x.g === g).map(x => `<label class="uchk"><input type="checkbox" data-uchk="${esc(x.id)}"${S.uchk[x.id] ? ' checked' : ''}><span>${esc(x.t)}</span></label>`).join('')}</div>`).join('')
+    + (done ? '<div class="btns"><button class="btn alt" id="uchkClear">İşaretleri temizle</button></div>' : '');
 }
 
 const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
