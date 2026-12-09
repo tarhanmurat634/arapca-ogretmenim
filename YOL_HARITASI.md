@@ -27,12 +27,20 @@ Bu dosya, hangi özelliğin hangi sırayla yapılacağını gösterir. Yeni bir 
 | 1.4 ✅ | **İlk açılışta seviye sınavı** (Başlangıç, Orta, İleri). 49 **ders** sırayla açılır: önce tanı ve dinle, sonra seç ve yaz; %80 ile geçilir, yıldız alınır. **Günlük hedef ve puan** | Her şey öğrencinin seviyesine ve ders sırasına dayanır |
 | 1.5 ✅ | **Aralıklı tekrar** (her kelimenin bir sonraki tekrar günü), "Bugün tekrar edilecekler", **tekrar takvimi**, **haftalık rapor** | Ders sistemi olunca neyin ne zaman tekrar edileceği hesaplanabilir |
 | 1.6 ✅ | **Hedef ve ödül:** ad ile tebrik, öğrenme amacı, günlük ve haftalık hedef, 17 rozet, seri koruma hakkı, Çevir'de günlük bakma hakkı, eşleştirme oyunu (5 dersten sonra açılır). İçerik öğrendikçe açılır | Kademeli açılan içerikte kişiyi uygulamada tutan şey ödüldür |
+| 1.6.x | **Görsel tema ve keyif:** Arapça geometrik desenler, yumuşak geçişler, doğru cevapta küçük kutlama (renk, titreşim, isteğe bağlı ses), konfeti, seviyeye göre değişen renk vurgusu, karanlık tema düzeni. **Paylaşım:** rozet, seri ve seviye için şık paylaşım kartı (WhatsApp, Instagram) | Uygulama her açıldığında keyif vermeli; kullanıcının övüp paylaşması en güçlü reklamdır |
 | 1.7 | **Harf okuma ve yazma:** harekeler, harflerin birleşmesi, hece okuma, parmakla harf çizme | A0 öğrencilerin okuyabilmesi için |
 | 1.8 | **Kısa dilbilgisi dersleri (A1):** zamirler, eril ve dişil, "bu, şu", isim cümlesi, sıfat, soru kelimeleri, geçmiş ve şimdiki zaman | Kelimeleri cümleye dökmek için |
 | 1.9 | **Diyaloglar ve kısa hikâyeler:** seviyeye göre, sesli, rol oyunu (siz bir tarafı söylersiniz). Yeni oyunlar (hızlı tur) ödül olarak açılır | Kelime ve dilbilgisinden sonra gerçek kullanım |
 | 2.0 | **Google Play yayını** (önce kapalı test, sonra herkese). Yayından önce zorunlu olanlar: gizlilik politikası (mikrofon izni nedeniyle Play ister), Play yükleme anahtarı (sizde saklanır) | Dağıtım ve otomatik güncelleme |
 | 2.x | **Kişiselleştirme ve koruma** (kullanım başlayınca): görünüm ayarları, favoriler, kelimeye not, kendi kelimelerim, düzeltme önerisi; lisans ve telif satırı, Lisanslar sayfası, sahiplik kontrol listesi, depoyu gizleme, alan adı, marka tescili | Kullanıcı geri bildirimine göre şekillenir |
 | Sonra | Hesap ve bulut yedek, yapay zekâ öğretmen, web sürümü, abonelik | Sunucu ve maliyet gerektirir. Her biri ayrıca onay ister |
+
+## Yayına hazırlık (2.0 öncesi)
+
+- **Mağaza dili:** Play Store başlığı, kısa ve uzun açıklama; reklam diliyle ama doğru ve abartısız ("Konuşarak Arapça öğren").
+- **Görseller:** Ekran görüntüleri ve tanıtım görseli, kısa tanıtım videosu.
+- **Yayılma ve erişim:** Paylaşım kartları, arkadaşına öner bağlantısı, mağaza araması için anahtar kelimeler (Arapça öğren, Umre Arapçası, Mısır Arapçası...), ilk kullanıcılardan yorum isteme (Google'ın uygulama içi değerlendirme özelliği).
+- **Ölçme:** Kaç kişiye ulaşıldığı Play Console istatistiklerinden izlenir. Uygulamaya ayrıca izleme kodu eklemek gizlilik politikası ve onay gerektirir.
 
 Ara sürümlerde (1.4.1, 1.4.2...) hata düzeltmeleri ve içerik eklemeleri yapılır.
 İçerik (kelime, cümle, ders) her sürümde artar. Arapça içeriğin, özellikle Mısır ve Şam lehçelerinin, ana dili Arapça olan biri tarafından kontrol edilmesi önerilir.
