@@ -5,6 +5,12 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.1.3 (2026-12-09)
+- DÜZELTME: Test APK'ları artık hep aynı anahtarla imzalanıyor; yeni sürüm eskisinin üzerine kurulabiliyor (önceden "uygulama yüklenmedi" hatası olabiliyordu).
+- Uygulama güncellenince WebView önbelleği temizlenir; eski JavaScript yüklenmez.
+- Test APK'sının sürüm kodu her derlemede artar.
+- Android'de aynı adla ("Arabic") gelen sesler ayrı adlarla gösterilir (Arapça ses ARC, ARD...).
+
 ## 1.1.2 (2026-12-09)
 - DÜZELTME: Android uygulaması açılış ekranında takılıyordu (registerPlugin yok). Capacitor çekirdeği uygulamaya eklendi.
 - Uygulama 10 sn içinde başlamazsa donmak yerine hata ekranı gösterir.

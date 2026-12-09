@@ -168,7 +168,7 @@ async function start() {
   speech.initSpeech(() => S, () => {
     diag();
     const sel = $('#voiceSel');
-    if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+    if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('');
   });
   const h = location.hash.slice(1);
   ui.cur = V[h] && h !== 'test' && typeof V[h] === 'function' && V.TABS.some(t => t[0] === h) ? h : 'home';

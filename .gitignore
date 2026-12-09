@@ -6,3 +6,6 @@ android/.gradle/
 *.keystore
 .DS_Store
 dist/
+
+# Test APK imzası (gizli değil, yalnızca test sürümleri için; Play anahtarı ASLA depoya konmaz)
+!android/app/test-imza.keystore

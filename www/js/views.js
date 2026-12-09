@@ -2,7 +2,7 @@
 // Veri dosyalarından gelen metinler her zaman esc() ile yazılır.
 
 import { esc, normAr } from './util.js';
-import { arVoices, verdict, NATIVE } from './speech.js';
+import { arVoices, verdict, NATIVE, voiceLabel } from './speech.js';
 import { APP_VERSION } from './version.js';
 import { errors, snapshots } from './state.js';
 
@@ -106,7 +106,7 @@ export function ayarlar(c) {
   <h2>Ses</h2><div class="seg"><button data-gender="f" aria-pressed="${S.gender === 'f'}">Kadın</button><button data-gender="m" aria-pressed="${S.gender === 'm'}">Erkek</button></div>
   <p class="muted">Cihazda kadın ve erkek Arapça ses ayrı ayrı yoksa ses tonu yaklaşık olarak ayarlanır.</p>
   <label for="voiceSel" class="muted">Belirli bir ses seç</label>
-  <select id="voiceSel"><option value="">Otomatik</option>${ar.map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>
+  <select id="voiceSel"><option value="">Otomatik</option>${ar.map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('')}</select>
   <label for="rate" class="muted" style="display:block;margin-top:12px">Okuma hızı: <b id="rateV">${S.rate.toFixed(2)}</b></label>
   <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}">
 

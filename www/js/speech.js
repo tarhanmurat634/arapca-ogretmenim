@@ -47,7 +47,7 @@ export function initSpeech(getSettings, changed) {
   if (NATIVE && !NTTS) { D.voicesWait = 'yerel ses eklentisi yüklenemedi'; return; }
   if (NATIVE) {
     NTTS.getSupportedVoices()
-      .then(r => { voices = (r.voices || []).map((v, i) => Object.assign({}, v, { _i: i })); grabDone('yerel motor, ' + (Date.now() - t0) + ' ms'); })
+      .then(r => { voices = (r.voices || []).map((v, i) => Object.assign({}, v, { _i: i, label: v.name, name: v.voiceURI || v.name })); grabDone('yerel motor, ' + (Date.now() - t0) + ' ms'); })
       .catch(e => { D.voicesWait = 'yerel ses listesi alınamadı: ' + (e && e.message || e); logError(D.voicesWait); });
     return;
   }
@@ -65,6 +65,13 @@ export function initSpeech(getSettings, changed) {
 function grabDone(msg) { D.all = voices.length; D.ar = voices.filter(isAr); D.voicesWait = msg; onChange(); }
 
 export const arVoices = () => voices.filter(isAr);
+/** Kullanıcıya gösterilecek ses adı. Android'de bütün Arapça seslerin adı "Arabic" olduğundan koddan ayırt edilir. */
+export function voiceLabel(v) {
+  const m = /^ar-xa-x-(\w+)-(local|network)$/i.exec(v.name || '');
+  if (m) return 'Arapça ses ' + m[1].toUpperCase() + (m[2] === 'local' ? ' (cihazda)' : ' (internet)');
+  if (/^ar-language$/i.test(v.name)) return 'Arapça (varsayılan)';
+  return v.name + ' (' + v.lang + ')';
+}
 
 export function pickVoice() {
   const s = S(), ar = arVoices();
@@ -163,7 +170,7 @@ export function diagText() {
     'Ortam: ' + (NATIVE ? 'Android uygulaması (yerel ses ve mikrofon motoru)' : isWebView ? 'Android WebView (uygulama içi)' : /Android/.test(UA) ? 'Android tarayıcı' : 'masaüstü/diğer') + (inFrame ? ', çerçeve içinde' : ''),
     NATIVE ? 'Metin okuma: yerel eklenti' : 'speechSynthesis: ' + (SS ? 'var' : 'YOK'),
     'Ses listesi: ' + D.all + ' ses, ' + D.ar.length + ' Arapça (' + D.voicesWait + ')',
-    'Arapça sesler: ' + (D.ar.length ? D.ar.map(v => v.name + ' [' + v.lang + (v.localService ? ', cihazda' : ', ağ') + ']').join('; ') : 'yok'),
+    'Arapça sesler: ' + (D.ar.length ? D.ar.map(v => voiceLabel(v) + ' [' + v.name + ', ' + v.lang + (v.localService ? ', cihazda' : ', ağ') + ']').join('; ') : 'yok'),
     'Seçilen ses: ' + (v ? v.name : 'yok'),
     'Konuşma tanıma: ' + (NATIVE ? 'yerel eklenti' : WebSR ? 'var' : 'YOK'),
     l ? 'Son okuma: "' + l.text + '"\n  ses: ' + l.voice + '\n  başladı: ' + (l.started ? 'evet' + (l.delay != null ? ' (' + l.delay + ' ms)' : '') : 'hayır') + ', bitti: ' + (l.ended ? 'evet' : 'hayır') + (l.error ? '\n  hata: ' + l.error : '') : 'Son okuma: henüz yok',
