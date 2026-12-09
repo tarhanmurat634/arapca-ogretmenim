@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.7.4 (2026-12-09)
+- Umre ve Hac rehberinde son öneri sadeleştirildi: "Bir hata ya da şüphe olursa kendinize göre karar vermeyin; bir din görevlisine sorun."
+
 ## 1.7.3 (2026-12-09)
 - Konuşarak çevir (Çevir sekmesi): Türkçe, Arapça ya da İngilizce konuşun veya yazın; çeviri ekranda görünür ve sesli okunur. Karşılıklı konuşma modu: siz kendi dilinizde, karşınızdaki Arapça konuşur. Çeviri telefonda Google ML Kit ile yapılır, metin bir yere gönderilmez. Dil paketleri (Türkçe, Arapça; her biri ~30 MB) ilk kullanımda bir kez Wi-Fi ile indirilir, sonra internetsiz çalışır. Makine çevirisi uyarısı gösterilir.
 
