@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.6 (2026-12-09)
+- Yaz-boz tahtası (Pratik): parmakla yazma ve çizme. Harf modu (28 harf, tek/başta/ortada/sonda biçimleri), kelime modu (açılan kelimeler), serbest çizim. Soluk rehber yazının üzerinden geçme ve “Ezberden yaz”. 6 renk, 3 kalınlık, silgi, geri al, temizle. “Bitti” ile kutlama ve sıradaki harf; yazılan resim paylaşılabilir.
+- Harfler ekranında “Tahtada yaz” düğmesi.
+- Yeni rozet: “Hattat adayı” (tahtada 10 yazı).
+
 ## 1.6.5 (2026-12-09)
 - Umre ve Hac (Rehber): selamlaşma, yol ve yön, taksi, alışveriş, sağlık ve acil durum, otel cümleleri (Arapça, okunuş, Türkçe, dinleme); tabelalar, Arapça rakamlar, Umre ve Hac terimleri, telbiye, önemli numaralar. Metinler www/data/rehber/umre.json dosyasında, kontrol aşamasında.
 - “Göster”: cümle ya da tabela tam ekran büyük yazıyla açılır, karşınızdakine gösterilir.

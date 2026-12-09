@@ -28,6 +28,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi)
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
+  js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)

@@ -24,6 +24,13 @@ adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity
 sleep 30
 PID=$(adb shell pidof $PKG | tr -d '\r')
+# Sanal telefonda Google Play Hizmetleri yeniden başlarken ona bağlı uygulamaları da kapatabilir (bizim hatamız değil).
+# Bu durumda uygulama bir kez daha açılır; ikinci seferde de kapanırsa test başarısız sayılır.
+if [ -z "$PID" ] && adb logcat -d | grep -q "Killing .*$PKG.*dying proc com.google.android.gms"; then
+  echo "SMOKE: Google Play Hizmetleri yeniden başladı, uygulama tekrar açılıyor"
+  adb shell am start -W -n $PKG/.MainActivity; sleep 30
+  PID=$(adb shell pidof $PKG | tr -d '\r')
+fi
 echo "SMOKE: PID=[$PID]"
 [ -n "$PID" ] && echo "SMOKE: UYGULAMA ÇALIŞIYOR" || echo "SMOKE: UYGULAMA KAPANDI"
 echo "----- SMOKE LOGCAT -----"

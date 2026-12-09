@@ -15,6 +15,7 @@ import { errors, snapshots } from './state.js';
 import * as N from './reminders.js';
 import * as P from './prayer.js';
 import * as Z from './zekat.js';
+import { B as BOARD, COLORS, SIZES } from './board.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -36,10 +37,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -161,7 +162,7 @@ export function harfler(c) {
   const L = c.data.letters[c.ui.letter], h = L.ch, j = !NOJOIN.includes(h);
   const forms = [['Tek', h], ['Başta', j ? h + 'ـ' : h], ['Ortada', j ? 'ـ' + h + 'ـ' : 'ـ' + h], ['Sonda', 'ـ' + h]];
   return `${subnav('harfler')}<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
-  <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button></div></div></div>
+  <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button><button class="btn alt" data-tbgo="${c.ui.letter}">✏️ Tahtada yaz</button></div></div></div>
   <div class="forms">${forms.map(f => `<div><div class="ar">${esc(f[1])}</div><small>${f[0]}</small></div>`).join('')}</div>
   <div class="row" style="margin-top:12px"><div class="grow"><span class="ar" style="font-size:28px">${esc(L.ex.ar)}</span> <span class="tl">${esc(L.ex.tl)}</span> · <b>${esc(L.ex.tr)}</b></div><button class="ib" data-say="${esc(L.ex.ar)}" aria-label="Örneği dinle">${I.spk}</button></div></div>
   <div class="letters" dir="rtl">${c.data.letters.map((l, i) => `<button class="ar" data-letter="${i}" aria-pressed="${i === c.ui.letter}" aria-label="${esc(l.tr)}">${esc(l.ch)}</button>`).join('')}</div>`;
@@ -250,6 +251,7 @@ export function alistirma(c) {
   return `<h1>Pratik</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
+  <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
   <h2>Oyunlar</h2>${W.gameOpen(S) ? '<div class="modes"><button class="mode" data-game><b>🎮 Eşleştirme</b><small>Arapça ile Türkçesini en hızlı şekilde eşleştirin.</small></button></div>'
     : `<div class="mode" style="opacity:.6"><b>🔒 Eşleştirme oyunu</b><small>${W.GAME_UNLOCK} ders geçince açılır (${Object.values(S.lessons).filter(l => l.stars > 0).length}/${W.GAME_UNLOCK}).</small></div>`}
   <h2>Cümleler</h2>${ns ? `<div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>` : '<p class="muted">🔒 Cümle alıştırmaları ilk cümle dersiyle açılır.</p>'}`;
@@ -415,6 +417,31 @@ export function ayarlar(c) {
 
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
   <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}</p>`;
+}
+
+/** Harf biçimleri: [ad, metin] */
+export const letterForms = h => { const j = !NOJOIN.includes(h); return [['Tek', h], ['Başta', j ? h + 'ـ' : h], ['Ortada', j ? 'ـ' + h + 'ـ' : 'ـ' + h], ['Sonda', 'ـ' + h]]; };
+
+export function tahta(c) {
+  const { S, ui, data } = c, t = ui.tb, b = BOARD;
+  const modes = [['harf', '✍️ Harf'], ['kelime', '📝 Kelime'], ['serbest', '🎨 Serbest']];
+  let top = '';
+  if (t.mode === 'harf') {
+    const L = data.letters[t.i], fm = letterForms(L.ch);
+    top = `<div class="row tbhead"><button class="ib ghost" data-tbl="1" aria-label="Sonraki harf">‹</button><div class="grow" style="text-align:center"><b style="font-size:20px">${esc(L.tr)}</b> <span class="ar" style="font-size:22px">${esc(L.name)}</span><div class="muted" style="font-size:13px">${t.i + 1}/${data.letters.length} · ${esc(L.sound)}</div></div><button class="ib ghost" data-tbl="-1" aria-label="Önceki harf">›</button><button class="ib ghost" data-say="${esc(L.name)}" aria-label="Dinle">${I.spk}</button></div>
+    <div class="seg">${fm.map(([n], i) => `<button data-tbf="${i}" aria-pressed="${t.f === i}">${n}</button>`).join('')}</div>`;
+  } else if (t.mode === 'kelime') {
+    const w = c.byId[t.w];
+    top = w ? `<div class="row tbhead"><div class="grow"><b style="font-size:20px">${esc(w.tr)}</b> <span class="tl">${esc(say(w, S).tl)}</span></div><button class="ib ghost" data-say="${esc(say(w, S).ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" id="tbWord">Başka kelime</button></div>`
+      : '<p class="muted">Ders geçtikçe öğrendiğiniz kelimeler burada çıkar. Şimdilik harflerle başlayın.</p>';
+  } else top = '<p class="muted" style="margin:4px 0 8px">İstediğinizi çizin ya da yazın.</p>';
+  return `<h1>Yaz-boz tahtası</h1><div class="seg">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div>${top}
+  <div class="board"><canvas id="tbBg" aria-hidden="true"></canvas><canvas id="tbCv" aria-label="Çizim alanı"></canvas></div>
+  <div class="tools"><div class="colors">${COLORS.map(([col, n]) => `<button data-tbc="${col}" aria-label="${n}" aria-pressed="${!b.erase && b.color === col}" style="background:${col}"></button>`).join('')}</div>
+  <div class="seg sizes">${SIZES.map(([s, n]) => `<button data-tbs="${s}" aria-pressed="${b.size === s}" aria-label="${n}"><i style="width:${s + 2}px;height:${s + 2}px"></i></button>`).join('')}<button id="tbErase" aria-pressed="${b.erase}">🧽 Silgi</button></div></div>
+  <div class="btns"><button class="btn alt" id="tbUndo">↶ Geri al</button><button class="btn alt" id="tbClear">🗑️ Temizle</button>${t.mode !== 'serbest' ? `<button class="btn alt" id="tbHide">${b.hide ? '👁️ Rehberi göster' : '🙈 Ezberden yaz'}</button>` : ''}</div>
+  <div class="btns"><button class="btn gold big" id="tbDone" style="flex:1">✓ Bitti</button><button class="btn alt" id="tbShare">Paylaş</button></div>
+  <p class="muted" style="font-size:14px">İpucu: Arapça sağdan sola yazılır. Soluk harfin üzerinden geçin, sonra “Ezberden yaz” ile kendiniz deneyin. ${S.draws ? 'Bitirdiğiniz yazı: ' + S.draws : ''}</p>`;
 }
 
 export function oyun(c) {

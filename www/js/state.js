@@ -35,6 +35,7 @@ export const DEFAULTS = () => ({
   badges: {},    // rozet id -> kazanıldığı gün
   peek: { d: '', ids: [] },  // Çevir'de bugün bakılan kilitli kelimeler
   games: 0,      // bitirilen oyun sayısı
+  draws: 0,      // yaz-boz tahtasında bitirilen yazılar
   onboarded: false,
   fx: { snd: true, vib: true },  // ses efekti, titreşim
   fs: 'm',       // yazı boyutu: m, l, xl

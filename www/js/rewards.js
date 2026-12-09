@@ -102,6 +102,7 @@ export const BADGES = [
   ['kelime-100', '🗣️', '100 kelime', '100 kelime öğrenin', x => learned(x.S) >= 100],
   ['kalici-10', '🧠', 'Sağlam hafıza', '10 kelimeyi kalıcı hâle getirin', x => Object.values(x.S.srs).filter(c => c.b >= 4).length >= 10],
   ['oyun', '🎮', 'Oyuncu', 'Eşleştirme oyununu bitirin', x => !!x.S.games],
+  ['hattat', '✍️', 'Hattat adayı', 'Yaz-boz tahtasında 10 yazı bitirin', x => (x.S.draws || 0) >= 10],
   ['seviye-bas', '🥉', 'Başlangıç tamam', 'Başlangıç seviyesini bitirin', x => levelDone(x, 'bas')],
   ['seviye-orta', '🥈', 'Orta tamam', 'Orta seviyeyi bitirin', x => levelDone(x, 'orta')],
   ['seviye-ileri', '🥇', 'İleri tamam', 'İleri seviyeyi bitirin', x => levelDone(x, 'ileri')]

@@ -40,7 +40,11 @@ function wrap(x, text, cx, y, max, lh) {
 
 /** Kartı paylaşır. Başarısız olursa false döner (çağıran ekrana mesaj yazar). */
 export async function shareCard(o) {
-  const png = await drawCard(o), text = (o.name ? o.name + ', ' : '') + o.title + ' · Arapça Öğretmenim ile Arapça öğreniyorum.';
+  return sharePng(await drawCard(o), (o.name ? o.name + ', ' : '') + o.title + ' · Arapça Öğretmenim ile Arapça öğreniyorum.');
+}
+
+/** Hazır bir PNG'yi (data URL) paylaşır: Android'de paylaşım menüsü, web'de paylaş ya da indir. */
+export async function sharePng(png, text) {
   if (NATIVE) {
     const FS = plugin('Filesystem'), SH = plugin('Share');
     if (!FS || !SH) return false;

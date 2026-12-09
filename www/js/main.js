@@ -10,7 +10,8 @@ import * as C from './course.js';
 import * as R from './srs.js';
 import * as W from './rewards.js';
 import * as FX from './fx.js';
-import { shareCard } from './share.js';
+import { shareCard, sharePng } from './share.js';
+import * as Board from './board.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 
@@ -25,7 +26,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00' };
+const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00' };
 let T = null, G = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
@@ -51,6 +52,7 @@ function render() {
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
   if (ui.cur === 'home') FX.countUp($('#view'));
+  if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
   diag();
@@ -242,6 +244,24 @@ const actions = {
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
   gear() { go('ayarlar'); },
+  tbWord() { nextWord(); tbGuide(true); render(); },
+  tbErase() { Board.B.erase = !Board.B.erase; render(); },
+  tbUndo() { Board.undo(); },
+  tbClear() { Board.clear(); },
+  tbHide() { Board.B.hide = !Board.B.hide; render(); },
+  tbShare() { if (Board.empty()) { toast('Önce tahtaya bir şey yazın.'); return; } sharePng(Board.snapshot(S.name), (S.name ? S.name + ' yazdı · ' : '') + 'Arapça Öğretmenim ile Arapça yazmayı öğreniyorum.').catch(e => { if (!/cancel|abort/i.test(String(e && e.message))) toast('Paylaşılamadı.'); }); },
+  tbDone() {
+    if (Board.empty()) { toast('Önce tahtaya yazın.'); return; }
+    S.draws = (S.draws || 0) + 1;
+    W.evaluate(S, data.course, dayKey()).forEach(b => queue.push({ icon: b.icon, title: W.cheer(S) + ' Yeni rozet: ' + b.title, text: b.hint + '.', share: { icon: b.icon, title: '“' + b.title + '” rozetini kazandım!', sub: b.hint + '.' } }));
+    save(); FX.celebrate(S);
+    toast(['Aferin', 'Harika', 'Çok güzel', 'Maşallah'][S.draws % 4] + (S.name ? ' ' + S.name : '') + '! ✍️');
+    setTimeout(() => {
+      if (ui.cur !== 'tahta') return;
+      if (ui.tb.mode === 'harf') { ui.tb.i = (ui.tb.i + 1) % data.letters.length; ui.tb.f = 0; } else if (ui.tb.mode === 'kelime') nextWord();
+      tbGuide(true); render(); showQueue();
+    }, 1400);
+  },
   cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
   async remToggle() {
@@ -256,7 +276,7 @@ const actions = {
     S.alarms.push(a); ui.alLabel = ''; save(); render(); alarmsOn();
     toast('Alarm kuruldu: ' + a.time);
   },
-  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: {}, tests: [], lessons: {}, xp: {}, srs: {}, stat: {}, badges: {}, weekDone: {}, freeze: 0, games: 0 }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
+  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: {}, tests: [], lessons: {}, xp: {}, srs: {}, stat: {}, badges: {}, weekDone: {}, freeze: 0, games: 0, draws: 0 }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
 };
 
 async function practice(target, out) {
@@ -292,6 +312,12 @@ document.addEventListener('click', e => {
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; render(); }
+  else if (d.tbgo != null) { Object.assign(ui.tb, { mode: 'harf', i: +d.tbgo, f: 0 }); tbGuide(true); go('tahta'); }
+  else if (d.tbm) { ui.tb.mode = d.tbm; if (d.tbm === 'kelime' && !ui.tb.w) nextWord(); tbGuide(true); render(); }
+  else if (d.tbl) { const n = data.letters.length; ui.tb.i = (ui.tb.i + +d.tbl + n) % n; ui.tb.f = 0; tbGuide(true); render(); }
+  else if (d.tbf != null) { ui.tb.f = +d.tbf; tbGuide(true); render(); }
+  else if (d.tbc) { Board.B.color = d.tbc; Board.B.erase = false; render(); }
+  else if (d.tbs) { Board.B.size = +d.tbs; render(); }
   else if (d.show) { const [sid, i] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it = sec && sec.items[+i]; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
   else if (d.alday != null) { const i = +d.alday, a = ui.alDays; ui.alDays = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); render(); }
   else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else notify.syncAlarms(S); } }
@@ -335,6 +361,14 @@ document.addEventListener('change', e => {
     e.target.files[0].text().then(t => { $('#bkText').value = t; actions.bkRestore(); });
   }
 });
+
+/** Tahtadaki soluk rehber yazıyı seçili harf ya da kelimeye göre ayarlar; yeni yazı için tahta temizlenir. */
+function tbGuide(clear) {
+  const t = ui.tb;
+  Board.B.guide = t.mode === 'harf' ? V.letterForms(data.letters[t.i].ch)[t.f][1] : t.mode === 'kelime' && byId[t.w] ? V.say(byId[t.w], S).ar : '';
+  if (clear) Board.clear();
+}
+function nextWord() { const ws = openWords().filter(w => w.id !== ui.tb.w); ui.tb.w = ws.length ? ws[Math.floor(Math.random() * ws.length)].id : ''; }
 
 /** Tam ekran gösterim (Umre: "Göster" kartı, Benim kartım). Ekran açık kalır, dokununca kapanır. */
 function bigShow(html, say, cls = '') {
@@ -383,6 +417,7 @@ async function start() {
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
   notify.syncStudy(S);
+  tbGuide(false);
   // Namaz vakitleri ekranı açıkken kalan süre her 30 sn yenilenir (şehir listesi açıkken beklenir).
   setInterval(() => {
     const busy = document.activeElement && document.activeElement.tagName === 'SELECT';
