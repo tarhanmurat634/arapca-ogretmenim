@@ -1,6 +1,6 @@
 {
   "name": "arapca-ogretmenim",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "private": true,
   "description": "Arapça Öğretmenim - Konuşarak Arapça öğren.",
   "scripts": {
@@ -22,7 +22,8 @@
   "devDependencies": {
     "@capacitor/cli": "^8.6.3",
     "@fontsource/figtree": "^5.3.1",
-    "@fontsource/noto-naskh-arabic": "^5.3.1"
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "adhan": "^4.4.6"
   },
   "type": "module"
 }

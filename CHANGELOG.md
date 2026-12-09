@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.6.3 (2026-12-09)
+- Namaz vakitleri (Rehber): 81 il, Mekke ve Medine; internetsiz, Diyanet yöntemiyle hesap. Sıradaki vakit ve kalan süre, yarının vakitleri. Hesap: adhan kütüphanesi (MIT lisansı, js/vendor/adhan-LICENSE.txt).
+
 ## 1.6.2 (2026-12-09)
 - Yeni sekme düzeni: Ana sayfa · Dersler · Pratik · Çevir · Rehber. Ayarlar sağ üstteki dişli simgesinde.
 - Öğrenme amacı listesi genişledi (13 amaç: Umre/Hac, Kur'an, okul/sınav, turizm, sağlık, ticaret, komşu, seyahat, Arap ülkesinde yaşam, aile, çocuğa öğretme, iş, merak). Birden fazla seçilebilir; seçime göre konuşma tarzı önerilir.

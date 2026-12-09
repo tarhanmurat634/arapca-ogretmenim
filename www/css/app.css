@@ -200,3 +200,9 @@ input[type=range]{width:100%;accent-color:var(--g);height:44px}
 .wd button{flex:1;min-height:42px;padding:0;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font-size:13px}
 .wd button[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
 input[type=time]{width:100%;font-size:20px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit}
+.vnext{text-align:center;margin-top:12px}.vnext b{color:var(--g)}
+.vleft{font-size:30px;font-weight:800;color:var(--g);margin-top:4px}
+.vtimes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vtimes div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px}
+.vtimes small{display:block;color:var(--mut);font-size:13px}.vtimes b{font-size:22px;color:var(--g)}
+.vtimes .now{border-color:var(--gold);background:var(--gold-soft)}

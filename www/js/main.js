@@ -23,7 +23,7 @@ const save = () => store.save(S);
 // Dün çalışılmadıysa ve seri koruma hakkı varsa seri korunur (gün, cevap verilince işaretlenir).
 const frozeToday = W.applyFreeze(S, dayKey()); save();
 
-const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] } };
+const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
 const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00' };
 let T = null, G = null;
@@ -322,6 +322,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
+  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
     e.target.files[0].text().then(t => { $('#bkText').value = t; actions.bkRestore(); });
@@ -337,7 +338,7 @@ async function alarmsOn() {
 /* ---------- Başlangıç ---------- */
 async function loadData() {
   const get = f => fetch('data/' + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ' yüklenemedi (' + r.status + ')'); return r.json(); });
-  [data.words, data.letters, data.topics, data.course] = await Promise.all([get('words.json'), get('letters.json'), get('topics.json'), get('lessons.json')]);
+  [data.words, data.letters, data.topics, data.course, data.cities] = await Promise.all([get('words.json'), get('letters.json'), get('topics.json'), get('lessons.json'), get('cities.json')]);
   byId = Object.fromEntries(data.words.map(w => [w.id, w]));
   sentences = data.topics.flatMap(t => t.items.map(s => Object.assign({ cat: t.id }, s)));
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
@@ -365,6 +366,11 @@ async function start() {
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
   notify.syncStudy(S);
+  // Namaz vakitleri ekranı açıkken kalan süre her 30 sn yenilenir (şehir listesi açıkken beklenir).
+  setInterval(() => {
+    const busy = document.activeElement && document.activeElement.tagName === 'SELECT';
+    if (ui.cur === 'vakit' && !busy && !document.querySelector('.modal')) render();
+  }, 30000);
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));
   let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }

@@ -40,6 +40,7 @@ export const DEFAULTS = () => ({
   fs: 'm',       // yazı boyutu: m, l, xl
   theme: '',     // '' otomatik, light, dark
   lastBackup: '', // son elle yedek günü (hatırlatma için)
+  city: '',      // namaz vakitleri için seçilen şehir
   remind: { on: false, time: '20:00' },  // günlük çalışma hatırlatması
   alarms: []     // kullanıcının kurduğu alarmlar: {id, label, time, days:[0..6 Pzt..Paz], on}
 });

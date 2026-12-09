@@ -13,6 +13,7 @@ import { lessonOf } from './course.js';
 import { dayKey } from './util.js';
 import { errors, snapshots } from './state.js';
 import * as N from './reminders.js';
+import * as P from './prayer.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -34,10 +35,10 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : v === 'hatirlat' ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' ? 'alistirma' : v === 'hatirlat' || v === 'vakit' ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -276,10 +277,27 @@ export function rehber(c) {
   const { S } = c, on = S.alarms.filter(a => a.on).length;
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
-  ${soon('🕌', 'Namaz vakitleri', 'Şehrinizin vakitlerini internetsiz görün.')}
+  <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
   ${soon('🕋', 'Umre ve Hac', 'Yolculukta lazım olacak cümleler, işaretler, “göster” kartları.')}
   ${soon('💰', 'Zekât ve fitre', 'Kimler verir, kimlere verilir, hesaplama.')}
   ${soon('📖', 'Kısa sureler', 'Kelime kelime anlam ve ezber yöntemleri.')}</div>`;
+}
+
+const vakitLine = c => { const ct = c.S.city && P.city(c.data.cities, c.S.city); if (!ct) return 'Şehrinizi seçin, internetsiz görün.'; const s = P.status(ct); return esc(ct.name) + ' · ' + (s.next ? s.next.label + ' ' + P.hm(ct, s.next.at) : ''); };
+
+export function vakit(c) {
+  const { S, data } = c, ct = S.city && P.city(data.cities, S.city);
+  const sel = `<label for="citySel" class="muted">Şehir</label><select id="citySel"><option value="">Şehir seçin</option>${data.cities.map(x => `<option value="${x[0]}" ${S.city === x[0] ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select>`;
+  let body = '<p class="muted">Vakitleri görmek için şehrinizi seçin.</p>';
+  if (ct) {
+    const s = P.status(ct), tm = P.day(ct, new Date(), 1);
+    const date = new Date().toLocaleDateString('tr-TR', { timeZone: ct.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    body = `<div class="card vnext"><div class="muted">${esc(date)}</div>${s.next ? `<div>Sıradaki vakit: <b>${s.next.label}</b> ${P.hm(ct, s.next.at)}</div><div class="vleft" id="vleft">${P.leftText(s.left)} kaldı</div>` : ''}</div>
+    <div class="vtimes">${s.today.map(v => `<div class="${s.cur && s.cur.k === v.k ? 'now' : ''}"><small>${v.label}</small><b>${P.hm(ct, v.at)}</b></div>`).join('')}</div>
+    <p class="muted" style="margin-top:12px">Yarın: ${tm.map(v => v.label + ' ' + P.hm(ct, v.at)).join(' · ')}</p>`;
+  }
+  return `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Namaz vakitleri</h1>${sel}${body}
+  <p class="muted" style="font-size:14px">Vakitler internetsiz, Diyanet'in kullandığı yöntemle il merkezi için hesaplanır. İlçenizde ve Diyanet'in yayımladığı takvimde 1-2 dakika fark olabilir; ihtiyat için resmî takvimi esas alın.</p>`;
 }
 
 export function hatirlat(c) {
