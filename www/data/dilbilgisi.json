@@ -1,0 +1,1037 @@
+{
+ "note": "Hareke ve okunuşlar bir Arapça öğretmeninin kontrolünden geçmektedir. Okunuşlar kelime tek başına söylendiğinde (vakıf) olduğu gibidir.",
+ "topics": [
+  {
+   "id": "zamir",
+   "icon": "👤",
+   "title": "Şahıs zamirleri",
+   "desc": "ben, sen, o, biz…",
+   "intro": [
+    "Arapçada zamirler erkek ve kadın için ayrıdır. Türkçedeki tek “sen” ve “o”, Arapçada ikişer biçimdedir.",
+    "Kadınlardan oluşan topluluk için ayrı zamir vardır; erkek ya da karışık topluluk için erkek biçimi kullanılır."
+   ],
+   "sections": [
+    {
+     "h": "Tekil",
+     "rows": [
+      {
+       "ar": "أَنَا",
+       "tl": "ene",
+       "tr": "ben"
+      },
+      {
+       "ar": "أَنْتَ",
+       "tl": "ente",
+       "tr": "sen (erkeğe)"
+      },
+      {
+       "ar": "أَنْتِ",
+       "tl": "enti",
+       "tr": "sen (kadına)"
+      },
+      {
+       "ar": "هُوَ",
+       "tl": "huve",
+       "tr": "o (erkek)"
+      },
+      {
+       "ar": "هِيَ",
+       "tl": "hiye",
+       "tr": "o (kadın)"
+      }
+     ]
+    },
+    {
+     "h": "Çoğul",
+     "rows": [
+      {
+       "ar": "نَحْنُ",
+       "tl": "nahnu",
+       "tr": "biz"
+      },
+      {
+       "ar": "أَنْتُمْ",
+       "tl": "entum",
+       "tr": "siz (erkek ya da karışık)"
+      },
+      {
+       "ar": "أَنْتُنَّ",
+       "tl": "entunne",
+       "tr": "siz (yalnız kadınlar)"
+      },
+      {
+       "ar": "هُمْ",
+       "tl": "hum",
+       "tr": "onlar (erkek ya da karışık)"
+      },
+      {
+       "ar": "هُنَّ",
+       "tl": "hunne",
+       "tr": "onlar (yalnız kadınlar)"
+      }
+     ]
+    }
+   ],
+   "tip": "İki kişi için ayrı zamirler de vardır (أَنْتُمَا antumâ “siz ikiniz”, هُمَا humâ “onlar ikisi”). Bunlar ileride gelecek.",
+   "quiz": [
+    {
+     "q": "“Sen” bir kadına söylenirken hangisi kullanılır?",
+     "options": [
+      "أَنْتَ",
+      "أَنْتِ",
+      "هِيَ",
+      "أَنَا"
+     ],
+     "answer": "أَنْتِ",
+     "oar": true
+    },
+    {
+     "q": "هُوَ ne demektir?",
+     "options": [
+      "o (erkek)",
+      "o (kadın)",
+      "ben",
+      "biz"
+     ],
+     "answer": "o (erkek)",
+     "ar": "هُوَ"
+    },
+    {
+     "q": "“Biz” hangisidir?",
+     "options": [
+      "نَحْنُ",
+      "هُمْ",
+      "أَنْتُمْ",
+      "هُنَّ"
+     ],
+     "answer": "نَحْنُ",
+     "oar": true
+    },
+    {
+     "q": "Bir grup erkek ve kadından söz ederken “onlar” nasıl söylenir?",
+     "options": [
+      "هُمْ",
+      "هُنَّ",
+      "هِيَ",
+      "نَحْنُ"
+     ],
+     "answer": "هُمْ",
+     "oar": true
+    },
+    {
+     "q": "هِيَ ne demektir?",
+     "options": [
+      "o (kadın)",
+      "o (erkek)",
+      "sen (kadına)",
+      "siz"
+     ],
+     "answer": "o (kadın)",
+     "ar": "هِيَ"
+    }
+   ]
+  },
+  {
+   "id": "cumle",
+   "icon": "🧱",
+   "title": "İsim cümlesi",
+   "desc": "“Ben öğrenciyim” demek",
+   "intro": [
+    "Arapçada şimdiki zamanda “olmak” fiili söylenmez. أَنَا طَالِبٌ sözcük sözcük “ben öğrenci” der ama anlamı “Ben öğrenciyim”dir.",
+    "Cümle iki parçadır: önce kimden söz edildiği (mübteda), sonra onun hakkında söylenen (haber)."
+   ],
+   "sections": [
+    {
+     "h": "Örnekler",
+     "rows": [
+      {
+       "ar": "أَنَا طَالِبٌ",
+       "tl": "ene tâlib",
+       "tr": "Ben öğrenciyim."
+      },
+      {
+       "ar": "هُوَ مُعَلِّمٌ",
+       "tl": "huve mu'allim",
+       "tr": "O öğretmendir."
+      },
+      {
+       "ar": "هِيَ طَبِيبَةٌ",
+       "tl": "hiye tabîbe",
+       "tr": "O (kadın) doktordur."
+      },
+      {
+       "ar": "الْبَيْتُ كَبِيرٌ",
+       "tl": "el-beytu kebîr",
+       "tr": "Ev büyüktür."
+      },
+      {
+       "ar": "نَحْنُ فِي الْبَيْتِ",
+       "tl": "nahnu fi'l-beyt",
+       "tr": "Biz evdeyiz."
+      }
+     ]
+    }
+   ],
+   "tip": "Haber kadın için olunca o da kadın biçimini alır: هُوَ طَبِيبٌ (O doktor), هِيَ طَبِيبَةٌ (O kadın doktor).",
+   "quiz": [
+    {
+     "q": "أَنَا طَالِبٌ ne demektir?",
+     "options": [
+      "Ben öğrenciyim.",
+      "Sen öğrencisin.",
+      "O öğretmendir.",
+      "Biz öğrenciyiz."
+     ],
+     "answer": "Ben öğrenciyim.",
+     "ar": "أَنَا طَالِبٌ"
+    },
+    {
+     "q": "“O (erkek) öğretmendir.” hangisidir?",
+     "options": [
+      "هُوَ مُعَلِّمٌ",
+      "هِيَ مُعَلِّمَةٌ",
+      "أَنَا مُعَلِّمٌ",
+      "أَنْتَ مُعَلِّمٌ"
+     ],
+     "answer": "هُوَ مُعَلِّمٌ",
+     "oar": true
+    },
+    {
+     "q": "Arapçada “Ev büyüktür.” cümlesinde “-dir” karşılığı bir kelime var mı?",
+     "options": [
+      "Hayır, “olmak” söylenmez",
+      "Evet, cümlenin sonuna eklenir",
+      "Evet, cümlenin başına eklenir"
+     ],
+     "answer": "Hayır, “olmak” söylenmez"
+    },
+    {
+     "q": "نَحْنُ فِي الْبَيْتِ ne demektir?",
+     "options": [
+      "Biz evdeyiz.",
+      "Onlar evde.",
+      "Ev büyüktür.",
+      "Ben evdeyim."
+     ],
+     "answer": "Biz evdeyiz.",
+     "ar": "نَحْنُ فِي الْبَيْتِ"
+    },
+    {
+     "q": "“O (kadın) doktordur.” hangisidir?",
+     "options": [
+      "هِيَ طَبِيبَةٌ",
+      "هُوَ طَبِيبٌ",
+      "هِيَ طَبِيبٌ",
+      "أَنْتِ طَبِيبَةٌ"
+     ],
+     "answer": "هِيَ طَبِيبَةٌ",
+     "oar": true
+    }
+   ]
+  },
+  {
+   "id": "el",
+   "icon": "🔤",
+   "title": "Belirlilik: el-",
+   "desc": "bir kitap / kitap, güneş ve ay harfleri",
+   "intro": [
+    "Kelimenin başına ال (el-) gelince kelime belirli olur: “bilinen, sözü geçen” anlamı kazanır. كِتَابٌ “bir kitap”, الْكِتَابُ ise “kitap” (o kitap) demektir.",
+    "Belirsiz kelimenin sonunda çoğu zaman tenvin (-un, -en, -in) bulunur. El- gelince tenvin düşer.",
+    "Güneş harflerinden biriyle başlayan kelimede ل okunmaz; sonraki harf şeddeli (çift) okunur: الشَّمْسُ eş-şems. Ay harflerinde ل okunur: الْقَمَرُ el-kamer."
+   ],
+   "sections": [
+    {
+     "h": "Belirsiz ve belirli",
+     "rows": [
+      {
+       "ar": "كِتَابٌ",
+       "tl": "kitâb",
+       "tr": "bir kitap"
+      },
+      {
+       "ar": "الْكِتَابُ",
+       "tl": "el-kitâb",
+       "tr": "kitap (bilinen)"
+      },
+      {
+       "ar": "بَيْتٌ",
+       "tl": "beyt",
+       "tr": "bir ev"
+      },
+      {
+       "ar": "الْبَيْتُ",
+       "tl": "el-beyt",
+       "tr": "ev (bilinen)"
+      }
+     ]
+    },
+    {
+     "h": "Ay harfleri: ل okunur",
+     "rows": [
+      {
+       "ar": "الْقَمَرُ",
+       "tl": "el-kamer",
+       "tr": "ay"
+      },
+      {
+       "ar": "الْبَابُ",
+       "tl": "el-bâb",
+       "tr": "kapı"
+      },
+      {
+       "ar": "الْوَلَدُ",
+       "tl": "el-veled",
+       "tr": "çocuk"
+      },
+      {
+       "ar": "الْيَوْمُ",
+       "tl": "el-yevm",
+       "tr": "gün, bugün"
+      }
+     ]
+    },
+    {
+     "h": "Güneş harfleri: ل okunmaz",
+     "rows": [
+      {
+       "ar": "الشَّمْسُ",
+       "tl": "eş-şems",
+       "tr": "güneş"
+      },
+      {
+       "ar": "النُّورُ",
+       "tl": "en-nûr",
+       "tr": "ışık"
+      },
+      {
+       "ar": "السَّيَّارَةُ",
+       "tl": "es-seyyâra",
+       "tr": "araba"
+      },
+      {
+       "ar": "الدَّرْسُ",
+       "tl": "ed-ders",
+       "tr": "ders"
+      },
+      {
+       "ar": "الرَّجُلُ",
+       "tl": "er-racul",
+       "tr": "adam"
+      }
+     ]
+    }
+   ],
+   "tip": "Güneş harfleri 14 tanedir, geri kalan 14 harf ay harfidir. Güneş harfleri:",
+   "tipAr": "ت ث د ذ ر ز س ش ص ض ط ظ ل ن",
+   "quiz": [
+    {
+     "q": "“Bir kitap” hangisidir?",
+     "options": [
+      "كِتَابٌ",
+      "الْكِتَابُ"
+     ],
+     "answer": "كِتَابٌ",
+     "oar": true
+    },
+    {
+     "q": "الشَّمْسُ nasıl okunur?",
+     "options": [
+      "eş-şems",
+      "el-şems",
+      "şems-el"
+     ],
+     "answer": "eş-şems",
+     "ar": "الشَّمْسُ"
+    },
+    {
+     "q": "Hangisi güneş harfiyle başlar?",
+     "options": [
+      "الرَّجُلُ",
+      "الْقَمَرُ",
+      "الْبَابُ",
+      "الْيَوْمُ"
+     ],
+     "answer": "الرَّجُلُ",
+     "oar": true
+    },
+    {
+     "q": "الْقَمَرُ nasıl okunur?",
+     "options": [
+      "el-kamer",
+      "ek-kamer",
+      "kamerun"
+     ],
+     "answer": "el-kamer",
+     "ar": "الْقَمَرُ"
+    },
+    {
+     "q": "Kelimeye el- gelince sondaki tenvine ne olur?",
+     "options": [
+      "Düşer",
+      "Kalır",
+      "İkiye katlanır"
+     ],
+     "answer": "Düşer"
+    }
+   ]
+  },
+  {
+   "id": "cins",
+   "icon": "⚖️",
+   "title": "Eril ve dişil",
+   "desc": "ة harfi ve sıfat uyumu",
+   "intro": [
+    "Arapçada her isim ya erildir ya dişildir. Dişil isimlerin çoğu ة (yuvarlak te) ile biter. Kelime yalnız söylenince ة çoğu zaman “-e” diye okunur.",
+    "Erkek için olan kelimeye ة eklenince kadın için olanı elde edilir: طَالِبٌ erkek öğrenci, طَالِبَةٌ kız öğrenci.",
+    "Sıfat, nitelediği isimden sonra gelir ve ona uyar: isim dişilse sıfat da dişil olur, isim el- aldıysa sıfat da alır."
+   ],
+   "sections": [
+    {
+     "h": "ة ile dişil",
+     "rows": [
+      {
+       "ar": "طَالِبٌ",
+       "tl": "tâlib",
+       "tr": "erkek öğrenci"
+      },
+      {
+       "ar": "طَالِبَةٌ",
+       "tl": "tâlibe",
+       "tr": "kız öğrenci"
+      },
+      {
+       "ar": "مُعَلِّمٌ",
+       "tl": "mu'allim",
+       "tr": "erkek öğretmen"
+      },
+      {
+       "ar": "مُعَلِّمَةٌ",
+       "tl": "mu'allime",
+       "tr": "kadın öğretmen"
+      }
+     ]
+    },
+    {
+     "h": "Sıfat uyumu",
+     "rows": [
+      {
+       "ar": "بَيْتٌ كَبِيرٌ",
+       "tl": "beytun kebîr",
+       "tr": "büyük bir ev"
+      },
+      {
+       "ar": "سَيَّارَةٌ كَبِيرَةٌ",
+       "tl": "seyyâratun kebîre",
+       "tr": "büyük bir araba"
+      },
+      {
+       "ar": "الْبَيْتُ الْكَبِيرُ",
+       "tl": "el-beytu'l-kebîr",
+       "tr": "büyük ev (bilinen)"
+      },
+      {
+       "ar": "السَّيَّارَةُ الْكَبِيرَةُ",
+       "tl": "es-seyyâratu'l-kebîre",
+       "tr": "büyük araba (bilinen)"
+      }
+     ]
+    }
+   ],
+   "tip": "Bazı kelimeler ة almadan dişildir: أُمٌّ (anne), شَمْسٌ (güneş), أَرْضٌ (yer, toprak). Bunlar kelimeyle birlikte öğrenilir.",
+   "quiz": [
+    {
+     "q": "“Kız öğrenci” hangisidir?",
+     "options": [
+      "طَالِبَةٌ",
+      "طَالِبٌ",
+      "مُعَلِّمٌ",
+      "كِتَابٌ"
+     ],
+     "answer": "طَالِبَةٌ",
+     "oar": true
+    },
+    {
+     "q": "Dişil isimlerin çoğu hangi harfle biter?",
+     "options": [
+      "ة",
+      "ل",
+      "و",
+      "ن"
+     ],
+     "answer": "ة",
+     "oar": true
+    },
+    {
+     "q": "“Büyük bir araba” hangisidir? (سَيَّارَةٌ dişildir)",
+     "options": [
+      "سَيَّارَةٌ كَبِيرَةٌ",
+      "سَيَّارَةٌ كَبِيرٌ",
+      "كَبِيرَةٌ سَيَّارَةٌ"
+     ],
+     "answer": "سَيَّارَةٌ كَبِيرَةٌ",
+     "oar": true
+    },
+    {
+     "q": "Arapçada sıfat nerede durur?",
+     "options": [
+      "İsimden sonra",
+      "İsimden önce",
+      "Cümlenin sonunda"
+     ],
+     "answer": "İsimden sonra"
+    },
+    {
+     "q": "الْبَيْتُ الْكَبِيرُ ne demektir?",
+     "options": [
+      "büyük ev (bilinen)",
+      "büyük bir ev",
+      "ev büyüktür"
+     ],
+     "answer": "büyük ev (bilinen)",
+     "ar": "الْبَيْتُ الْكَبِيرُ"
+    }
+   ]
+  },
+  {
+   "id": "isaret",
+   "icon": "👉",
+   "title": "İşaret zamirleri",
+   "desc": "bu, şu",
+   "intro": [
+    "Yakını göstermek için هَذَا (erkek) ve هَذِهِ (dişil), uzağı göstermek için ذَلِكَ (erkek) ve تِلْكَ (dişil) kullanılır.",
+    "İşaret zamirinden sonra gelen kelime belirsizse cümle kurulur: هَذَا كِتَابٌ “Bu bir kitaptır.” Kelime el- alırsa tamlama olur: هَذَا الْكِتَابُ “bu kitap”."
+   ],
+   "sections": [
+    {
+     "h": "Zamirler",
+     "rows": [
+      {
+       "ar": "هَذَا",
+       "tl": "hâzâ",
+       "tr": "bu (erkek)"
+      },
+      {
+       "ar": "هَذِهِ",
+       "tl": "hâzihi",
+       "tr": "bu (dişil)"
+      },
+      {
+       "ar": "ذَلِكَ",
+       "tl": "zâlike",
+       "tr": "şu, o (erkek)"
+      },
+      {
+       "ar": "تِلْكَ",
+       "tl": "tilke",
+       "tr": "şu, o (dişil)"
+      }
+     ]
+    },
+    {
+     "h": "Örnekler",
+     "rows": [
+      {
+       "ar": "هَذَا كِتَابٌ",
+       "tl": "hâzâ kitâb",
+       "tr": "Bu bir kitaptır."
+      },
+      {
+       "ar": "هَذِهِ سَيَّارَةٌ",
+       "tl": "hâzihi seyyâra",
+       "tr": "Bu bir arabadır."
+      },
+      {
+       "ar": "ذَلِكَ بَيْتٌ",
+       "tl": "zâlike beyt",
+       "tr": "Şu bir evdir."
+      },
+      {
+       "ar": "تِلْكَ مَدْرَسَةٌ",
+       "tl": "tilke medrese",
+       "tr": "Şu bir okuldur."
+      },
+      {
+       "ar": "هَذَا الْكِتَابُ جَدِيدٌ",
+       "tl": "hâze'l-kitâbu cedîd",
+       "tr": "Bu kitap yenidir."
+      }
+     ]
+    }
+   ],
+   "tip": "هَذَا ve ذَلِكَ yazılırken ilk elif gösterilmez ama okunur: hâzâ, zâlike.",
+   "quiz": [
+    {
+     "q": "“Bu” dişil bir kelime için hangisidir?",
+     "options": [
+      "هَذِهِ",
+      "هَذَا",
+      "ذَلِكَ",
+      "هُوَ"
+     ],
+     "answer": "هَذِهِ",
+     "oar": true
+    },
+    {
+     "q": "هَذَا كِتَابٌ ne demektir?",
+     "options": [
+      "Bu bir kitaptır.",
+      "Bu kitap",
+      "Şu bir kitaptır."
+     ],
+     "answer": "Bu bir kitaptır.",
+     "ar": "هَذَا كِتَابٌ"
+    },
+    {
+     "q": "تِلْكَ ne demektir?",
+     "options": [
+      "şu (dişil)",
+      "bu (dişil)",
+      "şu (erkek)",
+      "o (kadın)"
+     ],
+     "answer": "şu (dişil)",
+     "ar": "تِلْكَ"
+    },
+    {
+     "q": "“Bu kitap” (tamlama) hangisidir?",
+     "options": [
+      "هَذَا الْكِتَابُ",
+      "هَذَا كِتَابٌ",
+      "كِتَابٌ هَذَا"
+     ],
+     "answer": "هَذَا الْكِتَابُ",
+     "oar": true
+    },
+    {
+     "q": "“Şu bir evdir.” hangisidir? (بَيْتٌ erildir)",
+     "options": [
+      "ذَلِكَ بَيْتٌ",
+      "تِلْكَ بَيْتٌ",
+      "هَذِهِ بَيْتٌ"
+     ],
+     "answer": "ذَلِكَ بَيْتٌ",
+     "oar": true
+    }
+   ]
+  },
+  {
+   "id": "iyelik",
+   "icon": "🎒",
+   "title": "İyelik ekleri",
+   "desc": "kitabım, kitabın…",
+   "intro": [
+    "“Benim, senin, onun” anlamı kelimenin sonuna gelen eklerle verilir: كِتَابِي “kitabım”.",
+    "İyelik eki alan kelime ayrıca el- almaz; zaten belirlidir.",
+    "ة ile biten kelimeye ek gelince ة açık ت olur: سَيَّارَةٌ → سَيَّارَتِي “arabam”."
+   ],
+   "sections": [
+    {
+     "h": "كِتَابٌ (kitap)",
+     "rows": [
+      {
+       "ar": "كِتَابِي",
+       "tl": "kitâbî",
+       "tr": "kitabım"
+      },
+      {
+       "ar": "كِتَابُكَ",
+       "tl": "kitâbuke",
+       "tr": "kitabın (erkeğe)"
+      },
+      {
+       "ar": "كِتَابُكِ",
+       "tl": "kitâbuki",
+       "tr": "kitabın (kadına)"
+      },
+      {
+       "ar": "كِتَابُهُ",
+       "tl": "kitâbuhû",
+       "tr": "onun kitabı (erkek)"
+      },
+      {
+       "ar": "كِتَابُهَا",
+       "tl": "kitâbuhâ",
+       "tr": "onun kitabı (kadın)"
+      },
+      {
+       "ar": "كِتَابُنَا",
+       "tl": "kitâbunâ",
+       "tr": "kitabımız"
+      },
+      {
+       "ar": "كِتَابُكُمْ",
+       "tl": "kitâbukum",
+       "tr": "kitabınız"
+      },
+      {
+       "ar": "كِتَابُهُمْ",
+       "tl": "kitâbuhum",
+       "tr": "onların kitabı"
+      }
+     ]
+    },
+    {
+     "h": "ة ile biten kelimeler",
+     "rows": [
+      {
+       "ar": "سَيَّارَتِي",
+       "tl": "seyyâratî",
+       "tr": "arabam"
+      },
+      {
+       "ar": "سَيَّارَتُكَ",
+       "tl": "seyyâratuke",
+       "tr": "araban (erkeğe)"
+      },
+      {
+       "ar": "مَدْرَسَتُنَا",
+       "tl": "medresetunâ",
+       "tr": "okulumuz"
+      }
+     ]
+    }
+   ],
+   "tip": "Günlük konuşmada sondaki kısa ünlü çoğu zaman düşer: كِتَابُكَ “kitâbuk” gibi söylenir. Selamlaşmadaki كَيْفَ حَالُكَ (keyfe hâluk) de böyledir.",
+   "quiz": [
+    {
+     "q": "كِتَابِي ne demektir?",
+     "options": [
+      "kitabım",
+      "kitabın",
+      "onun kitabı",
+      "kitabımız"
+     ],
+     "answer": "kitabım",
+     "ar": "كِتَابِي"
+    },
+    {
+     "q": "“Onun (kadın) kitabı” hangisidir?",
+     "options": [
+      "كِتَابُهَا",
+      "كِتَابُهُ",
+      "كِتَابُكِ",
+      "كِتَابُنَا"
+     ],
+     "answer": "كِتَابُهَا",
+     "oar": true
+    },
+    {
+     "q": "“Arabam” hangisidir?",
+     "options": [
+      "سَيَّارَتِي",
+      "سَيَّارَةِي",
+      "السَّيَّارَتِي"
+     ],
+     "answer": "سَيَّارَتِي",
+     "oar": true
+    },
+    {
+     "q": "كِتَابُنَا ne demektir?",
+     "options": [
+      "kitabımız",
+      "kitabınız",
+      "onların kitabı",
+      "kitabım"
+     ],
+     "answer": "kitabımız",
+     "ar": "كِتَابُنَا"
+    },
+    {
+     "q": "İyelik eki alan kelime el- alır mı?",
+     "options": [
+      "Hayır, zaten belirlidir",
+      "Evet, her zaman alır"
+     ],
+     "answer": "Hayır, zaten belirlidir"
+    }
+   ]
+  },
+  {
+   "id": "soru",
+   "icon": "❓",
+   "title": "Soru kelimeleri",
+   "desc": "kim, ne, nerede, ne zaman…",
+   "intro": [
+    "Soru kelimeleri cümlenin başına gelir. Cümlenin geri kalanı değişmez.",
+    "“Evet/hayır” sorusu için cümlenin başına هَلْ getirilir: هَلْ أَنْتَ طَالِبٌ؟ “Öğrenci misin?” Cevap: نَعَمْ (evet) ya da لَا (hayır)."
+   ],
+   "sections": [
+    {
+     "h": "Kelimeler",
+     "rows": [
+      {
+       "ar": "مَنْ",
+       "tl": "men",
+       "tr": "kim"
+      },
+      {
+       "ar": "مَا",
+       "tl": "mâ",
+       "tr": "ne (isimle)"
+      },
+      {
+       "ar": "مَاذَا",
+       "tl": "mâzâ",
+       "tr": "ne (fiille)"
+      },
+      {
+       "ar": "أَيْنَ",
+       "tl": "eyne",
+       "tr": "nerede"
+      },
+      {
+       "ar": "مَتَى",
+       "tl": "metâ",
+       "tr": "ne zaman"
+      },
+      {
+       "ar": "كَيْفَ",
+       "tl": "keyfe",
+       "tr": "nasıl"
+      },
+      {
+       "ar": "كَمْ",
+       "tl": "kem",
+       "tr": "kaç"
+      },
+      {
+       "ar": "لِمَاذَا",
+       "tl": "limâzâ",
+       "tr": "neden"
+      },
+      {
+       "ar": "هَلْ",
+       "tl": "hel",
+       "tr": "…mi? (evet/hayır sorusu)"
+      }
+     ]
+    },
+    {
+     "h": "Örnekler",
+     "rows": [
+      {
+       "ar": "مَنْ هَذَا؟",
+       "tl": "men hâzâ?",
+       "tr": "Bu kim?"
+      },
+      {
+       "ar": "مَا هَذَا؟",
+       "tl": "mâ hâzâ?",
+       "tr": "Bu ne?"
+      },
+      {
+       "ar": "أَيْنَ الْبَيْتُ؟",
+       "tl": "eyne'l-beyt?",
+       "tr": "Ev nerede?"
+      },
+      {
+       "ar": "هَلْ أَنْتَ طَالِبٌ؟",
+       "tl": "hel ente tâlib?",
+       "tr": "Sen öğrenci misin?"
+      },
+      {
+       "ar": "كَمْ عُمْرُكَ؟",
+       "tl": "kem umruk?",
+       "tr": "Kaç yaşındasın?"
+      }
+     ]
+    }
+   ],
+   "tip": "مَا isim cümlesinde (مَا هَذَا؟ Bu ne?), مَاذَا fiille (مَاذَا تَفْعَلُ؟ Ne yapıyorsun?) kullanılır.",
+   "quiz": [
+    {
+     "q": "أَيْنَ ne demektir?",
+     "options": [
+      "nerede",
+      "ne zaman",
+      "nasıl",
+      "kim"
+     ],
+     "answer": "nerede",
+     "ar": "أَيْنَ"
+    },
+    {
+     "q": "“Kim” hangisidir?",
+     "options": [
+      "مَنْ",
+      "مَا",
+      "كَمْ",
+      "مَتَى"
+     ],
+     "answer": "مَنْ",
+     "oar": true
+    },
+    {
+     "q": "مَتَى ne demektir?",
+     "options": [
+      "ne zaman",
+      "nerede",
+      "neden",
+      "kaç"
+     ],
+     "answer": "ne zaman",
+     "ar": "مَتَى"
+    },
+    {
+     "q": "“Öğrenci misin?” sorusunun başına hangisi gelir?",
+     "options": [
+      "هَلْ",
+      "مَنْ",
+      "أَيْنَ",
+      "كَيْفَ"
+     ],
+     "answer": "هَلْ",
+     "oar": true
+    },
+    {
+     "q": "مَا هَذَا؟ ne demektir?",
+     "options": [
+      "Bu ne?",
+      "Bu kim?",
+      "Bu nerede?"
+     ],
+     "answer": "Bu ne?",
+     "ar": "مَا هَذَا؟"
+    }
+   ]
+  },
+  {
+   "id": "cogul",
+   "icon": "👥",
+   "title": "İkil ve çoğul",
+   "desc": "iki kitap, öğretmenler, kitaplar",
+   "intro": [
+    "Arapçada tekil ve çoğulun yanında iki tane için ayrı bir biçim (ikil) vardır: kelimeye ـَانِ (-âni) eklenir.",
+    "Sağlam çoğul ekle yapılır: erkekler için ـُونَ (-ûne), dişiller için ـَاتٌ (-ât).",
+    "Pek çok kelimenin çoğulu ise kelimenin içi değişerek yapılır. Buna kırık çoğul denir; kelimeyle birlikte ezberlenir."
+   ],
+   "sections": [
+    {
+     "h": "İkil",
+     "rows": [
+      {
+       "ar": "كِتَابَانِ",
+       "tl": "kitâbân",
+       "tr": "iki kitap"
+      },
+      {
+       "ar": "وَلَدَانِ",
+       "tl": "veledân",
+       "tr": "iki çocuk"
+      }
+     ]
+    },
+    {
+     "h": "Sağlam çoğul",
+     "rows": [
+      {
+       "ar": "مُعَلِّمُونَ",
+       "tl": "mu'allimûn",
+       "tr": "öğretmenler (erkek)"
+      },
+      {
+       "ar": "مُسْلِمُونَ",
+       "tl": "muslimûn",
+       "tr": "Müslümanlar (erkek)"
+      },
+      {
+       "ar": "مُعَلِّمَاتٌ",
+       "tl": "mu'allimât",
+       "tr": "öğretmenler (kadın)"
+      },
+      {
+       "ar": "سَيَّارَاتٌ",
+       "tl": "seyyârât",
+       "tr": "arabalar"
+      }
+     ]
+    },
+    {
+     "h": "Kırık çoğul",
+     "rows": [
+      {
+       "ar": "كِتَابٌ ← كُتُبٌ",
+       "tl": "kitâb → kutub",
+       "tr": "kitap → kitaplar"
+      },
+      {
+       "ar": "بَيْتٌ ← بُيُوتٌ",
+       "tl": "beyt → buyût",
+       "tr": "ev → evler"
+      },
+      {
+       "ar": "وَلَدٌ ← أَوْلَادٌ",
+       "tl": "veled → evlâd",
+       "tr": "çocuk → çocuklar"
+      },
+      {
+       "ar": "رَجُلٌ ← رِجَالٌ",
+       "tl": "racul → ricâl",
+       "tr": "adam → adamlar"
+      },
+      {
+       "ar": "قَلَمٌ ← أَقْلَامٌ",
+       "tl": "kalem → aklâm",
+       "tr": "kalem → kalemler"
+      }
+     ]
+    }
+   ],
+   "tip": "İnsan dışındaki varlıkların çoğulu dişil tekil gibi kullanılır: هَذِهِ كُتُبٌ “Bunlar kitaplardır.”",
+   "quiz": [
+    {
+     "q": "“İki kitap” hangisidir?",
+     "options": [
+      "كِتَابَانِ",
+      "كُتُبٌ",
+      "كِتَابٌ"
+     ],
+     "answer": "كِتَابَانِ",
+     "oar": true
+    },
+    {
+     "q": "مُعَلِّمَاتٌ ne demektir?",
+     "options": [
+      "öğretmenler (kadın)",
+      "öğretmenler (erkek)",
+      "iki öğretmen",
+      "kadın öğretmen"
+     ],
+     "answer": "öğretmenler (kadın)",
+     "ar": "مُعَلِّمَاتٌ"
+    },
+    {
+     "q": "كِتَابٌ kelimesinin çoğulu hangisidir?",
+     "options": [
+      "كُتُبٌ",
+      "كِتَابُونَ",
+      "كِتَابَاتٌ"
+     ],
+     "answer": "كُتُبٌ",
+     "oar": true
+    },
+    {
+     "q": "Erkekler için sağlam çoğul eki hangisidir?",
+     "options": [
+      "ـُونَ",
+      "ـَاتٌ",
+      "ـَانِ"
+     ],
+     "answer": "ـُونَ",
+     "oar": true
+    },
+    {
+     "q": "بُيُوتٌ ne demektir?",
+     "options": [
+      "evler",
+      "iki ev",
+      "ev",
+      "kapılar"
+     ],
+     "answer": "evler",
+     "ar": "بُيُوتٌ"
+    }
+   ]
+  }
+ ]
+}

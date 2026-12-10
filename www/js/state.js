@@ -36,6 +36,7 @@ export const DEFAULTS = () => ({
   peek: { d: '', ids: [] },  // Çevir'de bugün bakılan kilitli kelimeler
   games: 0,      // bitirilen oyun sayısı
   draws: 0,      // yaz-boz tahtasında bitirilen yazılar
+  gram: {},     // Dilbilgisi: konu id -> en iyi alıştırma sonucu {ok, n, d}
   defter: [],    // Defterim: çeviriden kaydedilen cümleler {id, from, to, src, out, d, b, due} (yalnızca telefonda)
   onboarded: false,
   fx: { snd: true, vib: true },  // ses efekti, titreşim

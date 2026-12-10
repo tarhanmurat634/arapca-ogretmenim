@@ -17,6 +17,7 @@ import * as P from './prayer.js';
 import * as Z from './zekat.js';
 import * as H from './harf.js';
 import * as DF from './defter.js';
+import * as G from './gram.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -44,13 +45,13 @@ export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" 
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
 export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter'];
-export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
+export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
 export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
   hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber' };
-export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma' };
+export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
   if (v === 'test') return T && T.lesson ? 'ders' : (T && T.from === 'ogren' ? 'dersler' : (T && T.from) || 'home');
@@ -736,4 +737,35 @@ export function defter(c) {
   <div class="card nt">${t(sd.ask, sd.askL, 'nsrc')}<small class="muted">${esc(L[sd.askL] ? L[sd.askL].name : '')} → ${esc(L[sd.ansL] ? L[sd.ansL].name : '')}</small>
   ${open ? `${t(sd.ans, sd.ansL, 'nout')}<div class="btns">${spk(sd.ans, sd.ansL)}<button class="btn" data-nrev="${esc(e.id)}:1">✓ Bildim</button><button class="btn alt" data-nrev="${esc(e.id)}:0">Bilemedim</button></div>`
     : `<div class="btns"><button class="btn" data-nshow="${esc(e.id)}">Göster</button></div>`}</div>`;
+}
+
+/** Dilbilgisi: konu listesi, konu anlatımı ve kısa alıştırma. */
+export function dilbilgisi(c) {
+  const { S, ui } = c, D = c.data.gram;
+  const head = `${subnav('dilbilgisi')}<h1>Dilbilgisi</h1>`;
+  if (!D) return head + '<p class="err">Dilbilgisi içeriği yüklenemedi. Uygulamayı yeniden açın.</p>';
+  const t = D.topics.find(x => x.id === ui.gt);
+  if (!t) return head + `<p class="muted" style="margin-top:-6px">Arapçanın temel kurallarını kısa anlatımlar ve örneklerle öğrenin. Her konunun sonunda 5 soruluk bir alıştırma var.</p>
+  <div class="lessons">${D.topics.map((x, i) => { const g = S.gram && S.gram[x.id], ok = G.done(S, x.id);
+    return `<button class="lesson ${ok ? 'done' : ''}" data-gt="${esc(x.id)}"><span class="no">${x.icon || i + 1}</span><b>${esc(x.title)}</b><small>${esc(x.desc)}</small><span class="stars">${g ? (ok ? '✓ ' : '') + g.ok + '/' + g.n : 'Yeni'}</span></button>`; }).join('')}</div>
+  <p class="muted" style="font-size:14px">${esc(D.note)}</p>`;
+  const row = r => `<div class="card sent row gr"><div class="grow"><div class="ar">${esc(r.ar)}</div><div class="tl">${esc(r.tl)}</div><div class="tr">${esc(r.tr)}</div></div><button class="ib ghost" data-say="${esc(G.sayText(r.ar))}" aria-label="Dinle">${I.spk}</button></div>`;
+  const back = `<button class="btn alt" data-gt="">‹ Dilbilgisi</button>`;
+  if (ui.gq == null) return `${back}<h1>${t.icon || ''} ${esc(t.title)}</h1>
+  <div class="card welcome">${t.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+  ${t.sections.map(s => `<h2>${esc(s.h)}</h2>${s.rows.map(row).join('')}`).join('')}
+  ${t.tip ? `<div class="card"><p style="margin:0">💡 ${esc(t.tip)}</p>${t.tipAr ? `<div class="ar" dir="rtl" style="font-size:26px;text-align:center;word-spacing:6px">${esc(t.tipAr)}</div>` : ''}</div>` : ''}
+  <div class="btns" style="justify-content:center"><button class="btn gold big" data-gq="0">Alıştırmaya başla<small>${t.quiz.length} soru</small></button></div>`;
+  if (ui.gq >= t.quiz.length) {
+    const ok = ui.gok || 0, n = t.quiz.length, pass = ok / n >= 0.8;
+    return `${back}<h1>${t.icon || ''} ${esc(t.title)}</h1><div class="card" style="text-align:center"><div style="font-size:44px">${pass ? '🎉' : '💪'}</div>
+    <h2 style="margin:6px 0">${ok} / ${n} doğru</h2><p class="muted">${pass ? 'Bu konuyu tamamladınız.' : 'Konuyu bir kez daha okuyup tekrar deneyin. Tamamlamak için en az ' + Math.ceil(n * 0.8) + ' doğru gerekir.'}</p></div>
+    <div class="btns" style="justify-content:center"><button class="btn alt" data-gq="">Konuya dön</button><button class="btn" data-gq="0">Tekrar çöz</button>${pass ? '<button class="btn gold" data-gnext>Sonraki konu ›</button>' : ''}</div>`;
+  }
+  const q = t.quiz[ui.gq], done = ui.gp != null, right = done && q.options[ui.gp] === q.answer;
+  const opt = (o, i) => `<button class="btn ${done && o === q.answer ? '' : 'alt'}${q.oar ? ' ar' : ''}" data-gans="${i}" ${done ? 'disabled' : ''}${q.oar ? ' dir="rtl"' : ''} style="${q.oar ? 'font-size:22px;' : ''}${done && i === ui.gp && !right ? 'border-color:var(--bad,#c0392b)' : ''}">${esc(o)}</button>`;
+  return `${back}<h1>${t.icon || ''} ${esc(t.title)}</h1><div class="muted">Soru ${ui.gq + 1} / ${t.quiz.length} · ${ui.gok || 0} doğru</div><div class="bar"><i style="width:${ui.gq / t.quiz.length * 100}%"></i></div>
+  <div class="card" style="text-align:center;margin-top:10px">${q.ar ? `<div class="ar hq" dir="rtl">${esc(q.ar)}</div><button class="ib ghost" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button>` : ''}<p style="font-weight:600">${esc(q.q)}</p>
+  <div class="gopts">${q.options.map(opt).join('')}</div>
+  ${done ? `<p style="font-weight:700" class="${right ? '' : 'err'}">${right ? 'Doğru!' : 'Doğrusu: ' + esc(q.answer)}</p><div class="btns" style="justify-content:center"><button class="btn" data-gq="${ui.gq + 1}">${ui.gq + 1 < t.quiz.length ? 'Sonraki soru ›' : 'Sonucu gör'}</button></div>` : ''}</div>`;
 }

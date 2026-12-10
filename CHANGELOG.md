@@ -5,6 +5,12 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.5 (2026-12-10)
+- **Dilbilgisi** (Dersler > Dilbilgisi): 8 temel konu: şahıs zamirleri, isim cümlesi, belirlilik (el-, güneş ve ay harfleri), eril ve dişil, işaret zamirleri, iyelik ekleri, soru kelimeleri, ikil ve çoğul. Her konuda kısa anlatım, harekeli ve sesli örnekler, sonunda 5 soruluk alıştırma (doğru cevaplar günlük puana sayılır; 4/5 ile konu tamamlanır).
+- Dersler alt sekmeleri dar ekranda ve büyük yazıda taşmıyor, gerekirse ikinci satıra iniyor.
+- Telefonun geri tuşu dilbilgisi alıştırmasından konuya, konudan listeye döner.
+- Web sürümünün çevrimdışı önbellek dosyasında kalan yarım birleştirme düzeltildi (Android uygulamasını etkilemiyordu). Bunun bir daha olmaması için test eklendi.
+
 ## 1.10.4 (2026-12-10)
 - Çocuk köşesi (Bas konuş, Macera) uygulamadan çıkarıldı. Ayrı bir dalda geliştiriliyor; ana uygulamanın verisine ve koduna karışmaz.
 

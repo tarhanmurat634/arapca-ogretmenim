@@ -20,6 +20,7 @@ import * as TUR from './tur.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 import * as DF from './defter.js';
+import * as GR from './gram.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -86,6 +87,7 @@ function go(v, back = false) {
 /** Telefonun geri tuşu: açık pencereyi kapatır ya da bir önceki sayfaya döner. Yarım kalan alıştırma silinmez, "Devam et" ile sürer. Ana sayfada iki kez basınca false (uygulama arka plana geçer). */
 window.aoBack = () => {
   const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
+  if (ui.cur === 'dilbilgisi' && ui.gt) { if (ui.gq != null) ui.gq = null; else ui.gt = ''; ui.gp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
     if (Date.now() - lastBack < 2500) return false;
@@ -370,6 +372,20 @@ function newHq() {
   if (!readWords) readWords = H.readable(data.words);
   ui.hq = H.question(ui.hk || 'hece', { letters: data.letters, words: readWords }); ui.hp = null;
 }
+/* ---------- Dilbilgisi alıştırması ---------- */
+const gTopic = () => data.gram && data.gram.topics.find(x => x.id === ui.gt);
+function gAnswer(i) {
+  const t = gTopic(); if (!t || ui.gq == null || !t.quiz[ui.gq]) return;
+  const q = t.quiz[ui.gq], ok = q.options[i] === q.answer, today = dayKey(), before = C.xpOn(S, today);
+  ui.gp = i; FX.feedback(S, ok); R.stat(S, today, 'a');
+  if (ok) { ui.gok = (ui.gok || 0) + 1; R.stat(S, today, 'ok'); C.addXp(S, C.XP.answer, today); progress(before); }
+  save(); render(); showQueue();
+}
+/** Son sorudan sonra sonucu kaydeder. */
+function gramEnd() {
+  const t = gTopic(); if (!t || ui.gq !== t.quiz.length) return;
+  GR.finish(S, t.id, ui.gok || 0, t.quiz.length, dayKey()); save();
+}
 function hAnswer(i) {
   const ok = ui.hq.options[i] === ui.hq.answer, today = dayKey(), before = C.xpOn(S, today);
   ui.hp = i; ui.hs = ui.hs || { ok: 0, n: 0 }; ui.hs.n++;
@@ -394,6 +410,10 @@ document.addEventListener('click', e => {
   else if (d.hk) { ui.hk = d.hk; newHq(); render(); }
   else if (d.hans != null && ui.hq && ui.hp == null) hAnswer(+d.hans);
   else if (d.hnext != null) { newHq(); render(); }
+  else if (d.gt != null) { ui.gt = d.gt; ui.gq = null; ui.gp = null; ui.gok = 0; render(); window.scrollTo(0, 0); }
+  else if (d.gq != null) { ui.gq = d.gq === '' ? null : +d.gq; ui.gp = null; if (ui.gq === 0) ui.gok = 0; gramEnd(); render(); window.scrollTo(0, 0); }
+  else if (d.gans != null && ui.gp == null) gAnswer(+d.gans);
+  else if (d.gnext != null) { const L = data.gram.topics, i = L.findIndex(x => x.id === ui.gt); ui.gt = (L[i + 1] || L[0]).id; ui.gq = null; ui.gp = null; ui.gok = 0; render(); window.scrollTo(0, 0); }
   else if (d.cat) { ui.cat = d.cat; render(); }
   else if (d.topic) { ui.topic = d.topic; render(); }
   else if (d.rec) { const t = data.topics.find(x => x.id === ui.topic); const s = t.items.find(x => x.id === d.rec); if (s) practice(V.say(s, S).ar, document.getElementById('res-' + d.rec)); }
@@ -602,7 +622,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar] = await Promise.all(['zekat', 'umre', 'sureler', 'dualar'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.gram] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {
