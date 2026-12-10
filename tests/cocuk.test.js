@@ -56,3 +56,22 @@ test('Macera: duraklar sırayla açılır, yıldız her zaman en az 1, karışı
   pick.forEach(id => assert.ok(before.has(id)));
   assert.deepEqual(K.stationWords(S[0], S), S[0].words);
 });
+
+test('Çocuk köşesi kendi kaydını tutar; 1.10.0 yıldızları bir kez taşınır, bozuk kayıt sorun çıkarmaz', () => {
+  assert.equal(K.STORE_KEY, 'ao.cocuk.v1');
+  assert.notEqual(K.STORE_KEY, 'ao.v1');
+  assert.deepEqual(K.readStore(null, { ciftlik: 3 }).macera, { ciftlik: 3 });
+  assert.deepEqual(K.readStore(JSON.stringify({ v: 1, macera: { bahce: 2 } }), { ciftlik: 3 }).macera, { bahce: 2 }, 'kendi kaydı varsa eskisi alınmaz');
+  assert.deepEqual(K.readStore('{bozuk', undefined).macera, {});
+  assert.deepEqual(K.readStore(null, undefined).macera, {});
+});
+
+test('Çocuk köşesi ana kayda ve ilerlemeye dokunmaz', async () => {
+  const { DEFAULTS } = await import('../www/js/state.js');
+  assert.ok(!('macera' in DEFAULTS()), 'ana kayıtta çocuk alanı olmamalı');
+  const src = readFileSync(new URL('../www/js/kids-ui.js', import.meta.url), 'utf8');
+  for (const bad of ['state.js', 'course.js', 'rewards.js', 'srs.js', 'addXp', 'progress(', 'S.learned', 'S.wrong', 'S.days', "'ao.v1'"]) assert.ok(!src.includes(bad), 'kids-ui.js şuna dokunmamalı: ' + bad);
+  assert.ok(!/A\.S\(\)\.\w+\s*=[^=]/.test(src) && !/\bS\.\w+\s*=[^=]/.test(src), 'ayarlara yazmamalı');
+  const main = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
+  assert.ok(!/macera|startKids|kidsMic/.test(main.replace(/KIDS\.[a-zA-Z]+/g, '')), 'main.js yalnızca KIDS bağlantılarını içermeli');
+});

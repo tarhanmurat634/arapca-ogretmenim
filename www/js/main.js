@@ -19,7 +19,7 @@ import * as E from './ezber.js';
 import * as TUR from './tur.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
-import * as KD from './kids.js';
+import * as KIDS from './kids-ui.js';   // Çocuk köşesi: ayrı modül, ayrı kayıt
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -34,7 +34,7 @@ const data = { words: [], letters: [], topics: [], course: { levels: [], lessons
 let byId = {}, sById = {}, sentences = [];
 const ui = { hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
-let T = null, G = null, K = null, M = null;
+let T = null, G = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
 /* ---------- Hesaplamalar ---------- */
@@ -45,11 +45,11 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, K, M, byId, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, byId, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
-  const view = V[ui.cur] || V.home;
+  const view = KIDS.SCREENS.includes(ui.cur) ? KIDS.view : V[ui.cur] || V.home;
   try { $('#view').innerHTML = view(ctx()); }
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
   $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
@@ -76,7 +76,7 @@ const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
-  if (v !== 'macera' && M) { M.run++; M = null; }
+  KIDS.leave(v);
   if (ui.cur === 'sure' && v !== 'sure') HZ.stop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
   if (v === 'home') hist.length = 0;
@@ -87,7 +87,7 @@ function go(v, back = false) {
 /** Telefonun geri tuşu: açık pencereyi kapatır ya da bir önceki sayfaya döner. Yarım kalan alıştırma silinmez, "Devam et" ile sürer. Ana sayfada iki kez basınca false (uygulama arka plana geçer). */
 window.aoBack = () => {
   const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
-  if (ui.cur === 'macera' && M) { M.run++; M = null; render(); window.scrollTo(0, 0); return true; }  // durak oyunundan haritaya
+  if (KIDS.back(ui.cur)) return true;
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
     if (Date.now() - lastBack < 2500) return false;
@@ -237,102 +237,6 @@ function matchTap(side, id) {
   }
 }
 
-/* ---------- Çocuk köşesi: Bas konuş ---------- */
-function startKids() {
-  const ids = KD.pick(data.words, U().words);
-  if (ids.length < 4) { toast('Bu oyun için resimli kelime bulunamadı.'); return; }
-  K = { ids, i: 0, stars: 0, got: [], tries: 0, state: 'hazir', msg: '', end: '' };
-  go('cocuk'); setTimeout(() => { if (ui.cur === 'cocuk' && K) speech.speak(V.say(byId[K.ids[0]], S).ar); }, 400);
-}
-async function kidsMic() {
-  if (!K || K.i >= K.ids.length || K.state === 'dinliyor' || K.state === 'hazirlaniyor') return;
-  const w = byId[K.ids[K.i]], i0 = K.i;
-  K.state = 'hazirlaniyor'; render();
-  const r = await speech.listen(() => { if (K && K.i === i0) { K.state = 'dinliyor'; render(); } });
-  if (!K || K.i !== i0 || ui.cur !== 'cocuk') return;
-  if (r.error) { K.state = 'hata'; K.msg = r.error; render(); return; }
-  K.tries++;
-  const j = KD.judge([V.say(w, S).ar, w.fasih.ar], r.alts);
-  if (j.ok) {
-    if (!K.got[K.i]) { K.got[K.i] = true; K.stars++; }
-    K.state = 'dogru'; K.msg = KD.PRAISE[Math.floor(Math.random() * KD.PRAISE.length)] + (S.name ? ' ' + S.name : '') + ' ⭐';
-    FX.celebrate(S);
-  } else {
-    K.state = 'yanlis'; K.msg = KD.TRY[Math.min(K.tries - 1, KD.TRY.length - 1)];
-    FX.feedback(S, false);
-  }
-  render();
-}
-function kidsNext() {
-  if (!K) return;
-  K.i++; K.tries = 0; K.state = 'hazir'; K.msg = '';
-  if (K.i >= K.ids.length) {
-    K.end = KD.finale(K.stars, K.ids.length);
-    if (K.stars) { const today = dayKey(), before = C.xpOn(S, today); C.addXp(S, K.stars, today); progress(before); save(); }
-    render(); FX.celebrate(S); showQueue(); return;
-  }
-  render(); speech.speak(V.say(byId[K.ids[K.i]], S).ar);
-}
-
-/* ---------- Çocuk macerası: dinle, susunca tekrar et ---------- */
-// Her kelimede: Cemil söyler -> ses bitince mikrofon kendiliğinden açılır -> çocuk tekrar eder.
-// M.run her duraklatma/çıkışta artar; eski adımlar kendini durdurur.
-const mAlive = run => M && M.run === run && ui.cur === 'macera';
-function maceraOpen(sid) {
-  const st = data.macera.stations.find(x => x.id === sid); if (!st) return;
-  const ids = KD.stationWords(st, data.macera.stations).filter(id => byId[id]);
-  if (!ids.length) { toast('Bu durakta kelime bulunamadı.'); return; }
-  M = { sid, ids, i: 0, got: [], tries: 0, phase: 'intro', msg: '', run: 0, nextId: '' };
-  go('macera');
-}
-function maceraStep() {
-  if (!M) return;
-  const run = ++M.run, w = byId[M.ids[M.i]];
-  M.phase = 'soyluyor'; render();
-  speech.speak(V.say(w, S).ar, Math.min(S.rate, 0.85), undefined, () => {
-    if (!mAlive(run)) return;
-    M.phase = 'bekle'; render();
-    setTimeout(() => { if (mAlive(run)) maceraListen(run); }, 300);  // yankı mikrofona girmesin
-  });
-}
-async function maceraListen(run) {
-  const w = byId[M.ids[M.i]];
-  const r = await speech.listen(() => { if (mAlive(run)) { M.phase = 'dinliyor'; render(); } });
-  if (!mAlive(run)) return;
-  if (r.error === 'Zaten dinleniyor.') { setTimeout(() => { if (mAlive(run)) maceraListen(run); }, 800); return; }  // duraklatmadan kalan dinleme bitsin
-  if (r.error) { M.phase = 'hata'; M.msg = r.error; render(); return; }
-  M.tries++;
-  const j = KD.judge([V.say(w, S).ar, w.fasih.ar], r.alts);
-  if (j.ok) {
-    M.got[M.i] = true; M.phase = 'dogru';
-    M.msg = KD.PRAISE[Math.floor(Math.random() * KD.PRAISE.length)] + (S.name ? ' ' + S.name : '') + ' ⭐';
-    FX.feedback(S, true); render();
-    setTimeout(() => { if (mAlive(run)) maceraNext(); }, 1400);
-  } else if (M.tries < KD.MACERA_TRIES) {
-    M.phase = 'tekrar'; M.msg = KD.AGAIN[Math.min(M.tries - 1, KD.AGAIN.length - 1)];
-    FX.feedback(S, false); render();
-    setTimeout(() => { if (mAlive(run)) maceraStep(); }, 1500);
-  } else {
-    M.phase = 'tekrar'; M.msg = KD.MOVE_ON; render();
-    setTimeout(() => { if (mAlive(run)) maceraNext(); }, 1600);
-  }
-}
-function maceraNext() {
-  if (!M) return;
-  M.i++; M.tries = 0; M.msg = '';
-  if (M.i < M.ids.length) { maceraStep(); return; }
-  M.run++; M.phase = 'bitti';
-  const sts = data.macera.stations, st = sts.find(x => x.id === M.sid), got = M.got.filter(Boolean).length;
-  const k = KD.stationStars(got, M.ids.length), first = !S.macera[st.id];
-  S.macera[st.id] = Math.max(S.macera[st.id] || 0, k);
-  M.nextId = (sts[sts.indexOf(st) + 1] || {}).id || '';
-  const today = dayKey(), before = C.xpOn(S, today);
-  if (got) C.addXp(S, got, today);
-  progress(before); save(); render(); FX.celebrate(S);
-  if (first && !M.nextId) queue.push({ icon: '💎', title: W.cheer(S) + ' Bütün macerayı bitirdin!', text: 'Bütün hazineler senin. İstediğin durağı tekrar oynayıp 3 yıldız toplayabilirsin.', share: { icon: '💎', title: 'Arapça macerasını bitirdim!', sub: Object.values(S.macera).reduce((a, b) => a + b, 0) + ' yıldız topladım.' } });
-  showQueue();
-}
-
 function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }  // '?' = Bilmiyorum
 function check(skip) {
   const w = byId[T.qs[T.i].id], el = $('#typed');
@@ -387,13 +291,6 @@ const actions = {
     try { restoreFrom(store.parseBackup(t), 'Yapıştırılan yedek'); } catch (e) { toast(e.message); }
   },
   gear() { go('ayarlar'); },
-  kMic() { kidsMic(); },
-  mGo() { maceraStep(); },
-  mMap() { if (M) M.run++; M = null; go('macera'); },
-  mPause() { if (!M) return; M.run++; M.phase = 'durdu'; render(); },
-  mResume() { maceraStep(); },
-  mSkip() { if (!M) return; M.run++; maceraNext(); },
-  kNext() { kidsNext(); },
   sTl() { ui.stl = ui.stl === false; render(); },
   sW() { ui.sw = !ui.sw; render(); },
   chRead() {
@@ -457,7 +354,7 @@ const actions = {
     S.alarms.push(a); ui.alLabel = ''; save(); render(); alarmsOn();
     toast('Alarm kuruldu: ' + a.time);
   },
-  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: {}, tests: [], lessons: {}, xp: {}, srs: {}, stat: {}, badges: {}, weekDone: {}, freeze: 0, games: 0, draws: 0, macera: {} }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
+  reset() { confirmBox('Öğrenilen kelimeler, dersler, puanlar, tekrar takvimi ve seri silinsin mi? Ayarlar ve seviye korunur.', () => { Object.assign(S, { learned: {}, wrong: {}, days: {}, tests: [], lessons: {}, xp: {}, srs: {}, stat: {}, badges: {}, weekDone: {}, freeze: 0, games: 0, draws: 0 }); save(); render(); toast('İlerleme sıfırlandı.'); }); }
 };
 
 async function practice(target, out) {
@@ -510,8 +407,6 @@ document.addEventListener('click', e => {
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();
-  else if (d.kids != null) startKids();
-  else if (d.mst) maceraOpen(d.mst);
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
@@ -694,13 +589,16 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  data.macera = await get('macera.json').catch(e => { store.logError(e.message); return null; });
+  await KIDS.load();
   [data.zekat, data.umre, data.sureler, data.dualar] = await Promise.all(['zekat', 'umre', 'sureler', 'dualar'].map(f => get('rehber/' + f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {
   window.__appStarted = true;
   $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34); $('#gear').innerHTML = V.I.cog;
+  // Çocuk köşesi yalnızca okur: ayarlar (ad, konuşma tarzı, hız), sözlük ve açılmış kelimeler.
+  KIDS.init({ S: () => S, ui, go, render, byId: () => byId, words: () => data.words, openIds: () => U().words,
+    speech, FX, toast, say: V.say, I: V.I, logError: store.logError });
   try { await loadData(); }
   catch (e) {
     store.logError('Veri yüklenemedi: ' + e.message);

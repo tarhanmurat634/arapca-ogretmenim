@@ -33,7 +33,9 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/prayer.js          Namaz vakitleri hesabı (js/vendor/adhan.js, MIT; DOM'suz, testli)
   js/zekat.js           Zekât hesabı (DOM'suz, testli)
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
-  js/kids.js            Çocuk köşesi: “Bas konuş” ve “Macera” (durak açma, yıldız, söyleyişi değerlendirme; DOM'suz, testli)
+  js/kids.js            Çocuk köşesi hesapları: kelime seçimi, söyleyişi değerlendirme, durak açma, yıldız, kayıt okuma (DOM'suz, testli)
+  js/kids-ui.js         Çocuk köşesi ekranları ve olayları (Bas konuş, Macera); ayrı modül, aşağıya bakın
+  css/kids.css          Çocuk köşesinin görünümü (yalnızca kendi sınıfları)
   js/ezber.js           Sure ezberi: gizleme, zincir, tekrar programı (DOM'suz, testli)
   js/tur.js             Tavaf ve sa'y tur sayacı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
@@ -69,6 +71,17 @@ scripts/surum.mjs       Sürüm yükseltme
   (kullanıcının "öğrendim" kayıtları buna bağlıdır).
 - **Cümle / konu:** `www/data/topics.json`; cümle `id`'si `konu-numara` biçimindedir.
 - Ardından `npm test` çalıştırın; eksik alan veya tekrarlanan id varsa test söyler.
+
+## Çocuk köşesi ayrı tutulur
+Çocuk köşesi (Bas konuş, Macera) uygulamanın geri kalanına karışmayacak şekilde yazılmıştır:
+- **Kaydı ayrıdır:** `localStorage` içinde `ao.cocuk.v1`. Ana kayda (`ao.v1`) yazmaz; puan, seri, rozet,
+  günlük hedef, tekrar listesi ve “öğrendim” işaretlerine dokunmaz. Ayarlardan (ad, konuşma tarzı, hız),
+  sözlükten ve açılmış kelimelerden yalnızca **okur**. Testler (`tests/cocuk.test.js`) bunu denetler.
+- **Dosyaları ayrıdır:** `js/kids.js`, `js/kids-ui.js`, `css/kids.css`, `data/macera.json`.
+- **Bağlantı noktaları azdır:** `main.js` içinde `KIDS.init`, `KIDS.load`, `KIDS.view`, `KIDS.leave`, `KIDS.back`;
+  `views.js` içinde Pratik sayfasındaki kart (`kidsCard`) ve sayfa listeleri (`EXTRA`, `tabOf`, `BACK`).
+  Ortak koddaki tek değişiklik `speech.speak`'in isteğe bağlı 4. değişkenidir (`onEnd`: okuma bitince çağrılır).
+- Çocuk köşesine yeni bir şey eklerken yalnızca bu dosyalar değiştirilir.
 
 ## Hata düzeltme akışı
 1. Kullanıcıdan **Ayarlar > Hata bildirimi > Hata raporunu kopyala** metnini isteyin.

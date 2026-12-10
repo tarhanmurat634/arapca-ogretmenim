@@ -19,7 +19,7 @@ import * as H from './harf.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
-import { openCount, stationStars } from './kids.js';
+import { card as kidsCard } from './kids-ui.js';
 import * as TUR from './tur.js';
 import * as CV from './ceviri.js';
 
@@ -314,7 +314,7 @@ export function alistirma(c) {
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
   <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
-  <h2>Çocuk köşesi</h2><div class="modes"><button class="mode kmode" data-go="macera"><b>🗺️ Macera</b><small>Cemil deveyle istasyon istasyon yolculuk: dinle, susunca tekrar et, yıldızları ve hazineleri topla!</small></button><button class="mode" data-kids><b>🎤 Bas konuş</b><small>Resmi gör, dinle, büyük düğmeye bas ve Arapçasını söyle. Her doğru söyleyişe bir yıldız!</small></button></div>
+  ${kidsCard()}
   <h2>Oyunlar</h2>${W.gameOpen(S) ? '<div class="modes"><button class="mode" data-game><b>🎮 Eşleştirme</b><small>Arapça ile Türkçesini en hızlı şekilde eşleştirin.</small></button></div>'
     : `<div class="mode" style="opacity:.6"><b>🔒 Eşleştirme oyunu</b><small>${W.GAME_UNLOCK} ders geçince açılır (${Object.values(S.lessons).filter(l => l.stars > 0).length}/${W.GAME_UNLOCK}).</small></div>`}
   <h2>Cümleler</h2>${ns ? `<div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>` : '<p class="muted">🔒 Cümle alıştırmaları ilk cümle dersiyle açılır.</p>'}`;
@@ -665,77 +665,6 @@ export function oyun(c) {
     return `<button class="tile ${side === 'L' ? 'ar' : ''} ${done ? 'done' : ''} ${sel ? 'sel' : ''} ${bad ? 'bad' : ''}" data-mt="${side}:${esc(id)}" ${done ? 'disabled' : ''}>${esc(side === 'L' ? say(w, S).ar : w.tr)}</button>`; };
   return `${backBtn('alistirma')}<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
   <div class="match"><div>${G.L.map(id => tile('L', id)).join('')}</div><div>${G.R.map(id => tile('R', id)).join('')}</div></div>`;
-}
-
-/** Çocuk köşesi: Bas konuş. Büyük resim, büyük düğmeler, az yazı. */
-export function cocuk(c) {
-  const { S } = c, K = c.K;
-  if (!K) return '<p>Oyun bulunamadı.</p>';
-  const n = K.ids.length, stars = '⭐'.repeat(K.stars) || '☆';
-  if (K.i >= n) return `<div class="kids"><h1>Bas konuş</h1><div class="card q"><div style="font-size:72px">🏆</div><div class="kstars">${stars}</div>
-    <p style="font-size:20px"><b>${esc(K.end)}</b><br>${K.stars}/${n} yıldız${S.name ? ', ' + esc(S.name) : ''}!</p>
-    <div class="btns" style="justify-content:center"><button class="btn gold big" data-kids style="width:auto">🔁 Yeniden oyna</button><button class="btn alt" data-go="alistirma">Çıkış</button></div></div></div>`;
-  const w = c.byId[K.ids[K.i]], t = say(w, S), st = K.state;
-  const msg = st === 'hazir' ? 'Önce dinle 👂 sonra bas ve söyle!' : st === 'dinliyor' ? '🎙️ Dinliyorum… şimdi söyle!' : st === 'hazirlaniyor' ? 'Mikrofon açılıyor…' : esc(K.msg || '');
-  return `<div class="kids still"><div class="row"><b class="grow">Bas konuş</b><span class="kstars">${stars}</span></div>
-  <div class="kdots">${K.ids.map((id, i) => `<i class="${i < K.i ? (K.got[i] ? 'ok' : 'no') : i === K.i ? 'cur' : ''}"></i>`).join('')}</div>
-  <div class="card q kcard ${st === 'dogru' ? 'yay' : st === 'yanlis' ? 'hmm' : ''}">
-    <button class="kpic" data-say="${esc(t.ar)}" aria-label="Dinle">${esc(w.img)}</button>
-    <div class="ar" style="font-size:40px">${esc(t.ar)}</div><div class="tl">${esc(t.tl)}</div><div class="tr" style="font-size:18px">${esc(w.tr)}</div>
-    <p class="kmsg" role="status">${msg}</p>
-    <div class="krow"><button class="kbtn listen" data-say="${esc(t.ar)}" aria-label="Dinle">${I.spk}<span>Dinle</span></button>
-    <button class="kbtn mic ${st === 'dinliyor' || st === 'hazirlaniyor' ? 'live' : ''}" id="kMic" aria-label="Bas konuş" ${st === 'dinliyor' || st === 'hazirlaniyor' ? 'disabled' : ''}>${I.mic}<span>Bas konuş</span></button></div>
-    ${st === 'dogru' || K.tries >= 3 ? `<button class="btn gold big" id="kNext" style="margin-top:12px">${st === 'dogru' ? 'Sıradaki ➜' : 'Geç ➜'}</button>` : K.tries ? '<button class="btn alt" id="kNext" style="margin-top:12px">Geç</button>' : ''}
-  </div></div>`;
-}
-
-/** Çocuk macerası: harita ya da istasyon oyunu. */
-export function macera(c) {
-  const { S } = c, mc = c.data.macera, M = c.M;
-  if (!mc) return '<div class="card"><p class="err">Macera yüklenemedi. Uygulamayı yeniden açın.</p></div>';
-  const g = mc.guide, prog = S.macera || {};
-  if (M) return maceraPlay(c, mc, M);
-  const open = openCount(mc.stations, prog), total = Object.values(prog).reduce((a, b) => a + b, 0);
-  const chest = mc.stations.filter(st => prog[st.id] > 0);
-  const node = (st, i) => {
-    const done = prog[st.id] > 0, cur = i === open - 1 && !done, locked = i >= open;
-    const side = ['l', 'm', 'r', 'm'][i % 4];
-    return `<div class="mnode ${side}">${cur ? `<div class="mguide" aria-hidden="true">${esc(g.icon)}</div>` : ''}
-      <button class="mstop ${done ? 'done' : ''} ${cur ? 'cur' : ''}" ${locked ? 'disabled' : `data-mst="${esc(st.id)}"`} aria-label="${esc(st.title)}${locked ? ' (kilitli)' : ''}">
-        <span class="mi">${locked ? '🔒' : esc(st.icon)}</span></button>
-      <div class="mlab"><b>${esc(st.title)}</b><span class="stars">${done ? '★'.repeat(prog[st.id]) + '☆'.repeat(3 - prog[st.id]) : locked ? '' : 'Sıradaki durak!'}</span></div></div>`;
-  };
-  return `<div class="kids"><h1>🗺️ Macera haritası</h1>
-  <div class="card mhi"><div class="mface">${esc(g.icon)}</div><div><b>Merhaba${S.name ? ' ' + esc(S.name) : ''}! Ben ${esc(g.name)}.</b><br>Ben Arapça söylerim, ben susunca sen tekrar edersin. Haydi yola çıkalım!</div></div>
-  <div class="row"><b class="grow">⭐ ${total} yıldız</b><span class="muted">${chest.length}/${mc.stations.length} durak</span></div>
-  <div class="mchest" aria-label="Hazine sandığı">🧰 ${chest.length ? chest.map(st => `<span>${esc(st.icon)}</span>`).join('') : '<span class="muted" style="font-size:14px">Duraklardan kazandığın hazineler buraya gelecek.</span>'}</div>
-  <div class="mmap">${mc.stations.map(node).join('')}</div></div>`;
-}
-
-function maceraPlay(c, mc, M) {
-  const { S } = c, st = mc.stations.find(x => x.id === M.sid), g = mc.guide, n = M.ids.length;
-  const got = M.got.filter(Boolean).length;
-  if (M.phase === 'intro') return `<div class="kids"><div class="card q mintro"><div class="mi big">${esc(st.icon)}</div><h1 style="margin:6px 0">${esc(st.title)}</h1>
-    <div class="mhi" style="text-align:left"><div class="mface">${esc(g.icon)}</div><div>${esc(st.story)}</div></div>
-    <p class="muted">${n} kelime · Ben söylerim 👂, sen tekrar edersin 🎙️</p>
-    <div class="btns" style="justify-content:center"><button class="btn gold big" id="mGo" style="width:auto">▶ Başla</button><button class="btn alt" id="mMap">Harita</button></div></div></div>`;
-  if (M.phase === 'bitti') { const k = stationStars(got, n);
-    return `<div class="kids"><div class="card q"><div style="font-size:60px">🧰✨</div><h1 style="margin:4px 0">${esc(st.title)} tamam!</h1>
-    <div class="kstars" style="font-size:40px">${'⭐'.repeat(k)}${'☆'.repeat(3 - k)}</div>
-    <p style="font-size:19px">${got}/${n} kelimeyi doğru tekrar ettin${S.name ? ', ' + esc(S.name) : ''}!<br>Hazine kazandın: <span style="font-size:34px">${esc(st.icon)}</span></p>
-    <div class="btns" style="justify-content:center">${M.nextId ? `<button class="btn gold big" data-mst="${esc(M.nextId)}" style="width:auto">Sıradaki durak ➜</button>` : ''}<button class="btn alt" id="mMap">🗺️ Harita</button><button class="btn alt" data-mst="${esc(st.id)}">🔁 Tekrar</button></div></div></div>`; }
-  const w = c.byId[M.ids[M.i]], t = say(w, S), ph = M.phase;
-  const msg = { soyluyor: g.name + ' söylüyor… dinle 👂', bekle: 'Hazırlan…', dinliyor: 'Şimdi sen söyle! 🎙️', durdu: 'Durdu. Devam etmek için ▶' }[ph] || esc(M.msg || '');
-  return `<div class="kids still"><div class="row"><button class="btn alt" id="mMap" style="min-height:38px;padding:4px 12px">🗺️</button><b class="grow" style="text-align:center">${esc(st.icon)} ${esc(st.title)}</b><span class="kstars">${'⭐'.repeat(got) || '☆'}</span></div>
-  <div class="kdots">${M.ids.map((id, i) => `<i class="${i < M.i ? (M.got[i] ? 'ok' : 'no') : i === M.i ? 'cur' : ''}"></i>`).join('')}</div>
-  <div class="card q kcard ${ph === 'dogru' ? 'yay' : ph === 'tekrar' ? 'hmm' : ''}">
-    <div class="mguide talk ${ph === 'soyluyor' ? 'on' : ''}" aria-hidden="true">${esc(g.icon)}</div>
-    <div class="kpic ${ph === 'dinliyor' ? 'listen' : ''}" aria-hidden="true">${esc(w.img)}</div>
-    <div class="ar" style="font-size:40px">${esc(t.ar)}</div><div class="tl">${esc(t.tl)}</div><div class="tr" style="font-size:18px">${esc(w.tr)}</div>
-    <p class="kmsg" role="status">${msg}</p>
-    <div class="mwave ${ph === 'dinliyor' ? 'on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="btns" style="justify-content:center">${ph === 'durdu' || ph === 'hata' ? '<button class="btn gold big" id="mResume" style="width:auto">▶ Devam</button><button class="btn alt" id="mSkip">Geç ➜</button>' : '<button class="btn alt" id="mPause">⏸ Dur</button>'}</div>
-  </div></div>`;
 }
 
 /* ---------- Konuşarak çevir (Dinle-Çevir) ---------- */

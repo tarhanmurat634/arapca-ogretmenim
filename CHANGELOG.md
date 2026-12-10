@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- Çocuk köşesi uygulamanın geri kalanından ayrıldı: kendi dosyaları (js/kids-ui.js, js/kids.js, css/kids.css, data/macera.json) ve kendi kaydı (ao.cocuk.v1) var. Oyunlar artık günlük puana, seriye, rozetlere ve ana kayda yazmaz; ilerlemeyi sıfırla düğmesi macera yıldızlarını silmez. 1.10.0'da kazanılan macera yıldızları ilk açılışta yeni kayda taşınır.
 
 ## 1.10.1 (2026-12-10)
 - Kısa sureler: iki grup artık alt alta değil, düğmeyle açılıyor ("Fâtiha ve Fil'den aşağı" / "Duhâ – Hümeze"); uzun kaydırma gerekmez. Bir sureden geri dönünce o surenin grubu açık kalır.

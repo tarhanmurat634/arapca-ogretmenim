@@ -1,5 +1,5 @@
 // Çocuk köşesi: "Bas konuş" oyunu. Resmi gör, dinle, büyük düğmeye bas ve söyle; doğru söyleyince yıldız.
-// DOM'suz, testli.
+// DOM'suz, testli. Ekran ve olaylar kids-ui.js'te.
 
 import { shuffle, scoreSpeech } from './util.js';
 
@@ -74,3 +74,19 @@ export function stationWords(st, stations, rand = Math.random) {
 export const MACERA_TRIES = 3;
 export const AGAIN = ['Bir daha dinle, sonra tekrar et! 👂', 'Az kaldı! Dinle ve tekrar et.'];
 export const MOVE_ON = 'Sorun değil, sıradakine geçiyoruz! 🚀';
+
+/* ---------- Ayrı kayıt: çocuk köşesi uygulamanın ana kaydına (ao.v1) karışmaz ---------- */
+export const STORE_KEY = 'ao.cocuk.v1';
+
+/**
+ * Kendi kaydını okur. Kayıt yoksa 1.10.0'da ana kayda yazılmış macera yıldızları (legacy) bir kez buraya alınır.
+ * Saf fonksiyon: raw = localStorage'daki metin (ya da null), legacy = eski S.macera.
+ */
+export function readStore(raw, legacy) {
+  let o = null;
+  try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+  if (!o || typeof o !== 'object') o = { v: 1, macera: legacy && typeof legacy === 'object' ? Object.assign({}, legacy) : {} };
+  if (!o.macera || typeof o.macera !== 'object') o.macera = {};
+  o.v = 1;
+  return o;
+}
