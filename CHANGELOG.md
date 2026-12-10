@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.2 (2026-12-10)
+- Sureler: Yâsîn suresi eklendi (83 ayet; Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
+- "Kısa sureler" bölümünün adı "Sureler" oldu.
+
 ## 1.9.1 (2026-12-10)
 - Sureler: Mülk (Tebâreke) suresi eklendi (30 ayet; Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
 

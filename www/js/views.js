@@ -346,7 +346,7 @@ export function rehber(c) {
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
   <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre ve hac rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
-  <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
+  <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
 }
 
@@ -459,7 +459,7 @@ const qWords = (a, ai, f) => a.ar.split(' ').map((w, i) => f(w, i)).join(' ');
 
 export function sureler(c) {
   const { S, data } = c, d = data.sureler, today = dayKey();
-  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Kısa sureler</h1>`;
+  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Sureler</h1>`;
   if (!d) return head + '<p class="err">Sureler yüklenemedi.</p>';
   const due = E.due(S, today), name = n => (d.surahs.find(s => s.n === n) || {}).tr;
   return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Okunuş ve kelime anlamları kontrol aşamasındadır.</p>')
@@ -544,7 +544,7 @@ function hafizBox(c, s) {
   const z = c.ui.hz || {}, total = HZ.files(c.data.sureler.surahs).length;
   if (!z.have) return '<p class="muted">🎧 Hafız sesi kontrol ediliyor…</p>';
   if (!hafizReady(c)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.HAFIZ.name)}</b>
-    <p class="muted" style="margin:6px 0 10px">Bütün kısa surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.SIZE_MB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
+    <p class="muted" style="margin:6px 0 10px">Bütün surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.SIZE_MB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
     ${z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p><div class="bar"><i style="width:${z.dl[0] / z.dl[1] * 100}%"></i></div>` : `<button class="btn" id="hzDl">⬇️ Hafız sesini indir${z.have.size ? ` (${z.have.size}/${total} indirildi, devam et)` : ''}</button>`}</div>`;
   const rep = z.rep || 1;
   return `<div class="card hzbox"><div class="btns" style="margin-top:0">${z.cur ? '<button class="btn" id="hzStop">⏹ Durdur</button>' : '<button class="btn" id="hzAll">▶ Sureyi dinle</button>'}</div>

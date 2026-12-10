@@ -32,7 +32,7 @@ TEKRAR VE ALIŞTIRMA
 • Çalışma hatırlatması ve siz susturana kadar çalan alarm
 
 REHBER
-• Kısa sureler: Arapça metin, Türkçe okunuş, kelime anlamları ve ezber modları
+• Sureler (Fâtiha, Yâsîn, Mülk, Amme cüzü): Arapça metin, Türkçe okunuş, kelime anlamları ve ezber modları
 • Günlük dualar
 • Umre ve hac rehberi: adım adım yapılışı, hazırlık listesi, yolculukta lazım olacak Arapça cümleler, tur sayacı ve "Benim kartım"
 • Namaz vakitleri

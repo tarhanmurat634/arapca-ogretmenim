@@ -1,4 +1,4 @@
-// Hafız sesi: kısa surelerin ayet ayet hafız kaydı. Bir kez indirilir, telefonda saklanır, sonra internetsiz dinlenir.
+// Hafız sesi: surelerin ayet ayet hafız kaydı. Bir kez indirilir, telefonda saklanır, sonra internetsiz dinlenir.
 // KULLANIM İZNİ ALINANA KADAR KAPALIDIR (ACIK = false). İzin gelince yalnızca ACIK true yapılır.
 // Deneme için (sanal telefon testi): localStorage 'ao.hafizdeneme' = '1'.
 import { NATIVE, plugin } from './speech.js';
@@ -8,7 +8,7 @@ export const ACIK = false;
 export const HAFIZ = { name: 'Mahir el-Muaykılî', ar: 'ماهر المعيقلي', source: 'everyayah.com' };
 export const BASE = 'https://everyayah.com/data/MaherAlMuaiqly128kbps/';
 const DIR = 'hafiz/maher';
-export const SIZE_MB = 30;
+export const SIZE_MB = 45;
 
 export const acik = () => NATIVE && (ACIK || (() => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } })());
 
