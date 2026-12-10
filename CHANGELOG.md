@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.0 (2026-12-10)
+- Sureler: Amme cüzü tamamlandı. Nebe'den Leyl'e kadar 15 sure eklendi (Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
+
 ## 1.8.8 (2026-12-10)
 - Google Play paketi (AAB) artık yükleme anahtarıyla imzalanıyor.
 

@@ -8,7 +8,7 @@ export const ACIK = false;
 export const HAFIZ = { name: 'Mahir el-Muaykılî', ar: 'ماهر المعيقلي', source: 'everyayah.com' };
 export const BASE = 'https://everyayah.com/data/MaherAlMuaiqly128kbps/';
 const DIR = 'hafiz/maher';
-export const SIZE_MB = 9;
+export const SIZE_MB = 30;
 
 export const acik = () => NATIVE && (ACIK || (() => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } })());
 
