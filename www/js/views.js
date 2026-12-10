@@ -472,7 +472,8 @@ export function sureler(c) {
       const card = s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.type ? esc(s.type) + ' · ' : ''}${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; };
       const grid = list => `<div class="surahs">${list.map(card).join('')}</div>`;
       if (c.ui.sg === 'diger') return grid(d.surahs.filter(x => x.n !== 1 && x.n < 93));
-      return `<h3 class="sgh">Fâtiha ve Fil'den aşağı</h3>${grid(d.surahs.filter(x => x.n === 1 || x.n >= 105))}<h3 class="sgh">Duhâ – Hümeze</h3>${grid(d.surahs.filter(x => x.n >= 93 && x.n <= 104))}`;
+      const fil = d.surahs.filter(x => x.n === 1 || x.n >= 105), duha = d.surahs.filter(x => x.n >= 93 && x.n <= 104), k = c.ui.sk === 'duha' ? 'duha' : 'fil';
+      return `<div class="chips sk"><button data-sk="fil" aria-pressed="${k === 'fil'}">Fâtiha ve Fil'den aşağı (${fil.length})</button><button data-sk="duha" aria-pressed="${k === 'duha'}">Duhâ – Hümeze (${duha.length})</button></div>${grid(k === 'duha' ? duha : fil)}`;
     })()
     + `<details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
   <li><b>Kelime kelime:</b> Önce her kelimenin anlamını öğrenin; anlamını bildiğiniz söz daha kolay akılda kalır.</li>

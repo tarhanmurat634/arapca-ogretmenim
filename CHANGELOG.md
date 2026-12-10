@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.1 (2026-12-10)
+- Kısa sureler: iki grup artık alt alta değil, düğmeyle açılıyor ("Fâtiha ve Fil'den aşağı" / "Duhâ – Hümeze"); uzun kaydırma gerekmez. Bir sureden geri dönünce o surenin grubu açık kalır.
+
 ## 1.10.0 (2026-12-10)
 - Çocuk köşesi: “Macera” haritası (Pratik sekmesi). Cemil deveyle 12 durak: Çiftlik, Meyve bahçesi, Gökkuşağı tepesi, Sayı dağı, Beden köprüsü, Gökyüzü, Safari, Şehir turu, Ev ve okul, Duygular adası, Büyük orman, Hazine adası. Her durakta kısa bir hikâye; sonra “dinle, susunca tekrar et”: Cemil kelimeyi söyler, ses bitince mikrofon kendiliğinden açılır, çocuk tekrar eder. Yanlışta kelime yeniden okunur (3 deneme), doğruda yıldız. Durak bitince 1-3 yıldız ve hazine sandığına bir hazine; sıradaki durak açılır. Dur/Devam ve Geç düğmeleri. Duraklar www/data/macera.json dosyasından değiştirilebilir.
 - Çocuk köşesi: “Bas konuş” oyunu (Pratik sekmesi). Büyük resim çıkar, çocuk Dinle'ye basıp kelimeyi duyar, kocaman mikrofon düğmesine basıp Arapçasını söyler; doğru söyleyince yıldız, konfeti ve “Aferin!”. Her turda 8 resimli kelime, önce açılmış kelimelerden. Seçili tarz da Fasih de kabul edilir. 3 denemeden sonra “Geç” düğmesi. Yıldızlar günlük puana eklenir.
