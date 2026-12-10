@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 1.10.4 (2026-12-10)
 - Çocuk köşesi (Bas konuş, Macera) uygulamadan çıkarıldı. Ayrı bir dalda geliştiriliyor; ana uygulamanın verisine ve koduna karışmaz.
 
 ## 1.10.3 (2026-12-10)
