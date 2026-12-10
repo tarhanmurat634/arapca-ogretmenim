@@ -466,7 +466,7 @@ export function sureler(c) {
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek</b><div class="btns">${due.map(n => `<button class="btn" data-sure="${n}">${esc(name(n))}</button>`).join('')}</div></div>` : '')
     + (() => { const kisa = x => x.n === 1 || x.n >= 93, g = c.ui.sg === 'diger' ? 'diger' : 'kisa';
       return `<div class="chips"><button data-sg="kisa" aria-pressed="${g === 'kisa'}">Kısa sureler (${d.surahs.filter(kisa).length})</button><button data-sg="diger" aria-pressed="${g === 'diger'}">Diğer sureler (${d.surahs.length - d.surahs.filter(kisa).length})</button></div>`; })()
-    + `<div class="surahs">${d.surahs.filter(x => (c.ui.sg === 'diger') !== (x.n === 1 || x.n >= 93)).map(s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; }).join('')}</div>
+    + `<div class="surahs">${d.surahs.filter(x => (c.ui.sg === 'diger') !== (x.n === 1 || x.n >= 93)).map(s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.type ? esc(s.type) + ' · ' : ''}${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; }).join('')}</div>
   <details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
   <li><b>Kelime kelime:</b> Önce her kelimenin anlamını öğrenin; anlamını bildiğiniz söz daha kolay akılda kalır.</li>
   <li><b>Zincir:</b> 1. ayeti ezberleyin, sonra 2. ayeti; ardından 1 ve 2'yi birlikte okuyun. Her yeni ayeti öncekilere ekleyin.</li>
@@ -532,7 +532,7 @@ export function sure(c) {
   const foot = !h || h.s !== 'done' ? `<div class="btns"><button class="btn" id="hifzDone">✓ Ezberledim</button></div>`
     : h.due <= today ? `<div class="card"><b>🔁 Tekrar zamanı</b><p class="muted" style="margin:4px 0 0">Kitaba bakmadan okuyun. Nasıldı?</p><div class="btns"><button class="btn" data-hrev="1">Hatasız okudum</button><button class="btn alt" data-hrev="0">Zorlandım</button></div></div>`
     : `<p class="muted">✅ Ezberlendi · ${E.phase(h)} · Sonraki tekrar: ${esc(h.due)}</p>`;
-  return `<button class="btn alt" data-go="sureler">‹ Sureler</button><h1>${esc(s.tr)} suresi <span class="qar" style="font-size:26px">${esc(s.name)}</span></h1>
+  return `<button class="btn alt" data-go="sureler">‹ Sureler</button><h1>${esc(s.tr)} suresi <span class="qar" style="font-size:26px">${esc(s.name)}</span></h1>${s.type ? `<p class="muted" style="margin:-6px 0 10px">${esc(s.type)} · ${s.ayahs.length} ayet</p>` : ''}
   <div class="seg">${modes.map(([k, t]) => `<button data-sm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>${hafizBox(c, s)}${body}${foot}`;
 }
 

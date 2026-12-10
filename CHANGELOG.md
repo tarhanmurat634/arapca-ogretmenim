@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.6 (2026-12-10)
+- Sureler: her surenin Mekkî mi Medenî mi olduğu sure listesinde ve sure sayfasının başlığı altında yazıyor (Kral Fahd Mushafı'na göre; bazı sureler için farklı görüşler olduğu notu eklendi).
+
 ## 1.9.5 (2026-12-10)
 - Dualar: yeni "Umre ve Hac" sekmesi. Niyetler, telbiye, mescide giriş, Kâbe'yi görünce, tavafta istilâm ve Rabbenâ âtinâ, zemzem, sa'y (Safa ve Merve), Arafat ve şeytan taşlama duaları yapılış sırasıyla bir arada; ezber ve tekrar özellikleriyle. Metinler Umre ve Hac rehberindekilerin aynısıdır.
 - Hac rehberi: şeytan taşlama adımındaki duanın açıklaması yanlışlıkla "İstilâm, her turun başında" yazıyordu; "Her taşı atarken" olarak düzeltildi.
