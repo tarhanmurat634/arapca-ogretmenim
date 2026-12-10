@@ -466,8 +466,13 @@ export function sureler(c) {
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek</b><div class="btns">${due.map(n => `<button class="btn" data-sure="${n}">${esc(name(n))}</button>`).join('')}</div></div>` : '')
     + (() => { const kisa = x => x.n === 1 || x.n >= 93, g = c.ui.sg === 'diger' ? 'diger' : 'kisa';
       return `<div class="chips"><button data-sg="kisa" aria-pressed="${g === 'kisa'}">Kısa sureler (${d.surahs.filter(kisa).length})</button><button data-sg="diger" aria-pressed="${g === 'diger'}">Diğer sureler (${d.surahs.length - d.surahs.filter(kisa).length})</button></div>`; })()
-    + `<div class="surahs">${d.surahs.filter(x => (c.ui.sg === 'diger') !== (x.n === 1 || x.n >= 93)).map(s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.type ? esc(s.type) + ' · ' : ''}${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; }).join('')}</div>
-  <details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
+    + (() => {
+      const card = s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.type ? esc(s.type) + ' · ' : ''}${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; };
+      const grid = list => `<div class="surahs">${list.map(card).join('')}</div>`;
+      if (c.ui.sg === 'diger') return grid(d.surahs.filter(x => x.n !== 1 && x.n < 93));
+      return `<h3 class="sgh">Fâtiha ve Fil'den aşağı</h3>${grid(d.surahs.filter(x => x.n === 1 || x.n >= 105))}<h3 class="sgh">Duhâ – Hümeze</h3>${grid(d.surahs.filter(x => x.n >= 93 && x.n <= 104))}`;
+    })()
+    + `<details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
   <li><b>Kelime kelime:</b> Önce her kelimenin anlamını öğrenin; anlamını bildiğiniz söz daha kolay akılda kalır.</li>
   <li><b>Zincir:</b> 1. ayeti ezberleyin, sonra 2. ayeti; ardından 1 ve 2'yi birlikte okuyun. Her yeni ayeti öncekilere ekleyin.</li>
   <li><b>Tekrar sayısı:</b> Her adımı 3, 5 ya da 10 kez okuyun.</li>

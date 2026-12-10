@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.7 (2026-12-10)
+- Sureler > Kısa sureler: iki başlık altında: önce "Fâtiha ve Fil'den aşağı" (11 sure), sonra "Duhâ – Hümeze" (12 sure).
+
 ## 1.9.6 (2026-12-10)
 - Sureler: her surenin Mekkî mi Medenî mi olduğu sure listesinde ve sure sayfasının başlığı altında yazıyor (Kral Fahd Mushafı'na göre; bazı sureler için farklı görüşler olduğu notu eklendi).
 
