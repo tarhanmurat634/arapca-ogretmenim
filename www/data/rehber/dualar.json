@@ -213,6 +213,169 @@
      "tr": "Bizi öldürdükten (uyuttuktan) sonra dirilten (uyandıran) Allah'a hamdolsun. Dönüş O'nadır."
     }
    ]
+  },
+  {
+   "id": "umrehac",
+   "icon": "🕋",
+   "title": "Umre ve Hac",
+   "items": [
+    {
+     "id": "umre-niyet",
+     "title": "Umreye niyet",
+     "when": "Mîkâtta ihrama girerken, iki rekât ihram namazından sonra",
+     "parts": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ الْعُمْرَةَ فَيَسِّرْهَا لِي وَتَقَبَّلْهَا مِنِّي"
+      }
+     ],
+     "tl": "Allâhümme innî ürîdü'l-umrate fe yessirhâ lî ve tekabbelhâ minnî.",
+     "tr": "Allahım, umre yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle."
+    },
+    {
+     "id": "hac-niyet",
+     "title": "Hacca niyet",
+     "when": "Hac için ihrama girerken (temettu yapanlar 8 Zilhicce'de)",
+     "parts": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ الْحَجَّ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي"
+      }
+     ],
+     "tl": "Allâhümme innî ürîdü'l-hacce fe yessirhü lî ve tekabbelhü minnî.",
+     "tr": "Allahım, hac yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle."
+    },
+    {
+     "id": "telbiye",
+     "title": "Telbiye",
+     "when": "Niyetten hemen sonra; Umre'de tavafa başlayana, hacda Akabe cemresine ilk taşı atana kadar sık sık",
+     "parts": [
+      {
+       "ar": "لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ"
+      }
+     ],
+     "tl": "Lebbeyk allâhumme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.",
+     "tr": "Buyur Allahım, buyur! Buyur, senin hiçbir ortağın yoktur, buyur! Hamd de nimet de mülk de senindir. Senin hiçbir ortağın yoktur."
+    },
+    {
+     "id": "mescid-giris",
+     "title": "Mescid-i Haram'a girerken",
+     "when": "Sağ ayakla mescide girerken",
+     "parts": [
+      {
+       "ar": "بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللّٰهِ، اللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ"
+      }
+     ],
+     "tl": "Bismillâhi ve's-salâtü ve's-selâmü alâ Rasûlillâh. Allâhümmeftah lî ebvâbe rahmetik.",
+     "tr": "Allah'ın adıyla. Salât ve selam Allah'ın Resûlüne olsun. Allahım, bana rahmetinin kapılarını aç."
+    },
+    {
+     "id": "kabe-gorunce",
+     "title": "Kâbe'yi görünce",
+     "when": "Kâbe'yi ilk gördüğünüzde; ardından dilediğiniz gibi dua edin",
+     "parts": [
+      {
+       "ar": "اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ"
+      }
+     ],
+     "tl": "Allâhu ekber, lâ ilâhe illallâh.",
+     "tr": "Allah en büyüktür. Allah'tan başka ilah yoktur."
+    },
+    {
+     "id": "tavaf-niyet",
+     "title": "Tavafa niyet",
+     "when": "Tavafa başlarken, Hacerülesved hizasında (Umre tavafı için; ziyaret ve veda tavafında tavafın adı söylenir)",
+     "parts": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ طَوَافَ الْعُمْرَةِ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي"
+      }
+     ],
+     "tl": "Allâhümme innî ürîdü tavâfe'l-umrati fe yessirhü lî ve tekabbelhü minnî.",
+     "tr": "Allahım, umre tavafını yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle."
+    },
+    {
+     "id": "istilam",
+     "title": "İstilâm",
+     "when": "Tavafın her turunun başında, Hacerülesved'e dönüp elleri kaldırarak",
+     "parts": [
+      {
+       "ar": "بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ"
+      }
+     ],
+     "tl": "Bismillâhi, Allâhu ekber.",
+     "tr": "Allah'ın adıyla, Allah en büyüktür."
+    },
+    {
+     "id": "tavaf-rabbena",
+     "title": "Rabbenâ âtinâ (tavafta)",
+     "when": "Tavafta Rükn-i Yemânî ile Hacerülesved arasında (sünnet)",
+     "parts": [
+      {
+       "ar": "رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ",
+       "q": "2:201"
+      }
+     ],
+     "tl": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr."
+    },
+    {
+     "id": "zemzem",
+     "title": "Zemzem içerken",
+     "when": "Tavaf namazından sonra zemzem içerken",
+     "parts": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ"
+      }
+     ],
+     "tl": "Allâhümme innî es'elüke ilmen nâfian ve rızkan vâsian ve şifâen min külli dâ'.",
+     "tr": "Allahım, senden faydalı ilim, geniş rızık ve her derde şifa istiyorum."
+    },
+    {
+     "id": "say-niyet",
+     "title": "Sa'ye niyet",
+     "when": "Safa tepesinde, Kâbe'ye dönüp sa'ye başlarken",
+     "parts": [
+      {
+       "ar": "اللّٰهُمَّ إِنِّي أُرِيدُ السَّعْيَ بَيْنَ الصَّفَا وَالْمَرْوَةِ فَيَسِّرْهُ لِي وَتَقَبَّلْهُ مِنِّي"
+      }
+     ],
+     "tl": "Allâhümme innî ürîdü's-sa'ye beyne's-Safâ ve'l-Merveti fe yessirhü lî ve tekabbelhü minnî.",
+     "tr": "Allahım, Safa ile Merve arasında sa'y yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle."
+    },
+    {
+     "id": "safa-merve",
+     "title": "Safa ve Merve'de",
+     "when": "Her turda Safa ve Merve tepelerine çıkınca, Kâbe'ye dönüp elleri kaldırarak",
+     "parts": [
+      {
+       "ar": "اللّٰهُ أَكْبَرُ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+      }
+     ],
+     "tl": "Allâhu ekber. Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+     "tr": "Allah en büyüktür. Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır. O her şeye gücü yetendir."
+    },
+    {
+     "id": "arafat",
+     "title": "Arafat'ta",
+     "when": "Arefe günü Arafat vakfesinde (Peygamberimiz Arafat'ta en çok bunu söylemiştir)",
+     "parts": [
+      {
+       "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"
+      }
+     ],
+     "tl": "Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+     "tr": "Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır. O her şeye gücü yetendir."
+    },
+    {
+     "id": "taslama",
+     "title": "Şeytan taşlarken",
+     "when": "Cemrelere her taşı atarken",
+     "parts": [
+      {
+       "ar": "بِسْمِ اللّٰهِ، اللّٰهُ أَكْبَرُ"
+      }
+     ],
+     "tl": "Bismillâhi, Allâhu ekber.",
+     "tr": "Allah'ın adıyla, Allah en büyüktür."
+    }
+   ]
   }
  ]
 }

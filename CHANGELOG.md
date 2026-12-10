@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.5 (2026-12-10)
+- Dualar: yeni "Umre ve Hac" sekmesi. Niyetler, telbiye, mescide giriş, Kâbe'yi görünce, tavafta istilâm ve Rabbenâ âtinâ, zemzem, sa'y (Safa ve Merve), Arafat ve şeytan taşlama duaları yapılış sırasıyla bir arada; ezber ve tekrar özellikleriyle. Metinler Umre ve Hac rehberindekilerin aynısıdır.
+- Hac rehberi: şeytan taşlama adımındaki duanın açıklaması yanlışlıkla "İstilâm, her turun başında" yazıyordu; "Her taşı atarken" olarak düzeltildi.
+
 ## 1.9.4 (2026-12-10)
 - Sureler: ikinci sekmenin adı "Diğer sureler" oldu.
 
