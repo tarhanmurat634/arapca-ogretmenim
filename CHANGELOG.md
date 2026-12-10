@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.8 (2026-12-10)
+- Google Play paketi (AAB) artık yükleme anahtarıyla imzalanıyor.
+
 ## 1.8.7 (2026-12-10)
 - Ayarlar > Gizlilik: destek e-postası eklendi (arapcaogretmenim.destek@gmail.com). Gizlilik politikası ve mağaza metnine de yazıldı.
 
