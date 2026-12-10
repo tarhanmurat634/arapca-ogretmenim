@@ -17,10 +17,13 @@ public class AlarmReceiver extends BroadcastReceiver {
                 int id = i.getIntExtra("id", -1);
                 JSONObject a = AlarmStore.find(c, id);
                 if (a == null) return;
-                AlarmStore.ring(c, id, a.optString("title", "⏰ Alarm"), a.optString("body", "Arapça Öğretmenim alarmı"));
+                String t = a.optString("title", "⏰ Alarm"), b = a.optString("body", "Arapça Öğretmenim alarmı");
+                // Önce servisle (alarm ses kanalı, sessizde de çalar); telefon izin vermezse bildirim sesiyle.
+                if (!AlarmService.start(c, id, t, b)) AlarmStore.ring(c, id, t, b);
                 AlarmStore.schedule(c, a);   // bir sonraki gün
             } else if (AlarmStore.ACTION_STOP.equals(act)) {
                 AlarmStore.stop(c, i.getIntExtra("id", -1));
+                AlarmService.stop(c);
             } else {
                 AlarmStore.scheduleAll(c);   // açılış, güncelleme, saat değişikliği
             }

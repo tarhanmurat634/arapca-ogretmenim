@@ -1,7 +1,7 @@
 [
   {"id":"merhaba","tr":"merhaba","cat":"Selam","img":"👋","fasih":{"ar":"مَرْحَبًا","tl":"merhaben"},"eg":{"ar":"أهلاً","tl":"ahlan"},"lev":{"ar":"مرحبا","tl":"marhaba"}},
   {"id":"nasilsin","tr":"nasılsın?","cat":"Selam","fasih":{"ar":"كَيْفَ حَالُكَ؟","tl":"keyfe hâluk?"},"eg":{"ar":"إزيّك؟","tl":"izzayyak?"},"lev":{"ar":"كيفك؟","tl":"kîfak?"}},
-  {"id":"tesekkurler","tr":"teşekkürler","cat":"Selam","img":"🙏","fasih":{"ar":"شُكْرًا","tl":"şükran"},"eg":{"ar":"شكراً","tl":"şokran"},"lev":{"ar":"شكراً","tl":"şukran"}},
+  {"id":"tesekkurler","tr":"teşekkürler","cat":"Selam","fasih":{"ar":"شُكْرًا","tl":"şükran"},"eg":{"ar":"شكراً","tl":"şokran"},"lev":{"ar":"شكراً","tl":"şukran"}},
   {"id":"rica-ederim","tr":"rica ederim","cat":"Selam","fasih":{"ar":"عَفْوًا","tl":"afven"},"eg":{"ar":"العفو","tl":"el-afv"},"lev":{"ar":"تكرم","tl":"tikram"}},
   {"id":"lutfen","tr":"lütfen","cat":"Selam","fasih":{"ar":"مِنْ فَضْلِكَ","tl":"min fadlik"},"eg":{"ar":"لو سمحت","tl":"law samaht"},"lev":{"ar":"لو سمحت","tl":"law samaht"}},
   {"id":"evet","tr":"evet","cat":"Temel","img":"👍","fasih":{"ar":"نَعَمْ","tl":"neam"},"eg":{"ar":"أيوه","tl":"aywa"},"lev":{"ar":"إيه","tl":"eh"}},

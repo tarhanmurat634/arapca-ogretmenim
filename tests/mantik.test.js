@@ -54,3 +54,15 @@ test('yedek al / geri yükle', () => {
   assert.throws(() => parseBackup('{"x":1}'), /yedeği değil/);
   assert.throws(() => parseBackup('bozuk'), /okunamadı/);
 });
+
+test('geri tuşu: her sayfanın bir üst sayfası var, ana sayfada çıkılır', async () => {
+  const { parentOf, EXTRA, TABS } = await import('../www/js/views.js');
+  assert.equal(parentOf('home'), null);
+  assert.equal(parentOf('tahta'), 'alistirma');
+  assert.equal(parentOf('sure'), 'sureler');
+  assert.equal(parentOf('test', { from: 'alistirma' }), 'alistirma');
+  assert.equal(parentOf('test', { from: 'ogren', lesson: { id: 'd01' } }), 'ders');
+  assert.equal(parentOf('ayarlar', null, 'rehber'), 'rehber');
+  for (const v of [...EXTRA, 'dersler', 'kelimeler', 'harfler', 'cumleler', 'alistirma', 'cevir', 'rehber', 'oyun', 'ders']) assert.ok(parentOf(v, { from: 'home' }, 'home'), v);
+  assert.ok(TABS.length);
+});

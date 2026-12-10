@@ -25,6 +25,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/rewards.js         Hedef, rozet, seri koruma, Çevir bakma hakkı (DOM'suz, testli)
   js/fx.js              Konfeti, ses, titreşim, sayaç
   js/reminders.js       Hatırlatma ve alarm listesi (DOM'suz, testli)
+  js/ceviri.js          Konuşarak çeviri (Google ML Kit, telefonda; dil paketleri ilk kullanımda indirilir)
   js/notify.js          Bildirimleri telefona kurar (LocalNotifications eklentisi); alarmlar AoAlarm ile
   android/.../AlarmStore.java, AlarmReceiver.java, AlarmPlugin.java
                         Uygulamanın kendi Android kodu (AoAlarm): susturana kadar çalan alarm (alarm sesi,
@@ -34,6 +35,7 @@ www/                    Uygulamanın kendisi (web ve Android aynı dosyaları ku
   js/board.js           Yaz-boz tahtası (çizim, rehber yazı, geri alma)
   js/kids.js            Çocuk köşesi: “Bas konuş” ve “Macera” (durak açma, yıldız, söyleyişi değerlendirme; DOM'suz, testli)
   js/ezber.js           Sure ezberi: gizleme, zincir, tekrar programı (DOM'suz, testli)
+  js/tur.js             Tavaf ve sa'y tur sayacı (DOM'suz, testli)
   js/share.js           Paylaşım kartı (görsel çizer, Android'de Share eklentisiyle paylaşır)
   fonts/                Yerel yazı tipleri (OFL lisansı)
   js/srs.js             Aralıklı tekrar, tekrar takvimi, haftalık rapor (DOM'suz, testli)
@@ -120,4 +122,4 @@ npx cap open android   # Android Studio ile açar (bilgisayarda Android Studio g
 - Arapça metin `quran-json` paketinden (Kral Fahd Kompleksi, Osmanlı hattı) **değiştirilmeden** alınır. Test, metnin kaynakla birebir aynı olduğunu denetler.
 - Okunuş ve kelime kelime anlam `content/sureler-tr.json` dosyasındadır (meal yoktur). Her ayette anlam sayısı kelime sayısına eşit olmalıdır.
 - Yeni sure eklemek ya da düzeltmek: `content/sureler-tr.json` dosyasını düzenleyin, sonra `node scripts/sureler.mjs` ve `npm test`.
-- Hafız sesi henüz yok (telif izni ve internet kullanımı için onay bekleniyor). Kur'an için telefonun yapay sesi kullanılmaz.
+- Hafız sesi `www/js/hafiz.js` içinde hazır ama **kapalı** (`ACIK = false`): everyayah.com'dan izin bekleniyor. İzin gelince `ACIK = true` yapılır, gizlilik politikasına ses dosyalarının indirildiği yer eklenir. Deneme için: `localStorage['ao.hafizdeneme'] = '1'` (sanal telefon testi böyle dener). Kur'an için telefonun yapay sesi kullanılmaz.

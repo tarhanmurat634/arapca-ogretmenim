@@ -36,28 +36,54 @@ echo "SMOKE: PID=[$PID]"
 # Bildirim testi: uygulamanın kendi koduyla (notify.js) bildirim kurulur, telefonda görünüp görünmediğine bakılır.
 if [ -n "$PID" ]; then
   adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS || true
+  adb shell appops set $PKG SCHEDULE_EXACT_ALARM allow || true   # kullanıcının "Tam saat iznini aç" demesi gibi
   SOCK=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_$PID" | head -1)
   [ -n "$SOCK" ] || SOCK=$(adb shell cat /proc/net/unix | grep -o 'webview_devtools_remote_[0-9]*' | head -1)
   adb forward tcp:9222 localabstract:$SOCK
   N="import('/js/notify.js').then(m=>m"
-  node .github/scripts/cdp.mjs 9222 "$N.status())"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "$N.status())"
   # 1) Hemen gelen bildirim  2) 1 dakika sonrası için kurulan alarm  3) 1 dakika sonrası için çalışma hatırlatması
-  node .github/scripts/cdp.mjs 9222 "$N.now('CI'))"
-  node .github/scripts/cdp.mjs 9222 "(async()=>{const d=new Date(Date.now()+65000),p=x=>String(x).padStart(2,'0'),t=p(d.getHours())+':'+p(d.getMinutes()),wd=(d.getDay()+6)%7;const m=await import('/js/notify.js');await m.syncAlarms({alarms:[{id:9,label:'CI alarmı',time:t,days:[wd],on:true}]});await m.syncStudy({name:'CI',days:{},remind:{on:true,time:t}});return {t, durum: await m.status()}})()"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "$N.now('CI'))"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const d=new Date(Date.now()+65000),p=x=>String(x).padStart(2,'0'),t=p(d.getHours())+':'+p(d.getMinutes()),wd=(d.getDay()+6)%7;const m=await import('/js/notify.js');await m.syncAlarms({alarms:[{id:9,label:'CI alarmı',time:t,days:[wd],on:true}]});await m.syncStudy({name:'CI',days:{},remind:{on:true,time:t}});return {t, durum: await m.status()}})()"
   sleep 5
   adb shell dumpsys notification --noredact | grep -q "bildirimler çalışıyor" && echo "SMOKE: BİLDİRİM GELDİ (anında)" || echo "SMOKE: HATA anında bildirim gelmedi"
   adb shell dumpsys alarm | grep -c "$PKG" | sed 's/^/SMOKE: kurulu alarm kaydı: /'
   sleep 130
   NOTI=$(adb shell dumpsys notification --noredact)
   echo "$NOTI" | grep -q "CI alarmı" && echo "SMOKE: ALARM GELDİ" || echo "SMOKE: HATA alarm gelmedi"
-  echo "$NOTI" | grep -q "ao_alarm_v1" && echo "SMOKE: ALARM SUSTURANA KADAR ÇALAN KANALDA" || echo "SMOKE: HATA alarm çalan kanalda değil"
-  echo "$NOTI" | grep -E "ao_alarm_v1|flags=" | head -6
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: ALARM SERVİSİ ÇALIYOR (alarm ses kanalı)" || echo "SMOKE: HATA alarm servisi çalışmıyor"
+  adb shell dumpsys audio | grep -iE "USAGE_ALARM|usage=ALARM" | head -3
   # "Sustur": alarm bildirimi kapanır (ses durur)
-  node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:9})"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:9})"
   sleep 2
   adb shell dumpsys notification --noredact | grep -q "CI alarmı" && echo "SMOKE: HATA alarm susturulamadı" || echo "SMOKE: ALARM SUSTURULDU"
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: HATA alarm servisi durmadı" || echo "SMOKE: ALARM SERVİSİ DURDU"
+  # "Alarmı dene" düğmesinin yaptığı: hemen çalar
+  timeout 45 node .github/scripts/cdp.mjs 9222 "$N.ringTest())"
+  sleep 3
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: ALARMI DENE ÇALIYOR" || echo "SMOKE: HATA Alarmı dene çalmadı"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:0})"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
+  # Konuşarak çeviri: Türkçe ve Arapça paketleri indirilir (ilk kullanımdaki gibi), sonra gerçekten çevrilir.
+  CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar'),ingilizce:await m.translate('Merhaba, nasılsın?','tr','en')}})()")
+  echo "$CV"
+  echo "$CV" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.exit(/[\\u0600-\\u06FF]/.test(s)?0:1))" && echo "SMOKE: ÇEVİRİ ÇALIŞIYOR (Türkçe → Arapça)" || echo "SMOKE: HATA çeviri yapılamadı"
+  echo "$CV" | grep -qi "hello\|how are" && echo "SMOKE: İNGİLİZCE ÇEVİRİ ÇALIŞIYOR (Türkçe → İngilizce)" || echo "SMOKE: HATA İngilizce çeviri yapılamadı"
+  # Hafız sesi (izin gelene kadar kapalı; deneme anahtarıyla açılır): 2 ayet indirilir, telefonda çalınır.
+  HZ=$(CDP_WAIT=120 timeout 140 node .github/scripts/cdp.mjs 9222 "(async()=>{localStorage.setItem('ao.hafizdeneme','1');const m=await import('/js/hafiz.js');await m.download(['001001.mp3','001002.mp3']);const h=[...await m.have()];const a=new Audio(window.Capacitor.convertFileSrc((await window.capacitorExports.registerPlugin('Filesystem').getUri({path:'hafiz/maher/001001.mp3',directory:'DATA'})).uri));a.muted=true;await a.play();await new Promise(r=>setTimeout(r,2500));const t=a.currentTime;a.pause();localStorage.removeItem('ao.hafizdeneme');return {dosyalar:h,calinan_saniye:t}})()")
+  echo "$HZ"
+  echo "$HZ" | grep -q '001002.mp3' && echo "SMOKE: HAFIZ SESİ İNDİ" || echo "SMOKE: HATA hafız sesi inmedi"
+  echo "$HZ" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const m=s.match(/calinan_saniye\":([0-9.]+)/);process.exit(m&&+m[1]>0.5?0:1)})" && echo "SMOKE: HAFIZ SESİ ÇALIYOR" || echo "SMOKE: HATA hafız sesi çalmadı"
+  # Telefonun geri tuşu: Pratik sayfasından geri basınca ana sayfaya dönmeli, uygulama kapanmamalı.
+  adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1 || true
+  sleep 3
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());document.querySelector('#tabs button:nth-child(3)').click();return location.hash})()"
+  adb shell input keyevent 4
+  sleep 3
+  BK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "location.hash")
+  echo "geri tuşundan sonra: $BK"
+  if [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] && echo "$BK" | grep -q "#home"; then echo "SMOKE: GERİ TUŞU ÇALIŞIYOR (Pratik → Ana sayfa)"; else echo "SMOKE: HATA geri tuşu ana sayfaya dönmedi"; fi
 fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150

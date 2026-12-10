@@ -4,8 +4,86 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 1.10.0 (2026-12-10)
 - Çocuk köşesi: “Macera” haritası (Pratik sekmesi). Cemil deveyle 12 durak: Çiftlik, Meyve bahçesi, Gökkuşağı tepesi, Sayı dağı, Beden köprüsü, Gökyüzü, Safari, Şehir turu, Ev ve okul, Duygular adası, Büyük orman, Hazine adası. Her durakta kısa bir hikâye; sonra “dinle, susunca tekrar et”: Cemil kelimeyi söyler, ses bitince mikrofon kendiliğinden açılır, çocuk tekrar eder. Yanlışta kelime yeniden okunur (3 deneme), doğruda yıldız. Durak bitince 1-3 yıldız ve hazine sandığına bir hazine; sıradaki durak açılır. Dur/Devam ve Geç düğmeleri. Duraklar www/data/macera.json dosyasından değiştirilebilir.
 - Çocuk köşesi: “Bas konuş” oyunu (Pratik sekmesi). Büyük resim çıkar, çocuk Dinle'ye basıp kelimeyi duyar, kocaman mikrofon düğmesine basıp Arapçasını söyler; doğru söyleyince yıldız, konfeti ve “Aferin!”. Her turda 8 resimli kelime, önce açılmış kelimelerden. Seçili tarz da Fasih de kabul edilir. 3 denemeden sonra “Geç” düğmesi. Yıldızlar günlük puana eklenir.
+
+## 1.9.7 (2026-12-10)
+- Sureler > Kısa sureler: iki başlık altında: önce "Fâtiha ve Fil'den aşağı" (11 sure), sonra "Duhâ – Hümeze" (12 sure).
+
+## 1.9.6 (2026-12-10)
+- Sureler: her surenin Mekkî mi Medenî mi olduğu sure listesinde ve sure sayfasının başlığı altında yazıyor (Kral Fahd Mushafı'na göre; bazı sureler için farklı görüşler olduğu notu eklendi).
+
+## 1.9.5 (2026-12-10)
+- Dualar: yeni "Umre ve Hac" sekmesi. Niyetler, telbiye, mescide giriş, Kâbe'yi görünce, tavafta istilâm ve Rabbenâ âtinâ, zemzem, sa'y (Safa ve Merve), Arafat ve şeytan taşlama duaları yapılış sırasıyla bir arada; ezber ve tekrar özellikleriyle. Metinler Umre ve Hac rehberindekilerin aynısıdır.
+- Hac rehberi: şeytan taşlama adımındaki duanın açıklaması yanlışlıkla "İstilâm, her turun başında" yazıyordu; "Her taşı atarken" olarak düzeltildi.
+
+## 1.9.4 (2026-12-10)
+- Sureler: ikinci sekmenin adı "Diğer sureler" oldu.
+
+## 1.9.3 (2026-12-10)
+- Sureler sayfası iki sekmeye ayrıldı: "Kısa sureler" (Fâtiha ve Duhâ–Nâs, 23 sure) ve "Yâsîn, Mülk, Amme" (17 sure). Bir sureden geri dönünce o surenin sekmesi açık kalır.
+
+## 1.9.2 (2026-12-10)
+- Sureler: Yâsîn suresi eklendi (83 ayet; Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
+- "Kısa sureler" bölümünün adı "Sureler" oldu.
+
+## 1.9.1 (2026-12-10)
+- Sureler: Mülk (Tebâreke) suresi eklendi (30 ayet; Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
+
+## 1.9.0 (2026-12-10)
+- Sureler: Amme cüzü tamamlandı. Nebe'den Leyl'e kadar 15 sure eklendi (Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
+
+## 1.8.8 (2026-12-10)
+- Google Play paketi (AAB) artık yükleme anahtarıyla imzalanıyor.
+
+## 1.8.7 (2026-12-10)
+- Ayarlar > Gizlilik: destek e-postası eklendi (arapcaogretmenim.destek@gmail.com). Gizlilik politikası ve mağaza metnine de yazıldı.
+
+## 1.8.6 (2026-12-10)
+- Hafız sesi hazırlandı ama **kapalı** (kullanım izni bekleniyor): Mahir el-Muaykılî'nin ayet ayet okuyuşu bir kez indirilir (~9 MB), sonra internetsiz dinlenir; sureyi dinle, tek ayet dinle, her ayeti 1/3/5 kez tekrar, sesi silme. İzin gelince `www/js/hafiz.js` içinde `ACIK = true` yapılır.
+
+## 1.8.5 (2026-12-10)
+- Ayarlar > Gizlilik: Google'ın çeviri aracının (ML Kit) çalışmasıyla ilgili teknik bilgileri Google'a gönderdiği yazıldı. Gizlilik politikası ve Play beyanları Google'ın açıklamasına göre güncellendi.
+
+## 1.8.4 (2026-12-10)
+- Karşılıklı konuşma: karşı taraf artık Arapça yanında İngilizce de konuşabilir ("Karşı tarafın dili" seçimi). Sizin diliniz İngilizce ise karşı taraf Arapça ya da Türkçe olabilir.
+
+## 1.8.3 (2026-12-10)
+- Geri tuşu artık gerçekten geldiğiniz sayfaya döner (ör. Rehber'den Pratik'e geçtiyseniz geri tuşu Rehber'e götürür). Ana sayfada yanlışlıkla çıkılmasın diye iki kez basmak gerekir.
+- Yarım kalan alıştırma kaybolmaz: Ana sayfada, Pratik'te ve ders sayfasında "Yarım kalan … Devam et" kartı çıkar, kaldığınız sorudan sürer.
+
+## 1.8.2 (2026-12-10)
+- Geri dönüş: Pratik alıştırmalarında, derslerin soru ekranında, eşleştirme oyununda, yaz-boz tahtasında ve Ayarlar'da "‹ Geri" düğmesi eklendi. Telefonun geri tuşu artık uygulamayı kapatmıyor; bir üst sayfaya dönüyor (ör. Sure → Sureler → Rehber → Ana sayfa). Ana sayfada geri tuşu uygulamayı arka plana alır.
+
+## 1.8.1 (2026-12-09)
+- "Teşekkürler" (şükran) kelimesinin resmi kaldırıldı.
+
+## 1.8.0 (2026-12-09)
+- Harf okuma (Dersler > Harfler): yeni Harekeler, Heceler ve Okuma bölümleri. Harekeler: üstün, esre, ötre, cezm, şedde, uzatma ve tenvin örneklerle anlatılır. Heceler: her harfin kısa, uzun ve tenvinli heceleri okunuşuyla; dokununca dinlenir. Okuma: hece ve kelime okuma alıştırması (doğru cevap puan kazandırır); kelimenin harfleri sağdan sola tek tek gösterilir.
+
+## 1.7.5 (2026-12-09)
+- Ayarlar'a Gizlilik bölümü eklendi: verilerin yalnızca telefonda kaldığı, mikrofonun ve çevirinin nasıl çalıştığı kısaca anlatılıyor.
+- Mağaza hazırlığı belgeleri: docs/gizlilik.md (gizlilik politikası), docs/magaza.md (mağaza metinleri), docs/play-beyanlar.md (Play Console beyanları). Taslaktır.
+
+## 1.7.4 (2026-12-09)
+- Umre ve Hac rehberinde son öneri sadeleştirildi: "Bir hata ya da şüphe olursa kendinize göre karar vermeyin; bir din görevlisine sorun."
+
+## 1.7.3 (2026-12-09)
+- Konuşarak çevir (Çevir sekmesi): Türkçe, Arapça ya da İngilizce konuşun veya yazın; çeviri ekranda görünür ve sesli okunur. Karşılıklı konuşma modu: siz kendi dilinizde, karşınızdaki Arapça konuşur. Çeviri telefonda Google ML Kit ile yapılır, metin bir yere gönderilmez. Dil paketleri (Türkçe, Arapça; her biri ~30 MB) ilk kullanımda bir kez Wi-Fi ile indirilir, sonra internetsiz çalışır. Makine çevirisi uyarısı gösterilir.
+
+## 1.7.2 (2026-12-09)
+- Alarm sesi artık uygulama tarafından telefonun alarm ses kanalından çalınır: sessiz modda da duyulur, kendiliğinden kesilmez (en fazla 10 dakika). Bildirime dokununca ya da Sustur'a basınca susar (Samsung'un kısa bildirim baloncuğunda düğme görünmese de dokunmak yeter). Bunun için tam saat izni açık olmalı; kapalıysa eski yöntemle bildirim sesiyle çalar.
+
+## 1.7.1 (2026-12-09)
+- Zekât bilgilerinin altındaki kaynak notu kaldırıldı.
+
+## 1.7.0 (2026-12-09)
+- Umre rehberi (Umre ve Hac): adım adım Umre (hazırlık, mîkât ve ihram, ihram yasakları, Mescid-i Haram'a giriş, tavaf, tavaf namazı ve zemzem, sa'y, tıraş; Mekke'de kalırken, Medine ziyareti, kadınlar için notlar, sık yapılan hatalar). Her adımın duası Arapça, okunuş ve anlamıyla; dinlenir ve “Göster”le büyütülür. Diyanet açıklamaları esas alındı (Hanefî), metinler kontrol aşamasında.
+- Hac rehberi (Umre ve Hac): adım adım Hac; hac türleri (ifrad, temettu, kıran), Terviye ve Mina, Arafat vakfesi, Müzdelife, bayramın 1. günü (taş, kurban, tıraş), ziyaret tavafı ve sa'y, Mina günleri ve üç cemre, veda tavafı, sağlık ve güvenlik. Gün gün özet ve her adımın duası.
+- Tavaf ve sa'y tur sayacı (Umre ve Hac): büyük “turu bitirdim” düğmesi, 7 nokta, her turda titreşim; sa'yde turun yönü (Safa → Merve / Merve → Safa), tavafta istilâm ve remel hatırlatması; bitince sıradaki iş (tavaf namazı, sa'y, tıraş). Sayı telefonda saklanır, uygulama kapansa da kaybolmaz; sayaç açıkken ekran kararmaz (destekleyen telefonlarda). İnternetsiz çalışır.
+- Hazırlık listesi: belgeler, ihram, sağlık, telefon ve hac için 27 madde; işaretler yalnızca telefonda saklanır.
 
 ## 1.6.11 (2026-12-09)
 - Alarmlar artık susturana kadar çalar: telefonun alarm sesiyle, siz bildirimdeki Sustur'a basana ya da bildirime dokunana kadar (en fazla 10 dakika). Telefon sessizdeyken de alarm sesi duyulur. Telefon kapanıp açılınca alarmlar yeniden kurulur. Hatırlatmalar ekranında "Alarmı dene" düğmesi. Yeni izin istenmez.

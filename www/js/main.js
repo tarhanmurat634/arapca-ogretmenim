@@ -4,6 +4,9 @@ import { $, esc, dayKey, seeded, shuffle, scoreSpeech, toast } from './util.js';
 import * as store from './state.js';
 import * as speech from './speech.js';
 import * as V from './views.js';
+import * as CV from './ceviri.js';
+import * as H from './harf.js';
+import * as HZ from './hafiz.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -13,6 +16,7 @@ import * as FX from './fx.js';
 import { shareCard, sharePng } from './share.js';
 import * as Board from './board.js';
 import * as E from './ezber.js';
+import * as TUR from './tur.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 import * as KD from './kids.js';
@@ -28,7 +32,8 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00' };
+const ui = { hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+  cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, K = null, M = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
@@ -49,6 +54,7 @@ function render() {
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
   $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
+  keepAwake(ui.cur === 'umre' && ui.us === 'sayac');
   if (ui.cur === 'ayarlar') $('#gear').setAttribute('aria-current', 'page'); else $('#gear').removeAttribute('aria-current');
   const root = document.documentElement;
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
@@ -56,6 +62,8 @@ function render() {
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);  // kurma işlemi bitsin diye kısa bekleme
+  if ((ui.cur === 'sure' || ui.cur === 'sureler') && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; HZ.have().then(h => { ui.hz.have = h; ui.hz.checking = false; if (ui.cur === 'sure' || ui.cur === 'sureler') render(); }); }
+  if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
   diag();
@@ -64,12 +72,47 @@ function diag() {
   const el = $('#diag'); if (el) el.textContent = speech.diagText();
   const vd = $('#verdict'); if (vd) vd.textContent = speech.verdict();
 }
-function go(v) {
+const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
+function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
   if (v !== 'macera' && M) { M.run++; M = null; }
+  if (ui.cur === 'sure' && v !== 'sure') HZ.stop();
+  if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
+  if (v === 'home') hist.length = 0;
   ui.cur = v; render(); window.scrollTo(0, 0);
   try { history.replaceState(null, '', '#' + v); } catch (e) { }
+}
+
+/** Telefonun geri tuşu: açık pencereyi kapatır ya da bir önceki sayfaya döner. Yarım kalan alıştırma silinmez, "Devam et" ile sürer. Ana sayfada iki kez basınca false (uygulama arka plana geçer). */
+window.aoBack = () => {
+  const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
+  if (ui.cur === 'macera' && M) { M.run++; M = null; render(); window.scrollTo(0, 0); return true; }  // durak oyunundan haritaya
+  if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
+    if (Date.now() - lastBack < 2500) return false;
+    lastBack = Date.now(); toast('Çıkmak için geri tuşuna bir kez daha basın.'); return true;
+  }
+  while (hist.length && hist[hist.length - 1] === ui.cur) hist.pop();
+  go(hist.length ? hist.pop() : V.parentOf(ui.cur, T, ui.prev) || 'home', true); return true;
+};
+let lastBack = 0;
+
+/* ---------- Hafız sesi (izin alınana kadar kapalı: hafiz.js ACIK) ---------- */
+async function hzDownload() {
+  const z = ui.hz; if (z.dl) return;
+  z.dl = [0, HZ.files(data.sureler.surahs).length]; render();
+  try { await HZ.download(HZ.files(data.sureler.surahs), (a, t) => { z.dl = [a, t]; if (ui.cur === 'sure') render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
+  catch (e) { store.logError('Hafız sesi indirilemedi: ' + (e && e.message)); toast('İndirme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin; kaldığı yerden sürer.'); }
+  z.dl = null; z.have = await HZ.have(); render();
+}
+/** ai'den başlayarak çalar; tek: yalnızca o ayet. Sure başında besmele (Fâtiha ve Tevbe hariç). */
+function hzPlay(ai, tek) {
+  const s = data.sureler.surahs.find(x => x.n === ui.sure); if (!s) return;
+  const rep = ui.hz.rep || 1;
+  let list = tek ? HZ.playlist(s.n, ai + 1, rep, ai + 1) : HZ.playlist(s.n, s.ayahs.length, rep, ai + 1);
+  if (!tek && ai === 0 && s.n !== 1 && s.n !== 9) list = [HZ.file(1, 1), ...list];
+  HZ.play(list, f => { ui.hz.cur = f; if (ui.cur === 'sure') render(); });
 }
 
 /* ---------- Test ve alıştırmalar (tek soru motoru: quiz.js) ---------- */
@@ -246,7 +289,7 @@ function maceraStep() {
   if (!M) return;
   const run = ++M.run, w = byId[M.ids[M.i]];
   M.phase = 'soyluyor'; render();
-  speech.speak(V.say(w, S).ar, Math.min(S.rate, 0.85), () => {
+  speech.speak(V.say(w, S).ar, Math.min(S.rate, 0.85), undefined, () => {
     if (!mAlive(run)) return;
     M.phase = 'bekle'; render();
     setTimeout(() => { if (mAlive(run)) maceraListen(run); }, 300);  // yankı mikrofona girmesin
@@ -366,6 +409,17 @@ const actions = {
   },
   async nTest() { if (await notify.test(S.name)) toast('Şimdi bir bildirim gelmeli; 1 dakika sonra da ikincisi. Gelmezse bana yazın.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
   async nRing() { if (await notify.ringTest()) toast('Alarm çalıyor. Susturmak için bildirimdeki Sustur\'a dokunun.'); else toast('Alarm denenemedi. Bildirim iznini kontrol edin.'); },
+  cvDl() { cvDownload(); },
+  hzDl() { hzDownload(); },
+  hzAll() { hzPlay(0); },
+  hzStop() { HZ.stop(); },
+  async hzDel() { if (!confirm('Hafız sesi telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = new Set(); render(); },
+  cvSwap() { const v = ui.cv; keepCvText(); [v.from, v.to] = [v.to, v.from]; if (v.out) { v.text = v.out; v.out = ''; } render(); },
+  cvMic() { cvListen(); },
+  cvGo() { keepCvText(); cvTranslate(); },
+  cvSay() { cvSpeak(ui.cv.out, ui.cv.to); },
+  cvShow() { bigShow(`<div class="ar">${esc(ui.cv.out)}</div>`, ui.cv.out); },
+  cvClear() { ui.cv.conv = []; render(); },
   async nExact() { await notify.openExact(); setTimeout(showNotifStatus, 1500); },
   tbWord() { nextWord(); tbGuide(true); render(); },
   tbErase() { Board.B.erase = !Board.B.erase; render(); },
@@ -385,7 +439,11 @@ const actions = {
       tbGuide(true); render(); showQueue();
     }, 1400);
   },
+  turDone() { S.tur = TUR.step(S.tur, 1); save(); render(); if (TUR.info(S.tur).done) FX.celebrate(S); else FX.buzz(S, 60); },
+  turBack() { S.tur = TUR.step(S.tur, -1); save(); render(); },
+  turReset() { const go = () => { S.tur = { k: S.tur.k, n: 0 }; save(); render(); }; if (TUR.info(S.tur).done) go(); else confirmBox('Sayaç sıfırlansın mı?', go); },
   cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
+  uchkClear() { confirmBox('Hazırlık listesindeki işaretler silinsin mi?', () => { S.uchk = {}; save(); render(); }); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
   async remToggle() {
     if (!S.remind.on && notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); return; }
@@ -409,14 +467,34 @@ async function practice(target, out) {
   out.innerHTML = r.error ? '<p class="muted">' + esc(r.error) + '</p>' : V.scoreHtml(scoreSpeech(target, r.alts));
 }
 
+/* ---------- Harf okuma ---------- */
+let readWords = null;
+function newHq() {
+  if (!readWords) readWords = H.readable(data.words);
+  ui.hq = H.question(ui.hk || 'hece', { letters: data.letters, words: readWords }); ui.hp = null;
+}
+function hAnswer(i) {
+  const ok = ui.hq.options[i] === ui.hq.answer, today = dayKey(), before = C.xpOn(S, today);
+  ui.hp = i; ui.hs = ui.hs || { ok: 0, n: 0 }; ui.hs.n++;
+  FX.feedback(S, ok); R.stat(S, today, 'a');
+  if (ok) { ui.hs.ok++; R.stat(S, today, 'ok'); C.addXp(S, C.XP.answer, today); progress(before); }
+  save(); render(); speech.speak(ui.hq.ar); showQueue();
+}
+
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const d = b.dataset;
   if (d.say != null) speech.speak(d.say);
   else if (d.slow != null) speech.speak(d.slow, 0.6);
+  else if (d.resume != null) { if (T) { go('test'); autoPlay(); } }
   else if (d.go) { d.go === 'test' ? startTest(d.mode || 'daily') : go(d.go); }
   else if (d.learn) { if (S.learned[d.learn]) delete S.learned[d.learn]; else { S.learned[d.learn] = dayKey(); R.enroll(S, d.learn, dayKey()); } save(); render(); }
   else if (d.letter != null) { ui.letter = +d.letter; render(); speech.speak(data.letters[ui.letter].name); }
+  else if (d.hm) { ui.hm = d.hm; if (d.hm === 'oku' && !ui.hq) newHq(); render(); window.scrollTo(0, 0); }
+  else if (d.hl != null) { ui.letter = +d.hl; render(); window.scrollTo(0, 0); }
+  else if (d.hk) { ui.hk = d.hk; newHq(); render(); }
+  else if (d.hans != null && ui.hq && ui.hp == null) hAnswer(+d.hans);
+  else if (d.hnext != null) { newHq(); render(); }
   else if (d.cat) { ui.cat = d.cat; render(); }
   else if (d.topic) { ui.topic = d.topic; render(); }
   else if (d.rec) { const t = data.topics.find(x => x.id === ui.topic); const s = t.items.find(x => x.id === d.rec); if (s) practice(V.say(s, S).ar, document.getElementById('res-' + d.rec)); }
@@ -436,13 +514,15 @@ document.addEventListener('click', e => {
   else if (d.mst) maceraOpen(d.mst);
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
-  else if (d.us) { ui.us = d.us; render(); }
+  else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
+  else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
+  else if (d.sg) { ui.sg = d.sg; render(); }
   else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }
   else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
   else if (d.ddone) { E.memorized(S, 'd:' + d.ddone, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue(); }
   else if (d.drev) { const [id, ok] = d.drev.split(':'); E.review(S, 'd:' + id, ok === '1', dayKey()); save(); render(); toast(ok === '1' ? W.cheer(S) : 'Sorun değil, yarın tekrar soracağım.'); }
-  else if (d.sure) { ui.sure = +d.sure; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
+  else if (d.sure) { ui.sure = +d.sure; ui.sg = ui.sure === 1 || ui.sure >= 93 ? 'kisa' : 'diger'; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
   else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }
   else if (d.wm) { const [a, i] = d.wm.split(':').map(Number), s = data.sureler.surahs.find(x => x.n === ui.sure); toast(s.ayahs[a].w[i]); }
   else if (d.lv != null) { ui.lv = +d.lv; ui.rv = {}; render(); }
@@ -456,7 +536,8 @@ document.addEventListener('click', e => {
   else if (d.tbf != null) { ui.tb.f = +d.tbf; tbGuide(true); render(); }
   else if (d.tbc) { Board.B.color = d.tbc; Board.B.erase = false; render(); }
   else if (d.tbs) { Board.B.size = +d.tbs; render(); }
-  else if (d.show) { const [sid, i] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it = sec && sec.items[+i]; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
+  else if (d.ustn != null) { ui.ust = +d.ustn; render(); const el = document.querySelector(`[data-ust="${ui.ust}"]`); if (el) el.scrollIntoView({ block: 'start' }); }
+  else if (d.show) { const [sid, i, j] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it0 = sec && sec.items[+i], it = j != null ? it0 && it0.dua && it0.dua[+j] : it0; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
   else if (d.alday != null) { const i = +d.alday, a = ui.alDays; ui.alDays = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); render(); }
   else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else notify.syncAlarms(S); } }
   else if (d.aldel) { const a = S.alarms.find(x => x.id === +d.aldel); if (a) confirmBox('“' + (a.label || 'Alarm') + ' ' + a.time + '” silinsin mi?', () => { S.alarms = S.alarms.filter(x => x !== a); save(); render(); notify.syncAlarms(S, [a]); }); }
@@ -471,9 +552,18 @@ document.addEventListener('click', e => {
   else if (d.goal) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); S.goal = +d.goal; save(); render(); }
   else if (d.xcat) { ui.xcat = d.xcat; render(); }
   else if (d.tq != null) { ui.tq = d.tq; render(); }
+  else if (d.cvm) { ui.cv.mode = d.cvm; render(); }
+  else if (d.cvf) { const v = ui.cv; keepCvText(); v.from = d.cvf; if (v.to === v.from) v.to = v.from === 'ar' ? 'tr' : 'ar'; v.out = ''; render(); }
+  else if (d.cvt) { keepCvText(); ui.cv.to = d.cvt; ui.cv.out = ''; render(); }
+  else if (d.cvmine) { ui.cv.mine = d.cvmine; ui.cv.theirs = CV.fixTheirs(d.cvmine, ui.cv.theirs); render(); }
+  else if (d.cvtheirs) { ui.cv.theirs = CV.fixTheirs(ui.cv.mine, d.cvtheirs); render(); }
+  else if (d.cvwho) cvTurn(d.cvwho);
+  else if (d.cvsp != null) { const m = ui.cv.conv[+d.cvsp]; if (m && m.out) cvSpeak(m.out, m.to); }
   else if (d.style) { S.style = d.style; save(); render(); }
   else if (d.gender) { S.gender = d.gender; save(); render(); }
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
+  else if (d.hza != null) hzPlay(+d.hza, true);
+  else if (d.hzr) { ui.hz.rep = +d.hzr; render(); }
   else if (actions[b.id]) actions[b.id]();
 });
 document.addEventListener('input', e => {
@@ -494,6 +584,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
   else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); }
+  else if (e.target.dataset.uchk) { if (e.target.checked) S.uchk[e.target.dataset.uchk] = 1; else delete S.uchk[e.target.dataset.uchk]; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
     e.target.files[0].text().then(t => { $('#bkText').value = t; actions.bkRestore(); });
@@ -507,6 +598,14 @@ function tbGuide(clear) {
   if (clear) Board.clear();
 }
 function nextWord() { const ws = openWords().filter(w => w.id !== ui.tb.w); ui.tb.w = ws.length ? ws[Math.floor(Math.random() * ws.length)].id : ''; }
+
+/** Tur sayacı açıkken ekranın kararmasını önler (Screen Wake Lock; desteklenmiyorsa sessizce geçer). */
+let wake = null;
+function keepAwake(on) {
+  if (on && !wake && navigator.wakeLock) { wake = 1; navigator.wakeLock.request('screen').then(l => { wake = l; l.addEventListener('release', () => { if (wake === l) wake = null; }); }).catch(() => { wake = null; }); }
+  else if (!on && wake) { if (wake.release) wake.release().catch(() => {}); wake = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { wake = null; keepAwake(ui.cur === 'umre' && ui.us === 'sayac'); } });
 
 /** Tam ekran gösterim (Umre: "Göster" kartı, Benim kartım). Ekran açık kalır, dokununca kapanır. */
 function bigShow(html, say, cls = '') {
@@ -523,9 +622,60 @@ async function showNotifStatus() {
   const today = !!S.days[dayKey()];
   el.innerHTML = `<b>Bildirim durumu</b><ul class="plain" style="margin-top:6px">
     <li>${st.perm ? '✅ Bildirim izni var' : '❌ Bildirim izni yok'}</li>
-    <li>${st.exact ? '✅ Tam saatinde çalabilir' : '⚠️ Tam saat izni yok: bildirimler birkaç dakika gecikebilir'}</li>
+    <li>${st.exact ? '✅ Tam saatinde çalabilir' : '⚠️ Tam saat izni yok: bildirimler birkaç dakika gecikebilir; alarm sessiz modda çalmayabilir'}</li>
     <li>Kurulu çalışma hatırlatması: <b>${st.study}</b>${S.remind.on && today ? ' (bugün çalıştığınız için bugünkü yok)' : ''} · Kurulu alarm: <b>${st.alarms}</b></li></ul>
     <div class="btns"><button class="btn alt" id="nTest">🔔 Deneme bildirimi</button>${st.ring ? '<button class="btn alt" id="nRing">⏰ Alarmı dene</button>' : ''}${st.exact ? '' : '<button class="btn alt" id="nExact">Tam saat iznini aç</button>'}</div>`;
+}
+
+/* ---------- Konuşarak çevir ---------- */
+const keepCvText = () => { const t = $('#cvText'); if (t) ui.cv.text = t.value; };
+const cvPair = () => ui.cv.mode === 'konus' ? [ui.cv.mine, ui.cv.theirs || 'ar'] : [ui.cv.from, ui.cv.to];
+const cvSpeak = (text, l) => speech.speak(text, 0, CV.LANGS[l].tts || undefined);
+function cvReady(from, to) {
+  if (!ui.cv.have) { toast('Dil paketleri kontrol ediliyor, birazdan tekrar deneyin.'); return false; }
+  if (CV.missing(ui.cv.have, from, to).length) { toast('Önce dil paketlerini indirin.'); return false; }
+  return true;
+}
+async function cvDownload() {
+  const v = ui.cv;
+  for (const l of CV.missing(v.have, ...cvPair())) {
+    v.dl = l; render();
+    try { await CV.download(l); }
+    catch (e) { v.dl = ''; render(); store.logError('Çeviri paketi indirilemedi: ' + e.message); toast('İndirilemedi. Wi-Fi bağlı mı? Tekrar deneyin.'); return; }
+  }
+  v.dl = ''; v.have = await CV.models(); render(); toast('Dil paketleri hazır. Artık internetsiz çevirebilirsiniz.');
+}
+async function cvTranslate() {
+  const v = ui.cv;
+  if (!v.text.trim()) { toast('Önce bir şey yazın ya da mikrofona dokunup konuşun.'); return; }
+  if (!cvReady(v.from, v.to)) return;
+  v.busy = true; render();
+  try { v.out = await CV.translate(v.text, v.from, v.to); }
+  catch (e) { v.out = ''; store.logError('Çeviri: ' + e.message); toast('Çeviri yapılamadı: ' + e.message); }
+  v.busy = false; render();
+  if (v.out) cvSpeak(v.out, v.to);
+}
+async function cvListen() {
+  const v = ui.cv;
+  keepCvText();
+  if (!cvReady(v.from, v.to)) return;
+  const r = await speech.listen(() => toast('Dinliyorum… şimdi ' + CV.LANGS[v.from].name + ' konuşun.'), CV.LANGS[v.from].rec || undefined);
+  if (r.error) { toast(r.error); return; }
+  v.text = r.alts[0]; render();
+  cvTranslate();
+}
+async function cvTurn(who) {
+  const v = ui.cv, [from, to] = CV.turn(who, v.mine, v.theirs || 'ar');
+  if (v.busy || !cvReady(from, to)) return;
+  v.busy = true; render();
+  const r = await speech.listen(() => toast('Dinliyorum… ' + (who === 'ben' ? 'şimdi konuşun.' : 'karşı taraf konuşsun.')), CV.LANGS[from].rec || undefined);
+  if (r.error) { v.busy = false; render(); toast(r.error); return; }
+  let out = '';
+  try { out = await CV.translate(r.alts[0], from, to); }
+  catch (e) { store.logError('Çeviri: ' + e.message); toast('Çeviri yapılamadı: ' + e.message); }
+  v.conv.push({ who, src: r.alts[0], out, to }); if (v.conv.length > 30) v.conv.shift();
+  v.busy = false; render();
+  if (out) cvSpeak(out, to);
 }
 
 /** Alarm açıldığında: izin iste, sonra kur. */

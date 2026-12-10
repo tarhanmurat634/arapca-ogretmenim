@@ -15,9 +15,13 @@ import { errors, snapshots } from './state.js';
 import * as N from './reminders.js';
 import * as P from './prayer.js';
 import * as Z from './zekat.js';
+import * as H from './harf.js';
+import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import { openCount, stationStars } from './kids.js';
+import * as TUR from './tur.js';
+import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -39,10 +43,26 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['macera', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar'];
+export const EXTRA = ['macera', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'cocuk' || v === 'macera' ? 'alistirma' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'cocuk' || v === 'macera' ? 'alistirma' : v === 'dinle' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+/** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
+const BACK = { tahta: 'alistirma', oyun: 'alistirma', cocuk: 'alistirma', macera: 'alistirma', dinle: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber' };
+export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma' };
+export function parentOf(v, T, prev) {
+  if (v === 'home') return null;
+  if (v === 'test') return T && T.lesson ? 'ders' : (T && T.from === 'ogren' ? 'dersler' : (T && T.from) || 'home');
+  if (v === 'ayarlar') return prev && prev !== 'ayarlar' ? prev : 'home';
+  return BACK[v] || 'home';
+}
+/** Yarım kalan alıştırma: kaldığı sorudan sürdürülür */
+export const halfTest = T => !!(T && !T.placement && T.i > 0 && T.i < T.qs.length);
+const resume = (c, lessonId) => halfTest(c.T) && (!lessonId || (c.T.lesson && c.T.lesson.id === lessonId))
+  ? `<div class="card row resume"><div class="grow"><b>Yarım kalan: ${esc(c.T.title)}</b><div class="muted">Soru ${c.T.i + 1} / ${c.T.qs.length} · ${c.T.ok} doğru</div></div><button class="btn" data-resume>Devam et ›</button></div>` : '';
+const backBtn = (to, extra = '') => `<button class="btn alt" data-go="${to}"${extra}>‹ ${BACK_NAME[to] || 'Geri'}</button>`;
+
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -92,7 +112,7 @@ export function home(c) {
   const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
   const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
-  return `${notes}${welcome}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
+  return `${notes}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
@@ -126,7 +146,7 @@ export function ders(c) {
   if (!l) return '<p>Ders bulunamadı.</p>';
   const its = l.words ? l.words.map(id => c.byId[id]) : l.sentences.map(id => c.item('sentences', id));
   const all = its.map(x => say(x, S).ar).join('، ');
-  return `<button class="btn alt" data-go="dersler">‹ Dersler</button><h1>${esc(l.title)}</h1>
+  return `<button class="btn alt" data-go="dersler">‹ Dersler</button><h1>${esc(l.title)}</h1>${resume(c, l.id)}
   <p class="muted" style="margin-top:-6px">1. Önce ${l.words ? 'kelimeleri' : 'cümleleri'} dinleyin ve okunuşlarına bakın. 2. Hazır olunca alıştırmaya geçin.</p>
   <div class="btns" style="margin-top:0"><button class="btn alt" data-slow="${esc(all)}">${I.spk}Hepsini dinle</button></div>
   ${l.words ? its.map(w => wordRow(w, S)).join('') : its.map(x => { const v = say(x, S); return `<div class="card sent row"><div class="grow"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(x.tr)}</div></div><button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; }).join('')}
@@ -160,10 +180,50 @@ export function rapor(c) {
   ${miss.length ? `<h2>Zorlandığınız kelimeler</h2>${miss.map(x => wordRow(x, S)).join('')}` : ''}`;
 }
 
+const HMODES = [['harf', 'Harfler'], ['hareke', 'Harekeler'], ['hece', 'Heceler'], ['oku', 'Okuma']];
+
 export function harfler(c) {
+  const m = c.ui.hm || 'harf', top = `${subnav('harfler')}<div class="seg">${HMODES.map(([k, t]) => `<button data-hm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>`;
+  if (m === 'hareke') return top + harekeler();
+  if (m === 'hece') return top + heceler(c);
+  if (m === 'oku') return top + okuma(c);
+  return top + harfKart(c);
+}
+
+function harekeler() {
+  return `<h1>Harekeler</h1><p class="muted">Arapçada kısa sesler harfin üstüne ya da altına konan küçük işaretlerle yazılır. Bunlara hareke denir. Örneklere dokunup dinleyin.</p>
+  ${H.HAREKE.map(x => `<div class="card hk"><div class="row"><div class="hmark ar">${esc(x.mark.length === 1 ? 'ـ' + x.mark : x.mark)}</div><div class="grow"><b>${esc(x.name)}</b><div class="muted">${esc(x.what)}</div></div></div>
+  <div class="sylls">${x.ex.map(([ar, tl]) => `<button data-say="${esc(ar)}"><span class="ar">${esc(ar)}</span><small>${esc(tl)}</small></button>`).join('')}</div></div>`).join('')}
+  <div class="btns"><button class="btn" data-hm="hece">Heceleri çalış ›</button></div>`;
+}
+
+function heceler(c) {
+  const L = c.data.letters[c.ui.letter], rows = H.syllables(L.ch), grp = k => rows.filter(r => r.kind === k);
+  const cells = a => `<div class="sylls">${a.map(r => `<button data-say="${esc(r.ar)}"><span class="ar">${esc(r.ar)}</span><small>${esc(r.tl)}</small></button>`).join('')}</div>`;
+  return `<h1>Heceler: ${esc(L.tr)} <span class="ar">${esc(L.ch)}</span></h1><p class="muted">Harfi harekelerle okuyun. Dokunursanız dinlersiniz. Başka harf için aşağıdan seçin.</p>
+  <div class="card"><h3 style="margin-top:0">Kısa</h3>${cells(grp('kısa'))}<h3>Uzun</h3>${cells(grp('uzun'))}${grp('tenvin').length ? '<h3>Tenvin</h3>' + cells(grp('tenvin')) : ''}</div>
+  <div class="letters" dir="rtl">${c.data.letters.map((l, i) => `<button class="ar" data-hl="${i}" aria-pressed="${i === c.ui.letter}" aria-label="${esc(l.tr)}">${esc(l.ch)}</button>`).join('')}</div>`;
+}
+
+function okuma(c) {
+  const { ui } = c, q = ui.hq, k = ui.hk || 'hece', sc = ui.hs || { ok: 0, n: 0 };
+  const kinds = `<div class="seg">${[['hece', 'Hece oku'], ['kelime', 'Kelime oku']].map(([x, t]) => `<button data-hk="${x}" aria-pressed="${k === x}">${t}</button>`).join('')}</div>`;
+  if (!q) return `<h1>Okuma</h1>${kinds}<p class="muted">Yükleniyor…</p>`;
+  const done = ui.hp != null, parts = q.kind === 'kelime' ? H.split(q.ar, c.data.letters) : [];
+  const opt = (o, i) => `<button class="btn ${done ? (o === q.answer ? '' : 'alt') : 'alt'}" data-hans="${i}" ${done ? 'disabled' : ''} style="${done && o === q.answer ? '' : done && i === ui.hp ? 'border-color:var(--bad,#c0392b)' : ''}">${esc(o)}</button>`;
+  return `<h1>Okuma</h1>${kinds}
+  <p class="muted">${k === 'hece' ? 'Heceyi okuyun, doğru okunuşu seçin.' : 'Kelimeyi harekelerine bakarak okuyun, doğru okunuşu seçin.'} ${sc.n ? `Doğru: ${sc.ok}/${sc.n}` : ''}</p>
+  <div class="card" style="text-align:center"><div class="ar hq" dir="rtl">${esc(q.ar)}</div>
+  <div class="btns" style="justify-content:center">${q.options.map(opt).join('')}</div>
+  ${done ? `<p style="font-weight:700" class="${q.options[ui.hp] === q.answer ? '' : 'err'}">${q.options[ui.hp] === q.answer ? 'Doğru!' : 'Doğrusu: ' + esc(q.answer)}${q.tr ? ' · <span class="muted" style="font-weight:400">' + esc(q.tr) + '</span>' : ''}</p>
+  ${parts.length ? `<p class="muted" style="margin-bottom:4px">Harfleri (sağdan sola):</p><div class="sylls" dir="rtl">${parts.map(p => `<div class="sp"><span class="ar">${esc(p.ch)}</span><small>${esc(p.name)}</small></div>`).join('')}</div><p class="muted" style="font-size:14px">Harfler birleşince biçimleri değişir; bitişmeyen harflerden (ا د ذ ر ز و) sonra yeni bir parça başlar.</p>` : ''}
+  <div class="btns" style="justify-content:center"><button class="ib" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn" data-hnext>Sonraki ›</button></div>` : ''}</div>`;
+}
+
+function harfKart(c) {
   const L = c.data.letters[c.ui.letter], h = L.ch, j = !NOJOIN.includes(h);
   const forms = [['Tek', h], ['Başta', j ? h + 'ـ' : h], ['Ortada', j ? 'ـ' + h + 'ـ' : 'ـ' + h], ['Sonda', 'ـ' + h]];
-  return `${subnav('harfler')}<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
+  return `<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
   <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button><button class="btn alt" data-tbgo="${c.ui.letter}">✏️ Tahtada yaz</button></div></div></div>
   <div class="forms">${forms.map(f => `<div><div class="ar">${esc(f[1])}</div><small>${f[0]}</small></div>`).join('')}</div>
   <div class="row" style="margin-top:12px"><div class="grow"><span class="ar" style="font-size:28px">${esc(L.ex.ar)}</span> <span class="tl">${esc(L.ex.tl)}</span> · <b>${esc(L.ex.tr)}</b></div><button class="ib" data-say="${esc(L.ex.ar)}" aria-label="Örneği dinle">${I.spk}</button></div></div>
@@ -243,14 +303,14 @@ export function test(c) {
   }
   const after = T.picked == null ? '' : `<div class="card row answer"><div class="grow"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(it.tr)}</div></div><button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>
   <div class="btns" style="justify-content:center"><button class="btn" data-next>Devam</button></div>`;
-  return `<h1>${esc(T.title)}</h1><div class="muted">Soru ${T.i + 1} / ${T.qs.length} · ${T.ok} doğru</div><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div>
+  return `${T.placement ? '' : backBtn(parentOf('test', T))}<h1>${esc(T.title)}</h1><div class="muted">Soru ${T.i + 1} / ${T.qs.length} · ${T.ok} doğru</div><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div>
   <div class="card q">${prompt}${body}${after}</div>`;
 }
 
 export function alistirma(c) {
   const { S, ui, data } = c, cats = ['Tümü', ...new Set(data.words.filter(w => c.open.words.has(w.id)).map(w => w.cat))], ns = c.open.sentences.size;
   const card = k => `<button class="mode" data-ex="${k}"><b>${esc(KINDS[k].title)}</b><small>${esc(KINDS[k].hint)}</small></button>`;
-  return `<h1>Pratik</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
+  return `<h1>Pratik</h1>${resume(c)}<p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
   <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
@@ -270,7 +330,9 @@ export function cevir(c) {
   const row = (x, isWord) => { if (!isOpen(x, isWord)) return lockedRow(x, isWord); const v = say(x, S); return `<div class="card word row">${isWord ? pic(x.img) : ''}<div class="grow"><div class="ar"${isWord ? '' : ' style="font-size:22px"'}>${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(x.tr)}${x.topic ? ' <span class="muted">· ' + esc(x.topic) + '</span>' : ''}</div></div>`
     + `<button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; };
   const ex = ['su', 'teşekkür ederim', 'ne kadar', 'hastane', 'kahve'];
-  return `<h1>Çevir</h1><p class="muted" style="margin-top:-6px">Türkçe bir kelime ya da cümle yazın, Arapçasını ve okunuşunu görün, dinleyin. Arapça da yazabilirsiniz.</p>
+  return `<h1>Çevir</h1>
+  <div class="modes" style="margin-bottom:12px"><button class="mode" data-go="dinle"><b>🎙️ Konuşarak çevir</b><small>Türkçe, Arapça ya da İngilizce konuşun ya da yazın; telefon çevirip sesli okusun. Karşılıklı konuşma modu da var.</small></button></div>
+  <p class="muted">Uygulamadaki kelime ve cümlelerde arayın: Türkçe bir kelime ya da cümle yazın, Arapçasını ve okunuşunu görün, dinleyin. Arapça da yazabilirsiniz.</p>
   <input type="search" id="tq" placeholder="Örn: su, teşekkür ederim" value="${esc(ui.tq)}" aria-label="Çevrilecek metin">
   ${!q ? `<div class="chips" style="margin-top:10px">${ex.map(x => `<button data-tq="${esc(x)}">${esc(x)}</button>`).join('')}</div>`
     : r.words.length + r.sentences.length === 0 ? `<div class="card"><p style="margin:0"><b>“${esc(q)}”</b> için kayıtlı bir karşılık bulunamadı.</p><p class="muted">Şimdilik uygulamadaki ${data.words.length} kelime ve ${data.topics.reduce((n, t) => n + t.items.length, 0)} cümle içinde arıyoruz. Daha kısa ya da farklı bir kelime deneyin. Serbest çeviri ileride yapay zekâ öğretmenle gelecek.</p></div>`
@@ -284,9 +346,9 @@ export function rehber(c) {
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
-  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Yolculukta lazım olacak cümleler, tabelalar, “Göster” kartları, Benim kartım.</small></button>
+  <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre ve hac rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
-  <button class="mode" data-go="sureler"><b>📖 Kısa sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
+  <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
 }
 
@@ -323,8 +385,7 @@ export function zekat(c) {
   <div class="seg"><button data-zk="bilgi" aria-pressed="${tab === 'bilgi'}">Bilgiler</button><button data-zk="hesap" aria-pressed="${tab === 'hesap'}">Zekât hesapla</button></div>`;
   if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
   const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
-  if (tab === 'bilgi') return head + warn + d.sections.map((s, i) => `<details class="card info"${i === 0 ? ' open' : ''}><summary><b>${esc(s.icon)} ${esc(s.title)}</b></summary><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')
-    + '<p class="muted" style="font-size:14px">Kaynak: Diyanet İşleri Başkanlığı. Sorularınız için ALO 190 Dini Danışma Hattı\'nı ya da müftülüğünüzü arayabilirsiniz.</p>';
+  if (tab === 'bilgi') return head + warn + d.sections.map((s, i) => `<details class="card info"${i === 0 ? ' open' : ''}><summary><b>${esc(s.icon)} ${esc(s.title)}</b></summary><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
   const f = (k, label, hint = '') => `<label class="zf"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input inputmode="decimal" data-zf="${k}" value="${esc(v[k] || '')}" placeholder="0"></label>`;
   return head + warn + `<div class="card">${f('price', 'Gram altın fiyatı (TL)', 'Güncel fiyatı kuyumcudan ya da bankadan öğrenin')}</div>
   <h2>Altın</h2><div class="card">${Z.AYAR.map(([a]) => f('g' + a, a + ' ayar altın (gram)')).join('')}${Z.COINS.map(([k, n]) => f(k, n + ' (adet)')).join('')}</div>
@@ -343,21 +404,56 @@ export const cardHtml = S => `<div class="ar" style="font-size:26px;text-align:c
   + CARD.filter(([k]) => S.card[k]).map(([k, t, a]) => `<div class="crow"><div class="ar">${a}</div><div class="cv">${esc(S.card[k])}</div><small>${t}</small></div>`).join('');
 
 export function umre(c) {
-  const { S, ui, data } = c, d = data.umre, cur = ui.us || 'selam';
+  const { S, ui, data } = c, d = data.umre, cur = ui.us || 'adim';
   const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Umre ve Hac</h1>`;
   if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
-  const chips = `<div class="chips">${d.sections.map(s => `<button data-us="${s.id}" aria-pressed="${cur === s.id}">${s.icon} ${esc(s.title)}</button>`).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
+  const chip = (id, t) => `<button data-us="${id}" aria-pressed="${cur === id}">${t}</button>`;
+  const chips = `<div class="chips">${d.sections.map(s => chip(s.id, s.icon + ' ' + esc(s.title)) + (s.id === 'hac' ? chip('sayac', '🔢 Tur sayacı') : '')).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
   const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
+  if (cur === 'sayac') return head + chips + turSayac(S);
   if (cur === 'kart') return head + chips + `<p class="muted">Kaybolursanız ya da yardım gerekirse bu kartı göstereceksiniz. Bilgiler yalnızca bu telefonda saklanır.</p>
     <div class="card">${CARD.map(([k, t, , ph]) => `<label class="cf"><span class="muted">${t}</span><input data-cf="${k}" maxlength="60" value="${esc(S.card[k] || '')}" placeholder="${esc(ph)}"></label>`).join('')}</div>
     <div class="btns"><button class="btn gold big" id="cardShow">🪪 Kartı göster</button></div>`;
   const s = d.sections.find(x => x.id === cur) || d.sections[0];
   let body;
-  if (s.kind === 'info') body = `<div class="card"><ul class="plain">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  if (s.kind === 'steps') body = umreSteps(s, ui);
+  else if (s.kind === 'check') body = umreCheck(s, S);
+  else if (s.kind === 'info') body = `<div class="card"><ul class="plain">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   else if (s.kind === 'signs') body = `<div class="signs">${s.items.map((x, i) => `<button class="sign" data-show="${s.id}:${i}"><span class="ar">${esc(x.ar)}</span><small>${esc(x.tr)}</small></button>`).join('')}</div>`;
   else body = s.items.map((x, i) => `<div class="card word row"><div class="grow"><div class="ar" style="font-size:24px">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div></div>`
     + `<button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}">Göster</button></div>`).join('');
   return head + chips + warn + (s.note ? `<p class="muted">${esc(s.note)}</p>` : '') + (s.kind === 'phrases' ? '<p class="muted" style="font-size:14px">“Göster”e basınca cümle büyük yazıyla ekranı kaplar; karşınızdakine telefonu gösterin.</p>' : '') + body;
+}
+
+/** Umre ve Hac: adım adım rehber (açılır kartlar; dualar dinlenir ve "Göster"le büyütülür). */
+function umreSteps(s, ui) {
+  const open = ui.ust == null ? 0 : ui.ust;
+  return (s.flow ? `<div class="uflow">${s.flow.map(([i, t]) => `<span><b>${esc(i)}</b>${esc(t)}</span>`).join('<i>›</i>')}</div>` : '')
+    + s.items.map((st, i) => `<details class="card info ustep"${i === open ? ' open' : ''} data-ust="${i}"><summary><b>${esc(st.t)}</b></summary><ul>${st.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+      + (st.dua || []).map((x, j) => `<div class="udua"><div class="ar">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div>`
+        + `<div class="btns"><button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}:${j}">Göster</button></div></div>`).join('')
+      + (st.link ? `<div class="btns"><button class="btn alt" data-go="${esc(st.link)}">🤲 Dualar bölümüne git</button></div>` : '')
+      + (i < s.items.length - 1 ? `<div class="btns"><button class="btn" data-ustn="${i + 1}">Sonraki: ${esc(s.items[i + 1].t)} ›</button></div>` : '') + '</details>').join('');
+}
+/** Tavaf ve sa'y tur sayacı: büyük düğme, telefon kapanıp açılsa da sayı kalır. */
+function turSayac(S) {
+  const t = S.tur, f = TUR.info(t);
+  return `<div class="seg">${Object.entries(TUR.KINDS).map(([k, n]) => `<button data-turk="${k}" aria-pressed="${t.k === k}">${n}</button>`).join('')}</div>
+  <div class="card tur${f.done ? ' bitti' : ''}"><div class="turn" aria-live="polite"><b>${t.n}</b><span>/ ${TUR.TOTAL}</span></div>
+  <div class="dots">${Array.from({ length: TUR.TOTAL }, (_, i) => `<i class="${i < t.n ? 'on' : ''}"></i>`).join('')}</div>
+  <div class="turl">${esc(f.line)}</div><p class="muted" style="margin:6px 0 0">${esc(f.hint)}</p></div>
+  ${f.done ? `<div class="btns"><button class="btn gold big" id="turReset">Yeni sayım</button>${t.k === 'tavaf' ? `<button class="btn big" data-turk="say">Sa'y sayacına geç ›</button>` : ''}</div>`
+    : `<button class="btn big turgo" id="turDone">✓ ${f.cur}. turu bitirdim</button>`}
+  <div class="btns">${t.n ? '<button class="btn alt" id="turBack">↶ Bir tur geri</button>' : ''}${t.n && !f.done ? '<button class="btn alt" id="turReset">Sıfırla</button>' : ''}</div>
+  <p class="muted" style="font-size:14px">${t.k === 'say' ? "Sa'y Safa'dan başlar, Merve'de biter: Safa'dan Merve'ye bir tur, Merve'den Safa'ya ikinci tur." : 'Her tur Hacerülesved hizasında (yeşil ışık) biter. Düğmeye o hizaya varınca basın.'} Sayı telefonda saklanır; uygulama kapansa da kaldığınız yerden devam eder. Şüpheye düşerseniz az olanı esas alın.</p>`;
+}
+
+/** Umre: hazırlık listesi (işaretler S.uchk içinde, yalnızca telefonda). */
+function umreCheck(s, S) {
+  const done = s.items.filter(x => S.uchk[x.id]).length, groups = [...new Set(s.items.map(x => x.g))];
+  return `<div class="card"><div class="row"><b class="grow">${done} / ${s.items.length} hazır</b>${done === s.items.length ? '<span>🎉</span>' : ''}</div><div class="bar"><i style="width:${Math.round(done * 100 / s.items.length)}%"></i></div></div>`
+    + groups.map(g => `<h2>${esc(g)}</h2><div class="card">${s.items.filter(x => x.g === g).map(x => `<label class="uchk"><input type="checkbox" data-uchk="${esc(x.id)}"${S.uchk[x.id] ? ' checked' : ''}><span>${esc(x.t)}</span></label>`).join('')}</div>`).join('')
+    + (done ? '<div class="btns"><button class="btn alt" id="uchkClear">İşaretleri temizle</button></div>' : '');
 }
 
 const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -365,20 +461,27 @@ const qWords = (a, ai, f) => a.ar.split(' ').map((w, i) => f(w, i)).join(' ');
 
 export function sureler(c) {
   const { S, data } = c, d = data.sureler, today = dayKey();
-  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Kısa sureler</h1>`;
+  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Sureler</h1>`;
   if (!d) return head + '<p class="err">Sureler yüklenemedi.</p>';
   const due = E.due(S, today), name = n => (d.surahs.find(s => s.n === n) || {}).tr;
   return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Okunuş ve kelime anlamları kontrol aşamasındadır.</p>')
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek</b><div class="btns">${due.map(n => `<button class="btn" data-sure="${n}">${esc(name(n))}</button>`).join('')}</div></div>` : '')
-    + `<div class="surahs">${d.surahs.map(s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; }).join('')}</div>
-  <details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
+    + (() => { const kisa = x => x.n === 1 || x.n >= 93, g = c.ui.sg === 'diger' ? 'diger' : 'kisa';
+      return `<div class="chips"><button data-sg="kisa" aria-pressed="${g === 'kisa'}">Kısa sureler (${d.surahs.filter(kisa).length})</button><button data-sg="diger" aria-pressed="${g === 'diger'}">Diğer sureler (${d.surahs.length - d.surahs.filter(kisa).length})</button></div>`; })()
+    + (() => {
+      const card = s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.type ? esc(s.type) + ' · ' : ''}${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; };
+      const grid = list => `<div class="surahs">${list.map(card).join('')}</div>`;
+      if (c.ui.sg === 'diger') return grid(d.surahs.filter(x => x.n !== 1 && x.n < 93));
+      return `<h3 class="sgh">Fâtiha ve Fil'den aşağı</h3>${grid(d.surahs.filter(x => x.n === 1 || x.n >= 105))}<h3 class="sgh">Duhâ – Hümeze</h3>${grid(d.surahs.filter(x => x.n >= 93 && x.n <= 104))}`;
+    })()
+    + `<details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
   <li><b>Kelime kelime:</b> Önce her kelimenin anlamını öğrenin; anlamını bildiğiniz söz daha kolay akılda kalır.</li>
   <li><b>Zincir:</b> 1. ayeti ezberleyin, sonra 2. ayeti; ardından 1 ve 2'yi birlikte okuyun. Her yeni ayeti öncekilere ekleyin.</li>
   <li><b>Tekrar sayısı:</b> Her adımı 3, 5 ya da 10 kez okuyun.</li>
   <li><b>Yavaş yavaş gizleme:</b> Kelimeleri adım adım gizleyip aklınızdan okuyun, takıldığınız kelimeye dokunup bakın.</li>
   <li><b>Yeni, yakın, uzak tekrar:</b> Ezberlediğiniz sureyi ertesi gün, 3 gün, 1 hafta, 2 hafta, 1 ay ve 2 ay sonra tekrar edin. Uygulama günü gelince hatırlatır.</li>
   <li><b>Namazda okuyun:</b> Ezberlediğiniz sureyi namazda okumak en güzel tekrardır.</li></ul></details>
-  <p class="muted" style="font-size:13px">${esc(d.source)}</p>`;
+  <p class="muted" style="font-size:13px">${esc(d.source)}</p>${hafizReady(c) ? `<p class="muted" style="font-size:13px">🎧 Hafız sesi telefonda (${esc(HZ.HAFIZ.name)}, ${esc(HZ.HAFIZ.source)}). <button class="btn alt" id="hzDel" style="padding:4px 10px">Sesi sil</button></p>` : ''}`;
 }
 
 export function dualar(c) {
@@ -409,7 +512,8 @@ export function sure(c) {
   const m = ui.sm || 'oku', h = E.st(S, s.n), today = dayKey();
   const modes = [['oku', '📖 Oku'], ['gizle', '🙈 Gizle'], ['zincir', '🔗 Zincir']];
   const basmala = s.n !== 1 && s.n !== 9 ? `<div class="qtext basmala">${esc(d.surahs[0].ayahs[0].ar)}</div>` : '';
-  const ayah = (a, ai, word) => `<div class="ayah"><div class="qtext" dir="rtl">${qWords(a, ai, word)} <span class="anum">﴿${AR_DIGITS(ai + 1)}﴾</span></div>${ui.stl !== false ? `<div class="tl">${ai + 1}. ${esc(a.tl)}</div>` : ''}</div>`;
+  const hz = hafizReady(c), cur = c.ui.hz && c.ui.hz.cur;
+  const ayah = (a, ai, word) => `<div class="ayah${cur === HZ.file(s.n, ai + 1) ? ' playing' : ''}">${hz ? `<button class="ib ghost hza" data-hza="${ai}" aria-label="${ai + 1}. ayeti dinle">${I.spk}</button>` : ''}<div class="qtext" dir="rtl">${qWords(a, ai, word)} <span class="anum">﴿${AR_DIGITS(ai + 1)}﴾</span></div>${ui.stl !== false ? `<div class="tl">${ai + 1}. ${esc(a.tl)}</div>` : ''}</div>`;
   let body = '';
   if (m === 'oku') {
     body = `<div class="seg"><button id="sTl" aria-pressed="${ui.stl !== false}">Okunuş</button><button id="sW" aria-pressed="${!!ui.sw}">Kelime anlamı</button></div>${basmala}`
@@ -435,8 +539,26 @@ export function sure(c) {
   const foot = !h || h.s !== 'done' ? `<div class="btns"><button class="btn" id="hifzDone">✓ Ezberledim</button></div>`
     : h.due <= today ? `<div class="card"><b>🔁 Tekrar zamanı</b><p class="muted" style="margin:4px 0 0">Kitaba bakmadan okuyun. Nasıldı?</p><div class="btns"><button class="btn" data-hrev="1">Hatasız okudum</button><button class="btn alt" data-hrev="0">Zorlandım</button></div></div>`
     : `<p class="muted">✅ Ezberlendi · ${E.phase(h)} · Sonraki tekrar: ${esc(h.due)}</p>`;
-  return `<button class="btn alt" data-go="sureler">‹ Sureler</button><h1>${esc(s.tr)} suresi <span class="qar" style="font-size:26px">${esc(s.name)}</span></h1>
-  <div class="seg">${modes.map(([k, t]) => `<button data-sm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>${body}${foot}`;
+  return `<button class="btn alt" data-go="sureler">‹ Sureler</button><h1>${esc(s.tr)} suresi <span class="qar" style="font-size:26px">${esc(s.name)}</span></h1>${s.type ? `<p class="muted" style="margin:-6px 0 10px">${esc(s.type)} · ${s.ayahs.length} ayet</p>` : ''}
+  <div class="seg">${modes.map(([k, t]) => `<button data-sm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>${hafizBox(c, s)}${body}${foot}`;
+}
+
+/** Hafız sesi hazır mı (özellik açık ve bütün dosyalar telefonda) */
+function hafizReady(c) {
+  const z = c.ui.hz, d = c.data.sureler;
+  return !!(HZ.acik() && z && z.have && d && HZ.files(d.surahs).every(f => z.have.has(f)));
+}
+function hafizBox(c, s) {
+  if (!HZ.acik()) return '';
+  const z = c.ui.hz || {}, total = HZ.files(c.data.sureler.surahs).length;
+  if (!z.have) return '<p class="muted">🎧 Hafız sesi kontrol ediliyor…</p>';
+  if (!hafizReady(c)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.HAFIZ.name)}</b>
+    <p class="muted" style="margin:6px 0 10px">Bütün surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.SIZE_MB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
+    ${z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p><div class="bar"><i style="width:${z.dl[0] / z.dl[1] * 100}%"></i></div>` : `<button class="btn" id="hzDl">⬇️ Hafız sesini indir${z.have.size ? ` (${z.have.size}/${total} indirildi, devam et)` : ''}</button>`}</div>`;
+  const rep = z.rep || 1;
+  return `<div class="card hzbox"><div class="btns" style="margin-top:0">${z.cur ? '<button class="btn" id="hzStop">⏹ Durdur</button>' : '<button class="btn" id="hzAll">▶ Sureyi dinle</button>'}</div>
+    <p class="muted" style="margin:10px 0 4px">Her ayeti kaç kez okusun?</p><div class="seg">${[1, 3, 5].map(n => `<button data-hzr="${n}" aria-pressed="${rep === n}">${n} kez</button>`).join('')}</div>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Okuyan: ${esc(HZ.HAFIZ.name)} · Kaynak: ${esc(HZ.HAFIZ.source)}. Ayetin yanındaki 🔊 ile tek ayet dinlenir.</p></div>`;
 }
 
 export function hatirlat(c) {
@@ -451,7 +573,7 @@ export function hatirlat(c) {
   <button class="btn ${R.on ? '' : 'alt'}" id="remToggle" aria-pressed="${R.on}">${R.on ? 'Açık' : 'Kapalı'}</button></div>
   <label for="remTime" class="muted" style="display:block;margin-top:10px">Saat</label><input type="time" id="remTime" value="${esc(R.time)}"></div>
   <h2>Alarmlar</h2>
-  ${nat ? '<p class="muted" style="margin-top:-4px">Alarm, siz Sustur\'a basana ya da bildirime dokunana kadar telefonun alarm sesiyle çalar (en fazla 10 dakika).</p>' : ''}
+  ${nat ? '<p class="muted" style="margin-top:-4px">Alarm, siz Sustur\'a basana ya da bildirime dokunana kadar telefonun alarm sesiyle çalar (en fazla 10 dakika). Sessiz modda da çalması için yukarıdaki tam saat izni açık olmalı.</p>' : ''}
   ${S.alarms.length ? S.alarms.map(a => `<div class="card row alarm${a.on ? '' : ' off'}"><div class="grow"><div class="atime">${esc(a.time)}</div><div>${esc(a.label || 'Alarm')}</div><div class="muted" style="font-size:14px">${a.days.length === 7 ? 'Her gün' : a.days.map(d => N.DAY_NAMES[d]).join(', ')}</div></div>
     <button class="btn ${a.on ? '' : 'alt'}" data-alon="${a.id}">${a.on ? 'Açık' : 'Kapalı'}</button><button class="ib ghost" data-aldel="${a.id}" aria-label="Sil">✕</button></div>`).join('') : '<p class="muted">Henüz alarm yok. Ör. sabah kelime tekrarı, Cuma günü sure ezberi.</p>'}
   ${S.alarms.length < N.MAX_ALARMS ? `<div class="card"><b>Yeni alarm</b>
@@ -464,7 +586,7 @@ export function hatirlat(c) {
 
 export function ayarlar(c) {
   const { S } = c, ar = arVoices(), errs = errors(), snaps = snapshots();
-  return `<h1>Ayarlar</h1>
+  return `${backBtn(parentOf('ayarlar', null, c.ui.prev))}<h1>Ayarlar</h1>
   <h2>Görünüm</h2><div class="seg">${[['', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([k, t]) => `<button data-theme="${k}" aria-pressed="${S.theme === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Yazı boyutu</p><div class="seg">${[['m', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${S.fs === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Doğru cevapta ses ve titreşim</p><div class="seg"><button data-fxk="snd" data-v="${S.fx.snd ? 0 : 1}" aria-pressed="${S.fx.snd}">🔔 Ses ${S.fx.snd ? 'açık' : 'kapalı'}</button><button data-fxk="vib" data-v="${S.fx.vib ? 0 : 1}" aria-pressed="${S.fx.vib}">📳 Titreşim ${S.fx.vib ? 'açık' : 'kapalı'}</button></div>
@@ -500,6 +622,10 @@ export function ayarlar(c) {
   <p class="muted" style="margin-top:0">${errs.length ? errs.length + ' hata kaydı var. Son: <span class="err">' + esc(errs[0].msg) + '</span>' : 'Kayıtlı hata yok.'}</p>
   <div class="btns" style="margin-top:0"><button class="btn alt" id="copyReport">Hata raporunu kopyala</button>${errs.length ? '<button class="btn alt" id="clearErr">Kayıtları temizle</button>' : ''}</div></div>
 
+  <h2>Gizlilik</h2><div class="card"><p style="margin-top:0">Hesap, reklam ve kullanım ölçümü yok. İlerlemeniz ve ayarlarınız yalnızca bu telefonda saklanır; bize ya da başka bir şirkete gönderilmez.</p>
+  <p class="muted">Mikrofon yalnızca siz düğmeye basınca açılır. Söyledikleriniz telefonun konuşma tanıma hizmetiyle (çoğu telefonda Google) yazıya çevrilir. Çeviri telefonda yapılır; çevirdiğiniz metin gönderilmez. Dil paketleri bir kez Google'dan indirilir; Google'ın çeviri aracı, çalışmasıyla ilgili teknik bilgileri (cihaz modeli, uygulama sürümü, hata kodları) Google'a gönderir.</p>
+  <p class="muted" style="margin-bottom:0">Soru, öneri ve hata bildirimi: <a href="mailto:arapcaogretmenim.destek@gmail.com">arapcaogretmenim.destek@gmail.com</a></p></div>
+
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
   <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}</p>`;
 }
@@ -520,7 +646,7 @@ export function tahta(c) {
     top = w ? `<div class="row tbhead"><div class="grow"><b style="font-size:20px">${esc(w.tr)}</b> <span class="tl">${esc(say(w, S).tl)}</span></div><button class="ib ghost" data-say="${esc(say(w, S).ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" id="tbWord">Başka kelime</button></div>`
       : '<p class="muted">Ders geçtikçe öğrendiğiniz kelimeler burada çıkar. Şimdilik harflerle başlayın.</p>';
   } else top = '<p class="muted" style="margin:4px 0 8px">İstediğinizi çizin ya da yazın.</p>';
-  return `<h1>Yaz-boz tahtası</h1><div class="seg">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div>${top}
+  return `${backBtn('alistirma')}<h1>Yaz-boz tahtası</h1><div class="seg">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div>${top}
   <div class="board"><canvas id="tbBg" aria-hidden="true"></canvas><canvas id="tbCv" aria-label="Çizim alanı"></canvas></div>
   <div class="tools"><div class="colors">${COLORS.map(([col, n]) => `<button data-tbc="${col}" aria-label="${n}" aria-pressed="${!b.erase && b.color === col}" style="background:${col}"></button>`).join('')}</div>
   <div class="seg sizes">${SIZES.map(([s, n]) => `<button data-tbs="${s}" aria-pressed="${b.size === s}" aria-label="${n}"><i style="width:${s + 2}px;height:${s + 2}px"></i></button>`).join('')}<button id="tbErase" aria-pressed="${b.erase}">🧽 Silgi</button></div></div>
@@ -536,7 +662,7 @@ export function oyun(c) {
     <div class="btns" style="justify-content:center"><button class="btn" data-game>Yeniden oyna</button><button class="btn alt" data-go="alistirma">Alıştırmalar</button></div></div>`;
   const tile = (side, id) => { const w = c.byId[id], done = G.done.has(id), sel = G.sel && G.sel.side === side && G.sel.id === id, bad = G.bad && G.bad.includes(side + id);
     return `<button class="tile ${side === 'L' ? 'ar' : ''} ${done ? 'done' : ''} ${sel ? 'sel' : ''} ${bad ? 'bad' : ''}" data-mt="${side}:${esc(id)}" ${done ? 'disabled' : ''}>${esc(side === 'L' ? say(w, S).ar : w.tr)}</button>`; };
-  return `<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
+  return `${backBtn('alistirma')}<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
   <div class="match"><div>${G.L.map(id => tile('L', id)).join('')}</div><div>${G.R.map(id => tile('R', id)).join('')}</div></div>`;
 }
 
@@ -609,4 +735,39 @@ function maceraPlay(c, mc, M) {
     <div class="mwave ${ph === 'dinliyor' ? 'on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="btns" style="justify-content:center">${ph === 'durdu' || ph === 'hata' ? '<button class="btn gold big" id="mResume" style="width:auto">▶ Devam</button><button class="btn alt" id="mSkip">Geç ➜</button>' : '<button class="btn alt" id="mPause">⏸ Dur</button>'}</div>
   </div></div>`;
+}
+
+/* ---------- Konuşarak çevir (Dinle-Çevir) ---------- */
+export function dinle(c) {
+  const v = c.ui.cv, L = CV.LANGS;
+  const head = `<button class="btn alt" data-go="cevir">‹ Çevir</button><h1>Konuşarak çevir</h1>`;
+  if (!NATIVE || !CV.available()) return head + '<div class="card welcome"><p style="margin:0">Konuşarak çeviri yalnızca Android uygulamasında çalışır.</p></div>';
+  const th = v.theirs || 'ar', pair = v.mode === 'konus' ? [v.mine, th] : [v.from, v.to];
+  const miss = v.have ? CV.missing(v.have, pair[0], pair[1]) : [];
+  const chips = (attr, sel, list) => `<div class="chips">${list.map(l => `<button ${attr}="${l}" aria-pressed="${l === sel}">${L[l].name}</button>`).join('')}</div>`;
+  const txt = (t, l, cls = '') => `<div class="${l === 'ar' ? 'ar' : 'tr'} ${cls}" dir="${CV.rtl(l) ? 'rtl' : 'ltr'}">${esc(t)}</div>`;
+  let h = head + `<div class="seg" style="margin-bottom:12px"><button data-cvm="tek" aria-pressed="${v.mode !== 'konus'}">Çeviri</button><button data-cvm="konus" aria-pressed="${v.mode === 'konus'}">Karşılıklı konuşma</button></div>`;
+  if (!v.have) h += '<p class="muted">Dil paketleri kontrol ediliyor…</p>';
+  else if (miss.length) h += `<div class="card"><b>Dil paketi gerekli: ${miss.map(l => L[l].name).join(', ')}</b>
+    <p class="muted" style="margin:6px 0 10px">Her biri yaklaşık 30 MB. Yalnızca bir kez, <b>Wi-Fi bağlıyken</b> Google'dan indirilir; sonra çeviri internetsiz çalışır.</p>
+    ${v.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${L[v.dl].name}</b>… Wi-Fi bağlı değilse indirme bekler.</p>` : '<button class="btn" id="cvDl">⬇️ Dil paketlerini indir</button>'}</div>`;
+  if (v.mode === 'konus') {
+    h += `<p class="muted">Siz kendi dilinizde, karşınızdaki kendi dilinde (Arapça ya da İngilizce) konuşur. Telefon her konuşmayı diğer dile çevirip sesli okur.</p>
+    <label class="muted">Sizin diliniz</label>${chips('data-cvmine', v.mine, ['tr', 'en'])}
+    <label class="muted">Karşı tarafın dili</label>${chips('data-cvtheirs', th, CV.theirsFor(v.mine))}
+    <div class="btns" style="margin:12px 0"><button class="btn" data-cvwho="ben"${v.busy ? ' disabled' : ''}>🎙️ Ben konuşuyorum (${L[v.mine].name})</button>
+    <button class="btn" data-cvwho="o"${v.busy ? ' disabled' : ''}>🎙️ Karşı taraf (${esc(L[th].self)})</button></div>
+    ${v.busy ? '<p class="muted">Dinliyorum / çeviriyorum…</p>' : ''}
+    ${v.conv.slice().reverse().map((m, i) => `<div class="card cvb ${m.who === 'ben' ? 'ben' : 'o'}"><div class="muted" style="font-size:14px">${m.who === 'ben' ? 'Siz' : 'Karşı taraf'}: ${esc(m.src)}</div>${txt(m.out || '—', m.to)}
+      ${m.out ? `<div class="btns"><button class="ib ghost" data-cvsp="${v.conv.length - 1 - i}" aria-label="Dinle">${I.spk}</button></div>` : ''}</div>`).join('')}
+    ${v.conv.length ? '<button class="btn alt" id="cvClear">Konuşmayı temizle</button>' : ''}`;
+  } else {
+    h += `<label class="muted">Konuşulan / yazılan dil</label>${chips('data-cvf', v.from, ['tr', 'ar', 'en'])}
+    <div style="text-align:center;margin:4px 0"><button class="ib ghost" id="cvSwap" aria-label="Dilleri değiştir">⇅</button></div>
+    <label class="muted">Çevrilecek dil</label>${chips('data-cvt', v.to, ['tr', 'ar', 'en'].filter(l => l !== v.from))}
+    <textarea id="cvText" dir="auto" rows="3" placeholder="Yazın ya da mikrofona dokunup konuşun" style="width:100%;margin-top:12px">${esc(v.text)}</textarea>
+    <div class="btns"><button class="btn alt" id="cvMic"${v.busy ? ' disabled' : ''}>🎙️ Konuş</button><button class="btn" id="cvGo"${v.busy ? ' disabled' : ''}>${v.busy ? 'Çevriliyor…' : 'Çevir'}</button></div>
+    ${v.out ? `<div class="card" style="margin-top:12px">${txt(v.out, v.to, 'cvout')}<div class="btns"><button class="ib ghost" id="cvSay" aria-label="Dinle">${I.spk}</button>${v.to === 'ar' ? '<button class="btn alt" id="cvShow">Büyük göster</button>' : ''}</div></div>` : ''}`;
+  }
+  return h + '<p class="muted" style="font-size:14px;margin-top:14px">Makine çevirisidir, hatalı olabilir. Önemli konularda bir bilene danışın. Çeviri telefonunuzda yapılır, yazdıklarınız bir yere gönderilmez.</p>';
 }

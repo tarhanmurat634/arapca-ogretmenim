@@ -1,0 +1,81 @@
+// Hafız sesi: surelerin ayet ayet hafız kaydı. Bir kez indirilir, telefonda saklanır, sonra internetsiz dinlenir.
+// KULLANIM İZNİ ALINANA KADAR KAPALIDIR (ACIK = false). İzin gelince yalnızca ACIK true yapılır.
+// Deneme için (sanal telefon testi): localStorage 'ao.hafizdeneme' = '1'.
+import { NATIVE, plugin } from './speech.js';
+import { logError } from './state.js';
+
+export const ACIK = false;
+export const HAFIZ = { name: 'Mahir el-Muaykılî', ar: 'ماهر المعيقلي', source: 'everyayah.com' };
+export const BASE = 'https://everyayah.com/data/MaherAlMuaiqly128kbps/';
+const DIR = 'hafiz/maher';
+export const SIZE_MB = 45;
+
+export const acik = () => NATIVE && (ACIK || (() => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } })());
+
+/** Ayet dosyasının adı: 001001.mp3 (sure ve ayet üç haneli) */
+export const file = (n, a) => String(n).padStart(3, '0') + String(a).padStart(3, '0') + '.mp3';
+/** Uygulamadaki surelerin bütün ayet dosyaları */
+export const files = surahs => surahs.flatMap(s => s.ayahs.map((_, i) => file(s.n, i + 1)));
+/** Bir surenin dinlenme sırası: tekrar sayısınca her ayet (ayet ayet tekrar) */
+export function playlist(n, count, rep = 1, from = 1) {
+  const out = [];
+  for (let a = from; a <= count; a++) for (let r = 0; r < rep; r++) out.push(file(n, a));
+  return out;
+}
+
+const FS = () => plugin('Filesystem');
+
+/** Telefonda bulunan ses dosyaları */
+export async function have() {
+  if (!acik() || !FS()) return new Set();
+  try { return new Set((await FS().readdir({ path: DIR, directory: 'DATA' })).files.map(f => typeof f === 'string' ? f : f.name)); }
+  catch (e) { return new Set(); }
+}
+
+/** Eksik dosyaları indirir. onStep(bitti, toplam). İnternet yoksa yarıda kalır; tekrar basınca kaldığı yerden sürer. */
+export async function download(names, onStep) {
+  const fs = FS(); if (!fs) throw new Error('Dosya eklentisi yok');
+  try { await fs.mkdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { /* zaten var */ }
+  const got = await have(), todo = names.filter(f => !got.has(f));
+  let done = names.length - todo.length; onStep && onStep(done, names.length);
+  for (const f of todo) {
+    await fs.downloadFile({ url: BASE + f, path: DIR + '/' + f + '.part', directory: 'DATA' });
+    await fs.rename({ from: DIR + '/' + f + '.part', to: DIR + '/' + f, directory: 'DATA', toDirectory: 'DATA' });
+    onStep && onStep(++done, names.length);
+  }
+  return done;
+}
+
+/** Bütün hafız seslerini siler */
+export async function remove() {
+  try { await FS().rmdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { logError('Hafız sesi silinemedi: ' + e.message); }
+}
+
+/* ---------- Çalma ---------- */
+const P = { audio: null, list: [], i: 0, onChange: null };
+export const playing = () => P.audio && !P.audio.paused ? P.list[P.i] : null;
+
+async function src(f) {
+  const u = await FS().getUri({ path: DIR + '/' + f, directory: 'DATA' });
+  return window.Capacitor.convertFileSrc(u.uri);
+}
+
+/** Listeyi sırayla çalar. onChange(o anki dosya ya da null) */
+export async function play(list, onChange) {
+  stop();
+  P.list = list; P.i = 0; P.onChange = onChange;
+  if (!P.audio) {
+    P.audio = new Audio();
+    P.audio.addEventListener('ended', () => { P.i++; if (P.i < P.list.length) next(); else { P.onChange && P.onChange(null); } });
+    P.audio.addEventListener('error', () => { logError('Hafız sesi çalınamadı: ' + P.list[P.i]); stop(); });
+  }
+  await next();
+}
+async function next() {
+  try { P.audio.src = await src(P.list[P.i]); await P.audio.play(); P.onChange && P.onChange(P.list[P.i]); }
+  catch (e) { logError('Hafız sesi: ' + e.message); stop(); }
+}
+export function stop() {
+  if (P.audio) { P.audio.pause(); P.audio.removeAttribute('src'); }
+  const cb = P.onChange; P.list = []; P.i = 0; P.onChange = null; cb && cb(null);
+}

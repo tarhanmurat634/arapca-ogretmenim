@@ -50,7 +50,17 @@ test('Umre ve Hac dosyası düzgün: her cümlede Arapça ve Türkçe var', () =
   const ids = d.sections.map(s => s.id);
   assert.equal(new Set(ids).size, ids.length);
   d.sections.forEach(s => {
-    assert.ok(['phrases', 'signs', 'info'].includes(s.kind), s.id);
+    assert.ok(['phrases', 'signs', 'info', 'steps', 'check'].includes(s.kind), s.id);
+    if (s.kind === 'steps') (s.flow || []).forEach(f => assert.ok(f[0] && f[1], s.id + ': flow'));
+    if (s.kind === 'steps') return s.items.forEach(st => {
+      assert.ok(st.t && st.p.length && st.p.every(x => typeof x === 'string' && x), s.id + ': ' + st.t);
+      (st.dua || []).forEach(x => assert.ok(/[؀-ۿ]/.test(x.ar) && x.tl && x.tr, st.t + ': ' + JSON.stringify(x)));
+    });
+    if (s.kind === 'check') {
+      const cids = s.items.map(x => x.id);
+      assert.equal(new Set(cids).size, cids.length, 'hazırlık listesinde tekrarlanan id');
+      return s.items.forEach(x => assert.ok(x.id && x.g && x.t, JSON.stringify(x)));
+    }
     s.items.forEach(x => {
       if (s.kind === 'info') return assert.equal(typeof x, 'string');
       assert.ok(/[؀-ۿ]/.test(x.ar) && x.tr, s.id + ': ' + JSON.stringify(x));

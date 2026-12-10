@@ -17,6 +17,10 @@ test("Kur'an metni kaynakla birebir aynı (tek harf değişmemiş)", () => {
   });
 });
 
+test('her surenin inişi (Mekkî/Medenî) kaynaktan', () => {
+  d.surahs.forEach(s => assert.equal(s.type, { meccan: 'Mekkî', medinan: 'Medenî' }[quran[s.n - 1].type], s.tr));
+});
+
 test('her kelimenin bir anlamı ve her ayetin okunuşu var; meal alanı yok', () => {
   d.surahs.forEach(s => s.ayahs.forEach((a, i) => {
     assert.equal(a.w.length, a.ar.split(' ').length, s.tr + ' ' + (i + 1));

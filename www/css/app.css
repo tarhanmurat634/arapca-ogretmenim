@@ -263,6 +263,39 @@ button.qw{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit
 .dua .qh{font-size:16px;padding:0 6px}
 .dua small.ok{color:var(--g)}
 
+/* Umre: adım adım rehber ve hazırlık listesi */
+.uflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 14px}.uflow span{background:var(--card,#fff);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:15px}.uflow b{margin-right:4px}.uflow i{color:var(--mut);font-style:normal}
+.ustep{scroll-margin-top:84px}.ustep summary b{font-size:17px}
+.udua{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.udua .ar{font-family:"Noto Naskh Arabic",serif;font-size:24px;line-height:1.9;text-align:right;direction:rtl}.udua .tl{margin-top:4px}.udua .tr{color:var(--mut);margin-top:4px}
+label.uchk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.45}label.uchk:last-child{border-bottom:0}
+label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--g)}label.uchk input:checked+span{color:var(--mut);text-decoration:line-through}
+.tur{text-align:center}.turn{display:flex;justify-content:center;align-items:baseline;gap:8px}.turn b{font-size:84px;line-height:1.1;color:var(--g)}.turn span{font-size:28px;color:var(--mut)}
+.tur .dots{display:flex;justify-content:center;gap:8px;margin:6px 0 12px}.tur .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--g)}.tur .dots i.on{background:var(--g)}
+.turl{font-size:22px;font-weight:700}.tur.bitti{background:var(--ok-soft)}
+.btn.turgo{display:block;width:100%;text-align:center;min-height:96px;font-size:24px;margin:4px 0 8px}
+/* Konuşarak çevir */
+.cvout{font-size:24px;line-height:1.6;margin-bottom:6px}
+.cvout.ar,.cvb .ar{font-size:28px}
+.cvb .tr{font-size:20px;margin:4px 0}
+.cvb.ben{border-inline-start:4px solid var(--g)}
+.cvb.o{border-inline-start:4px solid var(--gold, #c9a24b)}
+#cvText{font-size:18px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font-family:inherit}
+/* Harf okuma */
+.sylls{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:8px}
+.sylls button,.sylls .sp{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 4px;color:inherit}
+.sylls .ar{font-size:34px;line-height:1.6}
+.sylls small{font-size:15px;font-weight:700;color:var(--mut)}
+.hk{margin-top:12px}
+.hmark{font-size:40px;min-width:64px;text-align:center;line-height:1.4}
+.hq{font-size:72px;line-height:1.6;margin:8px 0}
+.resume{align-items:center;gap:10px;border-color:var(--gold);margin:10px 0}
+/* Hafız sesi */
+.hzbox{margin:10px 0}
+.ayah{position:relative}
+.ayah .hza{position:absolute;left:0;top:4px;width:38px;height:38px}
+.ayah.playing{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:12px}
+.sgh{margin:14px 0 8px;font-size:17px}
+
 /* 1.6.12: Çocuk köşesi, Bas konuş */
 .kids .kstars{font-size:22px;letter-spacing:1px}
 .kdots{display:flex;gap:6px;justify-content:center;margin:8px 0 12px}

@@ -35,13 +35,15 @@ public class AlarmPlugin extends Plugin {
     /** Deneme: alarmı hemen çalar (susturana kadar). */
     @PluginMethod
     public void ring(PluginCall call) {
-        AlarmStore.ring(getContext(), 0, call.getString("title", "⏰ Deneme alarmı"), call.getString("body", "Susturmak için Sustur'a dokunun"));
+        String t = call.getString("title", "⏰ Deneme alarmı"), b = call.getString("body", "Susturmak için dokunun ya da Sustur'a basın");
+        if (!AlarmService.start(getContext(), 0, t, b)) AlarmStore.ring(getContext(), 0, t, b);
         call.resolve();
     }
 
     @PluginMethod
     public void stop(PluginCall call) {
         AlarmStore.stop(getContext(), call.getInt("id", 0));
+        AlarmService.stop(getContext());
         call.resolve();
     }
 }
