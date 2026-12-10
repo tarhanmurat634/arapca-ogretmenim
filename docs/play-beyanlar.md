@@ -34,15 +34,27 @@ Karar: **13 yaş ve üzeri** (13–15, 16–17, 18+). Uygulama sahibi onayladı.
 
 ## 6. Veri güvenliği (Data safety)
 
-Uygulamanın kendi kodu veri toplamaz ve göndermez: sunucu, analitik, reklam ve kilitlenme raporlama aracı yoktur. Önerilen cevap:
+Uygulamanın kendi kodu veri toplamaz ve göndermez: sunucu, analitik, reklam ve kilitlenme raporlama aracı yoktur. Ancak çeviri için kullanılan **Google ML Kit** teknik veri gönderir. Google'ın açıklaması (developers.google.com/ml-kit/android-data-disclosure, son güncelleme 14 Mayıs 2025, 10 Aralık 2026'da okundu):
 
-- Uygulama, gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? **Hayır**
+- ML Kit cihaz bilgisi, uygulama bilgisi, kurulum kimliği (kişiyi ya da cihazı tanımlamaya yönelik değil), performans ölçümleri, API ayarları, olay türleri ve hata kodları toplar. Çeviride ayrıca seçilen kaynak ve hedef dil.
+- Amaç: hata ayıklama (diagnostics) ve kullanım analizi.
+- HTTPS ile şifreli gönderilir; üçüncü kişilerle paylaşılmaz.
 
-Dikkat edilecek noktalar:
+Önerilen cevaplar:
 
-- **Konuşma tanıma:** Telefonun kendi konuşma tanıma hizmeti (Google uygulaması) tarafından yapılır. Ses bu hizmete gider; uygulama sesi almaz, saklamaz, göndermez.
-- **Google ML Kit (çeviri):** Çeviri telefonda yapılır, metin gönderilmez. Ancak Google, ML Kit'in kendi teşhis verileri için geliştiricilere ayrı bir "veri açıklaması" sayfası yayımlıyor. **Beyanı göndermeden önce bu sayfa kontrol edilmeli** (developers.google.com/ml-kit/android-data-disclosure). Orada ML Kit'in cihaz ya da uygulama bilgisi gönderdiği yazıyorsa, "Uygulama bilgileri ve performans > Teşhis" ve gerekirse "Cihaz veya diğer kimlikler" türleri "Toplanır, paylaşılmaz, amaç: Analiz" olarak işaretlenmeli. Bu sayfa bu oturumdan açılamadı; doğrulanmadı.
+- Uygulama gerekli kullanıcı verisi türlerinden herhangi birini topluyor ya da paylaşıyor mu? **Evet**
+- Toplanan veriler aktarım sırasında şifreleniyor mu? **Evet**
+- Kullanıcılar verilerin silinmesini isteyebilir mi? **Hayır** (uygulamanın sunucusu yok; ML Kit verisi Google'da)
+- Veri türleri (hepsi: **Toplanır, Paylaşılmaz, İsteğe bağlı değil**, işlenme: geçici değil):
+  - **Uygulama etkinliği ve performansı > Teşhis (Diagnostics):** Amaç: Analiz
+  - **Cihaz veya diğer kimlikler:** Amaç: Analiz
+- Diğer tüm veri türleri (konum, kişisel bilgi, mesajlar, ses, dosyalar, takvim, kişiler, finans, sağlık, web geçmişi): **Hayır**
+
+Notlar:
+
+- **Konuşma tanıma:** Telefonun kendi konuşma tanıma hizmeti (Google uygulaması) tarafından yapılır. Ses bu hizmete gider; uygulama sesi almaz, saklamaz, göndermez. Bu nedenle "Ses kayıtları" işaretlenmez.
 - **Android yedeği:** `allowBackup="true"`. Bu, kullanıcının kendi Google yedeğidir; beyan gerektirmez.
+- **Hafız sesi eklenirse:** ses dosyaları everyayah.com'dan indirilir; kullanıcıdan veri gönderilmez, beyan değişmez. Gizlilik politikasına bir satır eklenir.
 
 ## 7. İzin beyanları
 

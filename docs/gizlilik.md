@@ -1,8 +1,8 @@
 # Gizlilik Politikası: Arapça Öğretmenim
 
-Yürürlük tarihi: 9 Aralık 2026
+Yürürlük tarihi: 10 Aralık 2026
 
-**Kısaca:** Arapça Öğretmenim'de hesap yoktur. Uygulama sizden kişisel veri toplamaz, bize ya da başka bir şirkete göndermez. Uygulamanın bir sunucusu, reklamı ve kullanım ölçümü (analitik) yoktur. Bilgileriniz yalnızca telefonunuzda saklanır.
+**Kısaca:** Arapça Öğretmenim'de hesap yoktur. Uygulamanın bir sunucusu, reklamı ve kendi kullanım ölçümü (analitik) yoktur; ilerlemeniz ve ayarlarınız yalnızca telefonunuzda saklanır. Tek istisna: konuşarak çeviri özelliğini kullanırsanız, bu özelliği sağlayan Google ML Kit, aracın çalışmasıyla ilgili teknik bilgileri Google'a gönderir (aşağıda 3. bölüm). Çevirdiğiniz metin gönderilmez.
 
 ## 1. Telefonunuzda saklanan bilgiler
 
@@ -37,7 +37,7 @@ Uygulama bazı işler için telefonunuzdaki hazır hizmetleri kullanır:
 
 - **Konuşma tanıma:** Söyledikleriniz, telefonunuzun konuşma tanıma hizmeti (çoğu telefonda Google uygulaması) tarafından yazıya çevrilir. Bu hizmet, telefonunuza ve ayarlarınıza göre sesi internet üzerinden Google'a gönderebilir. Bu işlem Google'ın gizlilik politikasına tabidir: https://policies.google.com/privacy
 - **Sesli okuma:** Arapça, Türkçe ve İngilizce metinler telefonunuzun metin okuma motoruyla okunur.
-- **Çeviri:** Konuşarak çeviri, Google ML Kit ile telefonunuzun içinde yapılır; çevirdiğiniz metin bir yere gönderilmez. Dil paketleri ilk kullanımda Google sunucularından indirilir. İndirme sırasında, her internet bağlantısında olduğu gibi, IP adresi gibi teknik bilgiler Google'a ulaşır.
+- **Çeviri:** Konuşarak çeviri, Google ML Kit ile telefonunuzun içinde yapılır; çevirdiğiniz metin bir yere gönderilmez. Dil paketleri ilk kullanımda Google sunucularından indirilir. Google'ın açıklamasına göre ML Kit, hata ayıklama ve kullanım istatistiği için şu teknik bilgileri şifreli bağlantıyla Google'a gönderir: cihaz bilgisi (marka, model, Android sürümü), uygulamanın paket adı ve sürümü, kişiyi ya da cihazı tanımlamaya yönelik olmayan kurulum kimliği, performans ölçümleri, seçilen diller, olay türleri (ör. paket indirme) ve hata kodları. Google bu bilgileri üçüncü kişilerle paylaşmadığını belirtir. Kaynak: https://developers.google.com/ml-kit/android-data-disclosure
 - **Paylaşım:** Bir kartı ya da yazıyı paylaşmayı seçerseniz, seçtiğiniz uygulamaya (ör. WhatsApp) gönderilir.
 - **Android yedeği:** Telefonunuzda Google yedeklemesi açıksa, Android uygulama verilerini Google hesabınızdaki yedeğe ekleyebilir. Bu, Android'in ve Google'ın hizmetidir. Ayarlar > Yedekleme bölümünden aldığınız yedek dosyası ise sizin seçtiğiniz yere kaydedilir.
 
@@ -47,7 +47,7 @@ Ayarlar > Hata bildirimi bölümündeki rapor yalnızca siz "Hata raporunu kopya
 
 ## 5. Çocuklar
 
-Uygulama hiçbir kullanıcıdan, çocuklar dahil, kişisel veri toplamaz.
+Uygulama hiçbir kullanıcıdan, çocuklar dahil, kişisel veri toplamaz. Uygulama 13 yaş ve üzeri için hazırlanmıştır.
 
 ## 6. Değişiklikler
 

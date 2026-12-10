@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.5 (2026-12-10)
+- Ayarlar > Gizlilik: Google'ın çeviri aracının (ML Kit) çalışmasıyla ilgili teknik bilgileri Google'a gönderdiği yazıldı. Gizlilik politikası ve Play beyanları Google'ın açıklamasına göre güncellendi.
+
 ## 1.8.4 (2026-12-10)
 - Karşılıklı konuşma: karşı taraf artık Arapça yanında İngilizce de konuşabilir ("Karşı tarafın dili" seçimi). Sizin diliniz İngilizce ise karşı taraf Arapça ya da Türkçe olabilir.
 
