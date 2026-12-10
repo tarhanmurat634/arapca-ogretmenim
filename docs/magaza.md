@@ -56,7 +56,7 @@ Dil öğrenme, Eğitim
 
 ## İletişim bilgileri (Play Console zorunlu)
 
-- E-posta: [İLETİŞİM E-POSTASI]
+- E-posta: arapcaogretmenim.destek@gmail.com
 - Gizlilik politikası adresi: https://github.com/tarhanmurat634/arapca-ogretmenim/blob/main/docs/gizlilik.md
 
 ## Görseller (hazır: docs/magaza/)

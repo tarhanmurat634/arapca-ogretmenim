@@ -55,4 +55,4 @@ Bu politika değişirse güncel hâli bu sayfada, yeni yürürlük tarihiyle yay
 
 ## 7. İletişim
 
-Sorularınız için: [İLETİŞİM E-POSTASI]
+Sorularınız için: arapcaogretmenim.destek@gmail.com

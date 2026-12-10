@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.7 (2026-12-10)
+- Ayarlar > Gizlilik: destek e-postası eklendi (arapcaogretmenim.destek@gmail.com). Gizlilik politikası ve mağaza metnine de yazıldı.
+
 ## 1.8.6 (2026-12-10)
 - Hafız sesi hazırlandı ama **kapalı** (kullanım izni bekleniyor): Mahir el-Muaykılî'nin ayet ayet okuyuşu bir kez indirilir (~9 MB), sonra internetsiz dinlenir; sureyi dinle, tek ayet dinle, her ayeti 1/3/5 kez tekrar, sesi silme. İzin gelince `www/js/hafiz.js` içinde `ACIK = true` yapılır.
 

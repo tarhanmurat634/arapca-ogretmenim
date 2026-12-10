@@ -7,7 +7,8 @@ Durum: 9 Aralık 2026, sürüm 1.8.1.
 - Uygulama: dersler, sözlük, harfler ve harf okuma, konuşma, pratik, çeviri ve konuşarak çeviri, rehber (umre ve hac, sureler, dualar, zekât, namaz vakitleri, hatırlatma ve alarm), ayarlar, yedekleme
 - İnternetsiz çalışma; güncellemede veriler korunuyor (sanal telefon testi her sürümde denetliyor)
 - Android 16'yı hedefliyor (targetSdk 36): Google Play'in güncel şartı karşılanıyor
-- Gizlilik politikası: `docs/gizlilik.md` (iletişim e-postası eksik)
+- Gizlilik politikası: `docs/gizlilik.md`
+- Destek e-postası: arapcaogretmenim.destek@gmail.com ✅
 - Mağaza metinleri: `docs/magaza.md`
 - Mağaza görselleri: `docs/magaza/` (simge, öne çıkan görsel, 8 ekran görüntüsü)
 - Play Console beyan cevapları: `docs/play-beyanlar.md` (hedef kitle 13+ kararlaştırıldı)
@@ -16,7 +17,7 @@ Durum: 9 Aralık 2026, sürüm 1.8.1.
 
 ## B. Sizin yapacaklarınız
 
-1. **Destek e-postası** açın ve bana yazın (gizlilik politikasına ve mağazaya eklenecek).
+1. ~~Destek e-postası~~ ✅ arapcaogretmenim.destek@gmail.com (everyayah'a hafız sesi izin mesajı bu adresten gönderilecek)
 2. **Dini içerik kontrolü:** sureler, dualar, zekât, umre ve hac bölümlerini bir din görevlisine gösterin. "Kısa sureler" kontrol belgesi hazır. Kontrol bitince uygulamadaki "kontrol aşamasındadır" notları kaldırılır.
 3. **Google Play geliştirici hesabı:** play.google.com/console adresinden açılır. Tek seferlik ücretlidir (25 ABD doları). Kimlik ve telefon doğrulaması ister. Hesap türü: Kişisel.
 4. **Yükleme anahtarı:** Google Play'e yüklenen paket bu anahtarla imzalanır. Şu an AAB paketi imzasız; anahtar kurulmadan Play'e yüklenemez. Kurulum (C bölümü) sizin onayınızla yapılır.

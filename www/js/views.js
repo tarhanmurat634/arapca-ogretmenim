@@ -614,7 +614,8 @@ export function ayarlar(c) {
   <div class="btns" style="margin-top:0"><button class="btn alt" id="copyReport">Hata raporunu kopyala</button>${errs.length ? '<button class="btn alt" id="clearErr">Kayıtları temizle</button>' : ''}</div></div>
 
   <h2>Gizlilik</h2><div class="card"><p style="margin-top:0">Hesap, reklam ve kullanım ölçümü yok. İlerlemeniz ve ayarlarınız yalnızca bu telefonda saklanır; bize ya da başka bir şirkete gönderilmez.</p>
-  <p class="muted">Mikrofon yalnızca siz düğmeye basınca açılır. Söyledikleriniz telefonun konuşma tanıma hizmetiyle (çoğu telefonda Google) yazıya çevrilir. Çeviri telefonda yapılır; çevirdiğiniz metin gönderilmez. Dil paketleri bir kez Google'dan indirilir; Google'ın çeviri aracı, çalışmasıyla ilgili teknik bilgileri (cihaz modeli, uygulama sürümü, hata kodları) Google'a gönderir.</p></div>
+  <p class="muted">Mikrofon yalnızca siz düğmeye basınca açılır. Söyledikleriniz telefonun konuşma tanıma hizmetiyle (çoğu telefonda Google) yazıya çevrilir. Çeviri telefonda yapılır; çevirdiğiniz metin gönderilmez. Dil paketleri bir kez Google'dan indirilir; Google'ın çeviri aracı, çalışmasıyla ilgili teknik bilgileri (cihaz modeli, uygulama sürümü, hata kodları) Google'a gönderir.</p>
+  <p class="muted" style="margin-bottom:0">Soru, öneri ve hata bildirimi: <a href="mailto:arapcaogretmenim.destek@gmail.com">arapcaogretmenim.destek@gmail.com</a></p></div>
 
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
   <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}</p>`;
