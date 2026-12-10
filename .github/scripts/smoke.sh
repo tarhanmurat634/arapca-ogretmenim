@@ -69,6 +69,15 @@ if [ -n "$PID" ]; then
   CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar')}})()")
   echo "$CV"
   echo "$CV" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.exit(/[\\u0600-\\u06FF]/.test(s)?0:1))" && echo "SMOKE: ÇEVİRİ ÇALIŞIYOR (Türkçe → Arapça)" || echo "SMOKE: HATA çeviri yapılamadı"
+  # Telefonun geri tuşu: Pratik sayfasından geri basınca ana sayfaya dönmeli, uygulama kapanmamalı.
+  adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1 || true
+  sleep 3
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());document.querySelector('#tabs button:nth-child(3)').click();return location.hash})()"
+  adb shell input keyevent 4
+  sleep 3
+  BK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "location.hash")
+  echo "geri tuşundan sonra: $BK"
+  if [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] && echo "$BK" | grep -q "#home"; then echo "SMOKE: GERİ TUŞU ÇALIŞIYOR (Pratik → Ana sayfa)"; else echo "SMOKE: HATA geri tuşu ana sayfaya dönmedi"; fi
 fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150

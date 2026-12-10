@@ -5,6 +5,8 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.webkit.WebView;
 
+import androidx.activity.OnBackPressedCallback;
+
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -13,6 +15,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AlarmPlugin.class);   // susturana kadar çalan alarmlar
         super.onCreate(savedInstanceState);
         alarmSustur(getIntent());
+        geriTusu();
         // Uygulama güncellenince WebView'in önbelleğindeki eski sürüm dosyaları temizlenir.
         // Böylece güncelleme sonrası eski (hatalı) JavaScript yüklenmez. Kullanıcı verisi (localStorage) korunur.
         SharedPreferences prefs = getSharedPreferences("arapca_ogretmenim", MODE_PRIVATE);
@@ -31,6 +34,29 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         alarmSustur(intent);
+    }
+
+    /**
+     * Telefonun geri tuşu: uygulama içinde bir üst sayfaya döner (window.aoBack).
+     * Ana sayfadaysa ya da sayfa cevap vermezse Android'in olağan davranışı uygulanır (uygulama arka plana geçer).
+     */
+    private void geriTusu() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView w = getBridge() != null ? getBridge().getWebView() : null;
+                if (w == null) { varsayilanGeri(this); return; }
+                w.evaluateJavascript("(function(){try{return window.aoBack&&window.aoBack()?'1':'0'}catch(e){return '0'}})()", r -> {
+                    if (!"\"1\"".equals(r)) varsayilanGeri(this);
+                });
+            }
+        });
+    }
+
+    private void varsayilanGeri(OnBackPressedCallback cb) {
+        cb.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        cb.setEnabled(true);
     }
 
     /** Çalan alarmın bildirimine dokunulunca alarm susar. */

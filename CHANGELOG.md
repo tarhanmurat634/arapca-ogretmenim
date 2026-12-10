@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.2 (2026-12-10)
+- Geri dönüş: Pratik alıştırmalarında, derslerin soru ekranında, eşleştirme oyununda, yaz-boz tahtasında ve Ayarlar'da "‹ Geri" düğmesi eklendi. Telefonun geri tuşu artık uygulamayı kapatmıyor; bir üst sayfaya dönüyor (ör. Sure → Sureler → Rehber → Ana sayfa). Ana sayfada geri tuşu uygulamayı arka plana alır.
+
 ## 1.8.1 (2026-12-09)
 - "Teşekkürler" (şükran) kelimesinin resmi kaldırıldı.
 

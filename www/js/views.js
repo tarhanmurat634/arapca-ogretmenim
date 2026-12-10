@@ -45,6 +45,18 @@ export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
 export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : v === 'dinle' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+/** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
+const BACK = { tahta: 'alistirma', oyun: 'alistirma', dinle: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber' };
+export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma' };
+export function parentOf(v, T, prev) {
+  if (v === 'home') return null;
+  if (v === 'test') return T && T.lesson ? 'ders' : (T && T.from === 'ogren' ? 'dersler' : (T && T.from) || 'home');
+  if (v === 'ayarlar') return prev && prev !== 'ayarlar' ? prev : 'home';
+  return BACK[v] || 'home';
+}
+const backBtn = (to, extra = '') => `<button class="btn alt" data-go="${to}"${extra}>‹ ${BACK_NAME[to] || 'Geri'}</button>`;
+
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
@@ -285,7 +297,7 @@ export function test(c) {
   }
   const after = T.picked == null ? '' : `<div class="card row answer"><div class="grow"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(it.tr)}</div></div><button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>
   <div class="btns" style="justify-content:center"><button class="btn" data-next>Devam</button></div>`;
-  return `<h1>${esc(T.title)}</h1><div class="muted">Soru ${T.i + 1} / ${T.qs.length} · ${T.ok} doğru</div><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div>
+  return `${T.placement ? '' : backBtn(parentOf('test', T))}<h1>${esc(T.title)}</h1><div class="muted">Soru ${T.i + 1} / ${T.qs.length} · ${T.ok} doğru</div><div class="bar"><i style="width:${T.i / T.qs.length * 100}%"></i></div>
   <div class="card q">${prompt}${body}${after}</div>`;
 }
 
@@ -541,7 +553,7 @@ export function hatirlat(c) {
 
 export function ayarlar(c) {
   const { S } = c, ar = arVoices(), errs = errors(), snaps = snapshots();
-  return `<h1>Ayarlar</h1>
+  return `${backBtn(parentOf('ayarlar', null, c.ui.prev))}<h1>Ayarlar</h1>
   <h2>Görünüm</h2><div class="seg">${[['', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([k, t]) => `<button data-theme="${k}" aria-pressed="${S.theme === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Yazı boyutu</p><div class="seg">${[['m', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${S.fs === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Doğru cevapta ses ve titreşim</p><div class="seg"><button data-fxk="snd" data-v="${S.fx.snd ? 0 : 1}" aria-pressed="${S.fx.snd}">🔔 Ses ${S.fx.snd ? 'açık' : 'kapalı'}</button><button data-fxk="vib" data-v="${S.fx.vib ? 0 : 1}" aria-pressed="${S.fx.vib}">📳 Titreşim ${S.fx.vib ? 'açık' : 'kapalı'}</button></div>
@@ -600,7 +612,7 @@ export function tahta(c) {
     top = w ? `<div class="row tbhead"><div class="grow"><b style="font-size:20px">${esc(w.tr)}</b> <span class="tl">${esc(say(w, S).tl)}</span></div><button class="ib ghost" data-say="${esc(say(w, S).ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" id="tbWord">Başka kelime</button></div>`
       : '<p class="muted">Ders geçtikçe öğrendiğiniz kelimeler burada çıkar. Şimdilik harflerle başlayın.</p>';
   } else top = '<p class="muted" style="margin:4px 0 8px">İstediğinizi çizin ya da yazın.</p>';
-  return `<h1>Yaz-boz tahtası</h1><div class="seg">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div>${top}
+  return `${backBtn('alistirma')}<h1>Yaz-boz tahtası</h1><div class="seg">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div>${top}
   <div class="board"><canvas id="tbBg" aria-hidden="true"></canvas><canvas id="tbCv" aria-label="Çizim alanı"></canvas></div>
   <div class="tools"><div class="colors">${COLORS.map(([col, n]) => `<button data-tbc="${col}" aria-label="${n}" aria-pressed="${!b.erase && b.color === col}" style="background:${col}"></button>`).join('')}</div>
   <div class="seg sizes">${SIZES.map(([s, n]) => `<button data-tbs="${s}" aria-pressed="${b.size === s}" aria-label="${n}"><i style="width:${s + 2}px;height:${s + 2}px"></i></button>`).join('')}<button id="tbErase" aria-pressed="${b.erase}">🧽 Silgi</button></div></div>
@@ -616,7 +628,7 @@ export function oyun(c) {
     <div class="btns" style="justify-content:center"><button class="btn" data-game>Yeniden oyna</button><button class="btn alt" data-go="alistirma">Alıştırmalar</button></div></div>`;
   const tile = (side, id) => { const w = c.byId[id], done = G.done.has(id), sel = G.sel && G.sel.side === side && G.sel.id === id, bad = G.bad && G.bad.includes(side + id);
     return `<button class="tile ${side === 'L' ? 'ar' : ''} ${done ? 'done' : ''} ${sel ? 'sel' : ''} ${bad ? 'bad' : ''}" data-mt="${side}:${esc(id)}" ${done ? 'disabled' : ''}>${esc(side === 'L' ? say(w, S).ar : w.tr)}</button>`; };
-  return `<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
+  return `${backBtn('alistirma')}<h1>Eşleştirme</h1><div class="muted">${G.done.size}/${G.ids.length} eşleşti · ${G.miss} hata</div><div class="bar"><i style="width:${G.done.size / G.ids.length * 100}%"></i></div>
   <div class="match"><div>${G.L.map(id => tile('L', id)).join('')}</div><div>${G.R.map(id => tile('R', id)).join('')}</div></div>`;
 }
 

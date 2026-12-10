@@ -72,9 +72,18 @@ function diag() {
 function go(v) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
+  if (v !== ui.cur) ui.prev = ui.cur;
   ui.cur = v; render(); window.scrollTo(0, 0);
   try { history.replaceState(null, '', '#' + v); } catch (e) { }
 }
+
+/** Telefonun geri tuşu: açık pencereyi kapatır ya da bir üst sayfaya döner. Ana sayfadaysa false (uygulama arka plana geçer). */
+window.aoBack = () => {
+  const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
+  if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
+  const to = V.parentOf(ui.cur, T, ui.prev); if (!to) return false;
+  go(to); return true;
+};
 
 /* ---------- Test ve alıştırmalar (tek soru motoru: quiz.js) ---------- */
 function startTest(mode) {
