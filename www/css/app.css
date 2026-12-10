@@ -289,3 +289,8 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .hmark{font-size:40px;min-width:64px;text-align:center;line-height:1.4}
 .hq{font-size:72px;line-height:1.6;margin:8px 0}
 .resume{align-items:center;gap:10px;border-color:var(--gold);margin:10px 0}
+/* Hafız sesi */
+.hzbox{margin:10px 0}
+.ayah{position:relative}
+.ayah .hza{position:absolute;left:0;top:4px;width:38px;height:38px}
+.ayah.playing{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:12px}

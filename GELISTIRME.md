@@ -120,4 +120,4 @@ npx cap open android   # Android Studio ile açar (bilgisayarda Android Studio g
 - Arapça metin `quran-json` paketinden (Kral Fahd Kompleksi, Osmanlı hattı) **değiştirilmeden** alınır. Test, metnin kaynakla birebir aynı olduğunu denetler.
 - Okunuş ve kelime kelime anlam `content/sureler-tr.json` dosyasındadır (meal yoktur). Her ayette anlam sayısı kelime sayısına eşit olmalıdır.
 - Yeni sure eklemek ya da düzeltmek: `content/sureler-tr.json` dosyasını düzenleyin, sonra `node scripts/sureler.mjs` ve `npm test`.
-- Hafız sesi henüz yok (telif izni ve internet kullanımı için onay bekleniyor). Kur'an için telefonun yapay sesi kullanılmaz.
+- Hafız sesi `www/js/hafiz.js` içinde hazır ama **kapalı** (`ACIK = false`): everyayah.com'dan izin bekleniyor. İzin gelince `ACIK = true` yapılır, gizlilik politikasına ses dosyalarının indirildiği yer eklenir. Deneme için: `localStorage['ao.hafizdeneme'] = '1'` (sanal telefon testi böyle dener). Kur'an için telefonun yapay sesi kullanılmaz.

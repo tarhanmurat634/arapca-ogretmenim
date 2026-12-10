@@ -6,6 +6,7 @@ import * as speech from './speech.js';
 import * as V from './views.js';
 import * as CV from './ceviri.js';
 import * as H from './harf.js';
+import * as HZ from './hafiz.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -30,7 +31,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -60,6 +61,7 @@ function render() {
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);  // kurma işlemi bitsin diye kısa bekleme
+  if ((ui.cur === 'sure' || ui.cur === 'sureler') && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; HZ.have().then(h => { ui.hz.have = h; ui.hz.checking = false; if (ui.cur === 'sure' || ui.cur === 'sureler') render(); }); }
   if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
@@ -73,6 +75,7 @@ const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
+  if (ui.cur === 'sure' && v !== 'sure') HZ.stop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
   if (v === 'home') hist.length = 0;
   ui.cur = v; render(); window.scrollTo(0, 0);
@@ -91,6 +94,23 @@ window.aoBack = () => {
   go(hist.length ? hist.pop() : V.parentOf(ui.cur, T, ui.prev) || 'home', true); return true;
 };
 let lastBack = 0;
+
+/* ---------- Hafız sesi (izin alınana kadar kapalı: hafiz.js ACIK) ---------- */
+async function hzDownload() {
+  const z = ui.hz; if (z.dl) return;
+  z.dl = [0, HZ.files(data.sureler.surahs).length]; render();
+  try { await HZ.download(HZ.files(data.sureler.surahs), (a, t) => { z.dl = [a, t]; if (ui.cur === 'sure') render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
+  catch (e) { store.logError('Hafız sesi indirilemedi: ' + (e && e.message)); toast('İndirme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin; kaldığı yerden sürer.'); }
+  z.dl = null; z.have = await HZ.have(); render();
+}
+/** ai'den başlayarak çalar; tek: yalnızca o ayet. Sure başında besmele (Fâtiha ve Tevbe hariç). */
+function hzPlay(ai, tek) {
+  const s = data.sureler.surahs.find(x => x.n === ui.sure); if (!s) return;
+  const rep = ui.hz.rep || 1;
+  let list = tek ? HZ.playlist(s.n, ai + 1, rep, ai + 1) : HZ.playlist(s.n, s.ayahs.length, rep, ai + 1);
+  if (!tek && ai === 0 && s.n !== 1 && s.n !== 9) list = [HZ.file(1, 1), ...list];
+  HZ.play(list, f => { ui.hz.cur = f; if (ui.cur === 'sure') render(); });
+}
 
 /* ---------- Test ve alıştırmalar (tek soru motoru: quiz.js) ---------- */
 function startTest(mode) {
@@ -284,6 +304,10 @@ const actions = {
   async nTest() { if (await notify.test(S.name)) toast('Şimdi bir bildirim gelmeli; 1 dakika sonra da ikincisi. Gelmezse bana yazın.'); else toast('Bildirim izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.'); },
   async nRing() { if (await notify.ringTest()) toast('Alarm çalıyor. Susturmak için bildirimdeki Sustur\'a dokunun.'); else toast('Alarm denenemedi. Bildirim iznini kontrol edin.'); },
   cvDl() { cvDownload(); },
+  hzDl() { hzDownload(); },
+  hzAll() { hzPlay(0); },
+  hzStop() { HZ.stop(); },
+  async hzDel() { if (!confirm('Hafız sesi telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = new Set(); render(); },
   cvSwap() { const v = ui.cv; keepCvText(); [v.from, v.to] = [v.to, v.from]; if (v.out) { v.text = v.out; v.out = ''; } render(); },
   cvMic() { cvListen(); },
   cvGo() { keepCvText(); cvTranslate(); },
@@ -429,6 +453,8 @@ document.addEventListener('click', e => {
   else if (d.style) { S.style = d.style; save(); render(); }
   else if (d.gender) { S.gender = d.gender; save(); render(); }
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
+  else if (d.hza != null) hzPlay(+d.hza, true);
+  else if (d.hzr) { ui.hz.rep = +d.hzr; render(); }
   else if (actions[b.id]) actions[b.id]();
 });
 document.addEventListener('input', e => {
