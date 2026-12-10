@@ -69,21 +69,28 @@ function diag() {
   const el = $('#diag'); if (el) el.textContent = speech.diagText();
   const vd = $('#verdict'); if (vd) vd.textContent = speech.verdict();
 }
-function go(v) {
+const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
+function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
-  if (v !== ui.cur) ui.prev = ui.cur;
+  if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
+  if (v === 'home') hist.length = 0;
   ui.cur = v; render(); window.scrollTo(0, 0);
   try { history.replaceState(null, '', '#' + v); } catch (e) { }
 }
 
-/** Telefonun geri tuşu: açık pencereyi kapatır ya da bir üst sayfaya döner. Ana sayfadaysa false (uygulama arka plana geçer). */
+/** Telefonun geri tuşu: açık pencereyi kapatır ya da bir önceki sayfaya döner. Yarım kalan alıştırma silinmez, "Devam et" ile sürer. Ana sayfada iki kez basınca false (uygulama arka plana geçer). */
 window.aoBack = () => {
   const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
-  const to = V.parentOf(ui.cur, T, ui.prev); if (!to) return false;
-  go(to); return true;
+  if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
+    if (Date.now() - lastBack < 2500) return false;
+    lastBack = Date.now(); toast('Çıkmak için geri tuşuna bir kez daha basın.'); return true;
+  }
+  while (hist.length && hist[hist.length - 1] === ui.cur) hist.pop();
+  go(hist.length ? hist.pop() : V.parentOf(ui.cur, T, ui.prev) || 'home', true); return true;
 };
+let lastBack = 0;
 
 /* ---------- Test ve alıştırmalar (tek soru motoru: quiz.js) ---------- */
 function startTest(mode) {
@@ -349,6 +356,7 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (d.say != null) speech.speak(d.say);
   else if (d.slow != null) speech.speak(d.slow, 0.6);
+  else if (d.resume != null) { if (T) { go('test'); autoPlay(); } }
   else if (d.go) { d.go === 'test' ? startTest(d.mode || 'daily') : go(d.go); }
   else if (d.learn) { if (S.learned[d.learn]) delete S.learned[d.learn]; else { S.learned[d.learn] = dayKey(); R.enroll(S, d.learn, dayKey()); } save(); render(); }
   else if (d.letter != null) { ui.letter = +d.letter; render(); speech.speak(data.letters[ui.letter].name); }

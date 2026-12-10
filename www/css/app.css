@@ -288,3 +288,4 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .hk{margin-top:12px}
 .hmark{font-size:40px;min-width:64px;text-align:center;line-height:1.4}
 .hq{font-size:72px;line-height:1.6;margin:8px 0}
+.resume{align-items:center;gap:10px;border-color:var(--gold);margin:10px 0}

@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.3 (2026-12-10)
+- Geri tuşu artık gerçekten geldiğiniz sayfaya döner (ör. Rehber'den Pratik'e geçtiyseniz geri tuşu Rehber'e götürür). Ana sayfada yanlışlıkla çıkılmasın diye iki kez basmak gerekir.
+- Yarım kalan alıştırma kaybolmaz: Ana sayfada, Pratik'te ve ders sayfasında "Yarım kalan … Devam et" kartı çıkar, kaldığınız sorudan sürer.
+
 ## 1.8.2 (2026-12-10)
 - Geri dönüş: Pratik alıştırmalarında, derslerin soru ekranında, eşleştirme oyununda, yaz-boz tahtasında ve Ayarlar'da "‹ Geri" düğmesi eklendi. Telefonun geri tuşu artık uygulamayı kapatmıyor; bir üst sayfaya dönüyor (ör. Sure → Sureler → Rehber → Ana sayfa). Ana sayfada geri tuşu uygulamayı arka plana alır.
 

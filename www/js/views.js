@@ -55,6 +55,10 @@ export function parentOf(v, T, prev) {
   if (v === 'ayarlar') return prev && prev !== 'ayarlar' ? prev : 'home';
   return BACK[v] || 'home';
 }
+/** Yarım kalan alıştırma: kaldığı sorudan sürdürülür */
+export const halfTest = T => !!(T && !T.placement && T.i > 0 && T.i < T.qs.length);
+const resume = (c, lessonId) => halfTest(c.T) && (!lessonId || (c.T.lesson && c.T.lesson.id === lessonId))
+  ? `<div class="card row resume"><div class="grow"><b>Yarım kalan: ${esc(c.T.title)}</b><div class="muted">Soru ${c.T.i + 1} / ${c.T.qs.length} · ${c.T.ok} doğru</div></div><button class="btn" data-resume>Devam et ›</button></div>` : '';
 const backBtn = (to, extra = '') => `<button class="btn alt" data-go="${to}"${extra}>‹ ${BACK_NAME[to] || 'Geri'}</button>`;
 
 const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
@@ -106,7 +110,7 @@ export function home(c) {
   const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
   const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
-  return `${notes}${welcome}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
+  return `${notes}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
@@ -140,7 +144,7 @@ export function ders(c) {
   if (!l) return '<p>Ders bulunamadı.</p>';
   const its = l.words ? l.words.map(id => c.byId[id]) : l.sentences.map(id => c.item('sentences', id));
   const all = its.map(x => say(x, S).ar).join('، ');
-  return `<button class="btn alt" data-go="dersler">‹ Dersler</button><h1>${esc(l.title)}</h1>
+  return `<button class="btn alt" data-go="dersler">‹ Dersler</button><h1>${esc(l.title)}</h1>${resume(c, l.id)}
   <p class="muted" style="margin-top:-6px">1. Önce ${l.words ? 'kelimeleri' : 'cümleleri'} dinleyin ve okunuşlarına bakın. 2. Hazır olunca alıştırmaya geçin.</p>
   <div class="btns" style="margin-top:0"><button class="btn alt" data-slow="${esc(all)}">${I.spk}Hepsini dinle</button></div>
   ${l.words ? its.map(w => wordRow(w, S)).join('') : its.map(x => { const v = say(x, S); return `<div class="card sent row"><div class="grow"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(x.tr)}</div></div><button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; }).join('')}
@@ -304,7 +308,7 @@ export function test(c) {
 export function alistirma(c) {
   const { S, ui, data } = c, cats = ['Tümü', ...new Set(data.words.filter(w => c.open.words.has(w.id)).map(w => w.cat))], ns = c.open.sentences.size;
   const card = k => `<button class="mode" data-ex="${k}"><b>${esc(KINDS[k].title)}</b><small>${esc(KINDS[k].hint)}</small></button>`;
-  return `<h1>Pratik</h1><p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
+  return `<h1>Pratik</h1>${resume(c)}<p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
   <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
