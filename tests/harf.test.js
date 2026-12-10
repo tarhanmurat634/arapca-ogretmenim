@@ -53,3 +53,14 @@ test('soru: doğru cevap seçenekler arasında, seçenekler tekrarsız', () => {
     }
   }
 });
+
+test('birleşik yazılış: harflerin kelimedeki biçimi', () => {
+  const L = JSON.parse(readFileSync(new URL('../www/data/letters.json', import.meta.url)));
+  const f = w => H.joinSteps(w, L).map(s => s.form).join(',');
+  assert.equal(f('كِتَاب'), 'Başta,Ortada,Sonda,Tek');
+  assert.equal(f('دَرْس'), 'Tek,Tek,Tek');
+  assert.equal(f('قَلَم'), 'Başta,Ortada,Sonda');
+  assert.equal(f('وَرْد'), 'Tek,Tek,Tek');
+  assert.equal(H.joinSteps('بَيْت', L)[1].glyph, 'ـيـ');
+  L.forEach(l => assert.ok(H.joinSteps(l.ex.ar, L).length >= 2, l.ex.ar));
+});

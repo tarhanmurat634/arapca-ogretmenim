@@ -490,6 +490,8 @@ document.addEventListener('click', e => {
   else if (d.go) { d.go === 'test' ? startTest(d.mode || 'daily') : go(d.go); }
   else if (d.learn) { if (S.learned[d.learn]) delete S.learned[d.learn]; else { S.learned[d.learn] = dayKey(); R.enroll(S, d.learn, dayKey()); } save(); render(); }
   else if (d.letter != null) { ui.letter = +d.letter; render(); speech.speak(data.letters[ui.letter].name); }
+  else if (d.bs != null) { ui.bs = +d.bs; render(); }
+  else if (d.bw != null) { ui.bw = +d.bw; ui.bs = 0; render(); }
   else if (d.hm) { ui.hm = d.hm; if (d.hm === 'oku' && !ui.hq) newHq(); render(); window.scrollTo(0, 0); }
   else if (d.hl != null) { ui.letter = +d.hl; render(); window.scrollTo(0, 0); }
   else if (d.hk) { ui.hk = d.hk; newHq(); render(); }

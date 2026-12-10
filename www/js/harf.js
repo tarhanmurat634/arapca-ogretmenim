@@ -110,3 +110,24 @@ export function question(kind, { letters, words = [], r = Math.random }) {
 }
 
 function shuffleR(a, r) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+/** Sola (sonraki harfe) bağlanmayan harfler */
+export const NOJOIN_NEXT = 'اأإآدذرزوؤءة';
+const FORM_NOTE = {
+  Tek: 'Ne sağındaki ne solundaki harfe bağlanır; tek başına yazılır.',
+  'Başta': 'Sağındaki harfe bağlanmaz, solundaki harfe bağlanır.',
+  Ortada: 'Hem sağındaki hem solundaki harfe bağlanır.',
+  Sonda: 'Sağındaki harfe bağlanır, solundaki harfe bağlanmaz.',
+};
+/** Kelimenin her harfi hangi biçimde yazılır? (birleşik yazılışı adım adım göstermek için) */
+export function joinSteps(word, letters) {
+  const parts = split(word, letters);
+  return parts.map((p, i) => {
+    const prev = i > 0 && !NOJOIN_NEXT.includes(parts[i - 1].ch) && p.ch !== 'ء';
+    const next = i < parts.length - 1 && !NOJOIN_NEXT.includes(p.ch) && parts[i + 1].ch !== 'ء';
+    const form = prev && next ? 'Ortada' : prev ? 'Sonda' : next ? 'Başta' : 'Tek';
+    const stop = NOJOIN_NEXT.includes(p.ch) && i < parts.length - 1;
+    const note = stop ? (prev ? 'Sağındaki harfe bağlanır. ' : 'Sağındaki harfe bağlanmaz. ') + 'Bu harf solundaki harfe hiç bağlanmaz; bu yüzden sonraki harf yeniden başlar.' : FORM_NOTE[form];
+    return { ch: p.ch, name: p.name, form, glyph: (prev ? '\u0640' : '') + p.ch + (next ? '\u0640' : ''), note };
+  });
+}

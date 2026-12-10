@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.2 (2026-12-10)
+- Harfler > **Birleşik**: harflerin kelimede nasıl birleştiği adım adım. 28 örnek kelime harf harf kurulur; her adımda harfin biçimi (tek, başta, ortada, sonda) ve nedeni yazar. Sola bağlanmayan 6 harf (ا د ذ ر ز و) ayrıca anlatılır. Bölüm düğmelerinin adları kısaldı (Hareke, Hece) ki ekrana sığsın.
+
 ## 1.10.1 (2026-12-10)
 - Kısa sureler: iki grup artık alt alta değil, düğmeyle açılıyor ("Fâtiha ve Fil'den aşağı" / "Duhâ – Hümeze"); uzun kaydırma gerekmez. Bir sureden geri dönünce o surenin grubu açık kalır.
 

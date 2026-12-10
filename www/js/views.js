@@ -180,13 +180,14 @@ export function rapor(c) {
   ${miss.length ? `<h2>Zorlandığınız kelimeler</h2>${miss.map(x => wordRow(x, S)).join('')}` : ''}`;
 }
 
-const HMODES = [['harf', 'Harfler'], ['hareke', 'Harekeler'], ['hece', 'Heceler'], ['oku', 'Okuma']];
+const HMODES = [['harf', 'Harfler'], ['bag', 'Birleşik'], ['hareke', 'Hareke'], ['hece', 'Hece'], ['oku', 'Okuma']];
 
 export function harfler(c) {
   const m = c.ui.hm || 'harf', top = `${subnav('harfler')}<div class="seg">${HMODES.map(([k, t]) => `<button data-hm="${k}" aria-pressed="${m === k}">${t}</button>`).join('')}</div>`;
   if (m === 'hareke') return top + harekeler();
   if (m === 'hece') return top + heceler(c);
   if (m === 'oku') return top + okuma(c);
+  if (m === 'bag') return top + birlesik(c);
   return top + harfKart(c);
 }
 
@@ -218,6 +219,21 @@ function okuma(c) {
   ${done ? `<p style="font-weight:700" class="${q.options[ui.hp] === q.answer ? '' : 'err'}">${q.options[ui.hp] === q.answer ? 'Doğru!' : 'Doğrusu: ' + esc(q.answer)}${q.tr ? ' · <span class="muted" style="font-weight:400">' + esc(q.tr) + '</span>' : ''}</p>
   ${parts.length ? `<p class="muted" style="margin-bottom:4px">Harfleri (sağdan sola):</p><div class="sylls" dir="rtl">${parts.map(p => `<div class="sp"><span class="ar">${esc(p.ch)}</span><small>${esc(p.name)}</small></div>`).join('')}</div><p class="muted" style="font-size:14px">Harfler birleşince biçimleri değişir; bitişmeyen harflerden (ا د ذ ر ز و) sonra yeni bir parça başlar.</p>` : ''}
   <div class="btns" style="justify-content:center"><button class="ib" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn" data-hnext>Sonraki ›</button></div>` : ''}</div>`;
+}
+
+function birlesik(c) {
+  const Ls = c.data.letters, wi = ((c.ui.bw || 0) % Ls.length + Ls.length) % Ls.length, ex = Ls[wi].ex;
+  const steps = H.joinSteps(ex.ar, Ls), n = steps.length, k = Math.min(c.ui.bs == null ? 0 : c.ui.bs, n);
+  const bare = steps.map(s => s.ch), built = bare.slice(0, k).join(''), rest = bare.slice(k);
+  const cur = k > 0 ? steps[k - 1] : null;
+  return `<h1>Birleşik yazılış</h1><p class="muted">Arapça harfler kelimede birbirine bağlanır ve bulunduğu yere göre biçim değiştirir. Kelimeyi harf harf kuralım: <b>İleri</b>'ye basın.</p>
+  <div class="card bag"><div class="row"><div class="grow"><span class="ar" style="font-size:34px">${esc(ex.ar)}</span> <span class="tl">${esc(ex.tl)}</span> · <b>${esc(ex.tr)}</b></div><button class="ib" data-say="${esc(ex.ar)}" aria-label="Dinle">${I.spk}</button></div>
+  <div class="bagw" dir="rtl"><span class="ar built">${esc(built)}</span>${rest.map(ch => `<span class="ar loose">${esc(ch)}</span>`).join('')}</div>
+  ${cur ? `<div class="bstep"><div class="ar bglyph">${esc(cur.glyph)}</div><div><b>${k}. harf: ${esc(cur.name)} <span class="ar">${esc(cur.ch)}</span> · ${esc(cur.form)}</b><div class="muted">${esc(cur.note)}</div></div></div>` : `<p class="muted">Harfler önce ayrı ayrı duruyor (sağdan sola okunur).</p>`}
+  <div class="btns" style="justify-content:center"><button class="btn alt" data-bs="${k - 1}" ${k === 0 ? 'disabled' : ''}>‹ Geri</button><button class="btn" data-bs="${k + 1}" ${k === n ? 'disabled' : ''}>İleri ›</button><button class="btn alt" data-bs="${k === n ? 0 : n}">${k === n ? 'Baştan' : 'Hepsi'}</button></div>
+  ${k === n ? `<div class="forms" dir="rtl">${steps.map(s => `<div><div class="ar">${esc(s.glyph)}</div><small>${esc(s.name)} · ${esc(s.form)}</small></div>`).join('')}</div>` : ''}</div>
+  <div class="btns" style="justify-content:center"><button class="btn alt" data-bw="${wi - 1}">‹ Önceki kelime</button><button class="btn alt" data-bw="${wi + 1}">Sonraki kelime ›</button></div>
+  <p class="muted" style="font-size:14px">Sola bağlanmayan 6 harf: <span class="ar" dir="rtl" style="display:inline-block">ا د ذ ر ز و</span> Bunlardan sonra gelen harf yeni bir parça gibi başlar.</p>`;
 }
 
 function harfKart(c) {
