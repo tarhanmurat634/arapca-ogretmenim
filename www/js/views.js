@@ -465,7 +465,7 @@ export function sureler(c) {
   return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Okunuş ve kelime anlamları kontrol aşamasındadır.</p>')
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek</b><div class="btns">${due.map(n => `<button class="btn" data-sure="${n}">${esc(name(n))}</button>`).join('')}</div></div>` : '')
     + (() => { const kisa = x => x.n === 1 || x.n >= 93, g = c.ui.sg === 'diger' ? 'diger' : 'kisa';
-      return `<div class="chips"><button data-sg="kisa" aria-pressed="${g === 'kisa'}">Kısa sureler (${d.surahs.filter(kisa).length})</button><button data-sg="diger" aria-pressed="${g === 'diger'}">Yâsîn, Mülk, Amme (${d.surahs.length - d.surahs.filter(kisa).length})</button></div>`; })()
+      return `<div class="chips"><button data-sg="kisa" aria-pressed="${g === 'kisa'}">Kısa sureler (${d.surahs.filter(kisa).length})</button><button data-sg="diger" aria-pressed="${g === 'diger'}">Diğer sureler (${d.surahs.length - d.surahs.filter(kisa).length})</button></div>`; })()
     + `<div class="surahs">${d.surahs.filter(x => (c.ui.sg === 'diger') !== (x.n === 1 || x.n >= 93)).map(s => { const h = E.st(S, s.n); return `<button class="surah${h && h.s === 'done' ? ' done' : ''}" data-sure="${s.n}"><span class="qar">${esc(s.name)}</span><b>${esc(s.tr)}</b><small>${s.ayahs.length} ayet${h ? ' · ' + E.phase(h) : ''}</small></button>`; }).join('')}</div>
   <details class="card info"><summary><b>🧠 Ezber yöntemleri</b></summary><ul>
   <li><b>Kelime kelime:</b> Önce her kelimenin anlamını öğrenin; anlamını bildiğiniz söz daha kolay akılda kalır.</li>

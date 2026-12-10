@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.4 (2026-12-10)
+- Sureler: ikinci sekmenin adı "Diğer sureler" oldu.
+
 ## 1.9.3 (2026-12-10)
 - Sureler sayfası iki sekmeye ayrıldı: "Kısa sureler" (Fâtiha ve Duhâ–Nâs, 23 sure) ve "Yâsîn, Mülk, Amme" (17 sure). Bir sureden geri dönünce o surenin sekmesi açık kalır.
 
