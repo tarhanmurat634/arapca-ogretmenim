@@ -81,6 +81,526 @@
    ]
   },
   {
+   "n": 67,
+   "name": "الملك",
+   "tr": "Mülk",
+   "ayahs": [
+    {
+     "ar": "تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ",
+     "tl": "Tebârakellezî bi yedihil mülkü ve hüve alâ külli şey'in kadîr.",
+     "w": [
+      "yücedir (bereketlidir)",
+      "ki O",
+      "elindedir",
+      "mülk (hükümranlık)",
+      "ve O",
+      "üzerine",
+      "her",
+      "şey",
+      "gücü yetendir"
+     ]
+    },
+    {
+     "ar": "ٱلَّذِي خَلَقَ ٱلۡمَوۡتَ وَٱلۡحَيَوٰةَ لِيَبۡلُوَكُمۡ أَيُّكُمۡ أَحۡسَنُ عَمَلٗاۚ وَهُوَ ٱلۡعَزِيزُ ٱلۡغَفُورُ",
+     "tl": "Ellezî halakal mevte vel hayâte li yeblüveküm eyyüküm ahsenü amelâ, ve hüvel azîzül ğafûr.",
+     "w": [
+      "ki O",
+      "yarattı",
+      "ölümü",
+      "ve hayatı",
+      "sizi denemek için",
+      "hanginizin",
+      "daha güzel",
+      "amelce",
+      "ve O",
+      "Azîz (mutlak güçlü)",
+      "Ğafûr (çok bağışlayan)"
+     ]
+    },
+    {
+     "ar": "ٱلَّذِي خَلَقَ سَبۡعَ سَمَٰوَٰتٖ طِبَاقٗاۖ مَّا تَرَىٰ فِي خَلۡقِ ٱلرَّحۡمَٰنِ مِن تَفَٰوُتٖۖ فَٱرۡجِعِ ٱلۡبَصَرَ هَلۡ تَرَىٰ مِن فُطُورٖ",
+     "tl": "Ellezî halaka seb'a semâvâtin tıbâkâ, mâ terâ fî halkır rahmâni min tefâvüt, ferci'il basara hel terâ min futûr.",
+     "w": [
+      "ki O",
+      "yarattı",
+      "yedi",
+      "gök",
+      "kat kat",
+      "-mazsın",
+      "görür",
+      "-de",
+      "yaratılışı",
+      "Rahmân'ın",
+      "hiçbir",
+      "uyumsuzluk",
+      "çevir",
+      "gözünü",
+      "-mı",
+      "görüyorsun",
+      "hiçbir",
+      "çatlak"
+     ]
+    },
+    {
+     "ar": "ثُمَّ ٱرۡجِعِ ٱلۡبَصَرَ كَرَّتَيۡنِ يَنقَلِبۡ إِلَيۡكَ ٱلۡبَصَرُ خَاسِئٗا وَهُوَ حَسِيرٞ",
+     "tl": "Sümmerci'il basara kerrateyni yenkalib ileykel basaru hâsien ve hüve hasîr.",
+     "w": [
+      "sonra",
+      "çevir",
+      "gözünü",
+      "iki kez daha",
+      "döner",
+      "sana",
+      "göz",
+      "aciz",
+      "ve o",
+      "yorgun düşmüş"
+     ]
+    },
+    {
+     "ar": "وَلَقَدۡ زَيَّنَّا ٱلسَّمَآءَ ٱلدُّنۡيَا بِمَصَٰبِيحَ وَجَعَلۡنَٰهَا رُجُومٗا لِّلشَّيَٰطِينِۖ وَأَعۡتَدۡنَا لَهُمۡ عَذَابَ ٱلسَّعِيرِ",
+     "tl": "Ve lekad zeyyennes semâed dünyâ bi mesâbîha ve ce'alnâhâ rucûmen liş şeyâtîn, ve a'tednâ lehüm azâbes saîr.",
+     "w": [
+      "ve andolsun",
+      "süsledik",
+      "göğü",
+      "dünya (en yakın)",
+      "kandillerle",
+      "ve onları kıldık",
+      "taşlar (atış)",
+      "şeytanlar için",
+      "ve hazırladık",
+      "onlara",
+      "azabını",
+      "alevli ateşin"
+     ]
+    },
+    {
+     "ar": "وَلِلَّذِينَ كَفَرُواْ بِرَبِّهِمۡ عَذَابُ جَهَنَّمَۖ وَبِئۡسَ ٱلۡمَصِيرُ",
+     "tl": "Ve lillezîne keferû bi rabbihim azâbü cehennem, ve bi'sel masîr.",
+     "w": [
+      "ve ki onlar için",
+      "inkâr ettiler",
+      "Rablerini",
+      "azabı",
+      "cehennem",
+      "ve ne kötü",
+      "varılacak yer"
+     ]
+    },
+    {
+     "ar": "إِذَآ أُلۡقُواْ فِيهَا سَمِعُواْ لَهَا شَهِيقٗا وَهِيَ تَفُورُ",
+     "tl": "İzâ ulkû fîhâ semi'û lehâ şehîkan ve hiye tefûr.",
+     "w": [
+      "zaman",
+      "atıldıkları",
+      "oraya",
+      "işitirler",
+      "onun",
+      "korkunç bir ses",
+      "ve o",
+      "kaynar"
+     ]
+    },
+    {
+     "ar": "تَكَادُ تَمَيَّزُ مِنَ ٱلۡغَيۡظِۖ كُلَّمَآ أُلۡقِيَ فِيهَا فَوۡجٞ سَأَلَهُمۡ خَزَنَتُهَآ أَلَمۡ يَأۡتِكُمۡ نَذِيرٞ",
+     "tl": "Tekâdü temeyyezü minel ğayz, küllemâ ulkıye fîhâ fevcün seelehüm hazenetühâ e lem ye'tiküm nezîr.",
+     "w": [
+      "neredeyse",
+      "parçalanır",
+      "-den",
+      "öfke",
+      "her ne zaman",
+      "atıldı",
+      "oraya",
+      "bir topluluk",
+      "onlara sorar",
+      "bekçileri",
+      "-madı mı",
+      "size geldi",
+      "uyarıcı"
+     ]
+    },
+    {
+     "ar": "قَالُواْ بَلَىٰ قَدۡ جَآءَنَا نَذِيرٞ فَكَذَّبۡنَا وَقُلۡنَا مَا نَزَّلَ ٱللَّهُ مِن شَيۡءٍ إِنۡ أَنتُمۡ إِلَّا فِي ضَلَٰلٖ كَبِيرٖ",
+     "tl": "Kâlû belâ kad câenâ nezîrun fe kezzebnâ ve kulnâ mâ nezzelallâhü min şey', in entüm illâ fî dalâlin kebîr.",
+     "w": [
+      "dediler",
+      "evet",
+      "muhakkak",
+      "bize geldi",
+      "uyarıcı",
+      "ama yalanladık",
+      "ve dedik",
+      "-madı",
+      "indirdi",
+      "Allah",
+      "hiçbir",
+      "şey",
+      "değilsiniz",
+      "siz",
+      "ancak",
+      "içinde",
+      "sapıklık",
+      "büyük"
+     ]
+    },
+    {
+     "ar": "وَقَالُواْ لَوۡ كُنَّا نَسۡمَعُ أَوۡ نَعۡقِلُ مَا كُنَّا فِيٓ أَصۡحَٰبِ ٱلسَّعِيرِ",
+     "tl": "Ve kâlû lev künnâ nesme'u ev na'kılü mâ künnâ fî ashâbis saîr.",
+     "w": [
+      "ve dediler",
+      "eğer",
+      "olsaydık",
+      "dinliyor",
+      "veya",
+      "aklımızı kullanıyor",
+      "-mazdık",
+      "olurduk",
+      "arasında",
+      "halkı",
+      "alevli ateş"
+     ]
+    },
+    {
+     "ar": "فَٱعۡتَرَفُواْ بِذَنۢبِهِمۡ فَسُحۡقٗا لِّأَصۡحَٰبِ ٱلسَّعِيرِ",
+     "tl": "Fa'terafû bi zenbihim, fe suhkan li ashâbis saîr.",
+     "w": [
+      "itiraf ettiler",
+      "günahlarını",
+      "uzak olsun (yok olsun)",
+      "halkı",
+      "alevli ateş"
+     ]
+    },
+    {
+     "ar": "إِنَّ ٱلَّذِينَ يَخۡشَوۡنَ رَبَّهُم بِٱلۡغَيۡبِ لَهُم مَّغۡفِرَةٞ وَأَجۡرٞ كَبِيرٞ",
+     "tl": "İnnellezîne yahşevne rabbehüm bil ğaybi lehüm mağfiratün ve ecrun kebîr.",
+     "w": [
+      "şüphesiz",
+      "ki onlar",
+      "korkarlar",
+      "Rablerinden",
+      "görmeden",
+      "onlar için",
+      "bağışlanma",
+      "ve ecir",
+      "büyük"
+     ]
+    },
+    {
+     "ar": "وَأَسِرُّواْ قَوۡلَكُمۡ أَوِ ٱجۡهَرُواْ بِهِۦٓۖ إِنَّهُۥ عَلِيمُۢ بِذَاتِ ٱلصُّدُورِ",
+     "tl": "Ve esirrû kavleküm evicherû bih, innehû alîmün bi zâtis sudûr.",
+     "w": [
+      "ve gizleyin",
+      "sözünüzü",
+      "veya",
+      "açığa vurun",
+      "onu",
+      "şüphesiz O",
+      "bilendir",
+      "özünü",
+      "göğüsler (kalpler)"
+     ]
+    },
+    {
+     "ar": "أَلَا يَعۡلَمُ مَنۡ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلۡخَبِيرُ",
+     "tl": "E lâ ya'lemü men halak, ve hüvel latîful habîr.",
+     "w": [
+      "-maz mı",
+      "bilir",
+      "kim",
+      "yarattı",
+      "ve O",
+      "Latîf (en ince şeyi bilen)",
+      "Habîr (her şeyden haberdar)"
+     ]
+    },
+    {
+     "ar": "هُوَ ٱلَّذِي جَعَلَ لَكُمُ ٱلۡأَرۡضَ ذَلُولٗا فَٱمۡشُواْ فِي مَنَاكِبِهَا وَكُلُواْ مِن رِّزۡقِهِۦۖ وَإِلَيۡهِ ٱلنُّشُورُ",
+     "tl": "Hüvellezî ceale lekümül arda zelûlen femşû fî menâkibihâ ve kulû min rizkıh, ve ileyhin nüşûr.",
+     "w": [
+      "O",
+      "ki O",
+      "kıldı",
+      "sizin için",
+      "yeri",
+      "boyun eğen (elverişli)",
+      "yürüyün",
+      "üzerinde",
+      "omuzları (yolları)",
+      "ve yiyin",
+      "-den",
+      "rızkı",
+      "ve O'nadır",
+      "diriliş"
+     ]
+    },
+    {
+     "ar": "ءَأَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يَخۡسِفَ بِكُمُ ٱلۡأَرۡضَ فَإِذَا هِيَ تَمُورُ",
+     "tl": "E emintüm men fis semâi en yahsife bikümül arda fe izâ hiye temûr.",
+     "w": [
+      "güvendiniz mi",
+      "kim",
+      "-de",
+      "gök",
+      "ki",
+      "batırır",
+      "sizi",
+      "yere",
+      "o zaman",
+      "o",
+      "çalkalanır"
+     ]
+    },
+    {
+     "ar": "أَمۡ أَمِنتُم مَّن فِي ٱلسَّمَآءِ أَن يُرۡسِلَ عَلَيۡكُمۡ حَاصِبٗاۖ فَسَتَعۡلَمُونَ كَيۡفَ نَذِيرِ",
+     "tl": "Em emintüm men fis semâi en yürsile aleyküm hâsıbâ, fe sete'lemûne keyfe nezîr.",
+     "w": [
+      "yoksa",
+      "güvendiniz mi",
+      "kim",
+      "-de",
+      "gök",
+      "ki",
+      "gönderir",
+      "üzerinize",
+      "taş yağdıran rüzgâr",
+      "yakında bileceksiniz",
+      "nasılmış",
+      "uyarım"
+     ]
+    },
+    {
+     "ar": "وَلَقَدۡ كَذَّبَ ٱلَّذِينَ مِن قَبۡلِهِمۡ فَكَيۡفَ كَانَ نَكِيرِ",
+     "tl": "Ve lekad kezzebellezîne min kablihim fe keyfe kâne nekîr.",
+     "w": [
+      "ve andolsun",
+      "yalanladı",
+      "ki onlar",
+      "-den",
+      "öncekiler",
+      "nasıl",
+      "oldu",
+      "inkârımın karşılığı"
+     ]
+    },
+    {
+     "ar": "أَوَلَمۡ يَرَوۡاْ إِلَى ٱلطَّيۡرِ فَوۡقَهُمۡ صَـٰٓفَّـٰتٖ وَيَقۡبِضۡنَۚ مَا يُمۡسِكُهُنَّ إِلَّا ٱلرَّحۡمَٰنُۚ إِنَّهُۥ بِكُلِّ شَيۡءِۭ بَصِيرٌ",
+     "tl": "E ve lem yerav iletayri fevkahüm sâffâtin ve yakbıdn, mâ yümsikühünne iller rahmân, innehû bi külli şey'in basîr.",
+     "w": [
+      "-madılar mı",
+      "gör",
+      "-e",
+      "kuşlar",
+      "üstlerinde",
+      "kanat açarak",
+      "ve kanat kapayarak",
+      "-maz",
+      "onları tutar",
+      "başkası",
+      "Rahmân",
+      "şüphesiz O",
+      "her",
+      "şeyi",
+      "görendir"
+     ]
+    },
+    {
+     "ar": "أَمَّنۡ هَٰذَا ٱلَّذِي هُوَ جُندٞ لَّكُمۡ يَنصُرُكُم مِّن دُونِ ٱلرَّحۡمَٰنِۚ إِنِ ٱلۡكَٰفِرُونَ إِلَّا فِي غُرُورٍ",
+     "tl": "Emmen hâzellezî hüve cündün leküm yensuruküm min dûnir rahmân, inil kâfirûne illâ fî ğurûr.",
+     "w": [
+      "yoksa kim",
+      "bu",
+      "ki o",
+      "o",
+      "ordu",
+      "sizin için",
+      "size yardım eder",
+      "-den",
+      "başka",
+      "Rahmân",
+      "değildir",
+      "kâfirler",
+      "ancak",
+      "içinde",
+      "aldanış"
+     ]
+    },
+    {
+     "ar": "أَمَّنۡ هَٰذَا ٱلَّذِي يَرۡزُقُكُمۡ إِنۡ أَمۡسَكَ رِزۡقَهُۥۚ بَل لَّجُّواْ فِي عُتُوّٖ وَنُفُورٍ",
+     "tl": "Emmen hâzellezî yerzükuküm in emseke rizkah, belleccû fî utüvvin ve nüfûr.",
+     "w": [
+      "yoksa kim",
+      "bu",
+      "ki o",
+      "sizi rızıklandırır",
+      "eğer",
+      "tutarsa",
+      "rızkını",
+      "bilakis",
+      "direttiler",
+      "içinde",
+      "azgınlık",
+      "ve nefret (kaçış)"
+     ]
+    },
+    {
+     "ar": "أَفَمَن يَمۡشِي مُكِبًّا عَلَىٰ وَجۡهِهِۦٓ أَهۡدَىٰٓ أَمَّن يَمۡشِي سَوِيًّا عَلَىٰ صِرَٰطٖ مُّسۡتَقِيمٖ",
+     "tl": "E fe men yemşî mükibben alâ vechihî ehdâ em men yemşî seviyyen alâ sırâtın müstekîm.",
+     "w": [
+      "kim mi",
+      "yürür",
+      "kapanarak",
+      "üzerine",
+      "yüzü",
+      "daha doğru yoldadır",
+      "yoksa kim",
+      "yürür",
+      "dimdik",
+      "üzerinde",
+      "yol",
+      "dosdoğru"
+     ]
+    },
+    {
+     "ar": "قُلۡ هُوَ ٱلَّذِيٓ أَنشَأَكُمۡ وَجَعَلَ لَكُمُ ٱلسَّمۡعَ وَٱلۡأَبۡصَٰرَ وَٱلۡأَفۡـِٔدَةَۚ قَلِيلٗا مَّا تَشۡكُرُونَ",
+     "tl": "Kul hüvellezî enşeeküm ve ceale lekümüs sem'a vel ebsâra vel ef'ideh, kalîlen mâ teşkürûn.",
+     "w": [
+      "de ki",
+      "O",
+      "ki O",
+      "sizi var etti",
+      "ve kıldı",
+      "sizin için",
+      "kulağı",
+      "ve gözleri",
+      "ve gönülleri",
+      "pek az",
+      "ne",
+      "şükrediyorsunuz"
+     ]
+    },
+    {
+     "ar": "قُلۡ هُوَ ٱلَّذِي ذَرَأَكُمۡ فِي ٱلۡأَرۡضِ وَإِلَيۡهِ تُحۡشَرُونَ",
+     "tl": "Kul hüvellezî zeraeküm fil ardı ve ileyhi tuhşerûn.",
+     "w": [
+      "de ki",
+      "O",
+      "ki O",
+      "sizi yaydı",
+      "-de",
+      "yeryüzü",
+      "ve O'na",
+      "toplanacaksınız"
+     ]
+    },
+    {
+     "ar": "وَيَقُولُونَ مَتَىٰ هَٰذَا ٱلۡوَعۡدُ إِن كُنتُمۡ صَٰدِقِينَ",
+     "tl": "Ve yekûlûne metâ hâzel va'dü in küntüm sâdıkîn.",
+     "w": [
+      "ve derler",
+      "ne zaman",
+      "bu",
+      "vaat",
+      "eğer",
+      "iseniz",
+      "doğru sözlüler"
+     ]
+    },
+    {
+     "ar": "قُلۡ إِنَّمَا ٱلۡعِلۡمُ عِندَ ٱللَّهِ وَإِنَّمَآ أَنَا۠ نَذِيرٞ مُّبِينٞ",
+     "tl": "Kul innemel ilmü indallâh, ve innemâ ene nezîrun mübîn.",
+     "w": [
+      "de ki",
+      "ancak",
+      "bilgi",
+      "katındadır",
+      "Allah'ın",
+      "ve ancak",
+      "ben",
+      "bir uyarıcıyım",
+      "apaçık"
+     ]
+    },
+    {
+     "ar": "فَلَمَّا رَأَوۡهُ زُلۡفَةٗ سِيٓـَٔتۡ وُجُوهُ ٱلَّذِينَ كَفَرُواْ وَقِيلَ هَٰذَا ٱلَّذِي كُنتُم بِهِۦ تَدَّعُونَ",
+     "tl": "Fe lemmâ raevhü zülfeten sîet vücûhüllezîne keferû ve kîle hâzellezî küntüm bihî teddeûn.",
+     "w": [
+      "zaman",
+      "onu gördükleri",
+      "yakından",
+      "kararır",
+      "yüzleri",
+      "ki onların",
+      "inkâr ettiler",
+      "ve denir",
+      "bu",
+      "ki o",
+      "idiniz",
+      "onu",
+      "istiyorsunuz"
+     ]
+    },
+    {
+     "ar": "قُلۡ أَرَءَيۡتُمۡ إِنۡ أَهۡلَكَنِيَ ٱللَّهُ وَمَن مَّعِيَ أَوۡ رَحِمَنَا فَمَن يُجِيرُ ٱلۡكَٰفِرِينَ مِنۡ عَذَابٍ أَلِيمٖ",
+     "tl": "Kul e raeytüm in ehlekeniyallâhü ve men maıye ev rahımenâ fe men yücîrul kâfirîne min azâbin elîm.",
+     "w": [
+      "de ki",
+      "gördünüz mü (söyleyin)",
+      "eğer",
+      "beni helak ederse",
+      "Allah",
+      "ve kim",
+      "benimle",
+      "veya",
+      "bize merhamet ederse",
+      "kim",
+      "korur",
+      "kâfirleri",
+      "-den",
+      "azap",
+      "acı"
+     ]
+    },
+    {
+     "ar": "قُلۡ هُوَ ٱلرَّحۡمَٰنُ ءَامَنَّا بِهِۦ وَعَلَيۡهِ تَوَكَّلۡنَاۖ فَسَتَعۡلَمُونَ مَنۡ هُوَ فِي ضَلَٰلٖ مُّبِينٖ",
+     "tl": "Kul hüver rahmânü âmennâ bihî ve aleyhi tevekkelnâ, fe sete'lemûne men hüve fî dalâlin mübîn.",
+     "w": [
+      "de ki",
+      "O",
+      "Rahmân'dır",
+      "iman ettik",
+      "O'na",
+      "ve O'na",
+      "tevekkül ettik",
+      "yakında bileceksiniz",
+      "kim",
+      "o",
+      "içinde",
+      "sapıklık",
+      "apaçık"
+     ]
+    },
+    {
+     "ar": "قُلۡ أَرَءَيۡتُمۡ إِنۡ أَصۡبَحَ مَآؤُكُمۡ غَوۡرٗا فَمَن يَأۡتِيكُم بِمَآءٖ مَّعِينِۭ",
+     "tl": "Kul e raeytüm in asbaha mâüküm ğavran fe men ye'tîküm bi mâin maîn.",
+     "w": [
+      "de ki",
+      "gördünüz mü (söyleyin)",
+      "eğer",
+      "olursa",
+      "suyunuz",
+      "yerin dibine çekilmiş",
+      "kim",
+      "size getirir",
+      "su",
+      "akan"
+     ]
+    }
+   ]
+  },
+  {
    "n": 78,
    "name": "النبإ",
    "tr": "Nebe'",
