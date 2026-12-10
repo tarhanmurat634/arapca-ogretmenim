@@ -409,11 +409,12 @@ document.addEventListener('click', e => {
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
   else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
+  else if (d.sg) { ui.sg = d.sg; render(); }
   else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }
   else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
   else if (d.ddone) { E.memorized(S, 'd:' + d.ddone, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue(); }
   else if (d.drev) { const [id, ok] = d.drev.split(':'); E.review(S, 'd:' + id, ok === '1', dayKey()); save(); render(); toast(ok === '1' ? W.cheer(S) : 'Sorun değil, yarın tekrar soracağım.'); }
-  else if (d.sure) { ui.sure = +d.sure; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
+  else if (d.sure) { ui.sure = +d.sure; ui.sg = ui.sure === 1 || ui.sure >= 93 ? 'kisa' : 'diger'; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
   else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }
   else if (d.wm) { const [a, i] = d.wm.split(':').map(Number), s = data.sureler.surahs.find(x => x.n === ui.sure); toast(s.ayahs[a].w[i]); }
   else if (d.lv != null) { ui.lv = +d.lv; ui.rv = {}; render(); }

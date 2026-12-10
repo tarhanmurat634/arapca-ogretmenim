@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.9.3 (2026-12-10)
+- Sureler sayfası iki sekmeye ayrıldı: "Kısa sureler" (Fâtiha ve Duhâ–Nâs, 23 sure) ve "Yâsîn, Mülk, Amme" (17 sure). Bir sureden geri dönünce o surenin sekmesi açık kalır.
+
 ## 1.9.2 (2026-12-10)
 - Sureler: Yâsîn suresi eklendi (83 ayet; Arapça metin kaynaktan birebir, Türkçe okunuş ve kelime kelime anlam; meal yok). Okunuş ve anlamlar din görevlisi kontrolü bekliyor.
 - "Kısa sureler" bölümünün adı "Sureler" oldu.
