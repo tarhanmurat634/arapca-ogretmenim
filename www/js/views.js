@@ -16,6 +16,7 @@ import * as N from './reminders.js';
 import * as P from './prayer.js';
 import * as Z from './zekat.js';
 import * as H from './harf.js';
+import * as DF from './defter.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -43,12 +44,12 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['macera', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle'];
+export const EXTRA = ['macera', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'cocuk' || v === 'macera' ? 'alistirma' : v === 'dinle' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'cocuk' || v === 'macera' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
-const BACK = { tahta: 'alistirma', oyun: 'alistirma', cocuk: 'alistirma', macera: 'alistirma', dinle: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
+const BACK = { tahta: 'alistirma', oyun: 'alistirma', cocuk: 'alistirma', macera: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
   hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber' };
 export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma' };
 export function parentOf(v, T, prev) {
@@ -347,7 +348,7 @@ export function cevir(c) {
     + `<button class="ib ghost" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button></div>`; };
   const ex = ['su', 'teşekkür ederim', 'ne kadar', 'hastane', 'kahve'];
   return `<h1>Çevir</h1>
-  <div class="modes" style="margin-bottom:12px"><button class="mode" data-go="dinle"><b>🎙️ Konuşarak çevir</b><small>Türkçe, Arapça ya da İngilizce konuşun ya da yazın; telefon çevirip sesli okusun. Karşılıklı konuşma modu da var.</small></button></div>
+  <div class="modes" style="margin-bottom:12px">${(() => { const n = (S.defter || []).length, dn = DF.due(S, today).length; return `<button class="mode" data-go="defter"><b>📒 Defterim${n ? ' (' + n + ')' : ''}</b><small>${dn ? dn + ' cümle bugün tekrar bekliyor.' : n ? 'Kaydettiğiniz cümleler ve tekrarları.' : 'Konuşarak çevir\'de bir çeviriyi “Defterime ekle” ile kaydedin, sonra tekrar edin.'}</small></button>`; })()}<button class="mode" data-go="dinle"><b>🎙️ Konuşarak çevir</b><small>Türkçe, Arapça ya da İngilizce konuşun ya da yazın; telefon çevirip sesli okusun. Karşılıklı konuşma modu da var.</small></button></div>
   <p class="muted">Uygulamadaki kelime ve cümlelerde arayın: Türkçe bir kelime ya da cümle yazın, Arapçasını ve okunuşunu görün, dinleyin. Arapça da yazabilirsiniz.</p>
   <input type="search" id="tq" placeholder="Örn: su, teşekkür ederim" value="${esc(ui.tq)}" aria-label="Çevrilecek metin">
   ${!q ? `<div class="chips" style="margin-top:10px">${ex.map(x => `<button data-tq="${esc(x)}">${esc(x)}</button>`).join('')}</div>`
@@ -776,7 +777,7 @@ export function dinle(c) {
     <button class="btn" data-cvwho="o"${v.busy ? ' disabled' : ''}>🎙️ Karşı taraf (${esc(L[th].self)})</button></div>
     ${v.busy ? '<p class="muted">Dinliyorum / çeviriyorum…</p>' : ''}
     ${v.conv.slice().reverse().map((m, i) => `<div class="card cvb ${m.who === 'ben' ? 'ben' : 'o'}"><div class="muted" style="font-size:14px">${m.who === 'ben' ? 'Siz' : 'Karşı taraf'}: ${esc(m.src)}</div>${txt(m.out || '—', m.to)}
-      ${m.out ? `<div class="btns"><button class="ib ghost" data-cvsp="${v.conv.length - 1 - i}" aria-label="Dinle">${I.spk}</button></div>` : ''}</div>`).join('')}
+      ${m.out ? `<div class="btns"><button class="ib ghost" data-cvsp="${v.conv.length - 1 - i}" aria-label="Dinle">${I.spk}</button>${DF.has(c.S, { from: m.from, to: m.to, src: m.src, out: m.out }) ? '<button class="btn alt" disabled>✓ Defterde</button>' : `<button class="btn alt" data-cvnote="${v.conv.length - 1 - i}">📒 Defterime ekle</button>`}</div>` : ''}</div>`).join('')}
     ${v.conv.length ? '<button class="btn alt" id="cvClear">Konuşmayı temizle</button>' : ''}`;
   } else {
     h += `<label class="muted">Konuşulan / yazılan dil</label>${chips('data-cvf', v.from, ['tr', 'ar', 'en'])}
@@ -784,7 +785,28 @@ export function dinle(c) {
     <label class="muted">Çevrilecek dil</label>${chips('data-cvt', v.to, ['tr', 'ar', 'en'].filter(l => l !== v.from))}
     <textarea id="cvText" dir="auto" rows="3" placeholder="Yazın ya da mikrofona dokunup konuşun" style="width:100%;margin-top:12px">${esc(v.text)}</textarea>
     <div class="btns"><button class="btn alt" id="cvMic"${v.busy ? ' disabled' : ''}>🎙️ Konuş</button><button class="btn" id="cvGo"${v.busy ? ' disabled' : ''}>${v.busy ? 'Çevriliyor…' : 'Çevir'}</button></div>
-    ${v.out ? `<div class="card" style="margin-top:12px">${txt(v.out, v.to, 'cvout')}<div class="btns"><button class="ib ghost" id="cvSay" aria-label="Dinle">${I.spk}</button>${v.to === 'ar' ? '<button class="btn alt" id="cvShow">Büyük göster</button>' : ''}</div></div>` : ''}`;
+    ${v.out ? `<div class="card" style="margin-top:12px">${txt(v.out, v.to, 'cvout')}<div class="btns"><button class="ib ghost" id="cvSay" aria-label="Dinle">${I.spk}</button>${v.to === 'ar' ? '<button class="btn alt" id="cvShow">Büyük göster</button>' : ''}${DF.has(c.S, { from: v.from, to: v.to, src: v.src || v.text, out: v.out }) ? '<button class="btn alt" disabled>✓ Defterde</button>' : '<button class="btn alt" id="cvNote">📒 Defterime ekle</button>'}</div></div>` : ''}`;
   }
   return h + '<p class="muted" style="font-size:14px;margin-top:14px">Makine çevirisidir, hatalı olabilir. Önemli konularda bir bilene danışın. Çeviri telefonunuzda yapılır, yazdıklarınız bir yere gönderilmez.</p>';
+}
+
+export function defter(c) {
+  const { S, ui } = c, today = dayKey(), L = CV.LANGS, list = S.defter || [], due = DF.due(S, today);
+  const t = (txt, l, cls = '') => `<div class="${l === 'ar' ? 'ar' : 'tr'} ${cls}" dir="${CV.rtl(l) ? 'rtl' : 'ltr'}">${esc(txt)}</div>`;
+  const spk = (txt, l) => `<button class="ib ghost" data-nsay="${esc(l)}" data-ntxt="${esc(txt)}" aria-label="Dinle">${I.spk}</button>`;
+  const m = ui.nm === 'tekrar' ? 'tekrar' : 'liste';
+  let h = `<button class="btn alt" data-go="cevir">‹ Çevir</button><h1>📒 Defterim</h1>
+  <div class="seg" style="margin-bottom:12px"><button data-nm="liste" aria-pressed="${m === 'liste'}">Liste (${list.length})</button><button data-nm="tekrar" aria-pressed="${m === 'tekrar'}">Tekrar et${due.length ? ' (' + due.length + ')' : ''}</button></div>`;
+  if (!list.length) return h + `<div class="card welcome"><p style="margin:0">Defteriniz boş. <b>Konuşarak çevir</b>'de bir çeviri yaptıktan sonra <b>📒 Defterime ekle</b>'ye basın. Kaydettiğiniz cümleler burada durur; uygulama onları belli aralıklarla size tekrar sorar.</p></div>
+    <div class="btns"><button class="btn" data-go="dinle">🎙️ Konuşarak çevir</button></div>`;
+  if (m === 'liste') return h + list.map(e => `<div class="card nt">${t(e.src, e.from, 'nsrc')}${t(e.out, e.to, 'nout')}
+    <div class="row" style="margin-top:6px"><small class="muted grow">${esc(L[e.from] ? L[e.from].name : e.from)} → ${esc(L[e.to] ? L[e.to].name : e.to)} · ${esc(e.d)}</small>${spk(e.out, e.to)}<button class="ib ghost" data-ndel="${esc(e.id)}" aria-label="Sil">🗑️</button></div></div>`).join('')
+    + '<p class="muted" style="font-size:14px">Defter yalnızca bu telefonda saklanır. Ayarlar > Yedekleme ile yedeğinize dahil olur.</p>';
+  const pool = due.length ? due : ui.nall ? list : [];
+  if (!pool.length) return h + `<div class="card welcome"><p style="margin:0">🎉 Bugün tekrar edilecek cümle yok. Sıradaki tekrar: <b>${esc(list.map(e => e.due).sort()[0])}</b>.</p></div><div class="btns"><button class="btn alt" id="nAll">Yine de hepsini çalış</button></div>`;
+  const e = pool.find(x => x.id === ui.nq) || pool[0], sd = DF.sides(e), open = ui.nq === e.id && ui.nopen;
+  return h + `<p class="muted">${due.length ? 'Bugün ' + due.length + ' cümle tekrar bekliyor.' : 'Serbest çalışma (tekrar günleri değişmez).'} Önce aklınızdan söyleyin, sonra <b>Göster</b>'e basın.</p>
+  <div class="card nt">${t(sd.ask, sd.askL, 'nsrc')}<small class="muted">${esc(L[sd.askL] ? L[sd.askL].name : '')} → ${esc(L[sd.ansL] ? L[sd.ansL].name : '')}</small>
+  ${open ? `${t(sd.ans, sd.ansL, 'nout')}<div class="btns">${spk(sd.ans, sd.ansL)}<button class="btn" data-nrev="${esc(e.id)}:1">✓ Bildim</button><button class="btn alt" data-nrev="${esc(e.id)}:0">Bilemedim</button></div>`
+    : `<div class="btns"><button class="btn" data-nshow="${esc(e.id)}">Göster</button></div>`}</div>`;
 }

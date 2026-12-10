@@ -60,6 +60,7 @@ test('geri tuşu: her sayfanın bir üst sayfası var, ana sayfada çıkılır',
   assert.equal(parentOf('home'), null);
   assert.equal(parentOf('tahta'), 'alistirma');
   assert.equal(parentOf('sure'), 'sureler');
+  assert.equal(parentOf('defter'), 'cevir');
   assert.equal(parentOf('test', { from: 'alistirma' }), 'alistirma');
   assert.equal(parentOf('test', { from: 'ogren', lesson: { id: 'd01' } }), 'ders');
   assert.equal(parentOf('ayarlar', null, 'rehber'), 'rehber');

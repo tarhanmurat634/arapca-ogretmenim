@@ -355,3 +355,4 @@ div.kpic{cursor:default}
 .bagw .built{color:var(--g)}.bagw .loose{color:var(--muted);opacity:.6}
 .bstep{display:flex;gap:14px;align-items:center;background:var(--bg-2,rgba(0,0,0,.03));border-radius:14px;padding:10px 12px;margin-bottom:10px}
 .bglyph{font-size:44px;min-width:70px;text-align:center;color:var(--gold)}
+.nt .ar{font-size:26px;line-height:1.7;margin:6px 0}.nt .nsrc.tr{font-size:18px;font-weight:700}

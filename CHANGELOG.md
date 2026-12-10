@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.3 (2026-12-10)
+- **Defterim** (Çevir sekmesi): Konuşarak çevir'de her çevirinin altında "📒 Defterime ekle" düğmesi (tek çeviri ve karşılıklı konuşma). Kaydedilenler Çevir > Defterim'de listelenir, dinlenir, silinebilir. "Tekrar et" ile Türkçesi (ya da İngilizcesi) gösterilir, Arapçası hatırlanır; bildikçe tekrar aralığı uzar (1, 3, 7, 14, 30, 60 gün). Defter yalnızca telefonda saklanır ve yedeğe dahildir.
+
 ## 1.10.2 (2026-12-10)
 - Harfler > **Birleşik**: harflerin kelimede nasıl birleştiği adım adım. 28 örnek kelime harf harf kurulur; her adımda harfin biçimi (tek, başta, ortada, sonda) ve nedeni yazar. Sola bağlanmayan 6 harf (ا د ذ ر ز و) ayrıca anlatılır. Bölüm düğmelerinin adları kısaldı (Hareke, Hece) ki ekrana sığsın.
 

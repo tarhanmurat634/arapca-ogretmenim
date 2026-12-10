@@ -20,6 +20,7 @@ import * as TUR from './tur.js';
 import * as N from './reminders.js';
 import * as notify from './notify.js';
 import * as KD from './kids.js';
+import * as DF from './defter.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -418,6 +419,8 @@ const actions = {
   cvMic() { cvListen(); },
   cvGo() { keepCvText(); cvTranslate(); },
   cvSay() { cvSpeak(ui.cv.out, ui.cv.to); },
+  cvNote() { const v = ui.cv; noteAdd({ from: v.from, to: v.to, src: v.src || v.text, out: v.out }); },
+  nAll() { ui.nall = true; ui.nq = ''; ui.nopen = false; render(); },
   cvShow() { bigShow(`<div class="ar">${esc(ui.cv.out)}</div>`, ui.cv.out); },
   cvClear() { ui.cv.conv = []; render(); },
   async nExact() { await notify.openExact(); setTimeout(showNotifStatus, 1500); },
@@ -561,6 +564,12 @@ document.addEventListener('click', e => {
   else if (d.cvmine) { ui.cv.mine = d.cvmine; ui.cv.theirs = CV.fixTheirs(d.cvmine, ui.cv.theirs); render(); }
   else if (d.cvtheirs) { ui.cv.theirs = CV.fixTheirs(ui.cv.mine, d.cvtheirs); render(); }
   else if (d.cvwho) cvTurn(d.cvwho);
+  else if (d.cvnote != null) { const m = ui.cv.conv[+d.cvnote]; if (m && m.out) noteAdd({ from: m.from || CV.turn(m.who, ui.cv.mine, ui.cv.theirs || 'ar')[0], to: m.to, src: m.src, out: m.out }); }
+  else if (d.nm) { ui.nm = d.nm; ui.nq = ''; ui.nopen = false; render(); }
+  else if (d.nshow) { ui.nq = d.nshow; ui.nopen = true; render(); }
+  else if (d.nrev) { const [id, ok] = d.nrev.split(':'); if (!ui.nall || DF.due(S, dayKey()).some(e => e.id === id)) DF.review(S, id, ok === '1', dayKey()); else { const L = S.defter || [], i = L.findIndex(e => e.id === id); if (i >= 0) L.push(...L.splice(i, 1)); } ui.nq = ''; ui.nopen = false; store.save(S); render(); }
+  else if (d.ndel) { if (confirm('Bu kayıt defterden silinsin mi?')) { DF.remove(S, d.ndel); store.save(S); render(); } }
+  else if (d.nsay) { cvSpeak(d.ntxt, d.nsay); }
   else if (d.cvsp != null) { const m = ui.cv.conv[+d.cvsp]; if (m && m.out) cvSpeak(m.out, m.to); }
   else if (d.style) { S.style = d.style; save(); render(); }
   else if (d.gender) { S.gender = d.gender; save(); render(); }
@@ -633,6 +642,10 @@ async function showNotifStatus() {
 /* ---------- Konuşarak çevir ---------- */
 const keepCvText = () => { const t = $('#cvText'); if (t) ui.cv.text = t.value; };
 const cvPair = () => ui.cv.mode === 'konus' ? [ui.cv.mine, ui.cv.theirs || 'ar'] : [ui.cv.from, ui.cv.to];
+function noteAdd(x) {
+  if (DF.add(S, x, dayKey())) { store.save(S); toast('📒 Defterinize eklendi. Yarın tekrar sorulacak.'); } else toast('Bu çeviri zaten defterinizde.');
+  render();
+}
 const cvSpeak = (text, l) => speech.speak(text, 0, CV.LANGS[l].tts || undefined);
 function cvReady(from, to) {
   if (!ui.cv.have) { toast('Dil paketleri kontrol ediliyor, birazdan tekrar deneyin.'); return false; }
@@ -653,6 +666,7 @@ async function cvTranslate() {
   if (!v.text.trim()) { toast('Önce bir şey yazın ya da mikrofona dokunup konuşun.'); return; }
   if (!cvReady(v.from, v.to)) return;
   v.busy = true; render();
+  v.src = v.text;
   try { v.out = await CV.translate(v.text, v.from, v.to); }
   catch (e) { v.out = ''; store.logError('Çeviri: ' + e.message); toast('Çeviri yapılamadı: ' + e.message); }
   v.busy = false; render();
@@ -676,7 +690,7 @@ async function cvTurn(who) {
   let out = '';
   try { out = await CV.translate(r.alts[0], from, to); }
   catch (e) { store.logError('Çeviri: ' + e.message); toast('Çeviri yapılamadı: ' + e.message); }
-  v.conv.push({ who, src: r.alts[0], out, to }); if (v.conv.length > 30) v.conv.shift();
+  v.conv.push({ who, src: r.alts[0], out, from, to }); if (v.conv.length > 30) v.conv.shift();
   v.busy = false; render();
   if (out) cvSpeak(out, to);
 }
