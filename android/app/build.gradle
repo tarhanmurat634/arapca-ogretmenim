@@ -7,7 +7,7 @@ android {
     }
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.arapcaogretmenim.app"
+        applicationId "com.arapcaogretmenim.cocuk"   // Çocuk köşesi deneme dalı: asıl uygulamanın yanına ayrı kurulur
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
