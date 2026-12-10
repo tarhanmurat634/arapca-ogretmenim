@@ -92,37 +92,29 @@ export function pickVoice() {
 const genderKnown = v => { const s = S(); return v && ((s.gender === 'f' && FEM.test(v.name)) || (s.gender === 'm' && MAL.test(v.name))); };
 const pitchFor = v => genderKnown(v) ? 1 : (S().gender === 'm' ? 0.8 : 1.1);
 
-/**
- * Arapça metni okur. other: Arapça dışı dil kodu (ör. 'tr-TR'), o dilin varsayılan sesi.
- * onEnd verilirse okuma bitince (ya da okunamazsa) bir kez çağrılır:
- * "Dinle, susunca tekrar et" akışı mikrofonu ancak ses bitince açar.
- */
-export function speak(text, rate, other, onEnd) {
-  let endDone = false;
-  const end = () => { if (endDone || !onEnd) return; endDone = true; onEnd(); };
-  const s = S(), v = other ? null : pickVoice();
+export function speak(text, rate, other) {
+  const s = S(), v = other ? null : pickVoice();   // other: Arapça dışı dil kodu (ör. 'tr-TR'), o dilin varsayılan sesi
   const lang = other || (v ? v.lang : (s.style === 'eg' ? 'ar-EG' : 'ar-SA'));
   const L = { text, voice: v ? v.name + ' (' + v.lang + ')' : 'seçilmedi, yalnızca dil kodu ' + lang, started: false, ended: false, error: '', delay: null };
   D.last = L;
   const t0 = Date.now();
-  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); end(); };
+  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); };
 
   if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return; }
   if (NATIVE) {
     const opt = { text, lang, rate: rate || (other ? 1 : s.rate), pitch: other ? 1 : pitchFor(v), volume: 1 };
     if (v) opt.voice = v._i;
     L.started = true; onChange();
-    NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); end(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
+    NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
     return;
   }
-  if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); end(); return; }
+  if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); return; }
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang; if (v) u.voice = v; u.rate = rate || (other ? 1 : s.rate); u.pitch = other ? 1 : pitchFor(v);
   u.onstart = () => { L.started = true; L.delay = Date.now() - t0; onChange(); };
-  u.onend = () => { L.ended = true; onChange(); end(); };
-  u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); end(); } else fail(e.error || 'bilinmeyen hata'); };
+  u.onend = () => { L.ended = true; onChange(); };
+  u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); } else fail(e.error || 'bilinmeyen hata'); };
   keep.push(u); if (keep.length > 6) keep.shift();
-  if (onEnd) setTimeout(end, 2500 + 160 * text.length / (u.rate || 1));  // onend hiç gelmezse
   const go = () => {
     SS.speak(u); if (SS.paused) SS.resume();
     setTimeout(() => { if (!L.started && !L.error && D.last === L) fail('3 sn içinde başlamadı'); }, 3000);

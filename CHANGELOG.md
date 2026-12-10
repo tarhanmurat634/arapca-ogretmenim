@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- Çocuk köşesi (Bas konuş, Macera) uygulamadan çıkarıldı. Ayrı bir dalda geliştiriliyor; ana uygulamanın verisine ve koduna karışmaz.
 
 ## 1.10.3 (2026-12-10)
 - **Defterim** (Çevir sekmesi): Konuşarak çevir'de her çevirinin altında "📒 Defterime ekle" düğmesi (tek çeviri ve karşılıklı konuşma). Kaydedilenler Çevir > Defterim'de listelenir, dinlenir, silinebilir. "Tekrar et" ile Türkçesi (ya da İngilizcesi) gösterilir, Arapçası hatırlanır; bildikçe tekrar aralığı uzar (1, 3, 7, 14, 30, 60 gün). Defter yalnızca telefonda saklanır ve yedeğe dahildir.
@@ -15,8 +16,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 - Kısa sureler: iki grup artık alt alta değil, düğmeyle açılıyor ("Fâtiha ve Fil'den aşağı" / "Duhâ – Hümeze"); uzun kaydırma gerekmez. Bir sureden geri dönünce o surenin grubu açık kalır.
 
 ## 1.10.0 (2026-12-10)
-- Çocuk köşesi: “Macera” haritası (Pratik sekmesi). Cemil deveyle 12 durak: Çiftlik, Meyve bahçesi, Gökkuşağı tepesi, Sayı dağı, Beden köprüsü, Gökyüzü, Safari, Şehir turu, Ev ve okul, Duygular adası, Büyük orman, Hazine adası. Her durakta kısa bir hikâye; sonra “dinle, susunca tekrar et”: Cemil kelimeyi söyler, ses bitince mikrofon kendiliğinden açılır, çocuk tekrar eder. Yanlışta kelime yeniden okunur (3 deneme), doğruda yıldız. Durak bitince 1-3 yıldız ve hazine sandığına bir hazine; sıradaki durak açılır. Dur/Devam ve Geç düğmeleri. Duraklar www/data/macera.json dosyasından değiştirilebilir.
-- Çocuk köşesi: “Bas konuş” oyunu (Pratik sekmesi). Büyük resim çıkar, çocuk Dinle'ye basıp kelimeyi duyar, kocaman mikrofon düğmesine basıp Arapçasını söyler; doğru söyleyince yıldız, konfeti ve “Aferin!”. Her turda 8 resimli kelime, önce açılmış kelimelerden. Seçili tarz da Fasih de kabul edilir. 3 denemeden sonra “Geç” düğmesi. Yıldızlar günlük puana eklenir.
+- Çocuk köşesi (Bas konuş, Macera) eklendi. Sonraki sürümde uygulamadan çıkarıldı; ayrı dalda geliştiriliyor.
 
 ## 1.9.7 (2026-12-10)
 - Sureler > Kısa sureler: iki başlık altında: önce "Fâtiha ve Fil'den aşağı" (11 sure), sonra "Duhâ – Hümeze" (12 sure).

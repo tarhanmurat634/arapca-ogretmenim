@@ -295,61 +295,6 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .ayah .hza{position:absolute;left:0;top:4px;width:38px;height:38px}
 .ayah.playing{background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:12px}
 
-/* 1.6.12: Çocuk köşesi, Bas konuş */
-.kids .kstars{font-size:22px;letter-spacing:1px}
-.kdots{display:flex;gap:6px;justify-content:center;margin:8px 0 12px}
-.kdots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
-.kdots i.cur{background:var(--gold);transform:scale(1.25)}.kdots i.ok{background:var(--ok)}.kdots i.no{background:var(--g-1)}
-.kcard{border-width:2px;transition:border-color .2s,background .2s}
-.kcard.yay{border-color:var(--ok);background:var(--ok-soft)}.kcard.hmm{border-color:var(--gold)}
-.kpic{display:grid;place-items:center;width:160px;height:160px;margin:4px auto 8px;font-size:110px;line-height:1;border:0;border-radius:28px;background:var(--gold-soft);cursor:pointer}
-.kcard.yay .kpic{animation:kbounce .6s ease}
-.kmsg{font-size:20px;font-weight:700;min-height:28px;margin:10px 0}
-.krow{display:flex;gap:18px;justify-content:center;align-items:center}
-.kbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:50%;color:#fff;font-weight:800;cursor:pointer}
-.kbtn svg{width:34px!important;height:34px!important;margin:0!important}
-.kbtn.listen{width:96px;height:96px;background:var(--g-2);font-size:14px}
-.kbtn.mic{width:136px;height:136px;background:var(--g);font-size:16px;box-shadow:0 0 0 6px var(--gold-mid)}
-.kbtn.mic svg{width:48px!important;height:48px!important}
-.kbtn.mic.live{background:var(--bad);animation:kpulse 1s ease-in-out infinite}
-.kbtn:disabled{opacity:1}
-@keyframes kpulse{0%,100%{box-shadow:0 0 0 6px var(--bad-soft)}50%{box-shadow:0 0 0 16px var(--bad-soft)}}
-@keyframes kbounce{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-4deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.kbtn.mic.live,.kcard.yay .kpic{animation:none}}
-
-/* Macera haritası: dinle, susunca tekrar et */
-.kmode{border-color:var(--gold);background:linear-gradient(135deg,var(--gold-soft),var(--card))}
-.mhi{display:flex;gap:12px;align-items:center}
-.mface{flex:none;width:58px;height:58px;display:grid;place-items:center;font-size:40px;border-radius:50%;background:var(--gold-soft);border:2px solid var(--gold)}
-.mchest{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:26px;padding:10px 12px;margin:8px 0 14px;border:2px dashed var(--gold);border-radius:16px;background:var(--card)}
-.mmap{position:relative;padding:6px 0 20px}
-.mmap:before{content:"";position:absolute;left:50%;top:20px;bottom:30px;border-left:4px dotted var(--gold-mid);transform:translateX(-50%)}
-.mnode{position:relative;display:flex;align-items:center;gap:12px;margin:14px 0;width:72%}
-.mnode.l{margin-right:auto}.mnode.m{margin-left:14%}.mnode.r{margin-left:auto;flex-direction:row-reverse;text-align:right}
-.mstop{position:relative;flex:none;width:78px;height:78px;border-radius:50%;border:4px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
-.mstop .mi{font-size:40px;line-height:1}
-.mstop.done{border-color:var(--ok);background:var(--ok-soft)}
-.mstop.cur{border-color:var(--gold);background:var(--gold-soft);animation:mglow 1.6s ease-in-out infinite}
-.mstop:disabled{opacity:.55;cursor:default}
-.mlab{display:flex;flex-direction:column;background:var(--card);padding:4px 10px;border-radius:12px;border:1px solid var(--line)}
-.mlab b{font-size:15px}.mlab .stars{font-size:15px;min-height:18px}
-.mguide{position:absolute;top:-22px;left:46px;font-size:34px;z-index:2;animation:mhop 1.2s ease-in-out infinite}
-.mnode.r .mguide{left:auto;right:46px}
-.mguide.talk{position:static;font-size:42px;animation:none;margin-bottom:-6px}
-.mguide.talk.on{animation:mtalk .35s ease-in-out infinite alternate}
-.mi.big{font-size:84px}
-.kpic.listen{box-shadow:0 0 0 6px var(--bad-soft);animation:kpulse 1s ease-in-out infinite}
-div.kpic{cursor:default}
-.mwave{display:flex;gap:5px;justify-content:center;height:26px;align-items:center;visibility:hidden}
-.mwave.on{visibility:visible}
-.mwave i{width:6px;height:8px;border-radius:3px;background:var(--bad);animation:mwave .8s ease-in-out infinite}
-.mwave i:nth-child(2){animation-delay:.1s}.mwave i:nth-child(3){animation-delay:.2s}.mwave i:nth-child(4){animation-delay:.3s}.mwave i:nth-child(5){animation-delay:.4s}
-@keyframes mglow{0%,100%{box-shadow:0 0 0 0 var(--gold-mid)}50%{box-shadow:0 0 0 10px transparent}}
-@keyframes mhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes mtalk{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.08)}}
-@keyframes mwave{0%,100%{height:8px}50%{height:24px}}
-@media(prefers-reduced-motion:reduce){.mstop.cur,.mguide,.mguide.talk.on,.mwave i,.kpic.listen{animation:none}}
-#view>.kids.still{animation:none}  /* oyun içinde her adımda ekran yeniden çizilir; titremesin */
 .chips.sk button{min-height:36px;font-size:14px;padding:4px 12px}
 .bagw{display:flex;justify-content:center;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0;font-size:46px;min-height:70px}
 .bagw .built{color:var(--g)}.bagw .loose{color:var(--muted);opacity:.6}
