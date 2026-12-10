@@ -31,7 +31,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
 const ui = { cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
-  cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
+  cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
@@ -422,7 +422,8 @@ document.addEventListener('click', e => {
   else if (d.cvm) { ui.cv.mode = d.cvm; render(); }
   else if (d.cvf) { const v = ui.cv; keepCvText(); v.from = d.cvf; if (v.to === v.from) v.to = v.from === 'ar' ? 'tr' : 'ar'; v.out = ''; render(); }
   else if (d.cvt) { keepCvText(); ui.cv.to = d.cvt; ui.cv.out = ''; render(); }
-  else if (d.cvmine) { ui.cv.mine = d.cvmine; render(); }
+  else if (d.cvmine) { ui.cv.mine = d.cvmine; ui.cv.theirs = CV.fixTheirs(d.cvmine, ui.cv.theirs); render(); }
+  else if (d.cvtheirs) { ui.cv.theirs = CV.fixTheirs(ui.cv.mine, d.cvtheirs); render(); }
   else if (d.cvwho) cvTurn(d.cvwho);
   else if (d.cvsp != null) { const m = ui.cv.conv[+d.cvsp]; if (m && m.out) cvSpeak(m.out, m.to); }
   else if (d.style) { S.style = d.style; save(); render(); }
@@ -493,7 +494,7 @@ async function showNotifStatus() {
 
 /* ---------- Konuşarak çevir ---------- */
 const keepCvText = () => { const t = $('#cvText'); if (t) ui.cv.text = t.value; };
-const cvPair = () => ui.cv.mode === 'konus' ? [ui.cv.mine, 'ar'] : [ui.cv.from, ui.cv.to];
+const cvPair = () => ui.cv.mode === 'konus' ? [ui.cv.mine, ui.cv.theirs || 'ar'] : [ui.cv.from, ui.cv.to];
 const cvSpeak = (text, l) => speech.speak(text, 0, CV.LANGS[l].tts || undefined);
 function cvReady(from, to) {
   if (!ui.cv.have) { toast('Dil paketleri kontrol ediliyor, birazdan tekrar deneyin.'); return false; }
@@ -529,7 +530,7 @@ async function cvListen() {
   cvTranslate();
 }
 async function cvTurn(who) {
-  const v = ui.cv, [from, to] = CV.turn(who, v.mine, 'ar');
+  const v = ui.cv, [from, to] = CV.turn(who, v.mine, v.theirs || 'ar');
   if (v.busy || !cvReady(from, to)) return;
   v.busy = true; render();
   const r = await speech.listen(() => toast('Dinliyorum… ' + (who === 'ben' ? 'şimdi konuşun.' : 'karşı taraf konuşsun.')), CV.LANGS[from].rec || undefined);

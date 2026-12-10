@@ -66,9 +66,10 @@ if [ -n "$PID" ]; then
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
   # Konuşarak çeviri: Türkçe ve Arapça paketleri indirilir (ilk kullanımdaki gibi), sonra gerçekten çevrilir.
-  CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar')}})()")
+  CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar'),ingilizce:await m.translate('Merhaba, nasılsın?','tr','en')}})()")
   echo "$CV"
   echo "$CV" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.exit(/[\\u0600-\\u06FF]/.test(s)?0:1))" && echo "SMOKE: ÇEVİRİ ÇALIŞIYOR (Türkçe → Arapça)" || echo "SMOKE: HATA çeviri yapılamadı"
+  echo "$CV" | grep -qi "hello\|how are" && echo "SMOKE: İNGİLİZCE ÇEVİRİ ÇALIŞIYOR (Türkçe → İngilizce)" || echo "SMOKE: HATA İngilizce çeviri yapılamadı"
   # Telefonun geri tuşu: Pratik sayfasından geri basınca ana sayfaya dönmeli, uygulama kapanmamalı.
   adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1 || true
   sleep 3

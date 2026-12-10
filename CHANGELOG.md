@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.8.4 (2026-12-10)
+- Karşılıklı konuşma: karşı taraf artık Arapça yanında İngilizce de konuşabilir ("Karşı tarafın dili" seçimi). Sizin diliniz İngilizce ise karşı taraf Arapça ya da Türkçe olabilir.
+
 ## 1.8.3 (2026-12-10)
 - Geri tuşu artık gerçekten geldiğiniz sayfaya döner (ör. Rehber'den Pratik'e geçtiyseniz geri tuşu Rehber'e götürür). Ana sayfada yanlışlıkla çıkılmasın diye iki kez basmak gerekir.
 - Yarım kalan alıştırma kaybolmaz: Ana sayfada, Pratik'te ve ders sayfasında "Yarım kalan … Devam et" kartı çıkar, kaldığınız sorudan sürer.

@@ -16,3 +16,12 @@ test('karşılıklı konuşmada sıra: ben kendi dilimden, karşı taraf Arapça
   assert.equal(CV.rtl('ar'), true);
   assert.equal(CV.rtl('tr'), false);
 });
+
+test('karşılıklı konuşmada karşı taraf İngilizce de konuşabilir', () => {
+  assert.deepEqual(CV.turn('o', 'tr', 'en'), ['en', 'tr']);
+  assert.deepEqual(CV.theirsFor('tr'), ['ar', 'en']);
+  assert.deepEqual(CV.theirsFor('en'), ['ar', 'tr']);
+  assert.equal(CV.fixTheirs('en', 'en'), 'ar');
+  assert.equal(CV.fixTheirs('tr', 'en'), 'en');
+  assert.deepEqual(CV.needs('tr', 'en'), ['tr']);
+});

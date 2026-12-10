@@ -641,7 +641,7 @@ export function dinle(c) {
   const v = c.ui.cv, L = CV.LANGS;
   const head = `<button class="btn alt" data-go="cevir">‹ Çevir</button><h1>Konuşarak çevir</h1>`;
   if (!NATIVE || !CV.available()) return head + '<div class="card welcome"><p style="margin:0">Konuşarak çeviri yalnızca Android uygulamasında çalışır.</p></div>';
-  const pair = v.mode === 'konus' ? [v.mine, 'ar'] : [v.from, v.to];
+  const th = v.theirs || 'ar', pair = v.mode === 'konus' ? [v.mine, th] : [v.from, v.to];
   const miss = v.have ? CV.missing(v.have, pair[0], pair[1]) : [];
   const chips = (attr, sel, list) => `<div class="chips">${list.map(l => `<button ${attr}="${l}" aria-pressed="${l === sel}">${L[l].name}</button>`).join('')}</div>`;
   const txt = (t, l, cls = '') => `<div class="${l === 'ar' ? 'ar' : 'tr'} ${cls}" dir="${CV.rtl(l) ? 'rtl' : 'ltr'}">${esc(t)}</div>`;
@@ -651,10 +651,11 @@ export function dinle(c) {
     <p class="muted" style="margin:6px 0 10px">Her biri yaklaşık 30 MB. Yalnızca bir kez, <b>Wi-Fi bağlıyken</b> Google'dan indirilir; sonra çeviri internetsiz çalışır.</p>
     ${v.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${L[v.dl].name}</b>… Wi-Fi bağlı değilse indirme bekler.</p>` : '<button class="btn" id="cvDl">⬇️ Dil paketlerini indir</button>'}</div>`;
   if (v.mode === 'konus') {
-    h += `<p class="muted">Siz kendi dilinizde, karşınızdaki Arapça konuşur. Telefon her konuşmayı diğer dile çevirip sesli okur.</p>
+    h += `<p class="muted">Siz kendi dilinizde, karşınızdaki kendi dilinde (Arapça ya da İngilizce) konuşur. Telefon her konuşmayı diğer dile çevirip sesli okur.</p>
     <label class="muted">Sizin diliniz</label>${chips('data-cvmine', v.mine, ['tr', 'en'])}
+    <label class="muted">Karşı tarafın dili</label>${chips('data-cvtheirs', th, CV.theirsFor(v.mine))}
     <div class="btns" style="margin:12px 0"><button class="btn" data-cvwho="ben"${v.busy ? ' disabled' : ''}>🎙️ Ben konuşuyorum (${L[v.mine].name})</button>
-    <button class="btn" data-cvwho="o"${v.busy ? ' disabled' : ''}>🎙️ Karşı taraf (العربية)</button></div>
+    <button class="btn" data-cvwho="o"${v.busy ? ' disabled' : ''}>🎙️ Karşı taraf (${esc(L[th].self)})</button></div>
     ${v.busy ? '<p class="muted">Dinliyorum / çeviriyorum…</p>' : ''}
     ${v.conv.slice().reverse().map((m, i) => `<div class="card cvb ${m.who === 'ben' ? 'ben' : 'o'}"><div class="muted" style="font-size:14px">${m.who === 'ben' ? 'Siz' : 'Karşı taraf'}: ${esc(m.src)}</div>${txt(m.out || '—', m.to)}
       ${m.out ? `<div class="btns"><button class="ib ghost" data-cvsp="${v.conv.length - 1 - i}" aria-label="Dinle">${I.spk}</button></div>` : ''}</div>`).join('')}
