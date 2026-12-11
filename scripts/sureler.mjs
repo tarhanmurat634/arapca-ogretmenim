@@ -29,7 +29,7 @@ const cats = du.cats.map(c => ({ id: c.id, icon: c.icon, title: c.title, ...(c.i
     const v = quran[p.q[0] - 1].verses[p.q[1] - 1].text.split(' ');
     const i = p.from || 0;
     if (i >= v.length) throw new Error(it.id + ': ayette bu kadar kelime yok');
-    return { ar: v.slice(i).join(' '), q: p.q[0] + ':' + p.q[1] };
+    return Object.assign({ ar: v.slice(i).join(' '), q: p.q[0] + ':' + p.q[1] }, i > 0 ? { part: true } : {});   // part: ayetin bir kısmı
   });
   const quranic = parts.some(p => p.q);
   if (quranic && it.tr) throw new Error(it.id + ': ayet içeren duada anlam yazılmaz');

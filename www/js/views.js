@@ -19,6 +19,7 @@ import * as H from './harf.js';
 import * as DF from './defter.js';
 import * as G from './gram.js';
 import * as BUL from './bul.js';
+import * as DS from './duases.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -514,6 +515,7 @@ export function dualar(c) {
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek dualar</b><p class="muted" style="margin:4px 0 0">${due.map(id => esc((all.find(x => x.id === id) || {}).title || id)).join(', ')}</p></div>` : '')
     + `<div class="chips">${d.cats.map(x => `<button data-dc="${x.id}" aria-pressed="${x.id === cat.id}">${x.icon} ${esc(x.title)}</button>`).join('')}</div>`
     + (cat.intro ? `<p class="muted" style="font-size:15px">${esc(cat.intro)}</p>` : '')
+    + duaSesKutusu(c)
     + cat.items.map(it => {
       const lv = dh[it.id] || 0, h = E.st(S, 'd:' + it.id), q = it.parts.some(p => p.q);
       const txt = it.parts.map(p => { const ws = p.ar.split(' '), mask = E.hideMask(ws.length, lv);
@@ -521,6 +523,7 @@ export function dualar(c) {
       const done = h && h.s === 'done', isDue = done && h.due <= today;
       return `<div class="card dua" id="dua-${esc(it.id)}"><div class="row"><b class="grow">${esc(it.title)}</b>${done ? `<small class="ok">✅ ${esc(E.phase(h))}</small>` : ''}</div><div class="muted" style="font-size:14px">${esc(it.when)}</div>${txt}
       ${lv < 4 ? `<div class="tl">${esc(it.tl)}</div>` : ''}${it.tr && lv === 0 ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}
+      ${lv === 0 ? duaSes(c, it) : ''}
       ${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}
       <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '🙈 Ezberden oku' : lv < 4 ? '🙈 Daha çok gizle' : '👁️ Hepsini göster'}</button>
       ${!done ? `<button class="btn" data-ddone="${it.id}">✓ Ezberledim</button>` : isDue ? `<button class="btn" data-drev="${it.id}:1">Hatasız okudum</button><button class="btn alt" data-drev="${it.id}:0">Zorlandım</button>` : ''}</div></div>`;
@@ -792,3 +795,25 @@ export function bulRes(q, list) {
 
 /** Tesbih sayacı düğmesi (sayı yalnızca bu oturumda tutulur). */
 export const tsbBtn = (id, n, max) => `<div class="tsb"><button class="btn tsbn${n >= max ? ' full' : ''}" data-tsb="${esc(id)}" aria-label="Say">${n >= max ? '✓ ' : '📿 '}<b>${n}</b> / ${max}</button>${n ? `<button class="btn alt" data-tsb0="${esc(id)}">Sıfırla</button>` : ''}</div>`;
+
+/* ---------- Dualarda ses: ayetsiz kısım telefon sesiyle, ayet yalnızca hafız sesiyle ---------- */
+const hzHas = (c, files) => !!(HZ.acik() && c.ui.hz && c.ui.hz.have && files.every(f => c.ui.hz.have.has(f)));
+function duaSesKutusu(c) {
+  const files = DS.files(c.data.dualar), z = c.ui.hz || {};
+  const note = '<p class="muted" style="font-size:13px;margin:4px 0 10px">🔊 Dualar telefonun yapay sesiyle okunur; doğru telaffuz için hocanıza danışın. Ayetler yalnızca hafız sesiyle dinlenir.</p>';
+  if (!HZ.acik() || !z.have || hzHas(c, files)) return note;
+  const miss = files.filter(f => !z.have.has(f)).length;
+  return note + `<div class="card hzbox" style="padding:10px 12px"><b>🎧 Ayetlerin hafız sesi</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}<p class="muted" style="margin:4px 0 8px;font-size:14px">Dualardaki ayetleri ${esc(HZ.HAFIZ.name)} okuyuşuyla dinlemek için ${miss} küçük dosya bir kez indirilir.</p>`
+    + (z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p>` : '<button class="btn" id="hzDlDua">⬇️ İndir</button>') + '</div>';
+}
+function duaSes(c, it) {
+  const segs = DS.segments(it), mixed = segs.length > 1, cur = c.ui.hz && c.ui.hz.cur;
+  const b = segs.map(g => {
+    if (g.kind === 'tts') return `<button class="btn alt" data-say="${esc(g.text)}">${I.spk}${mixed ? 'Duayı dinle' : 'Dinle'}</button><button class="btn alt" data-slow="${esc(g.text)}">🐢 Yavaş</button>`;
+    if (!hzHas(c, g.files)) return '';
+    const on = cur && g.files.includes(cur);
+    return `<button class="btn alt" data-hzd="${esc(g.files.join(','))}">${on ? '⏹ Durdur' : '▶ ' + (g.partial ? 'Ayetin tamamını hafızdan dinle' : g.files.length > 1 ? 'Ayetleri hafızdan dinle' : 'Ayeti hafızdan dinle')}</button>`
+      + (g.partial ? '<small class="muted" style="flex-basis:100%">Hafız kaydı ayetin tamamını okur; duadan önceki kelimeler de duyulur.</small>' : '');
+  }).join('');
+  return b ? `<div class="btns dses">${b}</div>` : '';
+}

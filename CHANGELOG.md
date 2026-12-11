@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.12 (2026-12-11)
+- **Dualarda ses:** Ayetsiz dualar ve duaların ayetsiz kısımları telefonun Arapça sesiyle dinlenir (🔊 Dinle, 🐢 Yavaş). Kur'an ayetleri yapay sesle okunmaz; yalnızca hafız sesiyle (Mahir el-Muaykılî) çalınır: tam ayetlerde "Ayeti hafızdan dinle", ayetin bir kısmı olan dualarda "Ayetin tamamını hafızdan dinle" (kayıt ayetin tamamını okur). Ayetlerin 12 küçük ses dosyası Dualar sayfasından bir kez indirilir. Hafız sesi şimdilik yalnızca test sürümünde açıktır.
+- Bu kural (ayet hiçbir zaman telefon sesine gitmez) otomatik testle her derlemede denetlenir.
+
 ## 1.10.11 (2026-12-11)
 - **Dualar:** Namaz dualarına kunut duaları (1 ve 2) eklendi.
 - **Yeni bölüm: Namaz tesbihatı.** Türkiye'de yaygın sırayla: Allâhümme ente's-selâm, Sübhânallâhi ve'l-hamdü lillâhi, Eûzü besmele, Âyete'l-Kürsî, 33'er Sübhânallâh / Elhamdülillâh / Allâhü ekber (dokundukça sayan sayaçla), tehlil, dua ve Sâffât'ın son üç ayeti.
