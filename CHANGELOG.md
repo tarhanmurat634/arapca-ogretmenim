@@ -5,6 +5,13 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.11 (2026-12-11)
+- **Dualar:** Namaz dualarına kunut duaları (1 ve 2) eklendi.
+- **Yeni bölüm: Namaz tesbihatı.** Türkiye'de yaygın sırayla: Allâhümme ente's-selâm, Sübhânallâhi ve'l-hamdü lillâhi, Eûzü besmele, Âyete'l-Kürsî, 33'er Sübhânallâh / Elhamdülillâh / Allâhü ekber (dokundukça sayan sayaçla), tehlil, dua ve Sâffât'ın son üç ayeti.
+- **Yeni bölüm: Hatim duası** (Hatim Deryası'ndaki metinle aynı).
+- Ayetler Kral Fahd Mushafı metninden birebir alınır, ayet içeren dualarda anlam yazılmaz. Metinler kontrol aşamasındadır.
+- Aramada dua bölümleri de çıkıyor ("tesbihat", "hatim duası").
+
 ## 1.10.10 (2026-12-11)
 - **Ana sayfada arama:** "Uygulamada ara" kutusuna yazınca sureler, dualar, dilbilgisi konuları, harfler, açtığınız dersler ve konuşma konuları, sayfalar (namaz vakitleri, zekât, umre, ayarlar…) ve kelimeler listelenir; dokununca oraya gidilir. Kelime ve cümleler Çevir'de açılır (bakma hakkı kuralı geçerli). Kilitli derslerin adları aramada da gizli kalır.
 

@@ -24,7 +24,7 @@ export const PAGES = [
   ['Umre ve Hac', '🕋', 'Adım adım rehber', 'umre', 'umre hac tavaf say ihram mekke medine kabe'],
   ['Zekât ve fitre', '💰', 'Zekât hesaplama', 'zekat', 'zekat fitre sadaka hesap nisap'],
   ['Sureler', '📖', 'Kelime kelime anlam ve ezber', 'sureler', 'sure kuran ezber hafiz ayet'],
-  ['Dualar', '🤲', 'Namaz ve günlük dualar', 'dualar', 'dua namaz yemek yolculuk abdest'],
+  ['Dualar', '🤲', 'Namaz ve günlük dualar', 'dualar', 'dua namaz yemek yolculuk abdest kunut vitir tesbihat tesbih zikir hatim'],
   ['Hatırlatmalar ve alarmlar', '⏰', 'Çalışma hatırlatması, alarm', 'hatirlat', 'hatirlatma alarm bildirim saat uyari'],
   ['Rapor ve rozetler', '📅', 'Haftalık rapor, takvim, rozetler', 'rapor', 'rapor rozet takvim istatistik basari seri'],
   ['Ayarlar', '⚙️', 'Görünüm, ses, yedekleme', 'ayarlar', 'ayar ayarlar tema koyu yazi boyutu ses yedek yedekleme geri yukle hata']
@@ -39,6 +39,7 @@ export function index(data, o = {}) {
   const add = x => out.push(Object.assign(x, { k: normTr(x.t + ' ' + (x.s || '') + ' ' + (x.k || '')) }));
   if (data.sureler) for (const s of data.sureler.surahs)
     add({ type: 'Sure', t: s.tr + ' suresi', i: '📖', s: (s.type ? s.type + ' · ' : '') + s.ayahs.length + ' ayet', ar: s.name, go: 'sure', set: { sure: s.n } });
+  if (data.dualar) for (const c of data.dualar.cats) add({ type: 'Dua bölümü', t: c.title, i: c.icon || '🤲', s: c.items.length + ' dua', go: 'dualar', set: { dc: c.id } });
   if (data.dualar) for (const c of data.dualar.cats) for (const d of c.items)
     add({ type: 'Dua', t: d.title, i: c.icon || '🤲', s: c.title + (d.when ? ' · ' + d.when : ''), go: 'dualar', set: { dc: c.id }, el: 'dua-' + d.id });
   if (data.gram) for (const g of data.gram.topics)

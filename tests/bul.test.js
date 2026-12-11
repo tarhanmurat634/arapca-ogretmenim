@@ -22,6 +22,9 @@ test('arama: sure, sayfa, dua, dilbilgisi, harf bulunur', () => {
   assert.equal(top('subhaneke').go, 'dualar');
   assert.ok(top('subhaneke').el.startsWith('dua-'));
   assert.equal(top('zamirler').go, 'dilbilgisi');
+  assert.equal(top('tesbihat').set.dc, 'tesbihat');
+  assert.equal(top('hatim duası').set.dc, 'hatim');
+  assert.equal(top('kunut').el, 'dua-kunut1');
   assert.equal(top('yedek').go, 'ayarlar');
   assert.equal(top('يس').set.sure, 36);
 });

@@ -457,6 +457,10 @@ document.addEventListener('click', e => {
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
   else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
+  else if (d.tsb) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb); if (!it) return; ui.tsb = ui.tsb || {}; const n = Math.min(it.count, (ui.tsb[d.tsb] || 0) + 1); ui.tsb[d.tsb] = n;
+    if (n >= it.count) { FX.buzz(S, [30, 50, 60]); FX.chime(S, 'ok'); } else FX.buzz(S, 12);
+    const w = b.closest('.tsb'); if (w) w.outerHTML = V.tsbBtn(d.tsb, n, it.count); }
+  else if (d.tsb0) { ui.tsb = ui.tsb || {}; ui.tsb[d.tsb0] = 0; const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb0); const w = b.closest('.tsb'); if (w && it) w.outerHTML = V.tsbBtn(d.tsb0, 0, it.count); }
   else if (d.sg) { ui.sg = d.sg; render(); }
   else if (d.sk) { ui.sk = d.sk; render(); }
   else if (d.dhide) { ui.dh = Object.assign({}, ui.dh); const l = ui.dh[d.dhide] || 0; ui.dh[d.dhide] = l === 0 ? 2 : l === 2 ? 4 : 0; render(); }

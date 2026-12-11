@@ -310,3 +310,5 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .bulrow:last-child{border-bottom:0}.bulrow b{font-weight:600}.bulrow small{display:block;color:var(--mut);font-size:13px}
 .bulrow .bi{font-size:22px;width:28px;text-align:center}.bulrow .qar{font-size:18px}
 .flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}
+.tsb{display:flex;gap:8px;margin-top:10px}.tsb .tsbn{flex:1;min-height:64px;font-size:20px}.tsb .tsbn b{font-size:26px;margin:0 4px}
+.tsb .tsbn.full{background:var(--gold);color:#3a2a00}

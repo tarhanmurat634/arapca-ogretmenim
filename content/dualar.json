@@ -82,6 +82,185 @@
       }
      ],
      "tl": "Rabbenağfirlî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül-hisâb."
+    },
+    {
+     "id": "kunut1",
+     "title": "Kunut duası (1)",
+     "when": "Vitir namazının üçüncü rekâtında, rükûdan önce tekbir alıp okunur (Hanefî)",
+     "parts": [
+      {
+       "ar": "اَللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْدِيكَ، وَنُؤْمِنُ بِكَ وَنَتُوبُ إِلَيْكَ، وَنَتَوَكَّلُ عَلَيْكَ، وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ، نَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ"
+      }
+     ],
+     "tl": "Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyk. Ve nüsnî aleyke'l-hayra küllehû, neşkürüke ve lâ nekfürük. Ve nahleu ve netrükü men yefcürük.",
+     "tr": "Allah'ım! Senden yardım isteriz, bağışlanma dileriz, doğru yolu göstermeni isteriz. Sana inanırız, sana tövbe ederiz. Sana güveniriz. Bütün hayırlarla seni överiz. Sana şükrederiz, nimetlerini inkâr etmeyiz. Sana karşı geleni bırakır, ondan uzak dururuz."
+    },
+    {
+     "id": "kunut2",
+     "title": "Kunut duası (2)",
+     "when": "Vitir namazının üçüncü rekâtında, rükûdan önce tekbir alıp okunur (Hanefî), birinciden hemen sonra",
+     "parts": [
+      {
+       "ar": "اَللّٰهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعٰى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ"
+      }
+     ],
+     "tl": "Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüdü ve ileyke nes'â ve nahfidü, nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bi'l-küffâri mülhık.",
+     "tr": "Allah'ım! Yalnız sana kulluk ederiz. Yalnız senin için namaz kılar, yalnız sana secde ederiz. Yalnız sana koşar, sana yaklaştıracak işleri yaparız. Rahmetini umar, azabından korkarız. Şüphesiz senin azabın kâfirlere ulaşacaktır."
+    }
+   ]
+  },
+  {
+   "id": "tesbihat",
+   "icon": "📿",
+   "title": "Namaz tesbihatı",
+   "intro": "Farz namazlardan sonra okunan tesbihat. Sıra, Türkiye'de camilerde yaygın olan sıradır; bölgeye ve mezhebe göre küçük farklar olabilir. Sayaçlı tesbihlerde her söyleyişte düğmeye bir kez dokunun.",
+   "items": [
+    {
+     "id": "tsb-selam",
+     "title": "Allâhümme ente's-selâm",
+     "when": "Farzın selamından hemen sonra",
+     "parts": [
+      {
+       "ar": "اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ"
+      }
+     ],
+     "tl": "Allâhümme ente's-selâmü ve minke's-selâm, tebârekte yâ ze'l-celâli ve'l-ikrâm.",
+     "tr": "Allah'ım! Sen selâmsın (her türlü eksiklikten uzaksın), esenlik ancak sendendir. Ey celâl ve ikram sahibi! Sen ne yücesin."
+    },
+    {
+     "id": "tsb-giris",
+     "title": "Sübhânallâhi ve'l-hamdü lillâhi",
+     "when": "Sünnetten sonra, tesbihata başlarken",
+     "parts": [
+      {
+       "ar": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ"
+      }
+     ],
+     "tl": "Sübhânallâhi ve'l-hamdü lillâhi ve lâ ilâhe illallâhü vallâhü ekber, ve lâ havle ve lâ kuvvete illâ billâhi'l-aliyyi'l-azîm.",
+     "tr": "Allah'ı her türlü eksiklikten tenzih ederim. Hamd Allah'a mahsustur. Allah'tan başka ilah yoktur. Allah en büyüktür. Güç ve kuvvet ancak yüce ve büyük olan Allah'ındır."
+    },
+    {
+     "id": "tsb-euzu",
+     "title": "Eûzü besmele",
+     "when": "Âyete'l-Kürsî'den önce",
+     "parts": [
+      {
+       "ar": "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ"
+      },
+      {
+       "q": [
+        1,
+        1
+       ]
+      }
+     ],
+     "tl": "E'ûzü billâhi mine'ş-şeytâni'r-racîm. Bismillâhi'r-rahmâni'r-rahîm."
+    },
+    {
+     "id": "tsb-kursi",
+     "title": "Âyete'l-Kürsî",
+     "when": "Bakara sûresi 255. ayet",
+     "parts": [
+      {
+       "q": [
+        2,
+        255
+       ]
+      }
+     ],
+     "tl": "Allâhü lâ ilâhe illâ hüve'l-hayyü'l-kayyûm, lâ te'huzühû sinetün ve lâ nevm, lehû mâ fi's-semâvâti ve mâ fi'l-ard, men ze'llezî yeşfeu indehû illâ bi-iznih, ya'lemü mâ beyne eydîhim ve mâ halfehüm, ve lâ yuhîtûne bi-şey'in min ilmihî illâ bimâ şâe, vesia kürsiyyühü's-semâvâti ve'l-ard, ve lâ yeûdühû hıfzuhumâ ve hüve'l-aliyyü'l-azîm."
+    },
+    {
+     "id": "tsb-subhanallah",
+     "title": "Sübhânallâh (33 kez)",
+     "when": "Farz namazdan sonra",
+     "count": 33,
+     "parts": [
+      {
+       "ar": "سُبْحَانَ اللّٰهِ"
+      }
+     ],
+     "tl": "Sübhânallâh",
+     "tr": "Allah'ı her türlü eksiklikten tenzih ederim."
+    },
+    {
+     "id": "tsb-elhamdulillah",
+     "title": "Elhamdülillâh (33 kez)",
+     "when": "Farz namazdan sonra",
+     "count": 33,
+     "parts": [
+      {
+       "ar": "اَلْحَمْدُ لِلّٰهِ"
+      }
+     ],
+     "tl": "Elhamdülillâh",
+     "tr": "Hamd Allah'a mahsustur."
+    },
+    {
+     "id": "tsb-allahuekber",
+     "title": "Allâhü ekber (33 kez)",
+     "when": "Farz namazdan sonra",
+     "count": 33,
+     "parts": [
+      {
+       "ar": "اَللّٰهُ أَكْبَرُ"
+      }
+     ],
+     "tl": "Allâhü ekber",
+     "tr": "Allah en büyüktür."
+    },
+    {
+     "id": "tsb-tehlil",
+     "title": "Lâ ilâhe illallâhü vahdehû",
+     "when": "Tesbihlerden sonra",
+     "parts": [
+      {
+       "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ"
+      }
+     ],
+     "tl": "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+     "tr": "Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk O'nundur, hamd O'na mahsustur. O her şeye gücü yetendir."
+    },
+    {
+     "id": "tsb-dua",
+     "title": "Dua: Rabbenâ âtinâ",
+     "when": "Eller kaldırılarak dua edilir; dilediğiniz duayı da okuyabilirsiniz",
+     "parts": [
+      {
+       "q": [
+        2,
+        201
+       ],
+       "from": 3
+      }
+     ],
+     "tl": "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhirati haseneten ve kınâ azâbe'n-nâr."
+    },
+    {
+     "id": "tsb-son",
+     "title": "Duanın sonunda",
+     "when": "Sâffât sûresinin son üç ayeti; ardından Fâtiha okunur",
+     "parts": [
+      {
+       "q": [
+        37,
+        180
+       ]
+      },
+      {
+       "q": [
+        37,
+        181
+       ]
+      },
+      {
+       "q": [
+        37,
+        182
+       ]
+      }
+     ],
+     "tl": "Sübhâne rabbike rabbi'l-izzeti ammâ yesıfûn. Ve selâmün ale'l-mürselîn. Ve'l-hamdü lillâhi rabbi'l-âlemîn."
     }
    ]
   },
@@ -387,6 +566,123 @@
      ],
      "tl": "Bismillâhi, Allâhu ekber.",
      "tr": "Allah'ın adıyla, Allah en büyüktür."
+    }
+   ]
+  },
+  {
+   "id": "hatim",
+   "icon": "📖",
+   "title": "Hatim duası",
+   "intro": "Hatim duası için tek ve zorunlu bir metin yoktur. Aşağıdakiler hatimden sonra yaygın olarak okunan ayet ve dualardır. Bunların ardından kendi dilinizle, içinizden geldiği gibi dua edebilirsiniz.",
+   "items": [
+    {
+     "id": "hatim-sadakallah",
+     "title": "Tilâvetin sonunda",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "ar": "صَدَقَ اللّٰهُ الْعَظِيمُ"
+      }
+     ],
+     "tl": "Sadakallâhü'l-azîm.",
+     "tr": "Yüce Allah doğru söylemiştir."
+    },
+    {
+     "id": "hatim-saffat",
+     "title": "Sâffât sûresinin son üç ayeti",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "q": [
+        37,
+        180
+       ]
+      },
+      {
+       "q": [
+        37,
+        181
+       ]
+      },
+      {
+       "q": [
+        37,
+        182
+       ]
+      }
+     ],
+     "tl": "Sübhâne rabbike rabbi'l-izzeti ammâ yesıfûn. Ve selâmün ale'l-mürselîn. Ve'l-hamdü lillâhi rabbi'l-âlemîn."
+    },
+    {
+     "id": "hatim-rahmeni",
+     "title": "Kur’an duası",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "ar": "اَللّٰهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً، اَللّٰهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ، وَارْزُقْنِي تِلَاوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ، وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ"
+      }
+     ],
+     "tl": "Allâhümme'rhamnî bi'l-Kur'ân, vec'alhü lî imâmen ve nûran ve hüden ve rahmeh. Allâhümme zekkirnî minhü mâ nesîtü ve allimnî minhü mâ cehiltü, verzuknî tilâvetehû ânâe'l-leyli ve etrâfe'n-nehâr, vec'alhü lî hucceten yâ Rabbe'l-âlemîn.",
+     "tr": "Allah'ım! Kur'an ile bana merhamet et; onu benim için önder, nur, hidayet ve rahmet kıl. Allah'ım! Ondan unuttuğumu bana hatırlat, bilmediğimi öğret; gece saatlerinde ve gündüzün iki ucunda onu okumayı bana nasip et ve onu benim lehime delil kıl, ey âlemlerin Rabbi!"
+    },
+    {
+     "id": "hatim-tekabbel",
+     "title": "Rabbenâ tekabbel minnâ",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "q": [
+        2,
+        127
+       ],
+       "from": 7
+      }
+     ],
+     "tl": "Rabbenâ tekabbel minnâ, inneke ente's-semîu'l-alîm."
+    },
+    {
+     "id": "hatim-tuzig",
+     "title": "Rabbenâ lâ tüziğ",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "q": [
+        3,
+        8
+       ]
+      }
+     ],
+     "tl": "Rabbenâ lâ tüziğ kulûbenâ ba'de iz hedeytenâ ve heb lenâ min ledünke rahmeh, inneke ente'l-vehhâb."
+    },
+    {
+     "id": "hatim-latuahizna",
+     "title": "Bakara sûresinin son ayetinden",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "q": [
+        2,
+        286
+       ],
+       "from": 12
+      }
+     ],
+     "tl": "Rabbenâ lâ tüâhiznâ in nesînâ ev ahta'nâ. Rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû ale'llezîne min kablinâ. Rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih. Va'fü annâ vağfir lenâ verhamnâ, ente mevlânâ fensurnâ ale'l-kavmi'l-kâfirîn."
+    },
+    {
+     "id": "hatim-atina",
+     "title": "Rabbenâ âtinâ",
+     "when": "Hatimden sonra",
+     "parts": [
+      {
+       "q": [
+        2,
+        201
+       ],
+       "from": 3
+      }
+     ],
+     "tl": "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhirati haseneten ve kınâ azâbe'n-nâr."
     }
    ]
   }

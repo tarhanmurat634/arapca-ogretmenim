@@ -23,7 +23,7 @@ console.log(surahs.length + ' sure yazıldı.');
 
 // Dualar: Kur'an'dan alınan parçalar yine kaynaktan birebir; ayet içeren duada anlam (meal) yazılmaz.
 const du = JSON.parse(readFileSync(new URL('../content/dualar.json', import.meta.url)));
-const cats = du.cats.map(c => ({ id: c.id, icon: c.icon, title: c.title, items: c.items.map(it => {
+const cats = du.cats.map(c => ({ id: c.id, icon: c.icon, title: c.title, ...(c.intro ? { intro: c.intro } : {}), items: c.items.map(it => {
   const parts = it.parts.map(p => {
     if (p.ar) return { ar: p.ar };
     const v = quran[p.q[0] - 1].verses[p.q[1] - 1].text.split(' ');
@@ -33,7 +33,7 @@ const cats = du.cats.map(c => ({ id: c.id, icon: c.icon, title: c.title, items: 
   });
   const quranic = parts.some(p => p.q);
   if (quranic && it.tr) throw new Error(it.id + ': ayet içeren duada anlam yazılmaz');
-  return Object.assign({ id: it.id, title: it.title, when: it.when, parts, tl: it.tl }, quranic ? {} : { tr: it.tr });
+  return Object.assign({ id: it.id, title: it.title, when: it.when, parts, tl: it.tl }, quranic ? {} : { tr: it.tr }, it.count ? { count: it.count } : {});
 }) }));
 writeFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url), JSON.stringify({ reviewed: false, cats }, null, 1) + '\n');
 console.log(cats.reduce((n, c) => n + c.items.length, 0) + ' dua yazıldı.');

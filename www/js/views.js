@@ -367,7 +367,7 @@ export function rehber(c) {
   <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre ve hac rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
-  <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, yemek, yolculuk, abdest duası ve daha fazlası.</small></button></div>`;
+  <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button></div>`;
 }
 
 const vakitLine = c => { const ct = c.S.city && P.city(c.data.cities, c.S.city); if (!ct) return 'Şehrinizi seçin, internetsiz görün.'; const s = P.status(ct); return esc(ct.name) + ' · ' + (s.next ? s.next.label + ' ' + P.hm(ct, s.next.at) : ''); };
@@ -513,6 +513,7 @@ export function dualar(c) {
   return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>')
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek dualar</b><p class="muted" style="margin:4px 0 0">${due.map(id => esc((all.find(x => x.id === id) || {}).title || id)).join(', ')}</p></div>` : '')
     + `<div class="chips">${d.cats.map(x => `<button data-dc="${x.id}" aria-pressed="${x.id === cat.id}">${x.icon} ${esc(x.title)}</button>`).join('')}</div>`
+    + (cat.intro ? `<p class="muted" style="font-size:15px">${esc(cat.intro)}</p>` : '')
     + cat.items.map(it => {
       const lv = dh[it.id] || 0, h = E.st(S, 'd:' + it.id), q = it.parts.some(p => p.q);
       const txt = it.parts.map(p => { const ws = p.ar.split(' '), mask = E.hideMask(ws.length, lv);
@@ -520,6 +521,7 @@ export function dualar(c) {
       const done = h && h.s === 'done', isDue = done && h.due <= today;
       return `<div class="card dua" id="dua-${esc(it.id)}"><div class="row"><b class="grow">${esc(it.title)}</b>${done ? `<small class="ok">✅ ${esc(E.phase(h))}</small>` : ''}</div><div class="muted" style="font-size:14px">${esc(it.when)}</div>${txt}
       ${lv < 4 ? `<div class="tl">${esc(it.tl)}</div>` : ''}${it.tr && lv === 0 ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}
+      ${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}
       <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '🙈 Ezberden oku' : lv < 4 ? '🙈 Daha çok gizle' : '👁️ Hepsini göster'}</button>
       ${!done ? `<button class="btn" data-ddone="${it.id}">✓ Ezberledim</button>` : isDue ? `<button class="btn" data-drev="${it.id}:1">Hatasız okudum</button><button class="btn alt" data-drev="${it.id}:0">Zorlandım</button>` : ''}</div></div>`;
     }).join('') + '<p class="muted" style="font-size:13px">Kur\'an ayeti içeren dualarda yalnızca Arapça metin ve okunuş verilir. Ayet metinleri Kral Fahd Kur\'an Basım Kompleksi metninden birebir alınmıştır.</p>';
@@ -787,3 +789,6 @@ export function bulRes(q, list) {
   if (!list || !list.length) return `<p class="muted" style="margin:8px 4px">“${esc(q)}” için bir şey bulunamadı. Başka bir kelimeyle deneyin.</p>`;
   return `<div class="bulist">${list.map((r, i) => `<button class="bulrow" data-bul="${i}"><span class="bi" aria-hidden="true">${r.i}</span><span class="grow"><b>${esc(r.t)}</b>${r.ar ? ` <span class="qar">${esc(r.ar)}</span>` : ''}<small>${esc(r.type)} · ${esc(r.s || '')}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`;
 }
+
+/** Tesbih sayacı düğmesi (sayı yalnızca bu oturumda tutulur). */
+export const tsbBtn = (id, n, max) => `<div class="tsb"><button class="btn tsbn${n >= max ? ' full' : ''}" data-tsb="${esc(id)}" aria-label="Say">${n >= max ? '✓ ' : '📿 '}<b>${n}</b> / ${max}</button>${n ? `<button class="btn alt" data-tsb0="${esc(id)}">Sıfırla</button>` : ''}</div>`;
