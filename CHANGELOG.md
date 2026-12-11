@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.10 (2026-12-11)
+- **Ana sayfada arama:** "Uygulamada ara" kutusuna yazınca sureler, dualar, dilbilgisi konuları, harfler, açtığınız dersler ve konuşma konuları, sayfalar (namaz vakitleri, zekât, umre, ayarlar…) ve kelimeler listelenir; dokununca oraya gidilir. Kelime ve cümleler Çevir'de açılır (bakma hakkı kuralı geçerli). Kilitli derslerin adları aramada da gizli kalır.
+
 ## 1.10.9 (2026-12-11)
 - Hafız sesi: sure dinlerken okunan ayet kendiliğinden ekranın ortasına kayıyor (takip).
 

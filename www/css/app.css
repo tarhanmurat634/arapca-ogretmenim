@@ -304,3 +304,9 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .nt .ar{font-size:26px;line-height:1.7;margin:6px 0}.nt .nsrc.tr{font-size:18px;font-weight:700}
 .gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.gopts .btn{justify-content:center;text-align:center}
 .gr{padding-top:10px;padding-bottom:10px}.gr .ar{font-size:24px}
+.bul{margin:4px 0 14px}.bul input{width:100%}
+.bulist{margin-top:8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.bulrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 12px;min-height:54px;color:inherit}
+.bulrow:last-child{border-bottom:0}.bulrow b{font-weight:600}.bulrow small{display:block;color:var(--mut);font-size:13px}
+.bulrow .bi{font-size:22px;width:28px;text-align:center}.bulrow .qar{font-size:18px}
+.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:none}}

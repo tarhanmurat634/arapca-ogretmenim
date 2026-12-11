@@ -21,6 +21,7 @@ import * as N from './reminders.js';
 import * as notify from './notify.js';
 import * as DF from './defter.js';
 import * as GR from './gram.js';
+import * as BUL from './bul.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -378,6 +379,22 @@ function newHq() {
   if (!readWords) readWords = H.readable(data.words);
   ui.hq = H.question(ui.hk || 'hece', { letters: data.letters, words: readWords }); ui.hp = null;
 }
+function openSure(n) { ui.sure = n; ui.sg = n === 1 || n >= 93 ? 'kisa' : 'diger'; if (ui.sg === 'kisa') ui.sk = n >= 93 && n <= 104 ? 'duha' : 'fil'; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
+
+/* ---------- Ana sayfa araması ---------- */
+function bulFind(q) {
+  const st = C.lessonStatus(data.course, S), op = U().sentences;
+  const list = BUL.index(data, { lessonOpen: id => !!(st[id] && st[id].open), topicOpen: id => (data.topics.find(t => t.id === id) || { items: [] }).items.some(x => op.has(x.id)) });
+  return BUL.find(list, q);
+}
+function bulGo(i) {
+  const r = (ui.bres || [])[i]; if (!r) return;
+  if (r.go === 'sure') return openSure(r.set.sure);
+  if (r.set) Object.assign(ui, r.set);
+  go(r.go);
+  if (r.el) requestAnimationFrame(() => { const e = document.getElementById(r.el); if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('flash'); setTimeout(() => e.classList.remove('flash'), 1600); } });
+}
+
 /* ---------- Dilbilgisi alıştırması ---------- */
 const gTopic = () => data.gram && data.gram.topics.find(x => x.id === ui.gt);
 function gAnswer(i) {
@@ -446,7 +463,8 @@ document.addEventListener('click', e => {
   else if (d.dshow) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.dshow); if (it) bigShow(`<div class="ar">${it.parts.map(p => esc(p.ar)).join('<br>')}</div><div class="tl">${esc(it.tl)}</div>`, ''); }
   else if (d.ddone) { E.memorized(S, 'd:' + d.ddone, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue(); }
   else if (d.drev) { const [id, ok] = d.drev.split(':'); E.review(S, 'd:' + id, ok === '1', dayKey()); save(); render(); toast(ok === '1' ? W.cheer(S) : 'Sorun değil, yarın tekrar soracağım.'); }
-  else if (d.sure) { ui.sure = +d.sure; ui.sg = ui.sure === 1 || ui.sure >= 93 ? 'kisa' : 'diger'; if (ui.sg === 'kisa') ui.sk = ui.sure >= 93 && ui.sure <= 104 ? 'duha' : 'fil'; ui.sm = 'oku'; ui.rv = {}; ui.ck = 0; ui.cc = 0; go('sure'); }
+  else if (d.sure) openSure(+d.sure);
+  else if (d.bul != null) bulGo(+d.bul);
   else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }
   else if (d.wm) { const [a, i] = d.wm.split(':').map(Number), s = data.sureler.surahs.find(x => x.n === ui.sure); toast(s.ayahs[a].w[i]); }
   else if (d.lv != null) { ui.lv = +d.lv; ui.rv = {}; render(); }
@@ -501,6 +519,7 @@ document.addEventListener('input', e => {
     const id = e.target.id; ui[id] = e.target.value; const pos = e.target.selectionStart; render();
     const n = $('#' + id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { }
   }
+  else if (e.target.id === 'bq') { ui.bq = e.target.value; ui.bres = bulFind(ui.bq); const r = $('#bulRes'); if (r) r.innerHTML = V.bulRes(ui.bq, ui.bres); }
   else if (e.target.id === 'typed' && T) T.typed = e.target.value;
   else if (e.target.id === 'alLabel' || e.target.id === 'alTime') ui[e.target.id] = e.target.value;
   else if (e.target.dataset.cf) { S.card[e.target.dataset.cf] = e.target.value.slice(0, 60); save(); }

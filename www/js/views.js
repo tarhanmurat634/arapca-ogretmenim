@@ -18,6 +18,7 @@ import * as Z from './zekat.js';
 import * as H from './harf.js';
 import * as DF from './defter.js';
 import * as G from './gram.js';
+import * as BUL from './bul.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -114,6 +115,7 @@ export function home(c) {
   const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   return `${notes}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
+  ${bulBox(c)}
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
@@ -516,7 +518,7 @@ export function dualar(c) {
       const txt = it.parts.map(p => { const ws = p.ar.split(' '), mask = E.hideMask(ws.length, lv);
         return `<div class="${p.q ? 'qtext' : 'dtext'}" dir="rtl">${ws.map((w, i) => mask[i] ? `<span class="qh">${'•'.repeat(3)}</span>` : esc(w)).join(' ')}${p.q ? ` <small class="qref">(${esc(p.q)})</small>` : ''}</div>`; }).join('');
       const done = h && h.s === 'done', isDue = done && h.due <= today;
-      return `<div class="card dua"><div class="row"><b class="grow">${esc(it.title)}</b>${done ? `<small class="ok">✅ ${esc(E.phase(h))}</small>` : ''}</div><div class="muted" style="font-size:14px">${esc(it.when)}</div>${txt}
+      return `<div class="card dua" id="dua-${esc(it.id)}"><div class="row"><b class="grow">${esc(it.title)}</b>${done ? `<small class="ok">✅ ${esc(E.phase(h))}</small>` : ''}</div><div class="muted" style="font-size:14px">${esc(it.when)}</div>${txt}
       ${lv < 4 ? `<div class="tl">${esc(it.tl)}</div>` : ''}${it.tr && lv === 0 ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}
       <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '🙈 Ezberden oku' : lv < 4 ? '🙈 Daha çok gizle' : '👁️ Hepsini göster'}</button>
       ${!done ? `<button class="btn" data-ddone="${it.id}">✓ Ezberledim</button>` : isDue ? `<button class="btn" data-drev="${it.id}:1">Hatasız okudum</button><button class="btn alt" data-drev="${it.id}:0">Zorlandım</button>` : ''}</div></div>`;
@@ -776,4 +778,12 @@ export function dilbilgisi(c) {
   <div class="card" style="text-align:center;margin-top:10px">${q.ar ? `<div class="ar hq" dir="rtl">${esc(q.ar)}</div><button class="ib ghost" style="margin:0 auto" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button>` : ''}<p style="font-weight:600">${esc(q.q)}</p>
   <div class="gopts">${q.options.map(opt).join('')}</div>
   ${done ? `<p style="font-weight:700" class="${right ? '' : 'err'}">${right ? 'Doğru!' : 'Doğrusu: ' + esc(q.answer)}</p><div class="btns" style="justify-content:center"><button class="btn" data-gq="${ui.gq + 1}">${ui.gq + 1 < t.quiz.length ? 'Sonraki soru ›' : 'Sonucu gör'}</button></div>` : ''}</div>`;
+}
+
+/** Ana sayfa araması: kutu ve sonuçlar. */
+const bulBox = c => `<div class="bul"><input type="search" id="bq" placeholder="🔍 Uygulamada ara: Yâsîn, namaz vakti, su…" value="${esc(c.ui.bq || '')}" aria-label="Uygulamada ara" autocomplete="off"><div id="bulRes">${bulRes(c.ui.bq, c.ui.bres)}</div></div>`;
+export function bulRes(q, list) {
+  if (!q || !String(q).trim()) return '';
+  if (!list || !list.length) return `<p class="muted" style="margin:8px 4px">“${esc(q)}” için bir şey bulunamadı. Başka bir kelimeyle deneyin.</p>`;
+  return `<div class="bulist">${list.map((r, i) => `<button class="bulrow" data-bul="${i}"><span class="bi" aria-hidden="true">${r.i}</span><span class="grow"><b>${esc(r.t)}</b>${r.ar ? ` <span class="qar">${esc(r.ar)}</span>` : ''}<small>${esc(r.type)} · ${esc(r.s || '')}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`;
 }
