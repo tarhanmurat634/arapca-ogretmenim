@@ -98,28 +98,30 @@ export function speak(text, rate, other) {
   const L = { text, voice: v ? v.name + ' (' + v.lang + ')' : 'seçilmedi, yalnızca dil kodu ' + lang, started: false, ended: false, error: '', delay: null };
   D.last = L;
   const t0 = Date.now();
-  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); };
+  let done; const end = new Promise(r => { done = r; });   // okuma bitince (ya da hata olunca) çözülür
+  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); done(); };
 
-  if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return; }
+  if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return end; }
   if (NATIVE) {
     const opt = { text, lang, rate: rate || (other ? 1 : s.rate), pitch: other ? 1 : pitchFor(v), volume: 1 };
     if (v) opt.voice = v._i;
     L.started = true; onChange();
-    NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
-    return;
+    NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); done(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
+    return end;
   }
-  if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); return; }
+  if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); done(); return end; }
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang; if (v) u.voice = v; u.rate = rate || (other ? 1 : s.rate); u.pitch = other ? 1 : pitchFor(v);
   u.onstart = () => { L.started = true; L.delay = Date.now() - t0; onChange(); };
-  u.onend = () => { L.ended = true; onChange(); };
-  u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); } else fail(e.error || 'bilinmeyen hata'); };
+  u.onend = () => { L.ended = true; onChange(); done(); };
+  u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); done(); } else fail(e.error || 'bilinmeyen hata'); };
   keep.push(u); if (keep.length > 6) keep.shift();
   const go = () => {
     SS.speak(u); if (SS.paused) SS.resume();
     setTimeout(() => { if (!L.started && !L.error && D.last === L) fail('3 sn içinde başlamadı'); }, 3000);
   };
   if (SS.speaking || SS.pending) { SS.cancel(); setTimeout(go, 80); } else go();
+  return end;
 }
 
 export const openInstall = () => NATIVE && NTTS ? NTTS.openInstall() : Promise.reject(new Error('yalnızca Android uygulamasında'));

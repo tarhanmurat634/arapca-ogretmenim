@@ -23,6 +23,7 @@ import * as DF from './defter.js';
 import * as GR from './gram.js';
 import * as BUL from './bul.js';
 import * as DS from './duases.js';
+import * as DY from './diyalog.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -48,7 +49,7 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, byId, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -80,6 +81,7 @@ function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
   if ((ui.cur === 'sure' || ui.cur === 'dualar') && v !== ui.cur) HZ.stop();
+  if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
   if (v === 'home') hist.length = 0;
   ui.cur = v; render(); window.scrollTo(0, 0);
@@ -318,6 +320,12 @@ const actions = {
   cvDl() { cvDownload(); },
   hzDl() { hzDownload(); },
   hzDlDua() { hzDownload(DS.files(data.dualar)); },
+  dyAll() { dyPlayAll(); },
+  dySlow() { dyPlayAll(0.6); },
+  dyStop() { dyStop(); render(); },
+  dyHint() { if (ui.dyp) { ui.dyp.hint = true; render(); } },
+  dyRec() { dyRec(); },
+  dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
   hzStop() { HZ.stop(); },
   async hzDel() { if (!confirm('Hafız sesi telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = new Set(); render(); },
@@ -398,6 +406,52 @@ function bulGo(i) {
   if (r.el) requestAnimationFrame(() => { const e = document.getElementById(r.el); if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('flash'); setTimeout(() => e.classList.remove('flash'), 1600); } });
 }
 
+/* ---------- Diyaloglar ---------- */
+let dyTok = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const dyCur = () => data.dia && data.dia.dialogs.find(x => x.id === ui.dy);
+function dyStop() { dyTok++; ui.dyplay = false; ui.dyi = null; }
+function dyShow() { const e = document.querySelector('.dyb.playing'); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+/** Bütün diyaloğu sırayla okur. */
+async function dyPlayAll(rate) {
+  const d = dyCur(); if (!d) return; const L = DY.lines(d, sById), tok = ++dyTok;
+  ui.dyplay = true;
+  for (let i = 0; i < L.length; i++) {
+    ui.dyi = i; render(); dyShow();
+    await speech.speak(L[i].ar, rate); await wait(350);
+    if (tok !== dyTok) return;
+  }
+  ui.dyplay = false; ui.dyi = null; render();
+}
+/** Rol yaparken: öbür tarafın satırlarını okuyup sıra size gelince durur. */
+async function dyAdvance() {
+  const d = dyCur(), P = ui.dyp; if (!d || !P) return; const L = DY.lines(d, sById), tok = ++dyTok;
+  while (P.i < L.length && L[P.i].who !== P.role) {
+    render(); dyShow();
+    await speech.speak(L[P.i].ar); await wait(300);
+    if (tok !== dyTok || ui.dyp !== P) return;
+    P.i++;
+  }
+  if (P.i >= L.length) {
+    const avg = DY.average(P.sc, L.filter(l => l.who === P.role).length), today = dayKey(), before = C.xpOn(S, today);
+    DY.finish(S, d.id, avg, today);
+    if (avg >= 70) { C.addXp(S, C.XP.lesson, today); progress(before); FX.celebrate(S); }
+    save();
+  }
+  render(); dyShow();
+}
+async function dyRec() {
+  const d = dyCur(), P = ui.dyp; if (!d || !P) return; const L = DY.lines(d, sById), cur = L[P.i], out = $('#dyRes'); if (!cur || !out) return;
+  out.innerHTML = '<p class="muted">Mikrofon hazırlanıyor…</p>';
+  const r = await speech.listen(() => { out.innerHTML = '<p class="muted">Dinliyorum… şimdi söyleyin.</p>'; });
+  if (r.error) { out.innerHTML = '<p class="muted">' + esc(r.error) + '</p>'; return; }
+  const res = scoreSpeech(cur.ar, r.alts), today = dayKey(), before = C.xpOn(S, today);
+  P.res = res; P.sc[P.i] = Math.max(P.sc[P.i] || 0, res.pct);
+  R.stat(S, today, 'a');
+  if (res.pct >= 60 && !P.xp[P.i]) { P.xp[P.i] = 1; R.stat(S, today, 'ok'); C.addXp(S, C.XP.answer, today); progress(before); }
+  FX.feedback(S, res.pct >= 60); save(); render();
+}
+
 /* ---------- Dilbilgisi alıştırması ---------- */
 const gTopic = () => data.gram && data.gram.topics.find(x => x.id === ui.gt);
 function gAnswer(i) {
@@ -460,6 +514,10 @@ document.addEventListener('click', e => {
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
   else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
+  else if (d.km) { dyStop(); ui.km = d.km; render(); }
+  else if (d.dy != null) { dyStop(); ui.dy = d.dy; ui.dym = 'dinle'; ui.dyp = null; render(); window.scrollTo(0, 0); }
+  else if (d.dym) { dyStop(); ui.dym = d.dym; ui.dyp = null; render(); }
+  else if (d.dyrole) { dyStop(); ui.dyp = { role: d.dyrole, i: 0, sc: {}, xp: {}, hint: false, res: null }; render(); dyAdvance(); }
   else if (d.hzd) { const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { speech.stop && speech.stop(); HZ.play(fs, f => { ui.hz.cur = f; if (ui.cur === 'dualar') render(); }); } }
   else if (d.tsb) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb); if (!it) return; ui.tsb = ui.tsb || {}; const n = Math.min(it.count, (ui.tsb[d.tsb] || 0) + 1); ui.tsb[d.tsb] = n;
     if (n >= it.count) { FX.buzz(S, [30, 50, 60]); FX.chime(S, 'ok'); } else FX.buzz(S, 12);
@@ -655,7 +713,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.gram] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.gram, data.dia] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi', 'diyaloglar'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

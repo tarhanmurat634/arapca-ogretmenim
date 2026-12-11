@@ -37,6 +37,7 @@ export const DEFAULTS = () => ({
   games: 0,      // bitirilen oyun sayısı
   draws: 0,      // yaz-boz tahtasında bitirilen yazılar
   gram: {},     // Dilbilgisi: konu id -> en iyi alıştırma sonucu {ok, n, d}
+  dia: {},      // Diyaloglar: id -> en iyi rol yapma sonucu {pct, d}
   defter: [],    // Defterim: çeviriden kaydedilen cümleler {id, from, to, src, out, d, b, due} (yalnızca telefonda)
   onboarded: false,
   fx: { snd: true, vib: true },  // ses efekti, titreşim

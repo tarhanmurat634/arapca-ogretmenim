@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.11.0 (2026-12-11)
+- **Diyaloglar** (Dersler > Konuşma > 🎭 Diyaloglar): 8 kısa günlük konuşma (sabah selamı, tanışma, çarşıda, lokantada, yol sorma, taksi, otel, eczane). **Dinle:** konuşma baloncuklar halinde sırayla okunur (normal ya da yavaş). **Rol yap:** bir tarafı siz seçersiniz; uygulama öbür tarafı okur, sıra size gelince Türkçesi gösterilir, siz Arapçasını söylersiniz ve telaffuzunuz puanlanır (ipucu ve geç düğmesiyle). Diyaloglar ilgili konuşma konusu açılınca açılır. Fasih Arapça.
+
 ## 1.10.12 (2026-12-11)
 - **Dualarda ses:** Ayetsiz dualar ve duaların ayetsiz kısımları telefonun Arapça sesiyle dinlenir (🔊 Dinle, 🐢 Yavaş). Kur'an ayetleri yapay sesle okunmaz; yalnızca hafız sesiyle (Mahir el-Muaykılî) çalınır: tam ayetlerde "Ayeti hafızdan dinle", ayetin bir kısmı olan dualarda "Ayetin tamamını hafızdan dinle" (kayıt ayetin tamamını okur). Ayetlerin 12 küçük ses dosyası Dualar sayfasından bir kez indirilir. Hafız sesi şimdilik yalnızca test sürümünde açıktır.
 - Bu kural (ayet hiçbir zaman telefon sesine gitmez) otomatik testle her derlemede denetlenir.

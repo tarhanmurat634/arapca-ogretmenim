@@ -20,6 +20,7 @@ import * as DF from './defter.js';
 import * as G from './gram.js';
 import * as BUL from './bul.js';
 import * as DS from './duases.js';
+import * as DY from './diyalog.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -267,7 +268,9 @@ export function kelimeler(c) {
 export function cumleler(c) {
   const { S, ui } = c, open = c.data.topics.filter(x => x.items.some(s => c.open.sentences.has(s.id)));
   const t = open.find(x => x.id === ui.topic) || open[0], locked = c.data.topics.length - open.length;
-  const head = `${subnav('cumleler')}<h1>Konuşma pratiği</h1><p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>`;
+  const kseg = `<div class="seg" style="margin-bottom:12px"><button data-km="cumle" aria-pressed="${ui.km !== 'diyalog'}">💬 Cümleler</button><button data-km="diyalog" aria-pressed="${ui.km === 'diyalog'}">🎭 Diyaloglar</button></div>`;
+  if (ui.km === 'diyalog') return `${subnav('cumleler')}<h1>Konuşma pratiği</h1>${kseg}` + diyaloglar(c);
+  const head = `${subnav('cumleler')}<h1>Konuşma pratiği</h1>${kseg}<p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>`;
   if (!t) return head + `<div class="card level future" style="text-align:center"><b>🔒 Konuşma pratiği ilk cümle dersiyle açılır</b><p class="muted" style="margin-bottom:0">Dersler bölümünde ilerledikçe ${c.data.topics.length} konu tek tek açılacak.</p></div>`;
   ui.topic = t.id;
   return `${head}
@@ -816,4 +819,39 @@ function duaSes(c, it) {
       + (g.partial ? '<small class="muted" style="flex-basis:100%">Hafız kaydı ayetin tamamını okur; duadan önceki kelimeler de duyulur.</small>' : '');
   }).join('');
   return b ? `<div class="btns dses">${b}</div>` : '';
+}
+
+/* ---------- Diyaloglar ---------- */
+function diyaloglar(c) {
+  const { S, ui, data } = c, D = data.dia;
+  if (!D) return '<p class="err">Diyaloglar yüklenemedi.</p>';
+  const open = D.dialogs.filter(d => DY.isOpen(d, data.topics, c.open.sentences)), locked = D.dialogs.length - open.length;
+  const d = open.find(x => x.id === ui.dy);
+  if (!d) return `<p class="muted" style="margin-top:-6px">Kısa günlük konuşmalar. Önce dinleyin, sonra <b>Rol yap</b> ile bir tarafı siz söyleyin; uygulama öbür tarafı okur.</p>
+  <div class="lessons">${open.map(x => { const r = S.dia && S.dia[x.id]; return `<button class="lesson ${r && r.pct >= 70 ? 'done' : ''}" data-dy="${esc(x.id)}"><span class="no">${x.icon}</span><b>${esc(x.title)}</b><small>${esc(x.desc)} · ${x.lines.length} satır</small><span class="stars">${r ? '%' + r.pct : 'Yeni'}</span></button>`; }).join('')}</div>
+  ${locked ? `<div class="card level future" style="text-align:center"><b>🔒 ${locked} diyalog daha</b><p class="muted" style="margin-bottom:0">Dersler bölümünde ilerledikçe yeni konuşma konularıyla birlikte açılır.</p></div>` : ''}
+  <p class="muted" style="font-size:13px">${esc(D.note)}</p>`;
+  const L = DY.lines(d, c.sById), names = { a: d.roles.a, b: d.roles.b }, m = ui.dym === 'rol' ? 'rol' : 'dinle';
+  const bubble = (l, i, cls = '') => `<div class="dyb ${l.who === 'a' ? 'me' : 'you'} ${ui.dyi === i ? 'playing' : ''} ${cls}"><div class="grow"><small>${esc(names[l.who])}</small><div class="ar" dir="rtl">${esc(l.ar)}</div><div class="tl">${esc(l.tl)}</div><div class="tr">${esc(l.tr)}</div></div>${m === 'dinle' ? `<button class="ib ghost" data-say="${esc(l.ar)}" aria-label="Dinle">${I.spk}</button>` : ''}</div>`;
+  let h = `<button class="btn alt" data-dy="">‹ Diyaloglar</button><h2 style="margin:8px 0">${d.icon} ${esc(d.title)}</h2>
+  <div class="seg" style="margin-bottom:10px"><button data-dym="dinle" aria-pressed="${m === 'dinle'}">👂 Dinle</button><button data-dym="rol" aria-pressed="${m === 'rol'}">🎭 Rol yap</button></div>`;
+  if (m === 'dinle') return h + `<div class="btns" style="margin-top:0">${ui.dyplay ? '<button class="btn" id="dyStop">⏹ Durdur</button>' : '<button class="btn" id="dyAll">▶ Hepsini dinle</button>'}<button class="btn alt" id="dySlow">🐢 Yavaş dinle</button></div>`
+    + `<div class="dyl">${L.map((l, i) => bubble(l, i)).join('')}</div>`;
+  const P = ui.dyp;
+  if (!P) return h + `<p>Hangi tarafı siz söyleyeceksiniz?</p><div class="btns" style="margin-top:0">${['a', 'b'].map(r => `<button class="btn ${r === 'a' ? '' : 'alt'}" data-dyrole="${r}">${r === 'a' ? '🙋 ' : '🧑 '}${esc(names[r])}</button>`).join('')}</div>
+    <p class="muted" style="font-size:14px">Sıra size gelince Türkçesi gösterilir; Arapçasını söyleyin. Takılırsanız <b>İpucu</b>'na basın.</p>`;
+  const mine = L.filter(l => l.who === P.role).length;
+  if (P.i >= L.length) {
+    const avg = DY.average(P.sc, mine);
+    return h + `<div class="card" style="text-align:center"><div style="font-size:44px">${avg >= 70 ? '🎉' : '💪'}</div><h2 style="margin:6px 0">Ortalama %${avg}</h2><p class="muted">${avg >= 70 ? 'Diyaloğu başarıyla tamamladınız.' : 'Satırları dinleyip bir kez daha deneyin.'}</p></div>
+      <div class="btns" style="justify-content:center"><button class="btn" data-dyrole="${P.role}">Tekrar</button><button class="btn alt" data-dyrole="${P.role === 'a' ? 'b' : 'a'}">Öbür rolü dene</button><button class="btn alt" data-dym="dinle">Dinle</button></div>`;
+  }
+  const cur = L[P.i], my = cur.who === P.role;
+  h += `<div class="dyl">${L.slice(0, P.i).map((l, i) => bubble(l, i, 'past')).join('')}</div>`;
+  if (!my) return h + `<div class="dyb you playing"><small>${esc(names[cur.who])}</small><div class="ar" dir="rtl">${esc(cur.ar)}</div><div class="tl">${esc(cur.tl)}</div><div class="tr">${esc(cur.tr)}</div></div><p class="muted">🔊 ${esc(names[cur.who])} konuşuyor…</p>`;
+  const res = P.res;
+  return h + `<div class="card dyturn"><b>Sıra sizde (${esc(names[P.role])}):</b><p style="font-size:19px;margin:6px 0">${esc(cur.tr)}</p>
+    ${P.hint || res ? `<div class="ar" dir="rtl" style="font-size:24px">${esc(cur.ar)}</div><div class="tl">${esc(cur.tl)}</div>` : ''}
+    <div class="btns">${res ? '<button class="btn gold" id="dyNext">Devam ›</button>' : ''}<button class="btn${res ? ' alt' : ''}" id="dyRec">${I.mic}${res ? 'Tekrar söyle' : 'Söyle'}</button>${P.hint || res ? `<button class="ib ghost" data-say="${esc(cur.ar)}" aria-label="Dinle">${I.spk}</button>` : '<button class="btn alt" id="dyHint">İpucu</button>'}${res ? '' : '<button class="btn alt" id="dyNext">Geç</button>'}</div>
+    <div class="res" id="dyRes">${res ? scoreHtml(res) : ''}</div></div>`;
 }

@@ -1,0 +1,453 @@
+{
+ "note": "Diyaloglar Fasih Arapçadır. Satırlar ya uygulamadaki cümlelere (s) bağlıdır ya da burada yazılmıştır (ar, tl, tr). Yeni satırlar kontrol aşamasındadır.",
+ "dialogs": [
+  {
+   "id": "sabah",
+   "topic": "selamlasma",
+   "icon": "☀️",
+   "title": "Sabah selamı",
+   "desc": "Komşunuzla selamlaşma",
+   "roles": {
+    "a": "Siz",
+    "b": "Komşu"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "s": "selamlasma-1"
+    },
+    {
+     "who": "b",
+     "ar": "صَبَاحُ النُّورِ.",
+     "tl": "sabâhu'n-nûr",
+     "tr": "Günaydın (cevap olarak)."
+    },
+    {
+     "who": "a",
+     "s": "selamlasma-2"
+    },
+    {
+     "who": "b",
+     "s": "selamlasma-3"
+    },
+    {
+     "who": "b",
+     "ar": "وَأَنْتَ؟",
+     "tl": "ve ent?",
+     "tr": "Ya sen?"
+    },
+    {
+     "who": "a",
+     "ar": "أَنَا بِخَيْرٍ، الْحَمْدُ لِلّٰهِ.",
+     "tl": "ene bi-hayr, el-hamdu lillâh",
+     "tr": "İyiyim, elhamdülillah."
+    },
+    {
+     "who": "b",
+     "s": "selamlasma-5"
+    },
+    {
+     "who": "a",
+     "s": "selamlasma-8"
+    }
+   ]
+  },
+  {
+   "id": "tanisma",
+   "topic": "tanisma",
+   "icon": "🤝",
+   "title": "Tanışma",
+   "desc": "Yeni biriyle tanışma",
+   "roles": {
+    "a": "Siz",
+    "b": "Yusuf"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "السَّلَامُ عَلَيْكُمْ.",
+     "tl": "es-selâmu aleykum",
+     "tr": "Selamün aleyküm."
+    },
+    {
+     "who": "b",
+     "ar": "وَعَلَيْكُمُ السَّلَامُ.",
+     "tl": "ve aleykumu's-selâm",
+     "tr": "Aleyküm selam."
+    },
+    {
+     "who": "a",
+     "s": "tanisma-1"
+    },
+    {
+     "who": "b",
+     "ar": "اِسْمِي يُوسُفُ. وَأَنْتَ؟",
+     "tl": "ismî yûsuf. ve ent?",
+     "tr": "Benim adım Yusuf. Ya sen?"
+    },
+    {
+     "who": "a",
+     "s": "tanisma-2"
+    },
+    {
+     "who": "b",
+     "s": "tanisma-3"
+    },
+    {
+     "who": "a",
+     "s": "tanisma-4"
+    },
+    {
+     "who": "b",
+     "s": "tanisma-5"
+    }
+   ]
+  },
+  {
+   "id": "carsi",
+   "topic": "alisveris",
+   "icon": "🛍️",
+   "title": "Çarşıda",
+   "desc": "Pazarlık ve ödeme",
+   "roles": {
+    "a": "Siz",
+    "b": "Satıcı"
+   },
+   "lines": [
+    {
+     "who": "b",
+     "ar": "أَهْلًا، تَفَضَّلْ.",
+     "tl": "ehlen, tefaddal",
+     "tr": "Hoş geldiniz, buyurun."
+    },
+    {
+     "who": "a",
+     "s": "alisveris-1"
+    },
+    {
+     "who": "b",
+     "ar": "بِخَمْسِينَ رِيَالًا.",
+     "tl": "bi-hamsîne riyâlen",
+     "tr": "Elli riyal."
+    },
+    {
+     "who": "a",
+     "s": "alisveris-2"
+    },
+    {
+     "who": "a",
+     "s": "alisveris-4"
+    },
+    {
+     "who": "b",
+     "ar": "بِأَرْبَعِينَ، حَسَنًا؟",
+     "tl": "bi-erbaîn, hasenen?",
+     "tr": "Kırk olsun, tamam mı?"
+    },
+    {
+     "who": "a",
+     "s": "alisveris-8"
+    },
+    {
+     "who": "a",
+     "s": "alisveris-5"
+    },
+    {
+     "who": "b",
+     "ar": "نَعَمْ، طَبْعًا.",
+     "tl": "ne'am, tab'an",
+     "tr": "Evet, tabii."
+    }
+   ]
+  },
+  {
+   "id": "lokanta",
+   "topic": "restoran",
+   "icon": "🍽️",
+   "title": "Lokantada",
+   "desc": "Masa, sipariş ve hesap",
+   "roles": {
+    "a": "Siz",
+    "b": "Garson"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "s": "restoran-7"
+    },
+    {
+     "who": "b",
+     "ar": "تَفَضَّلْ.",
+     "tl": "tefaddal",
+     "tr": "Buyurun."
+    },
+    {
+     "who": "a",
+     "s": "restoran-1"
+    },
+    {
+     "who": "b",
+     "ar": "مَاذَا تُرِيدُ؟",
+     "tl": "mâzâ turîd?",
+     "tr": "Ne istersiniz?"
+    },
+    {
+     "who": "a",
+     "s": "restoran-2"
+    },
+    {
+     "who": "a",
+     "s": "restoran-8"
+    },
+    {
+     "who": "b",
+     "ar": "عِنْدَنَا سَمَكٌ وَأَرُزٌّ.",
+     "tl": "indenâ semekun ve eruzz",
+     "tr": "Balığımız ve pilavımız var."
+    },
+    {
+     "who": "a",
+     "ar": "حَسَنًا، سَمَكٌ مِنْ فَضْلِكَ.",
+     "tl": "hasenen, semekun min fadlik",
+     "tr": "Tamam, balık lütfen."
+    },
+    {
+     "who": "b",
+     "s": "restoran-6"
+    },
+    {
+     "who": "a",
+     "s": "restoran-5"
+    }
+   ]
+  },
+  {
+   "id": "yol",
+   "topic": "yol-sorma",
+   "icon": "🧭",
+   "title": "Otel nerede?",
+   "desc": "Yol sorma",
+   "roles": {
+    "a": "Siz",
+    "b": "Yoldan geçen"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "لَوْ سَمَحْتَ.",
+     "tl": "lev semaht",
+     "tr": "Bakar mısınız?"
+    },
+    {
+     "who": "b",
+     "ar": "نَعَمْ؟",
+     "tl": "ne'am?",
+     "tr": "Evet?"
+    },
+    {
+     "who": "a",
+     "s": "yol-sorma-2"
+    },
+    {
+     "who": "b",
+     "s": "yol-sorma-5"
+    },
+    {
+     "who": "b",
+     "s": "yol-sorma-4"
+    },
+    {
+     "who": "a",
+     "s": "yol-sorma-3"
+    },
+    {
+     "who": "b",
+     "ar": "لَا، هُوَ قَرِيبٌ.",
+     "tl": "lâ, huve karîb",
+     "tr": "Hayır, yakın."
+    },
+    {
+     "who": "a",
+     "ar": "شُكْرًا جَزِيلًا.",
+     "tl": "şükran cezîlen",
+     "tr": "Çok teşekkürler."
+    },
+    {
+     "who": "b",
+     "ar": "عَفْوًا.",
+     "tl": "afven",
+     "tr": "Rica ederim."
+    }
+   ]
+  },
+  {
+   "id": "taksi",
+   "topic": "ulasim",
+   "icon": "🚕",
+   "title": "Taksiyle",
+   "desc": "Havalimanına gitmek",
+   "roles": {
+    "a": "Siz",
+    "b": "Taksici"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "s": "ulasim-2"
+    },
+    {
+     "who": "b",
+     "ar": "تَفَضَّلْ.",
+     "tl": "tefaddal",
+     "tr": "Buyurun."
+    },
+    {
+     "who": "a",
+     "s": "ulasim-6"
+    },
+    {
+     "who": "b",
+     "ar": "نِصْفَ سَاعَةٍ تَقْرِيبًا.",
+     "tl": "nısfe sâatin takrîben",
+     "tr": "Yaklaşık yarım saat."
+    },
+    {
+     "who": "a",
+     "s": "ulasim-8"
+    },
+    {
+     "who": "b",
+     "ar": "حَسَنًا.",
+     "tl": "hasenen",
+     "tr": "Tamam."
+    },
+    {
+     "who": "a",
+     "s": "ulasim-5"
+    },
+    {
+     "who": "a",
+     "ar": "كَمِ الْأُجْرَةُ؟",
+     "tl": "kemi'l-ucra?",
+     "tr": "Ücret ne kadar?"
+    },
+    {
+     "who": "b",
+     "ar": "مِئَةُ رِيَالٍ.",
+     "tl": "mietu riyâl",
+     "tr": "Yüz riyal."
+    }
+   ]
+  },
+  {
+   "id": "otelde",
+   "topic": "otel",
+   "icon": "🏨",
+   "title": "Otelde",
+   "desc": "Oda tutmak",
+   "roles": {
+    "a": "Siz",
+    "b": "Resepsiyon"
+   },
+   "lines": [
+    {
+     "who": "b",
+     "s": "selamlasma-4"
+    },
+    {
+     "who": "a",
+     "s": "otel-2"
+    },
+    {
+     "who": "b",
+     "ar": "نَعَمْ، لِكَمْ لَيْلَةً؟",
+     "tl": "ne'am, li-kem leyleten?",
+     "tr": "Evet, kaç gece için?"
+    },
+    {
+     "who": "a",
+     "s": "otel-3"
+    },
+    {
+     "who": "a",
+     "s": "otel-4"
+    },
+    {
+     "who": "b",
+     "ar": "نَعَمْ، الْفُطُورُ مَشْمُولٌ.",
+     "tl": "ne'am, el-futûru meşmûl",
+     "tr": "Evet, kahvaltı dahil."
+    },
+    {
+     "who": "a",
+     "s": "otel-5"
+    },
+    {
+     "who": "b",
+     "ar": "الْكَلِمَةُ مَكْتُوبَةٌ عَلَى الْمِفْتَاحِ.",
+     "tl": "el-kelimetu mektûbetun ale'l-miftâh",
+     "tr": "Şifre anahtarın üzerinde yazıyor."
+    },
+    {
+     "who": "a",
+     "ar": "شُكْرًا.",
+     "tl": "şükran",
+     "tr": "Teşekkürler."
+    }
+   ]
+  },
+  {
+   "id": "eczane",
+   "topic": "saglik",
+   "icon": "💊",
+   "title": "Eczanede",
+   "desc": "Rahatsızlığı anlatmak",
+   "roles": {
+    "a": "Siz",
+    "b": "Eczacı"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "s": "saglik-1"
+    },
+    {
+     "who": "b",
+     "ar": "مَاذَا بِكَ؟",
+     "tl": "mâzâ bik?",
+     "tr": "Neyin var?"
+    },
+    {
+     "who": "a",
+     "s": "saglik-2"
+    },
+    {
+     "who": "a",
+     "s": "saglik-5"
+    },
+    {
+     "who": "b",
+     "ar": "خُذْ هَذَا الدَّوَاءَ.",
+     "tl": "huz hâze'd-devâ'",
+     "tr": "Bu ilacı al."
+    },
+    {
+     "who": "a",
+     "ar": "كَمْ مَرَّةً فِي الْيَوْمِ؟",
+     "tl": "kem merraten fi'l-yevm?",
+     "tr": "Günde kaç kez?"
+    },
+    {
+     "who": "b",
+     "ar": "ثَلَاثَ مَرَّاتٍ.",
+     "tl": "selâse merrât",
+     "tr": "Üç kez."
+    },
+    {
+     "who": "b",
+     "s": "saglik-8"
+    }
+   ]
+  }
+ ]
+}
