@@ -1,16 +1,16 @@
 # Google Play'e çıkış: adım adım
 
-Durum: 9 Aralık 2026, sürüm 1.8.1.
+Durum: 11 Aralık 2026, sürüm 1.13.0.
 
 ## A. Hazır olanlar ✅
 
-- Uygulama: dersler, sözlük, harfler ve harf okuma, konuşma, pratik, çeviri ve konuşarak çeviri, rehber (umre ve hac, sureler, dualar, zekât, namaz vakitleri, hatırlatma ve alarm), ayarlar, yedekleme
+- Uygulama: dersler, sözlük, harfler ve harf okuma, dilbilgisi, konuşma (cümleler, diyaloglar, kısa hikâyeler), pratik ve oyunlar (eşleştirme, hızlı tur, kulak turu, Doğru mu?), çeviri ve konuşarak çeviri, defter, ana sayfada arama, rehber (umre ve hac, sureler, dualar, tesbihat, zekât, namaz vakitleri, hatırlatma ve alarm), ayarlar, yedekleme
 - İnternetsiz çalışma; güncellemede veriler korunuyor (sanal telefon testi her sürümde denetliyor)
 - Android 16'yı hedefliyor (targetSdk 36): Google Play'in güncel şartı karşılanıyor
 - Gizlilik politikası: `docs/gizlilik.md`
 - Destek e-postası: arapcaogretmenim.destek@gmail.com ✅
-- Mağaza metinleri: `docs/magaza.md`
-- Mağaza görselleri: `docs/magaza/` (simge, öne çıkan görsel, 8 ekran görüntüsü)
+- Mağaza metinleri: `docs/magaza.md` (1.13.0'a göre güncellendi)
+- Mağaza görselleri: `docs/magaza/` (simge, öne çıkan görsel, 11 ekran görüntüsü; önerilen 8'i `magaza.md`'de)
 - Play Console beyan cevapları: `docs/play-beyanlar.md` (hedef kitle 13+ kararlaştırıldı)
 - Uygulama içi Gizlilik bölümü (Ayarlar)
 - Her sürümde otomatik olarak AAB paketi de üretiliyor
@@ -18,7 +18,9 @@ Durum: 9 Aralık 2026, sürüm 1.8.1.
 ## B. Sizin yapacaklarınız
 
 1. ~~Destek e-postası~~ ✅ arapcaogretmenim.destek@gmail.com (everyayah'a hafız sesi izin mesajı bu adresten gönderilecek)
-2. **Dini içerik kontrolü:** sureler, dualar, zekât, umre ve hac bölümlerini bir din görevlisine gösterin. "Kısa sureler" kontrol belgesi hazır. Kontrol bitince uygulamadaki "kontrol aşamasındadır" notları kaldırılır.
+2. **İçerik kontrolü:** sureler, dualar (kunut, tesbihat, hatim duası dahil), zekât, umre ve hac bölümlerini bir din görevlisine; diyalog ve hikâyelerdeki yeni Arapça cümleleri bir Arapça öğretmenine gösterin. Kontrol belgeleri size gönderildi (Amme, Mülk, Yâsîn, kunut-tesbihat-hatim, diyaloglar, hikâyeler). Kontrol bitince uygulamadaki "kontrol aşamasındadır" notları kaldırılır.
+   - **Hafız sesi:** everyayah izni gelmeden Play sürümünde kapalı kalır (test APK'sında açık). İzin gelince açılır.
+   - **Dua ses kayıtları:** isterseniz insan sesiyle okunmuş dua kayıtları gönderin; uygulamaya gömülür (`GELISTIRME.md`).
 3. **Google Play geliştirici hesabı:** play.google.com/console adresinden açılır. Tek seferlik ücretlidir (25 ABD doları). Kimlik ve telefon doğrulaması ister. Hesap türü: Kişisel.
 4. **Yükleme anahtarı:** Google Play'e yüklenen paket bu anahtarla imzalanır. Şu an AAB paketi imzasız; anahtar kurulmadan Play'e yüklenemez. Kurulum (C bölümü) sizin onayınızla yapılır.
 5. **Kapalı test:** Yeni kişisel hesaplarda Google, herkese açık yayından önce **en az 12 kişinin 14 gün boyunca** uygulamayı kapalı testte denemesini şart koşuyor. 12 kişilik bir liste hazırlayın (Gmail adresleri).
