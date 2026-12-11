@@ -75,3 +75,42 @@ test('Çocuk köşesi ana kayda ve ilerlemeye dokunmaz', async () => {
   const main = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
   assert.ok(!/macera|startKids|kidsMic/.test(main.replace(/KIDS\.[a-zA-Z]+/g, '')), 'main.js yalnızca KIDS bağlantılarını içermeli');
 });
+
+const cfg = JSON.parse(readFileSync(new URL('../www/data/cocuk-dua.json', import.meta.url)));
+const sureler = JSON.parse(readFileSync(new URL('../www/data/rehber/sureler.json', import.meta.url)));
+const dualar = JSON.parse(readFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url)));
+
+test('Dua bahçesi: her öğe uygulamadaki sure ya da duayla eşleşir; açıklama ve simge var', () => {
+  const g = K.garden(cfg, sureler, dualar);
+  const want = cfg.groups.reduce((a, x) => a + x.items.length, 0), got = g.reduce((a, x) => a + x.items.length, 0);
+  assert.equal(got, want, 'eşleşmeyen öğe var');
+  g.flatMap(x => x.items).forEach(it => { assert.ok(it.icon && it.about, K.itemKey(it)); assert.ok(K.steps(it).length > 0, K.itemKey(it)); });
+  assert.equal(new Set(g.flatMap(x => x.items).map(K.itemKey)).size, got, 'tekrarlanan öğe');
+  assert.deepEqual(K.garden(cfg, null, null), [], 'veri yoksa bozulmaz');
+});
+
+test("Kur'an için yapay ses yok: sure adımları ve ayet içeren dualar sesli okunamaz", () => {
+  const g = K.garden(cfg, sureler, dualar).flatMap(x => x.items);
+  for (const it of g) {
+    if (it.kind === 'sure') { K.steps(it).forEach(s => assert.equal(s.q, true)); continue; }
+    const hasQ = it.dua.parts.some(p => p.q);
+    assert.equal(K.speakable(it.dua), !hasQ, it.dua.id);
+  }
+  assert.ok(g.some(it => it.kind === 'dua' && !K.speakable(it.dua)), 'ayetli dua örneği listede olmalı');
+  assert.ok(g.some(it => it.kind === 'dua' && K.speakable(it.dua)), 'sesli dua örneği listede olmalı');
+});
+
+test('Çocuğun okuduğu ayet: Osmanlı hattı işaretleri karşılaştırmayı bozmaz', () => {
+  const ihlas = sureler.surahs.find(s => s.n === 112).ayahs;
+  assert.equal(K.judgeRecite(ihlas[0].ar, ['قل هو الله احد']).ok, true);
+  assert.equal(K.judgeRecite(ihlas[1].ar, ['الله الصمد']).ok, true);
+  assert.equal(K.judgeRecite(ihlas[2].ar, ['لم يلد ولم يولد']).ok, true);
+  assert.equal(K.judgeRecite(ihlas[0].ar, ['صباح الخير']).ok, false);
+  assert.equal(K.stripQ('ٱلۡحَمۡدُ'), 'الحَمدُ');
+});
+
+test('Dua yıldızları ayrı kayıtta', () => {
+  const o = K.readStore(JSON.stringify({ v: 1, macera: {} }), null);
+  assert.deepEqual(o.dua, {});
+  assert.deepEqual(K.readStore(null, null).dua, {});
+});

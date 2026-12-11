@@ -1,0 +1,48 @@
+{
+  "reviewed": false,
+  "note": "Çocuk köşesi: dua ve sure bahçesi. Metinler rehber/sureler.json ve rehber/dualar.json dosyalarından okunur; burada yalnızca sıra, simge ve çocuğa uygun kısa açıklama var.",
+  "groups": [
+    {
+      "id": "gunluk", "title": "Günlük dualar", "icon": "🌞",
+      "items": [
+        { "dua": "yemek-once", "icon": "🍽️", "about": "Yemeğe başlamadan önce söyleriz." },
+        { "dua": "yemek-unutunca", "icon": "🤭", "about": "Başta söylemeyi unuttuysan, hatırlayınca söyle!" },
+        { "dua": "yemek-sonra", "icon": "😋", "about": "Karnımız doyunca teşekkür ederiz." },
+        { "dua": "uyku", "icon": "🌙", "about": "Yatağa girince, uyumadan önce." },
+        { "dua": "uyaninca", "icon": "🌅", "about": "Sabah gözlerimizi açınca." },
+        { "dua": "evden-cikis", "icon": "🚪", "about": "Evden dışarı çıkarken." },
+        { "dua": "abdest-once", "icon": "💧", "about": "Abdest almaya başlarken." },
+        { "dua": "abdest-sonra", "icon": "✨", "about": "Abdestimizi bitirince." },
+        { "dua": "mescide-giris", "icon": "🕌", "about": "Camiye girerken." }
+      ]
+    },
+    {
+      "id": "sure", "title": "Kısa sureler", "icon": "📖",
+      "items": [
+        { "n": 1, "icon": "🌟", "about": "Kur'an'ın ilk suresi. Her namazda okunur." },
+        { "n": 112, "icon": "☝️", "about": "Allah'ın bir olduğunu anlatır." },
+        { "n": 113, "icon": "🌄", "about": "Kötülüklerden Allah'a sığınmayı öğretir." },
+        { "n": 114, "icon": "🛡️", "about": "Allah'a sığınmayı öğretir; Kur'an'ın son suresi." },
+        { "n": 108, "icon": "🏞️", "about": "Kur'an'ın en kısa suresi: yalnızca 3 ayet!" },
+        { "n": 103, "icon": "⏳", "about": "Zamanın değerini anlatır." },
+        { "n": 110, "icon": "🤝", "about": "Allah'ın yardımını ve sevinci anlatır." },
+        { "n": 106, "icon": "🐫", "about": "Kureyş kabilesine verilen nimetleri hatırlatır." },
+        { "n": 105, "icon": "🐘", "about": "Fil ordusunun hikâyesini anlatır." },
+        { "n": 109, "icon": "🙏", "about": "Herkesin kendi dininin olduğunu anlatır." },
+        { "n": 107, "icon": "🍞", "about": "Yetime ve yoksula iyilik yapmayı öğütler." },
+        { "n": 111, "icon": "🔥", "about": "Peygamberimize düşmanlık eden Ebû Leheb'i anlatır." }
+      ]
+    },
+    {
+      "id": "namaz", "title": "Namaz duaları", "icon": "🕋",
+      "items": [
+        { "dua": "subhaneke", "icon": "🌟", "about": "Namaza başlarken okunur." },
+        { "dua": "tehiyyat", "icon": "🪑", "about": "Namazda oturunca okunur." },
+        { "dua": "salli", "icon": "💚", "about": "Peygamberimize salavat." },
+        { "dua": "barik", "icon": "🌿", "about": "Peygamberimize bereket duası." },
+        { "dua": "rabbena-atina", "icon": "🌍", "about": "Dünyada ve ahirette iyilik isteriz." },
+        { "dua": "rabbenagfirli", "icon": "👨‍👩‍👧", "about": "Kendimiz, annemiz, babamız ve herkes için af dileriz." }
+      ]
+    }
+  ]
+}

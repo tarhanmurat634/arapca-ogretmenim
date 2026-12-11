@@ -94,10 +94,11 @@ const pitchFor = v => genderKnown(v) ? 1 : (S().gender === 'm' ? 0.8 : 1.1);
 
 /**
  * Arapça metni okur. other: Arapça dışı dil kodu (ör. 'tr-TR'), o dilin varsayılan sesi.
+ * pitch verilirse ses tonu odur (ör. çocuk köşesinde ince ses 1.6).
  * onEnd verilirse okuma bitince (ya da okunamazsa) bir kez çağrılır:
  * "Dinle, susunca tekrar et" akışı mikrofonu ancak ses bitince açar.
  */
-export function speak(text, rate, other, onEnd) {
+export function speak(text, rate, other, onEnd, pitch) {
   let endDone = false;
   const end = () => { if (endDone || !onEnd) return; endDone = true; onEnd(); };
   const s = S(), v = other ? null : pickVoice();
@@ -109,7 +110,7 @@ export function speak(text, rate, other, onEnd) {
 
   if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return; }
   if (NATIVE) {
-    const opt = { text, lang, rate: rate || (other ? 1 : s.rate), pitch: other ? 1 : pitchFor(v), volume: 1 };
+    const opt = { text, lang, rate: rate || (other ? 1 : s.rate), pitch: pitch || (other ? 1 : pitchFor(v)), volume: 1 };
     if (v) opt.voice = v._i;
     L.started = true; onChange();
     NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); end(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
@@ -117,7 +118,7 @@ export function speak(text, rate, other, onEnd) {
   }
   if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); end(); return; }
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang; if (v) u.voice = v; u.rate = rate || (other ? 1 : s.rate); u.pitch = other ? 1 : pitchFor(v);
+  u.lang = lang; if (v) u.voice = v; u.rate = rate || (other ? 1 : s.rate); u.pitch = pitch || (other ? 1 : pitchFor(v));
   u.onstart = () => { L.started = true; L.delay = Date.now() - t0; onChange(); };
   u.onend = () => { L.ended = true; onChange(); end(); };
   u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') { L.error = e.error; onChange(); end(); } else fail(e.error || 'bilinmeyen hata'); };

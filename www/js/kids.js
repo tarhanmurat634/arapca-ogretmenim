@@ -85,8 +85,46 @@ export const STORE_KEY = 'ao.cocuk.v1';
 export function readStore(raw, legacy) {
   let o = null;
   try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
-  if (!o || typeof o !== 'object') o = { v: 1, macera: legacy && typeof legacy === 'object' ? Object.assign({}, legacy) : {} };
+  if (!o || typeof o !== 'object') o = { v: 1, dua: {}, macera: legacy && typeof legacy === 'object' ? Object.assign({}, legacy) : {} };
   if (!o.macera || typeof o.macera !== 'object') o.macera = {};
+  if (!o.dua || typeof o.dua !== 'object') o.dua = {};
   o.v = 1;
   return o;
+}
+
+/* ---------- Dua ve sure bahçesi ---------- */
+
+/** Çocuk sesi: telefonun sesi inceltilmiş tonla ve yavaş. Yalnızca ayet içermeyen dualarda kullanılır. */
+export const CHILD_VOICE = { pitch: 1.6, rate: 0.8 };
+
+/** Kur'an için telefonun yapay sesi kullanılmaz: ayet içeren dua sesli okunmaz. */
+export const speakable = dua => !!dua && Array.isArray(dua.parts) && !dua.parts.some(p => p.q);
+
+/** Kur'an yazısındaki (Osmanlı hattı) okuma işaretlerini temizler; karşılaştırma içindir, gösterilmez. */
+export const stripQ = s => String(s).replace(/[\u06D6-\u06ED\u08D3-\u08FF]/g, '').replace(/\u0671/g, '\u0627');
+
+/** Çocuğun okuduğu ayet ya da dua parçası doğru mu? (cümlenin en az yarısı anlaşılmalı) */
+export const judgeRecite = (ar, alts) => judge([stripQ(ar)], alts);
+
+/** Bir dua ya da surenin adımları: sure için ayetler, dua için parçalar. */
+export function steps(item) {
+  if (item.kind === 'sure') return item.surah.ayahs.map(a => ({ ar: a.ar, tl: a.tl, q: true }));
+  return item.dua.parts.map(p => ({ ar: p.ar, q: !!p.q }));
+}
+
+/** Bahçedeki bir öğenin kayıt anahtarı. */
+export const itemKey = it => it.kind === 'sure' ? 's' + it.surah.n : 'd:' + it.dua.id;
+
+/**
+ * cocuk-dua.json gruplarını uygulamadaki sure ve dua verisiyle eşleştirir.
+ * Bulunamayan öğe atlanır (veri değişirse çocuk köşesi bozulmaz).
+ */
+export function garden(cfg, sureler, dualar) {
+  const sById = new Map(((sureler && sureler.surahs) || []).map(s => [s.n, s]));
+  const dById = new Map(((dualar && dualar.cats) || []).flatMap(c => c.items).map(d => [d.id, d]));
+  return ((cfg && cfg.groups) || []).map(g => ({
+    id: g.id, title: g.title, icon: g.icon,
+    items: g.items.map(x => x.n ? (sById.has(x.n) ? { kind: 'sure', icon: x.icon, about: x.about, surah: sById.get(x.n) } : null)
+      : (dById.has(x.dua) ? { kind: 'dua', icon: x.icon, about: x.about, dua: dById.get(x.dua) } : null)).filter(Boolean)
+  })).filter(g => g.items.length);
 }

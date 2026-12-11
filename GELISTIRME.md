@@ -77,10 +77,13 @@ scripts/surum.mjs       Sürüm yükseltme
 - **Kaydı ayrıdır:** `localStorage` içinde `ao.cocuk.v1`. Ana kayda (`ao.v1`) yazmaz; puan, seri, rozet,
   günlük hedef, tekrar listesi ve “öğrendim” işaretlerine dokunmaz. Ayarlardan (ad, konuşma tarzı, hız),
   sözlükten ve açılmış kelimelerden yalnızca **okur**. Testler (`tests/cocuk.test.js`) bunu denetler.
-- **Dosyaları ayrıdır:** `js/kids.js`, `js/kids-ui.js`, `css/kids.css`, `data/macera.json`.
+- **Dosyaları ayrıdır:** `js/kids.js`, `js/kids-ui.js`, `css/kids.css`, `data/macera.json`, `data/cocuk-dua.json`.
+- **Dua ve sure bahçesi** metinleri `rehber/sureler.json` ve `rehber/dualar.json`'dan yalnızca okur; `cocuk-dua.json` sıra, simge ve açıklama tutar.
+  Çocuk sesi: telefonun sesi, ton 1.6 ve hız 0.8 (`KD.CHILD_VOICE`). **Kur'an için yapay ses kullanılmaz:** sureler ve ayet
+  içeren dualar (`q` alanlı parça) sesli okunmaz; test bunu denetler.
 - **Bağlantı noktaları azdır:** `main.js` içinde `KIDS.init`, `KIDS.load`, `KIDS.view`, `KIDS.leave`, `KIDS.back`;
   `views.js` içinde Pratik sayfasındaki kart (`kidsCard`) ve sayfa listeleri (`EXTRA`, `tabOf`, `BACK`).
-  Ortak koddaki tek değişiklik `speech.speak`'in isteğe bağlı 4. değişkenidir (`onEnd`: okuma bitince çağrılır).
+  Ortak koddaki tek değişiklik `speech.speak`'in isteğe bağlı 4. ve 5. değişkenleridir (`onEnd`: okuma bitince çağrılır; `pitch`: ses tonu).
 - Çocuk köşesine yeni bir şey eklerken yalnızca bu dosyalar değiştirilir.
 
 ## Hata düzeltme akışı

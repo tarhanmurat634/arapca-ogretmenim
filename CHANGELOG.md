@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- Çocuk köşesi: “Dua ve sure bahçesi”. 9 günlük dua, 6 namaz duası ve 12 kısa sure; her biri simgesi ve çocuğa uygun kısa açıklamasıyla. Dualar telefonun sesiyle inceltilmiş (çocuksu) tonla okunur; “Birlikte oku”da çocuk sesi bir bölümü söyler, susunca mikrofon açılır, çocuk tekrar eder. Kur'an için yapay ses kullanılmaz: sureler ve ayet içeren dualar sessizdir, çocuk kendisi okur, uygulama dinleyip yıldız verir. Yıldızlar çocuk köşesinin kendi kaydında. İçerik data/cocuk-dua.json (kontrol aşamasında).
 - Çocuk köşesi uygulamanın geri kalanından ayrıldı: kendi dosyaları (js/kids-ui.js, js/kids.js, css/kids.css, data/macera.json) ve kendi kaydı (ao.cocuk.v1) var. Oyunlar artık günlük puana, seriye, rozetlere ve ana kayda yazmaz; ilerlemeyi sıfırla düğmesi macera yıldızlarını silmez. 1.10.0'da kazanılan macera yıldızları ilk açılışta yeni kayda taşınır.
 
 ## 1.10.1 (2026-12-10)

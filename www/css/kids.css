@@ -53,3 +53,14 @@ div.kpic{cursor:default}
 @keyframes mwave{0%,100%{height:8px}50%{height:24px}}
 @media(prefers-reduced-motion:reduce){.mstop.cur,.mguide,.mguide.talk.on,.mwave i,.kpic.listen{animation:none}}
 #view>.kids.still{animation:none}  /* oyun içinde her adımda ekran yeniden çizilir; titremesin */
+
+/* Dua ve sure bahçesi */
+.cdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:6px}
+.cdcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 8px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:inherit;cursor:pointer}
+.cdcard .ci{font-size:40px;line-height:1.1}.cdcard b{font-size:16px;color:var(--g)}.cdcard small{color:var(--mut);font-size:13px;line-height:1.3}
+.cdcard .stars{color:var(--gold);min-height:18px}
+.cdcard.done{border-color:var(--ok);background:var(--ok-soft)}
+.cdq{font-size:30px;line-height:2;text-align:right}
+.cdbig{font-size:34px;line-height:2;margin:6px 0}
+.cdnote{border-color:var(--gold);background:var(--gold-soft)}
+.kids .mi.big{display:block;text-align:center;line-height:1.2}

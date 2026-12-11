@@ -10,13 +10,16 @@
 import * as KD from './kids.js';
 import { esc } from './util.js';
 
-export const SCREENS = ['cocuk', 'macera'];
+export const SCREENS = ['cocuk', 'macera', 'cdua'];
 
 let A = null;      // main.js'in verdiği salt-okunur yardımcılar
 let K = null;      // Bas konuş turu
 let M = null;      // Macera durağı
 let MC = null;     // data/macera.json
-let P = { v: 1, macera: {} };   // kendi kaydı
+let P = { v: 1, macera: {}, dua: {} };   // kendi kaydı
+let GD = null;     // dua ve sure bahçesi (ilk açılışta yüklenir)
+let D = null;      // seçili dua/sure anahtarı
+let R = null;      // birlikte okuma
 
 const ls = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -32,6 +35,7 @@ export function init(api) {
   A = api;
   const raw = ls.get(KD.STORE_KEY), S = A.S();
   P = KD.readStore(raw, S && S.macera);
+  if (!P.dua || typeof P.dua !== 'object') P.dua = {};
   if (!raw) saveP();
   document.addEventListener('click', onClick);
 }
@@ -45,21 +49,24 @@ export async function load() {
 }
 
 /** Pratik sekmesindeki giriş kartları. */
-export const card = () => `<h2>Çocuk köşesi</h2><div class="modes"><button class="mode kmode" data-go="macera"><b>🗺️ Macera</b><small>Cemil deveyle istasyon istasyon yolculuk: dinle, susunca tekrar et, yıldızları ve hazineleri topla!</small></button><button class="mode" data-kids><b>🎤 Bas konuş</b><small>Resmi gör, dinle, büyük düğmeye bas ve Arapçasını söyle. Her doğru söyleyişe bir yıldız!</small></button></div>`;
+export const card = () => `<h2>Çocuk köşesi</h2><div class="modes"><button class="mode kmode" data-go="macera"><b>🗺️ Macera</b><small>Cemil deveyle istasyon istasyon yolculuk: dinle, susunca tekrar et, yıldızları ve hazineleri topla!</small></button><button class="mode" data-kids><b>🎤 Bas konuş</b><small>Resmi gör, dinle, büyük düğmeye bas ve Arapçasını söyle. Her doğru söyleyişe bir yıldız!</small></button><button class="mode kmode" data-go="cdua"><b>🌸 Dua ve sure bahçesi</b><small>Günlük dualar, namaz duaları ve kısa sureler. Dinle, birlikte oku, yıldız topla!</small></button></div>`;
 
 /** Başka sayfaya geçilince çalışan oyun durur. */
 export function leave(to) {
   if (to !== 'macera' && M) { M.run++; M = null; }
   if (to !== 'cocuk') K = null;
+  if (to !== 'cdua') { if (R) R.run++; R = null; D = null; }
 }
 
 /** Telefonun geri tuşu: durak oyunundan haritaya döner. true = geri tuşu burada karşılandı. */
 export function back(cur) {
   if (cur === 'macera' && M) { M.run++; M = null; A.render(); window.scrollTo(0, 0); return true; }
+  if (cur === 'cdua' && (R || D)) { if (R) { R.run++; R = null; } else D = null; A.render(); window.scrollTo(0, 0); return true; }
   return false;
 }
 
 export function view() {
+  if (A.ui.cur === 'cdua') { if (!GD) loadGarden(); return bahce(); }
   return A.ui.cur === 'cocuk' ? basKonus() : macera();
 }
 
@@ -75,6 +82,15 @@ function onClick(e) {
   else if (b.id === 'mMap') { if (M) M.run++; M = null; A.go('macera'); }
   else if (b.id === 'mPause') { if (M) { M.run++; M.phase = 'durdu'; A.render(); } }
   else if (b.id === 'mSkip') { if (M) { M.run++; maceraNext(); } }
+  else if (d.cdi) { D = d.cdi; A.render(); window.scrollTo(0, 0); }
+  else if (d.cdg) { D = null; if (R) R.run++; R = null; A.render(); }
+  else if (d.cds != null) childSay(+d.cds);
+  else if (b.id === 'cdAll') childSayAll();
+  else if (b.id === 'cdGo') readStart();
+  else if (b.id === 'cdMic') { if (R && (R.phase === 'sen' || R.phase === 'tekrar' || R.phase === 'hata')) readListen(R.run); }
+  else if (b.id === 'cdSkip') { if (R) { R.run++; readNext(); } }
+  else if (b.id === 'cdBack') { if (R) R.run++; R = null; A.render(); }
+  else if (b.id === 'cdMean') { A.ui.cdm = !A.ui.cdm; A.render(); }
 }
 
 const sayW = w => A.say(w, A.S());
@@ -237,5 +253,140 @@ function maceraPlay() {
     <p class="kmsg" role="status">${msg}</p>
     <div class="mwave ${ph === 'dinliyor' ? 'on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="btns" style="justify-content:center">${ph === 'durdu' || ph === 'hata' ? '<button class="btn gold big" id="mResume" style="width:auto">▶ Devam</button><button class="btn alt" id="mSkip">Geç ➜</button>' : '<button class="btn alt" id="mPause">⏸ Dur</button>'}</div>
+  </div></div>`;
+}
+
+/* ---------- Dua ve sure bahçesi ----------
+ * Dualar telefonun sesiyle, inceltilmiş (çocuksu) tonla okunur.
+ * Kur'an için yapay ses kullanılmaz: sureler ve ayet içeren dualar SESSİZDİR; çocuk okur, uygulama dinler.
+ * Metinler rehber/sureler.json ve rehber/dualar.json'dan yalnızca okunur. */
+let gdLoading = false;
+async function loadGarden() {
+  if (gdLoading) return; gdLoading = true;
+  const get = f => fetch('data/' + f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f + ' yüklenemedi (' + r.status + ')'); return r.json(); });
+  try {
+    const [cfg, sur, dua] = await Promise.all([get('cocuk-dua.json'), get('rehber/sureler.json'), get('rehber/dualar.json')]);
+    GD = KD.garden(cfg, sur, dua);
+  } catch (e) { GD = []; A.logError('Dua bahçesi: ' + e.message); }
+  if (A.ui.cur === 'cdua') A.render();
+}
+const allItems = () => (GD || []).flatMap(g => g.items);
+const findItem = key => allItems().find(it => KD.itemKey(it) === key);
+const itemTitle = it => it.kind === 'sure' ? it.surah.tr + ' suresi' : it.dua.title;
+const canSpeak = it => it.kind === 'dua' && KD.speakable(it.dua);
+const childVoice = (text, onEnd) => A.speech.speak(text, KD.CHILD_VOICE.rate, undefined, onEnd, KD.CHILD_VOICE.pitch);
+
+function childSay(i) {
+  const it = findItem(D); if (!it || !canSpeak(it)) return;
+  const st = KD.steps(it)[i]; if (st) childVoice(st.ar);
+}
+function childSayAll() {
+  const it = findItem(D); if (!it || !canSpeak(it)) return;
+  childVoice(KD.steps(it).map(s => s.ar).join(' ، '));
+}
+
+/* Birlikte oku: dua parçası çocuk sesiyle okunur, susunca mikrofon açılır.
+ * Ayet (sure ya da dua içindeki ayet) okunmaz: çocuk büyük düğmeye basıp kendisi okur. */
+const rAlive = run => R && R.run === run && A.ui.cur === 'cdua';
+function readStart() {
+  const it = findItem(D); if (!it) return;
+  if (R) R.run++;
+  R = { key: D, steps: KD.steps(it), i: 0, got: [], tries: 0, phase: '', msg: '', run: 0 };
+  readStep();
+}
+function readStep() {
+  if (!R) return;
+  const run = ++R.run, st = R.steps[R.i], it = findItem(R.key);
+  if (st.q || !canSpeak(it)) { R.phase = 'sen'; A.render(); return; }
+  R.phase = 'soyluyor'; A.render();
+  childVoice(st.ar, () => {
+    if (!rAlive(run)) return;
+    R.phase = 'bekle'; A.render();
+    setTimeout(() => { if (rAlive(run)) readListen(run); }, 300);  // yankı mikrofona girmesin
+  });
+}
+async function readListen(run) {
+  if (!rAlive(run)) return;
+  const st = R.steps[R.i];
+  R.phase = 'hazirlaniyor'; A.render();
+  const r = await A.speech.listen(() => { if (rAlive(run)) { R.phase = 'dinliyor'; A.render(); } });
+  if (!rAlive(run)) return;
+  if (r.error === 'Zaten dinleniyor.') { setTimeout(() => { if (rAlive(run)) readListen(run); }, 800); return; }
+  if (r.error) { R.phase = 'hata'; R.msg = r.error; A.render(); return; }
+  R.tries++;
+  if (KD.judgeRecite(st.ar, r.alts).ok) {
+    R.got[R.i] = true; R.phase = 'dogru'; R.msg = praise();
+    A.FX.feedback(A.S(), true); A.render();
+    setTimeout(() => { if (rAlive(run)) readNext(); }, 1400);
+  } else if (R.tries < KD.MACERA_TRIES) {
+    R.phase = 'tekrar'; R.msg = st.q ? 'Bir daha dene! Yavaş yavaş oku 🌱' : KD.AGAIN[Math.min(R.tries - 1, KD.AGAIN.length - 1)];
+    A.FX.feedback(A.S(), false); A.render();
+    if (!st.q) setTimeout(() => { if (rAlive(run)) readStep(); }, 1500);
+  } else {
+    R.phase = 'tekrar'; R.msg = KD.MOVE_ON; A.render();
+    setTimeout(() => { if (rAlive(run)) readNext(); }, 1600);
+  }
+}
+function readNext() {
+  if (!R) return;
+  R.i++; R.tries = 0; R.msg = '';
+  if (R.i < R.steps.length) { readStep(); return; }
+  R.run++; R.phase = 'bitti';
+  const k = KD.stationStars(R.got.filter(Boolean).length, R.steps.length);
+  P.dua[R.key] = Math.max(P.dua[R.key] || 0, k);
+  saveP(); A.render(); A.FX.celebrate(A.S());
+}
+
+const starRow = n => n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '';
+function bahce() {
+  if (!GD) return '<div class="kids"><h1>🌸 Dua ve sure bahçesi</h1><p class="muted">Yükleniyor…</p></div>';
+  if (!GD.length) return '<div class="kids"><div class="card"><p class="err">Dualar yüklenemedi. Uygulamayı yeniden açın.</p></div></div>';
+  const it = D && findItem(D);
+  if (it && R) return readView(it);
+  if (it) return itemView(it);
+  const total = Object.values(P.dua).reduce((a, b) => a + b, 0);
+  return `<div class="kids"><h1>🌸 Dua ve sure bahçesi</h1>
+  <div class="card mhi"><div class="mface">🌸</div><div>Dualar <b>çocuk sesiyle</b> okunur; dinle, sonra birlikte oku. Surelerde Kur'an'ı <b>sen</b> okursun, ben dinlerim!</div></div>
+  <div class="row"><b class="grow">⭐ ${total} yıldız</b></div>
+  ${GD.map(g => `<h2>${esc(g.icon)} ${esc(g.title)}</h2><div class="cdgrid">${g.items.map(x => { const k = KD.itemKey(x), n = P.dua[k] || 0;
+    return `<button class="cdcard ${n ? 'done' : ''}" data-cdi="${esc(k)}"><span class="ci">${esc(x.icon)}</span><b>${esc(itemTitle(x))}</b><small>${esc(x.about || '')}</small><span class="stars">${starRow(n)}</span></button>`; }).join('')}</div>`).join('')}
+  <p class="muted" style="font-size:13px">Metinler kontrol aşamasındadır. Sure ve ayetleri bir büyüğünüzün yanında öğrenin.</p></div>`;
+}
+
+function itemView(it) {
+  const sp = canSpeak(it), stps = KD.steps(it), n = P.dua[D] || 0;
+  const line = (st, i) => it.kind === 'sure'
+    ? `<div class="ayah"><div class="qtext cdq" dir="rtl">${esc(st.ar)}</div><div class="tl">${i + 1}. ${esc(st.tl)}</div></div>`
+    : `<div class="ayah">${sp ? `<button class="ib ghost hza" data-cds="${i}" aria-label="Bu parçayı dinle">${A.I.spk}</button>` : ''}<div class="${st.q ? 'qtext cdq' : 'ar cdq'}" dir="rtl">${esc(st.ar)}</div></div>`;
+  return `<div class="kids"><button class="btn alt" data-cdg="1">‹ Bahçe</button>
+  <div class="card q"><div class="mi big">${esc(it.icon)}</div><h1 style="margin:4px 0">${esc(itemTitle(it))}</h1>
+    <p style="margin:4px 0">${esc(it.about || '')}</p>${it.kind === 'dua' && it.dua.when ? `<p class="muted" style="margin:0">Ne zaman: ${esc(it.dua.when)}</p>` : ''}
+    ${it.kind === 'sure' ? `<p class="muted" style="margin:4px 0 0">${stps.length} ayet</p>` : ''}
+    ${n ? `<div class="kstars" style="font-size:28px">${starRow(n)}</div>` : ''}</div>
+  ${sp ? `<div class="btns" style="justify-content:center"><button class="btn gold big" id="cdAll" style="width:auto">${A.I.spk} Çocuk sesiyle dinle</button></div>`
+    : `<div class="card cdnote">🤫 ${it.kind === 'sure' ? 'Kur\'an\'ı telefonun yapay sesi okumaz.' : 'Bu dua ayet içerdiği için telefonun yapay sesi okumaz.'} Bir büyüğünle birlikte oku, sonra “Birlikte oku”ya bas: sen okursun, ben dinlerim! 💚</div>`}
+  ${stps.map(line).join('')}
+  ${it.kind === 'dua' && it.dua.tl ? `<div class="card"><b>Okunuşu</b><div class="tl" style="font-size:18px;margin-top:4px">${esc(it.dua.tl)}</div>${it.dua.tr ? `<div style="margin-top:8px">${A.ui.cdm ? `<b>Anlamı:</b> ${esc(it.dua.tr)}` : '<button class="btn alt" id="cdMean">Anlamını göster</button>'}</div>` : ''}</div>` : ''}
+  <div class="btns" style="justify-content:center"><button class="btn gold big" id="cdGo" style="width:auto">🎤 Birlikte oku</button></div></div>`;
+}
+
+function readView(it) {
+  const S = A.S(), n = R.steps.length, got = R.got.filter(Boolean).length;
+  if (R.phase === 'bitti') { const k = KD.stationStars(got, n);
+    return `<div class="kids"><div class="card q"><div style="font-size:60px">${esc(it.icon)}✨</div><h1 style="margin:4px 0">${esc(itemTitle(it))}</h1>
+    <div class="kstars" style="font-size:40px">${starRow(k)}</div>
+    <p style="font-size:19px">${got}/${n} ${it.kind === 'sure' ? 'ayeti' : 'bölümü'} doğru okudun${S.name ? ', ' + esc(S.name) : ''}! 🌸</p>
+    <div class="btns" style="justify-content:center"><button class="btn gold big" id="cdGo" style="width:auto">🔁 Bir daha</button><button class="btn alt" id="cdBack">Geri</button><button class="btn alt" data-cdg="1">🌸 Bahçe</button></div></div></div>`; }
+  const st = R.steps[R.i], ph = R.phase, me = ph === 'sen' || ph === 'hata' || (ph === 'tekrar' && st.q && R.tries < KD.MACERA_TRIES);
+  const msg = { soyluyor: 'Dinle 👂', bekle: 'Hazırlan…', hazirlaniyor: 'Mikrofon açılıyor…', dinliyor: 'Şimdi sen söyle! 🎙️', sen: 'Şimdi sen oku, ben dinliyorum 🎙️' }[ph] || esc(R.msg || '');
+  return `<div class="kids still"><div class="row"><button class="btn alt" id="cdBack" style="min-height:38px;padding:4px 12px">‹</button><b class="grow" style="text-align:center">${esc(it.icon)} ${esc(itemTitle(it))}</b><span class="kstars">${'⭐'.repeat(got) || '☆'}</span></div>
+  ${dots(R.steps, R.i, R.got)}
+  <div class="card q kcard ${ph === 'dogru' ? 'yay' : ph === 'tekrar' ? 'hmm' : ''}">
+    <div class="mguide talk ${ph === 'soyluyor' ? 'on' : ''}" aria-hidden="true">${st.q ? '📖' : '🧒'}</div>
+    <div class="${st.q ? 'qtext' : 'ar'} cdbig" dir="rtl">${esc(st.ar)}</div>${st.tl ? `<div class="tl" style="font-size:18px">${esc(st.tl)}</div>` : ''}
+    <p class="kmsg" role="status">${msg}</p>
+    <div class="mwave ${ph === 'dinliyor' ? 'on' : ''}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    ${me ? `<div class="krow"><button class="kbtn mic" id="cdMic" aria-label="Okudum, dinle">${A.I.mic}<span>Oku</span></button></div>` : ''}
+    <div class="btns" style="justify-content:center"><button class="btn alt" id="cdSkip">Geç ➜</button></div>
   </div></div>`;
 }
