@@ -1,16 +1,24 @@
 // Hafız sesi: surelerin ayet ayet hafız kaydı. Bir kez indirilir, telefonda saklanır, sonra internetsiz dinlenir.
-// KULLANIM İZNİ ALINANA KADAR KAPALIDIR (ACIK = false). İzin gelince yalnızca ACIK true yapılır.
+// KULLANIM İZNİ ALINANA KADAR PLAY SÜRÜMÜNDE KAPALIDIR (ACIK = false). İzin gelince yalnızca ACIK true yapılır.
+// Test APK'sında açıktır: android/app/src/debug/assets/public/deneme.json yalnızca debug derlemesine girer, Play AAB'sinde yoktur.
 // Deneme için (sanal telefon testi): localStorage 'ao.hafizdeneme' = '1'.
 import { NATIVE, plugin } from './speech.js';
 import { logError } from './state.js';
 
 export const ACIK = false;
 export const HAFIZ = { name: 'Mahir el-Muaykılî', ar: 'ماهر المعيقلي', source: 'everyayah.com' };
-export const BASE = 'https://everyayah.com/data/MaherAlMuaiqly128kbps/';
-const DIR = 'hafiz/maher';
-export const SIZE_MB = 45;
+export const BASE = 'https://everyayah.com/data/Maher_AlMuaiqly_64kbps/';
+const DIR = 'hafiz/maher64';
+export const SIZE_MB = 26;
 
-export const acik = () => NATIVE && (ACIK || (() => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } })());
+let DENEME = false;
+/** Test APK'sında mıyız? (deneme.json yalnızca debug derlemesinde bulunur) */
+export async function init() {
+  if (!NATIVE) return;
+  try { const r = await fetch('deneme.json', { cache: 'no-store' }); if (r.ok) DENEME = (await r.json()).hafiz === true; } catch (e) { /* Play sürümü: dosya yok */ }
+}
+export const deneme = () => DENEME && !ACIK;
+export const acik = () => NATIVE && (ACIK || DENEME || (() => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } })());
 
 /** Ayet dosyasının adı: 001001.mp3 (sure ve ayet üç haneli) */
 export const file = (n, a) => String(n).padStart(3, '0') + String(a).padStart(3, '0') + '.mp3';

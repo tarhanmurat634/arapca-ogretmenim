@@ -628,7 +628,7 @@ async function loadData() {
 async function start() {
   window.__appStarted = true;
   $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34); $('#gear').innerHTML = V.I.cog;
-  try { await loadData(); }
+  try { await Promise.all([loadData(), HZ.init()]); }
   catch (e) {
     store.logError('Veri yüklenemedi: ' + e.message);
     $('#view').innerHTML = '<div class="card"><p class="err">Ders içeriği yüklenemedi. İnternet bağlantınızı kontrol edip uygulamayı yeniden açın.</p><p class="muted">' + esc(e.message) + '</p></div>';

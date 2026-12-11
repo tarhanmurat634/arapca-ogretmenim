@@ -569,7 +569,7 @@ function hafizBox(c, s) {
   if (!HZ.acik()) return '';
   const z = c.ui.hz || {}, total = HZ.files(c.data.sureler.surahs).length;
   if (!z.have) return '<p class="muted">🎧 Hafız sesi kontrol ediliyor…</p>';
-  if (!hafizReady(c)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.HAFIZ.name)}</b>
+  if (!hafizReady(c)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.HAFIZ.name)}</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}
     <p class="muted" style="margin:6px 0 10px">Bütün surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.SIZE_MB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
     ${z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p><div class="bar"><i style="width:${z.dl[0] / z.dl[1] * 100}%"></i></div>` : `<button class="btn" id="hzDl">⬇️ Hafız sesini indir${z.have.size ? ` (${z.have.size}/${total} indirildi, devam et)` : ''}</button>`}</div>`;
   const rep = z.rep || 1;

@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.7 (2026-12-11)
+- **Hafız sesi test sürümünde açıldı (deneme):** Sureler bölümünde Mahir el-Muaykılî'nin ayet ayet okuyuşu bir kez indirilip internetsiz dinlenebilir. Yalnızca test APK'sında açıktır; Play Store'a giden sürümde kayıt kullanım izni (everyayah.com) gelene kadar kapalıdır. Bunu bir test denetler.
+- Ses kaydı 64 kbps'e geçti: bütün surelerin indirmesi yaklaşık 45 MB yerine 26 MB.
+- Gizlilik politikasına hafız sesi indirmesi eklendi.
+
 ## 1.10.6 (2026-12-11)
 - **Dilbilgisi: fiiller.** 3 yeni konu: geçmiş zaman (كَتَبَ çekimi), şimdiki zaman (يَكْتُبُ çekimi, geçmiş-şimdiki eşleri), gelecek, olumsuz ve emir (سَـ/سَوْفَ, لَا/مَا/لَمْ/لَنْ, اُكْتُبْ, لَا تَكْتُبْ). Her birinde 5 soruluk alıştırma. Dilbilgisinde toplam 11 konu.
 
