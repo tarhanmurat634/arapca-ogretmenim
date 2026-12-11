@@ -324,3 +324,7 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .hkline{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}
 .hkline .grow{flex:1;min-width:0}.hkline .ar{font-size:23px}.hkline .tr{font-size:15px;color:var(--mut)}.hkline .ib{flex:none;width:40px;height:40px}
 .hkline.playing{box-shadow:0 0 0 3px var(--gold)}
+
+.hzlbar{display:flex;gap:16px;justify-content:space-between;align-items:center;font-size:18px;margin:4px 0 10px;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.hzlo .btn{min-height:54px;font-size:18px}.hzlo.img .btn{font-size:40px;min-height:76px}
+.hzlo .btn:disabled{opacity:1}.hzlo .btn.bad{background:color-mix(in srgb,var(--bad,#c0392b) 14%,var(--card));border-color:var(--bad,#c0392b);color:var(--bad,#c0392b)}.hzlo .btn.alt:disabled{opacity:.55}

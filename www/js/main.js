@@ -25,6 +25,7 @@ import * as BUL from './bul.js';
 import * as DS from './duases.js';
 import * as DY from './diyalog.js';
 import * as HK from './hikaye.js';
+import * as HZL from './hizli.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -39,7 +40,7 @@ const data = { words: [], letters: [], topics: [], course: { levels: [], lessons
 let byId = {}, sById = {}, sentences = [];
 const ui = { hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
-let T = null, G = null;
+let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
 
 /* ---------- Hesaplamalar ---------- */
@@ -50,7 +51,7 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -83,6 +84,7 @@ function go(v, back = false) {
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
   if ((ui.cur === 'sure' || ui.cur === 'dualar') && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
+  if (ui.cur === 'hizli' && v !== ui.cur) hzlStop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
   if (v === 'home') hist.length = 0;
   ui.cur = v; render(); window.scrollTo(0, 0);
@@ -249,6 +251,46 @@ function matchTap(side, id) {
     G.miss++; G.bad = [a.side + a.id, side + id]; render();
     setTimeout(() => { if (G) { G.bad = null; render(); } }, 600);
   }
+}
+
+/* ---------- Hızlı tur oyunları (ödül; hizli.js) ---------- */
+let hzlTimer = null;
+function hzlStop() { clearInterval(hzlTimer); hzlTimer = null; if (Z && !Z.end) Z = null; }
+function hzlStart(id) {
+  const g = HZL.byId(id); if (!g || !HZL.isOpen(S, g)) return;
+  const words = openWords();
+  if (!HZL.canPlay(words, id)) { toast('Bu oyun için daha fazla kelime açmalısınız.'); return; }
+  hzlStop();
+  Z = { id, words, score: 0, ok: 0, miss: 0, streak: 0, fb: null, end: false, endAt: Date.now() + HZL.SURE * 1000 };
+  Z.q = HZL.question(id, words);
+  go('hizli'); hzlAsk();
+  hzlTimer = setInterval(() => {
+    if (!Z || Z.end) return hzlStop();
+    const left = Math.max(0, Math.ceil((Z.endAt - Date.now()) / 1000)), el = $('#hzlT');
+    if (el) el.textContent = left;
+    if (left <= 0 && !Z.fb) hzlEnd();
+  }, 250);
+}
+function hzlAsk() { if (Z && Z.id === 'kulak' && ui.cur === 'hizli') speech.speak(V.say(Z.q.w, S).ar); }
+function hzlAnswer(i) {
+  if (!Z || Z.end || Z.fb) return;
+  const q = Z.q, val = Z.id === 'dy' ? i === 1 : q.options[i], ok = val === q.answer;
+  Z.streak = ok ? Z.streak + 1 : 0; Z.score += HZL.points(ok, Z.streak); ok ? Z.ok++ : Z.miss++;
+  Z.fb = { i, ok }; FX.feedback(S, ok); render();
+  if (Z.id !== 'kulak' && ok) speech.speak(V.say(q.w, S).ar);
+  setTimeout(() => {
+    if (!Z || Z.end) return;
+    if (Date.now() >= Z.endAt) return hzlEnd();
+    Z.fb = null; Z.q = HZL.question(Z.id, Z.words, Math.random, q.w.id); render(); hzlAsk();
+  }, ok ? 450 : 1100);
+}
+function hzlEnd() {
+  if (!Z || Z.end) return;
+  clearInterval(hzlTimer); hzlTimer = null;
+  const today = dayKey(), before = C.xpOn(S, today);
+  Z.end = true; Z.fb = null; Z.res = HZL.finish(S, Z.id, Z.score, today); Z.xp = HZL.xpFor(Z.score);
+  if (Z.xp) { C.addXp(S, Z.xp, today); progress(before); }
+  save(); render(); if (Z.score) FX.celebrate(S); showQueue();
 }
 
 function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }  // '?' = Bilmiyorum
@@ -560,6 +602,8 @@ document.addEventListener('click', e => {
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();
+  else if (d.hzl) hzlStart(d.hzl);
+  else if (d.hza != null) hzlAnswer(+d.hza);
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }

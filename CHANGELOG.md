@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.13.0 (2026-12-11)
+- **Hızlı tur oyunları** (Pratik > Oyunlar): 60 saniyede olabildiğince çok doğru. Ödül olarak sırayla açılır: **⚡ Hızlı tur** (Arapça kelimenin Türkçesi, 10 ders), **👂 Kulak turu** (duyduğunuz kelimenin resmi, 15 ders), **✅ Doğru mu?** (kelime ile anlamı eşleşiyor mu, 20 ders). Sorular yalnızca açılmış kelimelerden gelir; üst üste her 5 doğruda artı puan, rekor saklanır, günlük puana en çok 10 eklenir.
+
 ## 1.12.0 (2026-12-11)
 - **Kısa hikâyeler** (Dersler > Konuşma > 📖 Hikâyeler): 9 kolay hikâye (Günaydın, Ahmed ve Ömer, Fatıma'nın ailesi, Yeni ev, Zeyneb çarşıda, Yusuf lokantada, Kaybolan turist, Ali umrede, Halid hastalandı). Cümle cümle dinlenir (okunan cümle ekranın ortasına gelir), Türkçesi istenince gösterilir. Sonunda 3 anlama sorusu; 2 doğru ile hikâye geçilir ve ilk geçişte ders puanı verilir. Hikâyeler ilgili konuşma konusu açılınca açılır. Fasih Arapça, kontrol aşamasında.
 - **Dualarda telefon sesi kaldırıldı** (kullanıcı kararı): dualar telefonun yapay sesiyle okunmaz. Ayetler hafız sesiyle dinlenmeye devam eder (test sürümünde).

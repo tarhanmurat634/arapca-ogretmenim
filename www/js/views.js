@@ -22,6 +22,7 @@ import * as BUL from './bul.js';
 import * as DS from './duases.js';
 import * as DY from './diyalog.js';
 import * as HK from './hikaye.js';
+import * as HZL from './hizli.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -51,9 +52,9 @@ export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book']
 export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
-const BACK = { tahta: 'alistirma', oyun: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
+const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
   hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber' };
 export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
@@ -341,6 +342,8 @@ export function alistirma(c) {
   <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
   <h2>Oyunlar</h2>${W.gameOpen(S) ? '<div class="modes"><button class="mode" data-game><b>🎮 Eşleştirme</b><small>Arapça ile Türkçesini en hızlı şekilde eşleştirin.</small></button></div>'
     : `<div class="mode" style="opacity:.6"><b>🔒 Eşleştirme oyunu</b><small>${W.GAME_UNLOCK} ders geçince açılır (${Object.values(S.lessons).filter(l => l.stars > 0).length}/${W.GAME_UNLOCK}).</small></div>`}
+  <div class="modes" style="margin-top:8px">${HZL.GAMES.map(g => HZL.isOpen(S, g) ? `<button class="mode" data-hzl="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)}${S.hiz && S.hiz[g.id] ? ` · Rekor: ${S.hiz[g.id].best}` : ''}</small></button>`
+    : `<div class="mode" style="opacity:.6"><b>🔒 ${esc(g.title)}</b><small>Ödül: ${g.unlock} ders geçince açılır (${HZL.left(S, g)} ders kaldı).</small></div>`).join('')}</div>
   <h2>Cümleler</h2>${ns ? `<div class="modes">${['sent-listen', 'sent-tr-ar'].map(card).join('')}</div>` : '<p class="muted">🔒 Cümle alıştırmaları ilk cümle dersiyle açılır.</p>'}`;
 }
 
@@ -888,4 +891,27 @@ function hikayeler(c) {
   return out + `<div class="card"><small class="muted">Soru ${ui.hkq + 1} / ${n}</small><p style="font-size:19px;margin:6px 0 12px">${esc(q.q)}</p>
     <div class="gopts">${q.options.map(opt).join('')}</div>
     ${ans ? `<p style="margin:10px 0 0"><b>${right ? '✅ Doğru' : '❌ Doğrusu: ' + esc(q.answer)}</b></p><div class="btns"><button class="btn gold" data-hkq="${ui.hkq + 1}">${ui.hkq + 1 < n ? 'Sonraki ›' : 'Sonucu gör'}</button></div>` : ''}</div>`;
+}
+
+/* ---------- Hızlı tur oyunları (60 saniye) ---------- */
+export function hizli(c) {
+  const { S } = c, Z = c.Z;
+  if (!Z) return '<p>Oyun bulunamadı.</p>';
+  const g = HZL.byId(Z.id), head = `${backBtn('alistirma')}<h1>${g.icon} ${esc(g.title)}</h1>`;
+  if (Z.end) {
+    return head + `<div class="card q"><div style="font-size:52px">${Z.res.rec ? '🏆' : Z.score ? '🎉' : '💪'}</div>
+    <h2 style="margin:4px 0">${Z.score} puan</h2><p>${Z.ok} doğru · ${Z.miss} yanlış${Z.res.rec ? '<br><b>Yeni rekor!</b>' : `<br><span class="muted">Rekorunuz: ${Z.res.best}</span>`}${Z.xp ? `<br>+${Z.xp} günlük puan` : ''}</p>
+    <div class="btns" style="justify-content:center"><button class="btn" data-hzl="${g.id}">Yeniden oyna</button><button class="btn alt" data-go="alistirma">Pratik</button></div></div>`;
+  }
+  const q = Z.q, fb = Z.fb, dis = fb ? 'disabled' : '', ar = say(q.w, S).ar;
+  const cls = (val, i) => fb ? (val === q.answer ? '' : fb.i === i ? ' bad' : ' alt') : ' alt';
+  let body;
+  if (Z.id === 'dy') body = `<div class="ar" dir="rtl" style="font-size:40px">${esc(ar)}</div><p style="font-size:22px;margin:6px 0 14px"><span class="muted" style="font-size:16px">Anlamı:</span> <b>${esc(q.shown)}</b></p>
+    <div class="gopts hzlo"><button class="btn${cls(true, 1)}" data-hza="1" ${dis}>✅ Doğru</button><button class="btn${cls(false, 0)}" data-hza="0" ${dis}>❌ Yanlış</button></div>`;
+  else if (Z.id === 'kulak') body = `<button class="btn alt" data-say="${esc(ar)}" style="margin-bottom:12px">${I.spk} Tekrar dinle</button>
+    <div class="gopts hzlo img">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hza="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
+  else body = `<div class="ar" dir="rtl" style="font-size:40px;margin-bottom:12px">${esc(ar)}</div>
+    <div class="gopts hzlo">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hza="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
+  return head + `<div class="hzlbar"><span>⏱ <b id="hzlT">${Math.max(0, Math.ceil((Z.endAt - Date.now()) / 1000))}</b> sn</span><span>Puan <b>${Z.score}</b></span>${Z.streak >= 3 ? `<span>🔥 ${Z.streak}</span>` : ''}</div>
+  <div class="card q" style="text-align:center">${body}</div>`;
 }
