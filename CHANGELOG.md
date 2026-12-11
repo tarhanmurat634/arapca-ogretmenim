@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.13.1 (2026-12-11)
+- **Lisanslar ve kaynaklar** (Ayarlar > Lisanslar ve kaynaklar): kullanılan açık kaynak kütüphaneler (Capacitor, ML Kit eklentisi, adhan…), yazı tipleri (Figtree, Noto Naskh Arabic, Amiri Quran), Kur'an metninin kaynağı (quran-json, CC BY 4.0) ve lisans metinleri. Ayarlar'ın altına telif satırı eklendi. Paket listesi ile lisans sayfasının uyumu testle denetlenir.
+
 ## 1.13.0 (2026-12-11)
 - **Hızlı tur oyunları** (Pratik > Oyunlar): 60 saniyede olabildiğince çok doğru. Ödül olarak sırayla açılır: **⚡ Hızlı tur** (Arapça kelimenin Türkçesi, 10 ders), **👂 Kulak turu** (duyduğunuz kelimenin resmi, 15 ders), **✅ Doğru mu?** (kelime ile anlamı eşleşiyor mu, 20 ders). Sorular yalnızca açılmış kelimelerden gelir; üst üste her 5 doğruda artı puan, rekor saklanır, günlük puana en çok 10 eklenir.
 

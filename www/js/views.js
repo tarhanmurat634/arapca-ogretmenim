@@ -23,6 +23,7 @@ import * as DS from './duases.js';
 import * as DY from './diyalog.js';
 import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
+import * as LS from './lisans.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -49,14 +50,14 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter'];
+export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
 export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber' };
-export const BACK_NAME = { home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', lisans: 'ayarlar' };
+export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
   if (v === 'test') return T && T.lesson ? 'ders' : (T && T.from === 'ogren' ? 'dersler' : (T && T.from) || 'home');
@@ -667,7 +668,8 @@ export function ayarlar(c) {
   <p class="muted" style="margin-bottom:0">Soru, öneri ve hata bildirimi: <a href="mailto:arapcaogretmenim.destek@gmail.com">arapcaogretmenim.destek@gmail.com</a></p></div>
 
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
-  <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}</p>`;
+  <h2>Lisanslar ve kaynaklar</h2><button class="btn alt" data-go="lisans">📜 Açık kaynak lisansları ve içerik kaynakları</button>
+  <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}<br>${esc(LS.COPYRIGHT)}</p>`;
 }
 
 /** Harf biçimleri: [ad, metin] */
@@ -914,4 +916,21 @@ export function hizli(c) {
     <div class="gopts hzlo">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hza="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
   return head + `<div class="hzlbar"><span>⏱ <b id="hzlT">${Math.max(0, Math.ceil((Z.endAt - Date.now()) / 1000))}</b> sn</span><span>Puan <b>${Z.score}</b></span>${Z.streak >= 3 ? `<span>🔥 ${Z.streak}</span>` : ''}</div>
   <div class="card q" style="text-align:center">${body}</div>`;
+}
+
+/* ---------- Lisanslar ve kaynaklar ---------- */
+export function lisans(c) {
+  const a = u => `<span style="user-select:text;word-break:break-all">${esc(u)}</span>`;   // düz yazı: uygulama dış sayfa açmaz
+  const row = (title, sub) => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${title}</b><div class="muted" style="font-size:14px">${sub}</div></div>`;
+  return `${backBtn('ayarlar')}<h1>Lisanslar ve kaynaklar</h1>
+  <p class="muted">${esc(LS.COPYRIGHT)} Uygulama aşağıdaki açık kaynak yazılımları, yazı tiplerini ve kaynakları kullanır; hepsine teşekkür ederiz.</p>
+  <h2>İçerik kaynakları</h2><div class="card">${LS.CONTENT.map(x => row(esc(x.t), esc(x.d) + (x.l ? ' · <b>' + esc(x.l) + '</b>' : '') + (x.u ? '<br>' + a(x.u) : ''))).join('')}${row(esc(LS.HAFIZ.t), esc(LS.HAFIZ.d))}</div>
+  <h2>Yazılım kütüphaneleri</h2><div class="card">${LS.LIBS.map(([p, v, l, by, u]) => row(esc(p) + ' <span class="muted">' + esc(v) + '</span>', esc(l) + ' · © ' + esc(by) + '<br>' + a(u))).join('')}
+  ${LS.PLATFORM.map(([n, l, by, u]) => row(esc(n), esc(l) + ' · © ' + esc(by) + '<br>' + a(u))).join('')}</div>
+  <h2>Yazı tipleri</h2><div class="card">${LS.FONTS.map(([n, , l, cp]) => row(esc(n), esc(l) + ' · ' + esc(cp))).join('')}</div>
+  <h2>Lisans metinleri</h2>
+  <details class="card"><summary><b>MIT License</b></summary><p class="muted" style="white-space:pre-wrap;font-size:13px">${esc(LS.MIT)}</p></details>
+  <details class="card"><summary><b>Apache License 2.0</b></summary><p class="muted" style="font-size:13px">${esc(LS.APACHE)}</p></details>
+  <details class="card"><summary><b>SIL Open Font License 1.1</b></summary><p class="muted" style="font-size:13px">${esc(LS.OFL)}</p></details>
+  <details class="card"><summary><b>CC BY 4.0</b></summary><p class="muted" style="font-size:13px">${esc(LS.CCBY)}</p></details>`;
 }
