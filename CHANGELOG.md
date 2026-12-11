@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.9 (2026-12-11)
+- Hafız sesi: sure dinlerken okunan ayet kendiliğinden ekranın ortasına kayıyor (takip).
+
 ## 1.10.8 (2026-12-11)
 - Hafız sesi: indirilen sureler, bütün indirme bitmeden dinlenebiliyor (önce hepsinin inmesi gerekiyordu).
 - Hafız sesi: bağlantı asılı kalırsa indirme artık sonsuza dek beklemiyor; her dosya 30 saniyede inmezse 3 kez yeniden deneniyor, olmazsa "İndirmeye devam et" düğmesi çıkıyor ve kaldığı yerden sürüyor.

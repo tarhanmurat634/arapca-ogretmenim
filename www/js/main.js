@@ -112,7 +112,13 @@ function hzPlay(ai, tek) {
   const rep = ui.hz.rep || 1;
   let list = tek ? HZ.playlist(s.n, ai + 1, rep, ai + 1) : HZ.playlist(s.n, s.ayahs.length, rep, ai + 1);
   if (!tek && ai === 0 && s.n !== 1 && s.n !== 9) list = [HZ.file(1, 1), ...list];
-  HZ.play(list, f => { ui.hz.cur = f; if (ui.cur === 'sure') render(); });
+  HZ.play(list, f => { const yeni = f && f !== ui.hz.cur; ui.hz.cur = f; if (ui.cur === 'sure') { render(); if (yeni) follow(); } });
+}
+/** Okunan ayeti ekranın ortasına getirir (sure dinlerken takip). */
+function follow() {
+  const el = document.querySelector('.ayah.playing'); if (!el) return;
+  const r = el.getBoundingClientRect(), top = window.scrollY + r.top - Math.max(80, (window.innerHeight - r.height) / 2);
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 
 /* ---------- Test ve alıştırmalar (tek soru motoru: quiz.js) ---------- */
