@@ -1,0 +1,647 @@
+{
+ "note": "Kısa hikâyeler Fasih Arapçadır ve kontrol aşamasındadır. Konuşma konuları açıldıkça açılır.",
+ "stories": [
+  {
+   "id": "gunaydin",
+   "topic": "selamlasma",
+   "icon": "☀️",
+   "title": "Günaydın",
+   "desc": "Said komşusuyla karşılaşıyor",
+   "lines": [
+    {
+     "ar": "فِي الصَّبَاحِ خَرَجَ سَعِيدٌ مِنْ بَيْتِهِ.",
+     "tl": "fi's-sabâhi harace saîdun min beytih",
+     "tr": "Sabah Said evinden çıktı."
+    },
+    {
+     "ar": "رَأَى جَارَهُ حَسَنًا.",
+     "tl": "raâ cârahu hasenen",
+     "tr": "Komşusu Hasan'ı gördü."
+    },
+    {
+     "ar": "قَالَ سَعِيدٌ: صَبَاحُ الْخَيْرِ يَا حَسَنُ.",
+     "tl": "kâle saîd: sabâhu'l-hayr yâ hasen",
+     "tr": "Said dedi: Günaydın Hasan."
+    },
+    {
+     "ar": "قَالَ حَسَنٌ: صَبَاحُ النُّورِ، كَيْفَ حَالُكَ؟",
+     "tl": "kâle hasen: sabâhu'n-nûr, keyfe hâluk?",
+     "tr": "Hasan dedi: Günaydın, nasılsın?"
+    },
+    {
+     "ar": "قَالَ سَعِيدٌ: أَنَا بِخَيْرٍ، شُكْرًا.",
+     "tl": "kâle saîd: ene bi-hayr, şükran",
+     "tr": "Said dedi: İyiyim, teşekkürler."
+    },
+    {
+     "ar": "ثُمَّ ذَهَبَ سَعِيدٌ إِلَى عَمَلِهِ.",
+     "tl": "summe zehebe saîdun ilâ amelih",
+     "tr": "Sonra Said işine gitti."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Said kimi gördü?",
+     "options": [
+      "Kardeşini",
+      "Öğretmenini",
+      "Komşusu Hasan'ı"
+     ],
+     "answer": "Komşusu Hasan'ı"
+    },
+    {
+     "q": "Hasan \"Günaydın\"a ne cevap verdi?",
+     "options": [
+      "Ehlen ve sehlen",
+      "Sabâhu'n-nûr",
+      "Maa's-selâme"
+     ],
+     "answer": "Sabâhu'n-nûr"
+    },
+    {
+     "q": "Said sonra nereye gitti?",
+     "options": [
+      "Çarşıya",
+      "İşine",
+      "Okula"
+     ],
+     "answer": "İşine"
+    }
+   ]
+  },
+  {
+   "id": "ahmed",
+   "topic": "tanisma",
+   "icon": "🎓",
+   "title": "Ahmed ve Ömer",
+   "desc": "İki arkadaş Arapça konuşuyor",
+   "lines": [
+    {
+     "ar": "هَذَا أَحْمَدُ.",
+     "tl": "hâzâ ahmed",
+     "tr": "Bu Ahmed."
+    },
+    {
+     "ar": "أَحْمَدُ مِنْ تُرْكِيَا.",
+     "tl": "ahmedu min turkiyâ",
+     "tr": "Ahmed Türkiye'den."
+    },
+    {
+     "ar": "هُوَ طَالِبٌ فِي الْجَامِعَةِ.",
+     "tl": "huve tâlibun fi'l-câmia",
+     "tr": "O, üniversitede öğrenci."
+    },
+    {
+     "ar": "يَدْرُسُ أَحْمَدُ اللُّغَةَ الْعَرَبِيَّةَ.",
+     "tl": "yedrusu ahmedu'l-lugate'l-arabiyye",
+     "tr": "Ahmed Arapça öğreniyor."
+    },
+    {
+     "ar": "صَدِيقُهُ اسْمُهُ عُمَرُ.",
+     "tl": "sadîkuhu'smuhu umer",
+     "tr": "Arkadaşının adı Ömer."
+    },
+    {
+     "ar": "عُمَرُ مِنْ مِصْرَ.",
+     "tl": "umeru min mısr",
+     "tr": "Ömer Mısır'dan."
+    },
+    {
+     "ar": "يَتَكَلَّمَانِ بِالْعَرَبِيَّةِ كُلَّ يَوْمٍ.",
+     "tl": "yetekellemâni bi'l-arabiyyeti kulle yevm",
+     "tr": "Her gün Arapça konuşuyorlar."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Ahmed nereli?",
+     "options": [
+      "Fas",
+      "Mısır",
+      "Türkiye"
+     ],
+     "answer": "Türkiye"
+    },
+    {
+     "q": "Ahmed ne öğreniyor?",
+     "options": [
+      "Arapça",
+      "Tarih",
+      "Tıp"
+     ],
+     "answer": "Arapça"
+    },
+    {
+     "q": "Ömer nereli?",
+     "options": [
+      "Suriye",
+      "Türkiye",
+      "Mısır"
+     ],
+     "answer": "Mısır"
+    }
+   ]
+  },
+  {
+   "id": "ailem",
+   "topic": "aile",
+   "icon": "👨‍👩‍👧",
+   "title": "Fatıma'nın ailesi",
+   "desc": "Fatıma ailesini anlatıyor",
+   "lines": [
+    {
+     "ar": "اِسْمِي فَاطِمَةُ.",
+     "tl": "ismî fâtıma",
+     "tr": "Benim adım Fatıma."
+    },
+    {
+     "ar": "عَائِلَتِي صَغِيرَةٌ.",
+     "tl": "âiletî sagîra",
+     "tr": "Ailem küçük."
+    },
+    {
+     "ar": "أَبِي مُعَلِّمٌ، وَأُمِّي طَبِيبَةٌ.",
+     "tl": "ebî muallim, ve ummî tabîbe",
+     "tr": "Babam öğretmen, annem doktor."
+    },
+    {
+     "ar": "عِنْدِي أَخٌ وَاحِدٌ.",
+     "tl": "indî ahun vâhid",
+     "tr": "Bir erkek kardeşim var."
+    },
+    {
+     "ar": "اِسْمُهُ زَيْدٌ، وَهُوَ صَغِيرٌ.",
+     "tl": "ismuhu zeyd, ve huve sagîr",
+     "tr": "Adı Zeyd, o küçük."
+    },
+    {
+     "ar": "جَدَّتِي تَسْكُنُ مَعَنَا.",
+     "tl": "ceddetî teskunu meanâ",
+     "tr": "Büyükannem bizimle oturuyor."
+    },
+    {
+     "ar": "أُحِبُّ عَائِلَتِي كَثِيرًا.",
+     "tl": "uhıbbu âiletî kesîran",
+     "tr": "Ailemi çok seviyorum."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Fatıma'nın babası ne iş yapıyor?",
+     "options": [
+      "Satıcı",
+      "Öğretmen",
+      "Doktor"
+     ],
+     "answer": "Öğretmen"
+    },
+    {
+     "q": "Fatıma'nın kaç kardeşi var?",
+     "options": [
+      "Bir",
+      "İki",
+      "Hiç yok"
+     ],
+     "answer": "Bir"
+    },
+    {
+     "q": "Onlarla kim oturuyor?",
+     "options": [
+      "Büyükannesi",
+      "Amcası",
+      "Komşusu"
+     ],
+     "answer": "Büyükannesi"
+    }
+   ]
+  },
+  {
+   "id": "yeniev",
+   "topic": "ev",
+   "icon": "🏠",
+   "title": "Yeni ev",
+   "desc": "Meryem yeni evine taşınıyor",
+   "lines": [
+    {
+     "ar": "اِنْتَقَلَتْ مَرْيَمُ إِلَى بَيْتٍ جَدِيدٍ.",
+     "tl": "intekalet meryemu ilâ beytin cedîd",
+     "tr": "Meryem yeni bir eve taşındı."
+    },
+    {
+     "ar": "الْبَيْتُ لَيْسَ كَبِيرًا، لَكِنَّهُ جَمِيلٌ.",
+     "tl": "el-beytu leyse kebîran, lâkinnehu cemîl",
+     "tr": "Ev büyük değil ama güzel."
+    },
+    {
+     "ar": "فِيهِ غُرْفَتَانِ وَمَطْبَخٌ.",
+     "tl": "fîhi gurfetâni ve matbah",
+     "tr": "İçinde iki oda ve bir mutfak var."
+    },
+    {
+     "ar": "الْمَطْبَخُ صَغِيرٌ وَنَظِيفٌ.",
+     "tl": "el-matbahu sagîrun ve nazîf",
+     "tr": "Mutfak küçük ve temiz."
+    },
+    {
+     "ar": "فِي غُرْفَتِهَا نَافِذَةٌ كَبِيرَةٌ.",
+     "tl": "fî gurfetihâ nâfizetun kebîra",
+     "tr": "Odasında büyük bir pencere var."
+    },
+    {
+     "ar": "تَشْرَبُ مَرْيَمُ الْقَهْوَةَ أَمَامَ النَّافِذَةِ كُلَّ صَبَاحٍ.",
+     "tl": "teşrabu meryemu'l-kahvete emâme'n-nâfizeti kulle sabâh",
+     "tr": "Meryem her sabah pencerenin önünde kahve içer."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Meryem'in yeni evi nasıl?",
+     "options": [
+      "Çok büyük",
+      "Eski ve karanlık",
+      "Büyük değil ama güzel"
+     ],
+     "answer": "Büyük değil ama güzel"
+    },
+    {
+     "q": "Evde kaç oda var?",
+     "options": [
+      "İki",
+      "Üç",
+      "Bir"
+     ],
+     "answer": "İki"
+    },
+    {
+     "q": "Meryem her sabah ne yapar?",
+     "options": [
+      "Koşuya çıkar",
+      "Kahve içer",
+      "Yemek pişirir"
+     ],
+     "answer": "Kahve içer"
+    }
+   ]
+  },
+  {
+   "id": "carsida",
+   "topic": "alisveris",
+   "icon": "🍎",
+   "title": "Zeyneb çarşıda",
+   "desc": "Elma almak ve pazarlık",
+   "lines": [
+    {
+     "ar": "ذَهَبَتْ زَيْنَبُ إِلَى السُّوقِ.",
+     "tl": "zehebet zeynebu ile's-sûk",
+     "tr": "Zeyneb çarşıya gitti."
+    },
+    {
+     "ar": "أَرَادَتْ أَنْ تَشْتَرِيَ تُفَّاحًا.",
+     "tl": "erâdet en teşteriye tuffâhan",
+     "tr": "Elma almak istedi."
+    },
+    {
+     "ar": "سَأَلَتِ الْبَائِعَ: بِكَمْ هَذَا؟",
+     "tl": "seeleti'l-bâia: bi-kem hâzâ?",
+     "tr": "Satıcıya sordu: Bu kaça?"
+    },
+    {
+     "ar": "قَالَ الْبَائِعُ: بِعَشَرَةِ رِيَالَاتٍ.",
+     "tl": "kâle'l-bâiu: bi-aşerati riyâlât",
+     "tr": "Satıcı dedi: On riyal."
+    },
+    {
+     "ar": "قَالَتْ: هَذَا غَالٍ جِدًّا!",
+     "tl": "kâlet: hâzâ gâlin ciddâ!",
+     "tr": "Dedi ki: Bu çok pahalı!"
+    },
+    {
+     "ar": "ثُمَّ اشْتَرَتْهُ بِثَمَانِيَةِ رِيَالَاتٍ.",
+     "tl": "summe'şterethu bi-semâniyeti riyâlât",
+     "tr": "Sonra onu sekiz riyale aldı."
+    },
+    {
+     "ar": "رَجَعَتْ إِلَى الْبَيْتِ سَعِيدَةً.",
+     "tl": "receat ile'l-beyti saîdeten",
+     "tr": "Eve mutlu döndü."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Zeyneb ne almak istedi?",
+     "options": [
+      "Elma",
+      "Ekmek",
+      "Çay"
+     ],
+     "answer": "Elma"
+    },
+    {
+     "q": "Satıcı önce kaç riyal istedi?",
+     "options": [
+      "Beş",
+      "Sekiz",
+      "On"
+     ],
+     "answer": "On"
+    },
+    {
+     "q": "Zeyneb elmayı kaça aldı?",
+     "options": [
+      "Beş riyale",
+      "On riyale",
+      "Sekiz riyale"
+     ],
+     "answer": "Sekiz riyale"
+    }
+   ]
+  },
+  {
+   "id": "lokanta",
+   "topic": "restoran",
+   "icon": "🍽️",
+   "title": "Yusuf lokantada",
+   "desc": "Acıkınca yemek yemek",
+   "lines": [
+    {
+     "ar": "جَاعَ يُوسُفُ.",
+     "tl": "câa yûsuf",
+     "tr": "Yusuf acıktı."
+    },
+    {
+     "ar": "دَخَلَ مَطْعَمًا صَغِيرًا.",
+     "tl": "dahale mat'aman sagîran",
+     "tr": "Küçük bir lokantaya girdi."
+    },
+    {
+     "ar": "طَلَبَ الْقَائِمَةَ مِنَ النَّادِلِ.",
+     "tl": "talebe'l-kâimete mine'n-nâdil",
+     "tr": "Garsondan menüyü istedi."
+    },
+    {
+     "ar": "أَكَلَ سَمَكًا وَأَرُزًّا.",
+     "tl": "ekele semeken ve eruzzan",
+     "tr": "Balık ve pilav yedi."
+    },
+    {
+     "ar": "وَشَرِبَ كُوبَ شَايٍ.",
+     "tl": "ve şeribe kûbe şây",
+     "tr": "Bir bardak da çay içti."
+    },
+    {
+     "ar": "كَانَ الطَّعَامُ لَذِيذًا.",
+     "tl": "kâne't-taâmu lezîzen",
+     "tr": "Yemek lezzetliydi."
+    },
+    {
+     "ar": "دَفَعَ الْحِسَابَ وَقَالَ: شُكْرًا.",
+     "tl": "defea'l-hısâbe ve kâle: şükran",
+     "tr": "Hesabı ödedi ve \"Teşekkürler\" dedi."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Yusuf ne yedi?",
+     "options": [
+      "Balık ve pilav",
+      "Et ve ekmek",
+      "Çorba"
+     ],
+     "answer": "Balık ve pilav"
+    },
+    {
+     "q": "Yusuf ne içti?",
+     "options": [
+      "Su",
+      "Çay",
+      "Kahve"
+     ],
+     "answer": "Çay"
+    },
+    {
+     "q": "Yemek nasıldı?",
+     "options": [
+      "Soğuk",
+      "Çok tuzlu",
+      "Lezzetli"
+     ],
+     "answer": "Lezzetli"
+    }
+   ]
+  },
+  {
+   "id": "turist",
+   "topic": "yol-sorma",
+   "icon": "🧭",
+   "title": "Kaybolan turist",
+   "desc": "Otelin yolunu sormak",
+   "lines": [
+    {
+     "ar": "كَانَ سَائِحٌ فِي الْمَدِينَةِ.",
+     "tl": "kâne sâihun fi'l-medîne",
+     "tr": "Şehirde bir turist vardı."
+    },
+    {
+     "ar": "لَمْ يَعْرِفِ الطَّرِيقَ إِلَى الْفُنْدُقِ.",
+     "tl": "lem ya'rifi't-tarîka ile'l-funduk",
+     "tr": "Otelin yolunu bilmiyordu."
+    },
+    {
+     "ar": "سَأَلَ رَجُلًا: أَيْنَ الْفُنْدُقُ؟",
+     "tl": "seele raculen: eyne'l-funduk?",
+     "tr": "Bir adama sordu: Otel nerede?"
+    },
+    {
+     "ar": "قَالَ الرَّجُلُ: اِذْهَبْ مُسْتَقِيمًا ثُمَّ يَمِينًا.",
+     "tl": "kâle'r-raculu: izheb mustakîmen summe yemînen",
+     "tr": "Adam dedi: Dümdüz git, sonra sağa."
+    },
+    {
+     "ar": "سَأَلَ السَّائِحُ: هَلْ هُوَ بَعِيدٌ؟",
+     "tl": "seele's-sâihu: hel huve baîd?",
+     "tr": "Turist sordu: Uzak mı?"
+    },
+    {
+     "ar": "قَالَ الرَّجُلُ: لَا، هُوَ قَرِيبٌ.",
+     "tl": "kâle'r-raculu: lâ, huve karîb",
+     "tr": "Adam dedi: Hayır, yakın."
+    },
+    {
+     "ar": "وَصَلَ السَّائِحُ إِلَى الْفُنْدُقِ بَعْدَ خَمْسِ دَقَائِقَ.",
+     "tl": "vesale's-sâihu ile'l-fundukı ba'de hamsi dekâik",
+     "tr": "Turist beş dakika sonra otele vardı."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Turist neyi arıyordu?",
+     "options": [
+      "Oteli",
+      "Camiyi",
+      "Hastaneyi"
+     ],
+     "answer": "Oteli"
+    },
+    {
+     "q": "Adam nasıl tarif etti?",
+     "options": [
+      "Sola dön",
+      "Geri dön",
+      "Dümdüz git, sonra sağa"
+     ],
+     "answer": "Dümdüz git, sonra sağa"
+    },
+    {
+     "q": "Turist kaç dakikada vardı?",
+     "options": [
+      "Beş",
+      "On",
+      "Yirmi"
+     ],
+     "answer": "Beş"
+    }
+   ]
+  },
+  {
+   "id": "umre",
+   "topic": "ulasim",
+   "icon": "🕋",
+   "title": "Ali umrede",
+   "desc": "Mekke'ye yolculuk",
+   "lines": [
+    {
+     "ar": "سَافَرَ عَلِيٌّ إِلَى مَكَّةَ لِلْعُمْرَةِ.",
+     "tl": "sâfere aliyyun ilâ mekkete li'l-umra",
+     "tr": "Ali umre için Mekke'ye gitti."
+    },
+    {
+     "ar": "رَكِبَ الطَّائِرَةَ مِنْ إِسْطَنْبُولَ.",
+     "tl": "rekibe't-tâirate min istanbûl",
+     "tr": "İstanbul'dan uçağa bindi."
+    },
+    {
+     "ar": "فِي الْمَطَارِ أَخَذَ سَيَّارَةَ أُجْرَةٍ.",
+     "tl": "fi'l-matâri ehaze seyyârete ucra",
+     "tr": "Havalimanında taksiye bindi."
+    },
+    {
+     "ar": "قَالَ لِلسَّائِقِ: إِلَى الْفُنْدُقِ مِنْ فَضْلِكَ.",
+     "tl": "kâle li's-sâik: ile'l-fundukı min fadlik",
+     "tr": "Şoföre dedi: Otele lütfen."
+    },
+    {
+     "ar": "كَانَ الْفُنْدُقُ قَرِيبًا مِنَ الْحَرَمِ.",
+     "tl": "kâne'l-funduku karîben mine'l-harem",
+     "tr": "Otel Harem'e yakındı."
+    },
+    {
+     "ar": "صَلَّى عَلِيٌّ فِي الْمَسْجِدِ الْحَرَامِ.",
+     "tl": "sallâ aliyyun fi'l-mescidi'l-harâm",
+     "tr": "Ali Mescid-i Haram'da namaz kıldı."
+    },
+    {
+     "ar": "كَانَ سَعِيدًا جِدًّا.",
+     "tl": "kâne saîden ciddâ",
+     "tr": "Çok mutluydu."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Ali nereye gitti?",
+     "options": [
+      "Mekke'ye",
+      "Kahire'ye",
+      "Bağdat'a"
+     ],
+     "answer": "Mekke'ye"
+    },
+    {
+     "q": "Havalimanından otele nasıl gitti?",
+     "options": [
+      "Taksiyle",
+      "Yürüyerek",
+      "Otobüsle"
+     ],
+     "answer": "Taksiyle"
+    },
+    {
+     "q": "Otel neye yakındı?",
+     "options": [
+      "Havalimanına",
+      "Çarşıya",
+      "Harem'e"
+     ],
+     "answer": "Harem'e"
+    }
+   ]
+  },
+  {
+   "id": "hasta",
+   "topic": "saglik",
+   "icon": "🤒",
+   "title": "Halid hastalandı",
+   "desc": "Doktora gitmek",
+   "lines": [
+    {
+     "ar": "مَرِضَ خَالِدٌ أَمْسِ.",
+     "tl": "marida hâlidun ems",
+     "tr": "Halid dün hastalandı."
+    },
+    {
+     "ar": "كَانَ عِنْدَهُ صُدَاعٌ وَحُمَّى.",
+     "tl": "kâne indehu sudâun ve hummâ",
+     "tr": "Baş ağrısı ve ateşi vardı."
+    },
+    {
+     "ar": "ذَهَبَ إِلَى الطَّبِيبِ.",
+     "tl": "zehebe ile't-tabîb",
+     "tr": "Doktora gitti."
+    },
+    {
+     "ar": "قَالَ الطَّبِيبُ: خُذْ هَذَا الدَّوَاءَ.",
+     "tl": "kâle't-tabîbu: huz hâze'd-devâ'",
+     "tr": "Doktor dedi: Bu ilacı al."
+    },
+    {
+     "ar": "وَنَمْ جَيِّدًا، وَاشْرَبْ مَاءً كَثِيرًا.",
+     "tl": "ve nem ceyyiden, ve'şreb mâen kesîran",
+     "tr": "İyi uyu ve bol su iç."
+    },
+    {
+     "ar": "الْيَوْمَ خَالِدٌ بِخَيْرٍ، الْحَمْدُ لِلّٰهِ.",
+     "tl": "el-yevme hâlidun bi-hayr, el-hamdu lillâh",
+     "tr": "Bugün Halid iyi, elhamdülillah."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Halid ne zaman hastalandı?",
+     "options": [
+      "Geçen hafta",
+      "Dün",
+      "Bugün"
+     ],
+     "answer": "Dün"
+    },
+    {
+     "q": "Halid'in nesi vardı?",
+     "options": [
+      "Diş ağrısı",
+      "Baş ağrısı ve ateş",
+      "Karın ağrısı"
+     ],
+     "answer": "Baş ağrısı ve ateş"
+    },
+    {
+     "q": "Halid bugün nasıl?",
+     "options": [
+      "Hâlâ hasta",
+      "Hastanede",
+      "İyi"
+     ],
+     "answer": "İyi"
+    }
+   ]
+  }
+ ]
+}

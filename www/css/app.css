@@ -320,3 +320,7 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .dyb .ib{flex:none;width:40px;height:40px}.dyb .grow{min-width:0}
 .dyb.playing{box-shadow:0 0 0 3px var(--gold)}.dyb.past{opacity:.75}
 .dyturn{border:2px solid var(--gold)}
+.hkl{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.hkline{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card)}
+.hkline .grow{flex:1;min-width:0}.hkline .ar{font-size:23px}.hkline .tr{font-size:15px;color:var(--mut)}.hkline .ib{flex:none;width:40px;height:40px}
+.hkline.playing{box-shadow:0 0 0 3px var(--gold)}

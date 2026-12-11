@@ -30,11 +30,24 @@ test('dua sesi: ayetin bir kısmı işaretli, dosya adları doğru', () => {
   assert.ok(DS.files(d).includes('002255.mp3'));
 });
 
-// Ekran kodu: dua ekranında data-say yalnızca DS.segments'in tts kısmından beslenir.
-test('dua sesi: dualar ekranı ayet metnini data-say ile göndermez', () => {
+// Ekran kodu: dualar telefon sesiyle hiç okunmaz; yalnızca ayetler hafız sesiyle çalar.
+test('dua sesi: dualar ekranında telefon sesi düğmesi yok', () => {
   const v = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8');
   const body = v.slice(v.indexOf('export function dualar'), v.indexOf('\n}\n', v.indexOf('export function dualar')));
   assert.ok(!/data-say|data-slow/.test(body), 'dualar() içinde doğrudan data-say olmamalı');
   const ds = v.slice(v.indexOf('function duaSes('));
-  assert.ok(/g\.kind === 'tts'\) return `<button class="btn alt" data-say/.test(ds));
+  const fn = ds.slice(0, ds.indexOf('\n}\n'));
+  assert.ok(!/data-say|data-slow/.test(fn), 'duaSes telefon sesi düğmesi üretmemeli');
+  assert.ok(/data-hzd/.test(fn));
+});
+
+test('dua kayıtları: liste geçerli dualara ve var olan dosyalara bağlı', () => {
+  const K = JSON.parse(readFileSync(new URL('../www/data/dua-kayit.json', import.meta.url), 'utf8'));
+  const D = JSON.parse(readFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url), 'utf8'));
+  const ids = new Set(D.cats.flatMap(c => c.items.map(i => i.id)));
+  for (const [id, f] of Object.entries(K.files)) {
+    assert.ok(ids.has(id), 'dua yok: ' + id);
+    assert.match(f, /\.(mp3|m4a)$/);
+    assert.ok(readFileSync(new URL('../www/ses/dua/' + f, import.meta.url)).length > 1000, 'dosya yok ya da boş: ' + f);
+  }
 });

@@ -24,6 +24,7 @@ import * as GR from './gram.js';
 import * as BUL from './bul.js';
 import * as DS from './duases.js';
 import * as DY from './diyalog.js';
+import * as HK from './hikaye.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -80,7 +81,7 @@ const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
-  if ((ui.cur === 'sure' || ui.cur === 'dualar') && v !== ui.cur) HZ.stop();
+  if ((ui.cur === 'sure' || ui.cur === 'dualar') && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
   if (v === 'home') hist.length = 0;
@@ -92,6 +93,8 @@ function go(v, back = false) {
 window.aoBack = () => {
   const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
   if (ui.cur === 'dilbilgisi' && ui.gt) { if (ui.gq != null) ui.gq = null; else ui.gt = ''; ui.gp = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'cumleler' && ui.km === 'hikaye' && ui.hk) { dyStop(); if (ui.hkq != null) ui.hkq = null; else ui.hk = ''; ui.hkp = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
     if (Date.now() - lastBack < 2500) return false;
@@ -325,6 +328,9 @@ const actions = {
   dyStop() { dyStop(); render(); },
   dyHint() { if (ui.dyp) { ui.dyp.hint = true; render(); } },
   dyRec() { dyRec(); },
+  hkAll() { hkPlayAll(); },
+  hkSlow() { hkPlayAll(0.6); },
+  hkTr() { ui.hktr = !ui.hktr; render(); },
   dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
   hzStop() { HZ.stop(); },
@@ -452,6 +458,51 @@ async function dyRec() {
   FX.feedback(S, res.pct >= 60); save(); render();
 }
 
+/* ---------- Dua ses kayıtları (insan sesi, uygulamanın içinde; internetsiz) ---------- */
+let dkAudio = null;
+function dkStop() { if (dkAudio) { dkAudio.pause(); dkAudio.removeAttribute('src'); } ui.dk = null; }
+function dkPlay(id) {
+  const f = data.duaKayit && data.duaKayit.files[id]; if (!f) return;
+  dkStop(); HZ.stop(); speech.stop && speech.stop();
+  if (!dkAudio) {
+    dkAudio = new Audio();
+    dkAudio.addEventListener('ended', () => { ui.dk = null; if (ui.cur === 'dualar') render(); });
+    dkAudio.addEventListener('error', () => { if (!ui.dk) return; store.logError('Dua kaydı çalınamadı: ' + ui.dk); ui.dk = null; if (ui.cur === 'dualar') render(); });
+  }
+  ui.dk = id; dkAudio.src = 'ses/dua/' + f;
+  dkAudio.play().catch(e => { store.logError('Dua kaydı: ' + e.message); ui.dk = null; render(); });
+}
+
+/* ---------- Kısa hikâyeler ---------- */
+const hkCur = () => data.hik && data.hik.stories.find(x => x.id === ui.hk);
+/** Hikâyeyi cümle cümle okur; okunan cümle ekranın ortasına gelir. */
+async function hkPlayAll(rate) {
+  const h = hkCur(); if (!h) return; const tok = ++dyTok;
+  ui.dyplay = true;
+  for (let i = 0; i < h.lines.length; i++) {
+    ui.dyi = i; render();
+    const e = document.querySelector('.hkline.playing'); if (e) e.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    await speech.speak(h.lines[i].ar, rate); await wait(400);
+    if (tok !== dyTok) return;
+  }
+  ui.dyplay = false; ui.dyi = null; render();
+}
+function hkAnswer(i) {
+  const h = hkCur(); if (!h || ui.hkq == null || !h.quiz[ui.hkq]) return;
+  const q = h.quiz[ui.hkq], ok = q.options[i] === q.answer, today = dayKey(), before = C.xpOn(S, today);
+  ui.hkp = i; FX.feedback(S, ok); R.stat(S, today, 'a');
+  if (ok) { ui.hkok = (ui.hkok || 0) + 1; R.stat(S, today, 'ok'); C.addXp(S, C.XP.answer, today); progress(before); }
+  save(); render(); showQueue();
+}
+/** Son sorudan sonra sonucu kaydeder; ilk geçişte ders puanı ve kutlama. */
+function hkEnd() {
+  const h = hkCur(); if (!h || ui.hkq !== h.quiz.length) return;
+  const today = dayKey(), first = !HK.done(S, h.id), before = C.xpOn(S, today);
+  HK.finish(S, h.id, ui.hkok || 0, h.quiz.length, today);
+  if (first && HK.done(S, h.id)) { C.addXp(S, C.XP.lesson, today); progress(before); FX.celebrate(S); }
+  save();
+}
+
 /* ---------- Dilbilgisi alıştırması ---------- */
 const gTopic = () => data.gram && data.gram.topics.find(x => x.id === ui.gt);
 function gAnswer(i) {
@@ -515,10 +566,14 @@ document.addEventListener('click', e => {
   else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
   else if (d.km) { dyStop(); ui.km = d.km; render(); }
+  else if (d.hk != null) { dyStop(); ui.hk = d.hk; ui.hkq = null; ui.hkp = null; render(); window.scrollTo(0, 0); }
+  else if (d.hkq != null) { dyStop(); ui.hkq = d.hkq === '' ? null : +d.hkq; ui.hkp = null; if (ui.hkq === 0) ui.hkok = 0; hkEnd(); render(); window.scrollTo(0, 0); }
+  else if (d.hkans != null && ui.hkp == null) hkAnswer(+d.hkans);
   else if (d.dy != null) { dyStop(); ui.dy = d.dy; ui.dym = 'dinle'; ui.dyp = null; render(); window.scrollTo(0, 0); }
   else if (d.dym) { dyStop(); ui.dym = d.dym; ui.dyp = null; render(); }
   else if (d.dyrole) { dyStop(); ui.dyp = { role: d.dyrole, i: 0, sc: {}, xp: {}, hint: false, res: null }; render(); dyAdvance(); }
-  else if (d.hzd) { const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { speech.stop && speech.stop(); HZ.play(fs, f => { ui.hz.cur = f; if (ui.cur === 'dualar') render(); }); } }
+  else if (d.dk) { if (ui.dk === d.dk) dkStop(); else dkPlay(d.dk); render(); }
+  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { speech.stop && speech.stop(); HZ.play(fs, f => { ui.hz.cur = f; if (ui.cur === 'dualar') render(); }); } }
   else if (d.tsb) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb); if (!it) return; ui.tsb = ui.tsb || {}; const n = Math.min(it.count, (ui.tsb[d.tsb] || 0) + 1); ui.tsb[d.tsb] = n;
     if (n >= it.count) { FX.buzz(S, [30, 50, 60]); FX.chime(S, 'ok'); } else FX.buzz(S, 12);
     const w = b.closest('.tsb'); if (w) w.outerHTML = V.tsbBtn(d.tsb, n, it.count); }
@@ -713,7 +768,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.gram, data.dia] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi', 'diyaloglar'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.gram, data.dia, data.hik, data.duaKayit] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

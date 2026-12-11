@@ -5,6 +5,12 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.12.0 (2026-12-11)
+- **Kısa hikâyeler** (Dersler > Konuşma > 📖 Hikâyeler): 9 kolay hikâye (Günaydın, Ahmed ve Ömer, Fatıma'nın ailesi, Yeni ev, Zeyneb çarşıda, Yusuf lokantada, Kaybolan turist, Ali umrede, Halid hastalandı). Cümle cümle dinlenir (okunan cümle ekranın ortasına gelir), Türkçesi istenince gösterilir. Sonunda 3 anlama sorusu; 2 doğru ile hikâye geçilir ve ilk geçişte ders puanı verilir. Hikâyeler ilgili konuşma konusu açılınca açılır. Fasih Arapça, kontrol aşamasında.
+- **Dualarda telefon sesi kaldırıldı** (kullanıcı kararı): dualar telefonun yapay sesiyle okunmaz. Ayetler hafız sesiyle dinlenmeye devam eder (test sürümünde).
+- **Dua ses kayıtları için altyapı:** insan sesiyle okunmuş kayıtlar `www/ses/dua/<dua-id>.mp3` olarak eklenince o duada "▶ Dinle" düğmesi çıkar; kayıt uygulamanın içindedir, internetsiz çalar. Henüz kayıt yok.
+- Konuşma bölümünde telefonun geri tuşu diyalogdan ve hikâyeden listeye döner.
+
 ## 1.11.0 (2026-12-11)
 - **Diyaloglar** (Dersler > Konuşma > 🎭 Diyaloglar): 8 kısa günlük konuşma (sabah selamı, tanışma, çarşıda, lokantada, yol sorma, taksi, otel, eczane). **Dinle:** konuşma baloncuklar halinde sırayla okunur (normal ya da yavaş). **Rol yap:** bir tarafı siz seçersiniz; uygulama öbür tarafı okur, sıra size gelince Türkçesi gösterilir, siz Arapçasını söylersiniz ve telaffuzunuz puanlanır (ipucu ve geç düğmesiyle). Diyaloglar ilgili konuşma konusu açılınca açılır. Fasih Arapça.
 

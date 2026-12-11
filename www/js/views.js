@@ -21,6 +21,7 @@ import * as G from './gram.js';
 import * as BUL from './bul.js';
 import * as DS from './duases.js';
 import * as DY from './diyalog.js';
+import * as HK from './hikaye.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
@@ -268,8 +269,9 @@ export function kelimeler(c) {
 export function cumleler(c) {
   const { S, ui } = c, open = c.data.topics.filter(x => x.items.some(s => c.open.sentences.has(s.id)));
   const t = open.find(x => x.id === ui.topic) || open[0], locked = c.data.topics.length - open.length;
-  const kseg = `<div class="seg" style="margin-bottom:12px"><button data-km="cumle" aria-pressed="${ui.km !== 'diyalog'}">💬 Cümleler</button><button data-km="diyalog" aria-pressed="${ui.km === 'diyalog'}">🎭 Diyaloglar</button></div>`;
+  const kseg = `<div class="seg" style="margin-bottom:12px"><button data-km="cumle" aria-pressed="${!ui.km || ui.km === 'cumle'}">💬 Cümleler</button><button data-km="diyalog" aria-pressed="${ui.km === 'diyalog'}">🎭 Diyaloglar</button><button data-km="hikaye" aria-pressed="${ui.km === 'hikaye'}">📖 Hikâyeler</button></div>`;
   if (ui.km === 'diyalog') return `${subnav('cumleler')}<h1>Konuşma pratiği</h1>${kseg}` + diyaloglar(c);
+  if (ui.km === 'hikaye') return `${subnav('cumleler')}<h1>Konuşma pratiği</h1>${kseg}` + hikayeler(c);
   const head = `${subnav('cumleler')}<h1>Konuşma pratiği</h1>${kseg}<p class="muted" style="margin-top:-6px">Dinleyin, sonra mikrofona basıp söyleyin. Hangi kelimelerin anlaşıldığını görürsünüz.</p>`;
   if (!t) return head + `<div class="card level future" style="text-align:center"><b>🔒 Konuşma pratiği ilk cümle dersiyle açılır</b><p class="muted" style="margin-bottom:0">Dersler bölümünde ilerledikçe ${c.data.topics.length} konu tek tek açılacak.</p></div>`;
   ui.topic = t.id;
@@ -799,20 +801,22 @@ export function bulRes(q, list) {
 /** Tesbih sayacı düğmesi (sayı yalnızca bu oturumda tutulur). */
 export const tsbBtn = (id, n, max) => `<div class="tsb"><button class="btn tsbn${n >= max ? ' full' : ''}" data-tsb="${esc(id)}" aria-label="Say">${n >= max ? '✓ ' : '📿 '}<b>${n}</b> / ${max}</button>${n ? `<button class="btn alt" data-tsb0="${esc(id)}">Sıfırla</button>` : ''}</div>`;
 
-/* ---------- Dualarda ses: ayetsiz kısım telefon sesiyle, ayet yalnızca hafız sesiyle ---------- */
+/* ---------- Dualarda ses: telefon sesi yok; ayetler yalnızca hafız sesiyle (test sürümünde, izin gelene kadar) ---------- */
 const hzHas = (c, files) => !!(HZ.acik() && c.ui.hz && c.ui.hz.have && files.every(f => c.ui.hz.have.has(f)));
 function duaSesKutusu(c) {
   const files = DS.files(c.data.dualar), z = c.ui.hz || {};
-  const note = '<p class="muted" style="font-size:13px;margin:4px 0 10px">🔊 Dualar telefonun yapay sesiyle okunur; doğru telaffuz için hocanıza danışın. Ayetler yalnızca hafız sesiyle dinlenir.</p>';
+  const note = '';   // Dualar telefonun yapay sesiyle okunmaz (kullanıcı kararı); ayetler yalnızca hafız sesiyle.
   if (!HZ.acik() || !z.have || hzHas(c, files)) return note;
   const miss = files.filter(f => !z.have.has(f)).length;
   return note + `<div class="card hzbox" style="padding:10px 12px"><b>🎧 Ayetlerin hafız sesi</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}<p class="muted" style="margin:4px 0 8px;font-size:14px">Dualardaki ayetleri ${esc(HZ.HAFIZ.name)} okuyuşuyla dinlemek için ${miss} küçük dosya bir kez indirilir.</p>`
     + (z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p>` : '<button class="btn" id="hzDlDua">⬇️ İndir</button>') + '</div>';
 }
 function duaSes(c, it) {
-  const segs = DS.segments(it), mixed = segs.length > 1, cur = c.ui.hz && c.ui.hz.cur;
-  const b = segs.map(g => {
-    if (g.kind === 'tts') return `<button class="btn alt" data-say="${esc(g.text)}">${I.spk}${mixed ? 'Duayı dinle' : 'Dinle'}</button><button class="btn alt" data-slow="${esc(g.text)}">🐢 Yavaş</button>`;
+  const segs = DS.segments(it), cur = c.ui.hz && c.ui.hz.cur;
+  const kf = c.data.duaKayit && c.data.duaKayit.files[it.id];
+  const kb = kf ? `<button class="btn" data-dk="${esc(it.id)}">${c.ui.dk === it.id ? '⏹ Durdur' : '▶ Dinle'}</button>` : '';
+  const b = kb + segs.map(g => {
+    if (g.kind === 'tts') return '';   // ayetsiz kısımlar için hafız kaydı yok; telefon sesi kullanılmaz
     if (!hzHas(c, g.files)) return '';
     const on = cur && g.files.includes(cur);
     return `<button class="btn alt" data-hzd="${esc(g.files.join(','))}">${on ? '⏹ Durdur' : '▶ ' + (g.partial ? 'Ayetin tamamını hafızdan dinle' : g.files.length > 1 ? 'Ayetleri hafızdan dinle' : 'Ayeti hafızdan dinle')}</button>`
@@ -854,4 +858,34 @@ function diyaloglar(c) {
     ${P.hint || res ? `<div class="ar" dir="rtl" style="font-size:24px">${esc(cur.ar)}</div><div class="tl">${esc(cur.tl)}</div>` : ''}
     <div class="btns">${res ? '<button class="btn gold" id="dyNext">Devam ›</button>' : ''}<button class="btn${res ? ' alt' : ''}" id="dyRec">${I.mic}${res ? 'Tekrar söyle' : 'Söyle'}</button>${P.hint || res ? `<button class="ib ghost" data-say="${esc(cur.ar)}" aria-label="Dinle">${I.spk}</button>` : '<button class="btn alt" id="dyHint">İpucu</button>'}${res ? '' : '<button class="btn alt" id="dyNext">Geç</button>'}</div>
     <div class="res" id="dyRes">${res ? scoreHtml(res) : ''}</div></div>`;
+}
+
+/* ---------- Kısa hikâyeler ---------- */
+function hikayeler(c) {
+  const { S, ui, data } = c, H = data.hik;
+  if (!H) return '<p class="err">Hikâyeler yüklenemedi.</p>';
+  const open = H.stories.filter(h => HK.isOpen(h, data.topics, c.open.sentences)), locked = H.stories.length - open.length;
+  const h = open.find(x => x.id === ui.hk);
+  if (!h) return `<p class="muted" style="margin-top:-6px">Kısa, kolay hikâyeler. Dinleyin, okuyun, sonra <b>Anladım mı?</b> sorularını cevaplayın.</p>
+  <div class="lessons">${open.map(x => { const r = S.hik && S.hik[x.id]; return `<button class="lesson ${HK.done(S, x.id) ? 'done' : ''}" data-hk="${esc(x.id)}"><span class="no">${x.icon}</span><b>${esc(x.title)}</b><small>${esc(x.desc)} · ${x.lines.length} cümle</small><span class="stars">${r ? r.ok + '/' + r.n : 'Yeni'}</span></button>`; }).join('')}</div>
+  ${locked ? `<div class="card level future" style="text-align:center"><b>🔒 ${locked} hikâye daha</b><p class="muted" style="margin-bottom:0">Dersler bölümünde ilerledikçe yeni konuşma konularıyla birlikte açılır.</p></div>` : ''}
+  <p class="muted" style="font-size:13px">${esc(H.note)}</p>`;
+  let out = `<button class="btn alt" data-hk="">‹ Hikâyeler</button><h2 style="margin:8px 0">${h.icon} ${esc(h.title)}</h2>`;
+  if (ui.hkq == null) {
+    const tr = !!ui.hktr;
+    return out + `<div class="btns" style="margin-top:0">${ui.dyplay ? '<button class="btn" id="dyStop">⏹ Durdur</button>' : '<button class="btn" id="hkAll">▶ Dinle</button>'}<button class="btn alt" id="hkSlow">🐢 Yavaş</button><button class="btn alt" id="hkTr" aria-pressed="${tr}">${tr ? 'Türkçeyi gizle' : 'Türkçeyi göster'}</button></div>
+    <div class="hkl">${h.lines.map((l, i) => `<div class="hkline ${ui.dyi === i ? 'playing' : ''}"><div class="grow"><div class="ar" dir="rtl">${esc(l.ar)}</div><div class="tl">${esc(l.tl)}</div>${tr ? `<div class="tr">${esc(l.tr)}</div>` : ''}</div><button class="ib ghost" data-say="${esc(l.ar)}" aria-label="Dinle">${I.spk}</button></div>`).join('')}</div>
+    <div class="btns" style="justify-content:center"><button class="btn gold" data-hkq="0">❓ Anladım mı? (${h.quiz.length} soru)</button></div>`;
+  }
+  const n = h.quiz.length;
+  if (ui.hkq >= n) {
+    const ok = ui.hkok || 0, pass = HK.passed(ok, n);
+    return out + `<div class="card" style="text-align:center"><div style="font-size:44px">${pass ? '🎉' : '💪'}</div><h2 style="margin:6px 0">${ok} / ${n} doğru</h2><p class="muted">${pass ? 'Hikâyeyi anladınız.' : 'Hikâyeyi bir kez daha dinleyip okuyun, sonra tekrar deneyin.'}</p></div>
+      <div class="btns" style="justify-content:center"><button class="btn" data-hkq="0">Tekrar</button><button class="btn alt" data-hkq="">Hikâyeye dön</button><button class="btn alt" data-hk="">Diğer hikâyeler</button></div>`;
+  }
+  const q = h.quiz[ui.hkq], ans = ui.hkp != null, right = ans && q.options[ui.hkp] === q.answer;
+  const opt = (o, i) => `<button class="btn ${ans && o === q.answer ? '' : 'alt'}" data-hkans="${i}" ${ans ? 'disabled' : ''} style="${ans && i === ui.hkp && !right ? 'border-color:var(--bad,#c0392b)' : ''}">${esc(o)}</button>`;
+  return out + `<div class="card"><small class="muted">Soru ${ui.hkq + 1} / ${n}</small><p style="font-size:19px;margin:6px 0 12px">${esc(q.q)}</p>
+    <div class="gopts">${q.options.map(opt).join('')}</div>
+    ${ans ? `<p style="margin:10px 0 0"><b>${right ? '✅ Doğru' : '❌ Doğrusu: ' + esc(q.answer)}</b></p><div class="btns"><button class="btn gold" data-hkq="${ui.hkq + 1}">${ui.hkq + 1 < n ? 'Sonraki ›' : 'Sonucu gör'}</button></div>` : ''}</div>`;
 }

@@ -38,6 +38,7 @@ export const DEFAULTS = () => ({
   draws: 0,      // yaz-boz tahtasında bitirilen yazılar
   gram: {},     // Dilbilgisi: konu id -> en iyi alıştırma sonucu {ok, n, d}
   dia: {},      // Diyaloglar: id -> en iyi rol yapma sonucu {pct, d}
+  hik: {},      // Kısa hikâyeler: id -> en iyi anlama sonucu {ok, n, d}
   defter: [],    // Defterim: çeviriden kaydedilen cümleler {id, from, to, src, out, d, b, due} (yalnızca telefonda)
   onboarded: false,
   fx: { snd: true, vib: true },  // ses efekti, titreşim

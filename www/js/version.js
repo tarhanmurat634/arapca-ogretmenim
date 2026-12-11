@@ -1,2 +1,2 @@
 // Uygulama sürümü. Elle değiştirmeyin: `npm run surum -- 1.2.0` komutu günceller.
-export const APP_VERSION = '1.11.0';
+export const APP_VERSION = '1.12.0';
