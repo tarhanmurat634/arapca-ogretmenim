@@ -102,7 +102,7 @@ let lastBack = 0;
 async function hzDownload() {
   const z = ui.hz; if (z.dl) return;
   z.dl = [0, HZ.files(data.sureler.surahs).length]; render();
-  try { await HZ.download(HZ.files(data.sureler.surahs), (a, t) => { z.dl = [a, t]; if (ui.cur === 'sure') render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
+  try { await HZ.download(HZ.files(data.sureler.surahs), (a, t, f) => { z.dl = [a, t]; if (f && z.have && z.have.add) z.have.add(f); if (ui.cur === 'sure') render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
   catch (e) { store.logError('Hafız sesi indirilemedi: ' + (e && e.message)); toast('İndirme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin; kaldığı yerden sürer.'); }
   z.dl = null; z.have = await HZ.have(); render();
 }

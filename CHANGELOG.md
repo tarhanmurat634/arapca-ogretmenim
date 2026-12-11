@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.8 (2026-12-11)
+- Hafız sesi: indirilen sureler, bütün indirme bitmeden dinlenebiliyor (önce hepsinin inmesi gerekiyordu).
+- Hafız sesi: bağlantı asılı kalırsa indirme artık sonsuza dek beklemiyor; her dosya 30 saniyede inmezse 3 kez yeniden deneniyor, olmazsa "İndirmeye devam et" düğmesi çıkıyor ve kaldığı yerden sürüyor.
+
 ## 1.10.7 (2026-12-11)
 - **Hafız sesi test sürümünde açıldı (deneme):** Sureler bölümünde Mahir el-Muaykılî'nin ayet ayet okuyuşu bir kez indirilip internetsiz dinlenebilir. Yalnızca test APK'sında açıktır; Play Store'a giden sürümde kayıt kullanım izni (everyayah.com) gelene kadar kapalıdır. Bunu bir test denetler.
 - Ses kaydı 64 kbps'e geçti: bütün surelerin indirmesi yaklaşık 45 MB yerine 26 MB.

@@ -36,23 +36,45 @@ const FS = () => plugin('Filesystem');
 /** Telefonda bulunan ses dosyaları */
 export async function have() {
   if (!acik() || !FS()) return new Set();
-  try { return new Set((await FS().readdir({ path: DIR, directory: 'DATA' })).files.map(f => typeof f === 'string' ? f : f.name)); }
+  try { return new Set((await FS().readdir({ path: DIR, directory: 'DATA' })).files.map(f => typeof f === 'string' ? f : f.name).filter(n => /^\d{6}\.mp3$/.test(n))); }
   catch (e) { return new Set(); }
 }
 
-/** Eksik dosyaları indirir. onStep(bitti, toplam). İnternet yoksa yarıda kalır; tekrar basınca kaldığı yerden sürer. */
+/** Eksik dosyaları indirir. onStep(bitti, toplam, inen dosya). İnternet yoksa yarıda kalır; tekrar basınca kaldığı yerden sürer. */
 export async function download(names, onStep) {
   const fs = FS(); if (!fs) throw new Error('Dosya eklentisi yok');
   try { await fs.mkdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { /* zaten var */ }
   const got = await have(), todo = names.filter(f => !got.has(f));
   let done = names.length - todo.length; onStep && onStep(done, names.length);
   for (const f of todo) {
-    await fs.downloadFile({ url: BASE + f, path: DIR + '/' + f + '.part', directory: 'DATA' });
-    await fs.rename({ from: DIR + '/' + f + '.part', to: DIR + '/' + f, directory: 'DATA', toDirectory: 'DATA' });
-    onStep && onStep(++done, names.length);
+    await withRetry(() => one(fs, f), 3, CFG.wait);
+    onStep && onStep(++done, names.length, f);
   }
   return done;
 }
+
+/** Bir dosyayı süre sınırıyla indirir. Her denemede ayrı geçici ad: asılı kalan eski indirme yenisini bozmasın. */
+async function one(fs, f) {
+  const part = DIR + '/' + f + '.' + Date.now() + '.part';
+  await timeout(fs.downloadFile({ url: BASE + f, path: part, directory: 'DATA' }), CFG.timeout, f);
+  await fs.rename({ from: part, to: DIR + '/' + f, directory: 'DATA', toDirectory: 'DATA' });
+}
+/** Bir dosya için en uzun bekleme (ms); testte kısaltılabilir. */
+export const CFG = { timeout: 30000, wait: 1500 };
+/** Söz verilen iş ms içinde bitmezse hata verir (bağlantı asılı kalırsa indirme sonsuza dek beklemesin). */
+export function timeout(pr, ms, what = '') {
+  let t; const stop = new Promise((_, no) => { t = setTimeout(() => no(new Error('Zaman aşımı: ' + what)), ms); });
+  return Promise.race([pr, stop]).finally(() => clearTimeout(t));
+}
+/** Hata olursa birkaç kez daha dener (kısa bekleyerek). */
+export async function withRetry(fn, tries = 3, wait = 1500) {
+  for (let i = 1; ; i++) {
+    try { return await fn(); }
+    catch (e) { if (i >= tries) throw e; await new Promise(r => setTimeout(r, wait * i)); }
+  }
+}
+/** Bir surenin dinlenmesi için gereken dosyalar (sure başında besmele: Fâtiha'nın 1. ayeti). */
+export const surahFiles = s => [...(s.n !== 1 && s.n !== 9 ? [file(1, 1)] : []), ...s.ayahs.map((_, i) => file(s.n, i + 1))];
 
 /** Bütün hafız seslerini siler */
 export async function remove() {

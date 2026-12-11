@@ -32,3 +32,20 @@ test('hafız: deneme anahtarı yalnızca test APK\'sında', async () => {
   assert.equal(H.ACIK, false, 'İzin gelmeden ACIK true yapılmaz');
   assert.match(H.BASE, /Maher_AlMuaiqly_64kbps\/$/);
 });
+
+test('hafız: asılı kalan indirme zaman aşımına uğrar, hata tekrar denenir', async () => {
+  await assert.rejects(HZ.timeout(new Promise(() => {}), 20, 'x.mp3'), /Zaman aşımı: x\.mp3/);
+  assert.equal(await HZ.timeout(Promise.resolve(5), 20), 5);
+  let n = 0;
+  assert.equal(await HZ.withRetry(async () => { if (++n < 3) throw new Error('ağ'); return 'ok'; }, 3, 1), 'ok');
+  assert.equal(n, 3);
+  n = 0;
+  await assert.rejects(HZ.withRetry(async () => { n++; throw new Error('hep'); }, 2, 1), /hep/);
+  assert.equal(n, 2);
+});
+
+test('hafız: sure sesi için gereken dosyalar (besmele dahil)', () => {
+  const s = n => d.surahs.find(x => x.n === n);
+  assert.deepEqual(HZ.surahFiles(s(1)), HZ.playlist(1, 7));
+  assert.deepEqual(HZ.surahFiles(s(112)), ['001001.mp3', ...HZ.playlist(112, 4)]);
+});
