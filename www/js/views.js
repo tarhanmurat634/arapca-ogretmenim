@@ -765,7 +765,7 @@ export function dilbilgisi(c) {
   const q = t.quiz[ui.gq], done = ui.gp != null, right = done && q.options[ui.gp] === q.answer;
   const opt = (o, i) => `<button class="btn ${done && o === q.answer ? '' : 'alt'}${q.oar ? ' ar' : ''}" data-gans="${i}" ${done ? 'disabled' : ''}${q.oar ? ' dir="rtl"' : ''} style="${q.oar ? 'font-size:22px;' : ''}${done && i === ui.gp && !right ? 'border-color:var(--bad,#c0392b)' : ''}">${esc(o)}</button>`;
   return `${back}<h1>${t.icon || ''} ${esc(t.title)}</h1><div class="muted">Soru ${ui.gq + 1} / ${t.quiz.length} · ${ui.gok || 0} doğru</div><div class="bar"><i style="width:${ui.gq / t.quiz.length * 100}%"></i></div>
-  <div class="card" style="text-align:center;margin-top:10px">${q.ar ? `<div class="ar hq" dir="rtl">${esc(q.ar)}</div><button class="ib ghost" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button>` : ''}<p style="font-weight:600">${esc(q.q)}</p>
+  <div class="card" style="text-align:center;margin-top:10px">${q.ar ? `<div class="ar hq" dir="rtl">${esc(q.ar)}</div><button class="ib ghost" style="margin:0 auto" data-say="${esc(q.ar)}" aria-label="Dinle">${I.spk}</button>` : ''}<p style="font-weight:600">${esc(q.q)}</p>
   <div class="gopts">${q.options.map(opt).join('')}</div>
   ${done ? `<p style="font-weight:700" class="${right ? '' : 'err'}">${right ? 'Doğru!' : 'Doğrusu: ' + esc(q.answer)}</p><div class="btns" style="justify-content:center"><button class="btn" data-gq="${ui.gq + 1}">${ui.gq + 1 < t.quiz.length ? 'Sonraki soru ›' : 'Sonucu gör'}</button></div>` : ''}</div>`;
 }

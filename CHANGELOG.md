@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.10.6 (2026-12-11)
+- **Dilbilgisi: fiiller.** 3 yeni konu: geçmiş zaman (كَتَبَ çekimi), şimdiki zaman (يَكْتُبُ çekimi, geçmiş-şimdiki eşleri), gelecek, olumsuz ve emir (سَـ/سَوْفَ, لَا/مَا/لَمْ/لَنْ, اُكْتُبْ, لَا تَكْتُبْ). Her birinde 5 soruluk alıştırma. Dilbilgisinde toplam 11 konu.
+
 ## 1.10.5 (2026-12-10)
 - **Dilbilgisi** (Dersler > Dilbilgisi): 8 temel konu: şahıs zamirleri, isim cümlesi, belirlilik (el-, güneş ve ay harfleri), eril ve dişil, işaret zamirleri, iyelik ekleri, soru kelimeleri, ikil ve çoğul. Her konuda kısa anlatım, harekeli ve sesli örnekler, sonunda 5 soruluk alıştırma (doğru cevaplar günlük puana sayılır; 4/5 ile konu tamamlanır).
 - Dersler alt sekmeleri dar ekranda ve büyük yazıda taşmıyor, gerekirse ikinci satıra iniyor.

@@ -1032,6 +1032,465 @@
      "ar": "بُيُوتٌ"
     }
    ]
+  },
+  {
+   "id": "mazi",
+   "icon": "📝",
+   "title": "Fiil: geçmiş zaman",
+   "desc": "yazdım, yazdın, yazdı…",
+   "intro": [
+    "Arapça fiillerin çoğu üç harfli bir kökten gelir: ك ت ب (yazmak) gibi. Sözlükte fiil “o (erkek) yaptı” biçimiyle verilir: كَتَبَ “yazdı”.",
+    "Geçmiş zaman, bu biçimin sonuna kişi ekleri getirilerek yapılır. Ek kimin yaptığını gösterdiği için zamir çoğu zaman söylenmez: كَتَبْتُ tek başına “yazdım” demektir.",
+    "Fiil cümlesinde fiil genellikle başa gelir: كَتَبَ الطَّالِبُ الدَّرْسَ “Öğrenci dersi yazdı.”"
+   ],
+   "sections": [
+    {
+     "h": "كَتَبَ (yazdı)",
+     "rows": [
+      {
+       "ar": "كَتَبْتُ",
+       "tl": "ketebtu",
+       "tr": "yazdım"
+      },
+      {
+       "ar": "كَتَبْتَ",
+       "tl": "ketebte",
+       "tr": "yazdın (erkeğe)"
+      },
+      {
+       "ar": "كَتَبْتِ",
+       "tl": "ketebti",
+       "tr": "yazdın (kadına)"
+      },
+      {
+       "ar": "كَتَبَ",
+       "tl": "ketebe",
+       "tr": "yazdı (erkek)"
+      },
+      {
+       "ar": "كَتَبَتْ",
+       "tl": "ketebet",
+       "tr": "yazdı (kadın)"
+      },
+      {
+       "ar": "كَتَبْنَا",
+       "tl": "ketebnâ",
+       "tr": "yazdık"
+      },
+      {
+       "ar": "كَتَبْتُمْ",
+       "tl": "ketebtum",
+       "tr": "yazdınız"
+      },
+      {
+       "ar": "كَتَبْتُنَّ",
+       "tl": "ketebtunne",
+       "tr": "yazdınız (yalnız kadınlar)"
+      },
+      {
+       "ar": "كَتَبُوا",
+       "tl": "ketebû",
+       "tr": "yazdılar"
+      },
+      {
+       "ar": "كَتَبْنَ",
+       "tl": "ketebne",
+       "tr": "yazdılar (yalnız kadınlar)"
+      }
+     ]
+    },
+    {
+     "h": "Başka fiiller",
+     "rows": [
+      {
+       "ar": "ذَهَبَ",
+       "tl": "zehebe",
+       "tr": "gitti"
+      },
+      {
+       "ar": "شَرِبَ",
+       "tl": "şeribe",
+       "tr": "içti"
+      },
+      {
+       "ar": "أَكَلَ",
+       "tl": "ekele",
+       "tr": "yedi"
+      },
+      {
+       "ar": "ذَهَبْتُ إِلَى الْمَدْرَسَةِ",
+       "tl": "zehebtu ile'l-medrese",
+       "tr": "Okula gittim."
+      },
+      {
+       "ar": "كَتَبَ الطَّالِبُ الدَّرْسَ",
+       "tl": "ketebe't-tâlibu'd-ders",
+       "tr": "Öğrenci dersi yazdı."
+      }
+     ]
+    }
+   ],
+   "tip": "Ekler her fiilde aynıdır: ذَهَبْتُ (gittim), شَرِبْتُ (içtim), أَكَلْتُ (yedim). Bir fiilin eklerini öğrenince hepsini çekebilirsiniz.",
+   "quiz": [
+    {
+     "q": "كَتَبْتُ ne demektir?",
+     "options": [
+      "yazdım",
+      "yazdın",
+      "yazdı",
+      "yazdık"
+     ],
+     "answer": "yazdım",
+     "ar": "كَتَبْتُ"
+    },
+    {
+     "q": "“O (kadın) yazdı” hangisidir?",
+     "options": [
+      "كَتَبَتْ",
+      "كَتَبَ",
+      "كَتَبْتَ",
+      "كَتَبْنَا"
+     ],
+     "answer": "كَتَبَتْ",
+     "oar": true
+    },
+    {
+     "q": "كَتَبُوا ne demektir?",
+     "options": [
+      "yazdılar",
+      "yazdık",
+      "yazdınız",
+      "yazdı"
+     ],
+     "answer": "yazdılar",
+     "ar": "كَتَبُوا"
+    },
+    {
+     "q": "“Gittik” hangisidir? (ذَهَبَ: gitti)",
+     "options": [
+      "ذَهَبْنَا",
+      "ذَهَبُوا",
+      "ذَهَبْتُ",
+      "ذَهَبَتْ"
+     ],
+     "answer": "ذَهَبْنَا",
+     "oar": true
+    },
+    {
+     "q": "Fiil cümlesinde fiil genellikle nerede durur?",
+     "options": [
+      "Başta",
+      "Sonda",
+      "Ortada"
+     ],
+     "answer": "Başta"
+    }
+   ]
+  },
+  {
+   "id": "muzari",
+   "icon": "⏳",
+   "title": "Fiil: şimdiki zaman",
+   "desc": "yazıyorum, yazıyorsun…",
+   "intro": [
+    "Şimdiki zaman, fiilin başına bir harf (gerekirse sonuna da bir ek) getirilerek yapılır: أَكْتُبُ “yazıyorum”, يَكْتُبُ “yazıyor”.",
+    "Aynı biçim geniş zaman için de kullanılır: أَكْتُبُ hem “yazıyorum” hem “yazarım” demektir.",
+    "Baştaki harfi akılda tutmak kolaydır: أَ ben, نَـ biz, يَـ o (erkek) ve onlar, تَـ sen, siz ve o (kadın)."
+   ],
+   "sections": [
+    {
+     "h": "يَكْتُبُ (yazıyor)",
+     "rows": [
+      {
+       "ar": "أَكْتُبُ",
+       "tl": "ektubu",
+       "tr": "yazıyorum"
+      },
+      {
+       "ar": "تَكْتُبُ",
+       "tl": "tektubu",
+       "tr": "yazıyorsun (erkeğe)"
+      },
+      {
+       "ar": "تَكْتُبِينَ",
+       "tl": "tektubîne",
+       "tr": "yazıyorsun (kadına)"
+      },
+      {
+       "ar": "يَكْتُبُ",
+       "tl": "yektubu",
+       "tr": "yazıyor (erkek)"
+      },
+      {
+       "ar": "تَكْتُبُ",
+       "tl": "tektubu",
+       "tr": "yazıyor (kadın)"
+      },
+      {
+       "ar": "نَكْتُبُ",
+       "tl": "nektubu",
+       "tr": "yazıyoruz"
+      },
+      {
+       "ar": "تَكْتُبُونَ",
+       "tl": "tektubûne",
+       "tr": "yazıyorsunuz"
+      },
+      {
+       "ar": "تَكْتُبْنَ",
+       "tl": "tektubne",
+       "tr": "yazıyorsunuz (yalnız kadınlar)"
+      },
+      {
+       "ar": "يَكْتُبُونَ",
+       "tl": "yektubûne",
+       "tr": "yazıyorlar"
+      },
+      {
+       "ar": "يَكْتُبْنَ",
+       "tl": "yektubne",
+       "tr": "yazıyorlar (yalnız kadınlar)"
+      }
+     ]
+    },
+    {
+     "h": "Geçmiş ve şimdiki",
+     "rows": [
+      {
+       "ar": "كَتَبَ ← يَكْتُبُ",
+       "tl": "ketebe → yektubu",
+       "tr": "yazdı → yazıyor"
+      },
+      {
+       "ar": "ذَهَبَ ← يَذْهَبُ",
+       "tl": "zehebe → yezhebu",
+       "tr": "gitti → gidiyor"
+      },
+      {
+       "ar": "شَرِبَ ← يَشْرَبُ",
+       "tl": "şeribe → yeşrabu",
+       "tr": "içti → içiyor"
+      },
+      {
+       "ar": "أَكَلَ ← يَأْكُلُ",
+       "tl": "ekele → ye'kulu",
+       "tr": "yedi → yiyor"
+      },
+      {
+       "ar": "يَذْهَبُ أَحْمَدُ إِلَى الْمَدْرَسَةِ",
+       "tl": "yezhebu ahmedu ile'l-medrese",
+       "tr": "Ahmet okula gidiyor."
+      }
+     ]
+    }
+   ],
+   "tip": "Orta harfin harekesi fiilden fiile değişir (yektubu, yezhebu, yeşrabu). Bu yüzden her fiil iki biçimiyle birlikte öğrenilir. Konuşmada sondaki -u çoğu zaman söylenmez: ektub.",
+   "quiz": [
+    {
+     "q": "أَكْتُبُ ne demektir?",
+     "options": [
+      "yazıyorum",
+      "yazdım",
+      "yazıyor",
+      "yazıyoruz"
+     ],
+     "answer": "yazıyorum",
+     "ar": "أَكْتُبُ"
+    },
+    {
+     "q": "“O (erkek) yazıyor” hangisidir?",
+     "options": [
+      "يَكْتُبُ",
+      "تَكْتُبُ",
+      "أَكْتُبُ",
+      "نَكْتُبُ"
+     ],
+     "answer": "يَكْتُبُ",
+     "oar": true
+    },
+    {
+     "q": "Şimdiki zamanda “biz” için fiilin başına hangi harf gelir?",
+     "options": [
+      "نَـ (ne-)",
+      "يَـ (ye-)",
+      "أَ (e-)",
+      "تَـ (te-)"
+     ],
+     "answer": "نَـ (ne-)"
+    },
+    {
+     "q": "تَكْتُبِينَ kime söylenir?",
+     "options": [
+      "sen (kadına)",
+      "sen (erkeğe)",
+      "o (kadın)",
+      "biz"
+     ],
+     "answer": "sen (kadına)",
+     "ar": "تَكْتُبِينَ"
+    },
+    {
+     "q": "يَشْرَبُ ne demektir? (شَرِبَ: içti)",
+     "options": [
+      "içiyor",
+      "içti",
+      "içeceğim",
+      "iç!"
+     ],
+     "answer": "içiyor",
+     "ar": "يَشْرَبُ"
+    }
+   ]
+  },
+  {
+   "id": "emir",
+   "icon": "🔮",
+   "title": "Gelecek, olumsuz ve emir",
+   "desc": "yazacağım, yazmıyorum, yaz!",
+   "intro": [
+    "Gelecek zaman: şimdiki zamanın başına سَـ (se-) ya da سَوْفَ (sevfe) getirilir: سَأَكْتُبُ “yazacağım”.",
+    "Olumsuz: şimdiki zaman için لَا (lâ) “yazmıyorum”; geçmiş için مَا (mâ) ya da لَمْ (lem) “yazmadım”; gelecek için لَنْ (len) “yazmayacağım”. لَمْ ve لَنْ fiilin sonunu biraz değiştirir.",
+    "Emir “sen” biçiminden yapılır: تَكْتُبُ → اُكْتُبْ “Yaz!”. Yasak için لَا getirilir: لَا تَكْتُبْ “Yazma!”"
+   ],
+   "sections": [
+    {
+     "h": "Gelecek",
+     "rows": [
+      {
+       "ar": "سَأَكْتُبُ",
+       "tl": "se'ektubu",
+       "tr": "yazacağım"
+      },
+      {
+       "ar": "سَيَكْتُبُ",
+       "tl": "seyektubu",
+       "tr": "yazacak"
+      },
+      {
+       "ar": "سَوْفَ نَذْهَبُ",
+       "tl": "sevfe nezhebu",
+       "tr": "gideceğiz"
+      }
+     ]
+    },
+    {
+     "h": "Olumsuz",
+     "rows": [
+      {
+       "ar": "لَا أَكْتُبُ",
+       "tl": "lâ ektubu",
+       "tr": "yazmıyorum"
+      },
+      {
+       "ar": "لَا يَذْهَبُ",
+       "tl": "lâ yezhebu",
+       "tr": "gitmiyor"
+      },
+      {
+       "ar": "مَا كَتَبْتُ",
+       "tl": "mâ ketebtu",
+       "tr": "yazmadım"
+      },
+      {
+       "ar": "لَمْ أَكْتُبْ",
+       "tl": "lem ektub",
+       "tr": "yazmadım"
+      },
+      {
+       "ar": "لَنْ أَذْهَبَ",
+       "tl": "len ezhebe",
+       "tr": "gitmeyeceğim"
+      }
+     ]
+    },
+    {
+     "h": "Emir ve yasak",
+     "rows": [
+      {
+       "ar": "اُكْتُبْ",
+       "tl": "uktub",
+       "tr": "Yaz! (erkeğe)"
+      },
+      {
+       "ar": "اُكْتُبِي",
+       "tl": "uktubî",
+       "tr": "Yaz! (kadına)"
+      },
+      {
+       "ar": "اُكْتُبُوا",
+       "tl": "uktubû",
+       "tr": "Yazın!"
+      },
+      {
+       "ar": "اِذْهَبْ",
+       "tl": "izheb",
+       "tr": "Git!"
+      },
+      {
+       "ar": "لَا تَكْتُبْ",
+       "tl": "lâ tektub",
+       "tr": "Yazma!"
+      }
+     ]
+    }
+   ],
+   "tip": "Emirdeki ilk harekeyi şimdiki zamanın orta harfi belirler: يَكْتُبُ (u) → اُكْتُبْ, يَذْهَبُ (e) → اِذْهَبْ. Bu ilk ses cümle içinde okunmaz.",
+   "quiz": [
+    {
+     "q": "سَأَكْتُبُ ne demektir?",
+     "options": [
+      "yazacağım",
+      "yazdım",
+      "yazmıyorum",
+      "yaz!"
+     ],
+     "answer": "yazacağım",
+     "ar": "سَأَكْتُبُ"
+    },
+    {
+     "q": "“Yazmıyorum” hangisidir?",
+     "options": [
+      "لَا أَكْتُبُ",
+      "مَا كَتَبْتُ",
+      "سَأَكْتُبُ",
+      "اُكْتُبْ"
+     ],
+     "answer": "لَا أَكْتُبُ",
+     "oar": true
+    },
+    {
+     "q": "اُكْتُبْ ne demektir?",
+     "options": [
+      "Yaz! (erkeğe)",
+      "Yazdım",
+      "Yazma!",
+      "Yazıyor"
+     ],
+     "answer": "Yaz! (erkeğe)",
+     "ar": "اُكْتُبْ"
+    },
+    {
+     "q": "لَمْ أَكْتُبْ ne demektir?",
+     "options": [
+      "Yazmadım",
+      "Yazmıyorum",
+      "Yazacağım",
+      "Yazma!"
+     ],
+     "answer": "Yazmadım",
+     "ar": "لَمْ أَكْتُبْ"
+    },
+    {
+     "q": "Bir kadına “Yaz!” derken hangisi kullanılır?",
+     "options": [
+      "اُكْتُبِي",
+      "اُكْتُبْ",
+      "تَكْتُبِينَ"
+     ],
+     "answer": "اُكْتُبِي",
+     "oar": true
+    }
+   ]
   }
  ]
 }
