@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.8.0 (2026-12-12)
+- **🔗 Eşleştirme** (Rehber > Dini eğitim): Soldaki kavram seçilip sağdaki eşine dokunulur (ör. Hz. Nuh – Gemi, Hac – Arafat vakfesi, Kudüs – Mescid-i Aksâ). Her turda 5 çift; doğru eşler yeşil kalır, yanlış eşleştirme kısa süre kırmızı yanar. Yanlış sayısı azaldıkça puan artar, rekor saklanır. 26 çift var; içerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.7.1 (2026-12-12)
 - **Namaz nasıl kılınır?** bölümündeki 🔊 sesli okuma düğmesi kaldırıldı (telefonun yapay sesiyle açıklama okuması istenmedi).
 

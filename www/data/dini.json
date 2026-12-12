@@ -1040,5 +1040,137 @@
    "icon": "🎉",
    "ar": "العِيد"
   }
+ ],
+ "eslesme": [
+  {
+   "id": "e01",
+   "l": "Hz. Nuh",
+   "r": "Gemi"
+  },
+  {
+   "id": "e02",
+   "l": "Hz. Musa",
+   "r": "Asâ ve Tevrat"
+  },
+  {
+   "id": "e03",
+   "l": "Hz. Davud",
+   "r": "Zebur"
+  },
+  {
+   "id": "e04",
+   "l": "Hz. İsa",
+   "r": "İncil"
+  },
+  {
+   "id": "e05",
+   "l": "Hz. Muhammed",
+   "r": "Kur'an-ı Kerim"
+  },
+  {
+   "id": "e06",
+   "l": "Hz. İbrahim",
+   "r": "Kâbe'yi oğluyla inşa etti"
+  },
+  {
+   "id": "e07",
+   "l": "Hz. Yunus",
+   "r": "Balığın karnı"
+  },
+  {
+   "id": "e08",
+   "l": "Hz. Yusuf",
+   "r": "Kuyu ve Mısır"
+  },
+  {
+   "id": "e09",
+   "l": "Hz. Eyyûb",
+   "r": "Sabır"
+  },
+  {
+   "id": "e10",
+   "l": "Hz. Âdem",
+   "r": "İlk insan ve ilk peygamber"
+  },
+  {
+   "id": "e11",
+   "l": "Hz. Bilâl",
+   "r": "İlk ezanı okudu"
+  },
+  {
+   "id": "e12",
+   "l": "Hz. Ebû Bekir",
+   "r": "İlk halife"
+  },
+  {
+   "id": "e13",
+   "l": "Hz. Hatice",
+   "r": "İlk Müslüman kadın"
+  },
+  {
+   "id": "e14",
+   "l": "Oruç",
+   "r": "Sahur ve iftar"
+  },
+  {
+   "id": "e15",
+   "l": "Zekât",
+   "r": "Malın kırkta biri"
+  },
+  {
+   "id": "e16",
+   "l": "Hac",
+   "r": "Arafat vakfesi"
+  },
+  {
+   "id": "e17",
+   "l": "Ramazan",
+   "r": "Teravih namazı"
+  },
+  {
+   "id": "e18",
+   "l": "Teyemmüm",
+   "r": "Temiz toprak"
+  },
+  {
+   "id": "e19",
+   "l": "Cuma namazı",
+   "r": "Hutbe"
+  },
+  {
+   "id": "e20",
+   "l": "Ezan",
+   "r": "Minare"
+  },
+  {
+   "id": "e21",
+   "l": "Mekke",
+   "r": "Peygamberimizin doğduğu şehir"
+  },
+  {
+   "id": "e22",
+   "l": "Medine",
+   "r": "Mescid-i Nebevî"
+  },
+  {
+   "id": "e23",
+   "l": "Kudüs",
+   "r": "Mescid-i Aksâ"
+  },
+  {
+   "id": "e24",
+   "l": "Hicret",
+   "r": "Mekke'den Medine'ye göç"
+  },
+  {
+   "id": "e25",
+   "l": "Kadir Gecesi",
+   "r": "Bin aydan hayırlı gece"
+  },
+  {
+   "id": "e26",
+   "l": "Fâtiha suresi",
+   "r": "Yedi ayet"
+  }
  ]
 }

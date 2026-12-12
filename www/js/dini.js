@@ -4,6 +4,7 @@
 //  - Bulmaca: soruyu okuyup karışık harflere dokunarak cevabı kurmak.
 //  - Sıralama: maddeleri doğru sıraya dokunarak dizmek.
 //  - Hafıza oyunu: kapalı kartları ikişer çevirip eşlerini bulmak.
+//  - Eşleştirme: soldakini seçip sağdaki eşine dokunmak.
 // Sonuç: S.dini = { bilgi|dy|bul|sir: { best, n, d, seen: { id: kaç kez } } }
 
 export const GAMES = [
@@ -12,9 +13,10 @@ export const GAMES = [
   { id: 'bul', icon: '🧩', title: 'Bulmaca', hint: 'Harflere sırayla dokunup cevabı tamamlayın.', key: 'items' },
   { id: 'sir', icon: '🔢', title: 'Sıralama', hint: 'Maddelere doğru sırayla dokunun.', key: 'sirala' },
   { id: 'haf', icon: '🃏', title: 'Hafıza oyunu', hint: 'Kartları ikişer çevirip eşlerini bulun.', key: 'hafiza' },
+  { id: 'esl', icon: '🔗', title: 'Eşleştirme', hint: 'Soldan birini seçin, sonra sağdaki eşine dokunun.', key: 'eslesme' },
 ];
 export const byId = id => GAMES.find(g => g.id === id);
-export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5, haf: 6 };   // hafıza oyununda: çift sayısı   // bir turdaki soru / etkinlik sayısı
+export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5, haf: 6, esl: 5 };   // hafıza oyununda: çift sayısı   // bir turdaki soru / etkinlik sayısı
 /** Etkinliğin soruları (dini.json içinden) */
 export const itemsOf = (D, id) => (D && D[byId(id).key]) || [];
 export const EKSTRA = 0;   // cevaba eklenen şaşırtmaca harf sayısı (basit kalsın diye yok)
@@ -65,6 +67,14 @@ export function hint(fill, t, a) {
 export const deck = (ids, rnd = Math.random) => shuffle([...ids, ...ids], rnd);
 /** Puan: hamle azaldıkça artar (en iyi oyun: çift sayısı kadar hamle). */
 export const hafScore = (moves, pairs = TUR.haf) => Math.max(1, pairs * 3 - Math.max(0, moves - pairs));
+
+/* ---------- Eşleştirme ---------- */
+/** Sol ve sağ sütun sırası (birbirinden bağımsız karışık). */
+export const sides = (ids, rnd = Math.random) => ({ L: shuffle(ids, rnd), R: shuffle(ids, rnd) });
+/** Puan: her çift 2, her yanlış eşleştirme 1 eksik (en az 1). */
+export const eslScore = (miss, pairs = TUR.esl) => Math.max(1, pairs * 2 - miss);
+/** Çiftli oyunlar (tur tek ekranda biter) */
+export const PAIRS = ['haf', 'esl'];
 
 /* ---------- Sıralama ---------- */
 /** Maddeleri karıştırır (doğru sırada çıkmasın). Madde sıra numaralarını döndürür. */

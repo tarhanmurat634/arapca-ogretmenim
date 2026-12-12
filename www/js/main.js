@@ -319,7 +319,8 @@ function dnStart(id) {
   const g = DN.byId(id); if (!g) { ui.dn = null; render(); window.scrollTo(0, 0); return; }
   const items = DN.itemsOf(data.dini, id), seen = (S.dini && S.dini[id] && S.dini[id].seen) || {};
   ui.dn = { id, ids: DN.round(items, seen, Math.random, DN.TUR[id]), i: 0, score: 0, ok: 0, end: false };
-  if (id === 'haf') Object.assign(ui.dn, { deck: DN.deck(ui.dn.ids), open: [], got: [], moves: 0 }); else dnQ(); if (ui.cur !== 'dini') go('dini'); else { render(); window.scrollTo(0, 0); }
+  if (id === 'haf') Object.assign(ui.dn, { deck: DN.deck(ui.dn.ids), open: [], got: [], moves: 0 });
+  else if (id === 'esl') Object.assign(ui.dn, DN.sides(ui.dn.ids), { sel: null, got: [], miss: 0, bad: null }); else dnQ(); if (ui.cur !== 'dini') go('dini'); else { render(); window.scrollTo(0, 0); }
 }
 const dnItem = () => { const z = ui.dn; return DN.itemsOf(data.dini, z.id).find(x => x.id === z.ids[z.i]); };
 function dnQ() {
@@ -344,9 +345,21 @@ function dnFlip(k) {
   render();
   setTimeout(() => { if (ui.dn === z) { z.open = []; if (ui.cur === 'dini') render(); } }, 900);
 }
+/** Eşleştirme: sağdaki karta dokunuldu. Seçili soldakiyle eşse ikisi yeşil kalır, değilse kısa süre kırmızı yanar. */
+function dnPair(id) {
+  const z = ui.dn; if (!z || z.end || z.id !== 'esl' || z.bad || z.got.includes(id)) return;
+  if (!z.sel) { z.need = true; return render(); }
+  if (z.sel === id) {
+    z.got.push(id); z.sel = null; z.ok++; FX.feedback(S, true); render();
+    if (z.got.length === z.ids.length) setTimeout(() => { if (ui.dn === z) { z.score = DN.eslScore(z.miss, z.ids.length); z.i = z.ids.length - 1; dnNext(); } }, 600);
+    return;
+  }
+  z.miss++; z.bad = [z.sel, id]; FX.feedback(S, false); render();
+  setTimeout(() => { if (ui.dn === z) { z.bad = null; z.sel = null; if (ui.cur === 'dini') render(); } }, 800);
+}
 function dnNext() {
   const z = ui.dn; if (!z) return;
-  if (z.id !== 'haf' && z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
+  if (!DN.PAIRS.includes(z.id) && z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
   const today = dayKey(), before = C.xpOn(S, today);
   z.end = true; z.out = DN.finish(S, z.id, z.ids, z.score, today); z.xp = DN.xpFor(z.score);
   if (z.xp) { C.addXp(S, z.xp, today); progress(before); }
@@ -690,6 +703,8 @@ document.addEventListener('click', e => {
   else if (d.dnt != null) { const q = ui.dn && ui.dn.q, i = +d.dnt; if (!q || q.res === 'ok' || q.res === 'show' || q.fill.includes(i) || q.fill.length >= DN.letters(dnItem().a).length) return; q.fill.push(i); dnFill(); }
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
+  else if (d.dnel) { const z = ui.dn; if (z && z.id === 'esl' && !z.bad && !z.got.includes(d.dnel)) { z.sel = z.sel === d.dnel ? null : d.dnel; z.need = false; render(); } }
+  else if (d.dner) dnPair(d.dner);
   else if (d.dsp != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; if (!q.order.includes(+d.dsp)) q.order.push(+d.dsp); render(); }
   else if (d.dsx != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; q.order.splice(+d.dsx, 1); render(); }
   else if (d.hzc != null) hzlAnswer(+d.hzc);

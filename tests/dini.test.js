@@ -77,3 +77,14 @@ test('yakındaki camiler: harita uygulamasını açar, konum izni eklenmez', () 
   assert.match(v, /geo:0,0\?q=cami/);
   assert.doesNotMatch(man, /ACCESS_(FINE|COARSE)_LOCATION/);
 });
+
+test('eşleştirme: veri, puan ve sütunlar', () => {
+  const E = DN.itemsOf(D, 'esl');
+  assert.ok(E.length >= 20);
+  assert.equal(new Set(E.map(x => x.l)).size, E.length, 'soldakiler tekil');
+  assert.equal(new Set(E.map(x => x.r)).size, E.length, 'sağdakiler tekil');
+  const ids = DN.round(E, {}, Math.random, DN.TUR.esl), s = DN.sides(ids);
+  assert.equal(ids.length, 5); assert.deepEqual([...s.L].sort(), [...ids].sort()); assert.deepEqual([...s.R].sort(), [...ids].sort());
+  assert.equal(DN.eslScore(0, 5), 10); assert.equal(DN.eslScore(3, 5), 7); assert.equal(DN.eslScore(50, 5), 1);
+  assert.ok(DN.PAIRS.includes('esl') && DN.byId('esl').key === 'eslesme');
+});
