@@ -300,7 +300,7 @@ function dnStart(id) {
   const g = DN.byId(id); if (!g) { ui.dn = null; render(); window.scrollTo(0, 0); return; }
   const items = DN.itemsOf(data.dini, id), seen = (S.dini && S.dini[id] && S.dini[id].seen) || {};
   ui.dn = { id, ids: DN.round(items, seen, Math.random, DN.TUR[id]), i: 0, score: 0, ok: 0, end: false };
-  dnQ(); if (ui.cur !== 'dini') go('dini'); else { render(); window.scrollTo(0, 0); }
+  if (id === 'haf') Object.assign(ui.dn, { deck: DN.deck(ui.dn.ids), open: [], got: [], moves: 0 }); else dnQ(); if (ui.cur !== 'dini') go('dini'); else { render(); window.scrollTo(0, 0); }
 }
 const dnItem = () => { const z = ui.dn; return DN.itemsOf(data.dini, z.id).find(x => x.id === z.ids[z.i]); };
 function dnQ() {
@@ -310,9 +310,24 @@ function dnQ() {
 }
 /** Bir soru bitti: puan ekle, ses/titreşim geri bildirimi */
 function dnDone(ok, pts) { const z = ui.dn; if (ok) z.ok++; z.score += pts; FX.feedback(S, ok); render(); }
+/** Hafıza oyunu: kart çevir. İki kart açıkken eşleşmezse kısa süre sonra kapanır. */
+function dnFlip(k) {
+  const z = ui.dn; if (!z || z.end || z.id !== 'haf' || z.open.length >= 2 || z.open.includes(k) || z.got.includes(k)) return;
+  z.open.push(k);
+  if (z.open.length < 2) return render();
+  z.moves++;
+  const [a, b] = z.open;
+  if (z.deck[a] === z.deck[b]) {
+    z.got.push(a, b); z.open = []; z.ok++; FX.feedback(S, true); render();
+    if (z.got.length === z.deck.length) setTimeout(() => { if (ui.dn === z) { z.score = DN.hafScore(z.moves, z.ids.length); z.i = z.ids.length - 1; dnNext(); } }, 600);
+    return;
+  }
+  render();
+  setTimeout(() => { if (ui.dn === z) { z.open = []; if (ui.cur === 'dini') render(); } }, 900);
+}
 function dnNext() {
   const z = ui.dn; if (!z) return;
-  if (z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
+  if (z.id !== 'haf' && z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
   const today = dayKey(), before = C.xpOn(S, today);
   z.end = true; z.out = DN.finish(S, z.id, z.ids, z.score, today); z.xp = DN.xpFor(z.score);
   if (z.xp) { C.addXp(S, z.xp, today); progress(before); }
@@ -647,6 +662,7 @@ document.addEventListener('click', e => {
   else if (d.dnd != null) { const z = ui.dn; if (!z || z.q.pick != null) return; z.q.pick = d.dnd === '1'; const ok = z.q.pick === dnItem().a; dnDone(ok, ok ? 1 : 0); }
   else if (d.dnt != null) { const q = ui.dn && ui.dn.q, i = +d.dnt; if (!q || q.res === 'ok' || q.res === 'show' || q.fill.includes(i) || q.fill.length >= DN.letters(dnItem().a).length) return; q.fill.push(i); dnFill(); }
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
+  else if (d.dnh != null) dnFlip(+d.dnh);
   else if (d.dsp != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; if (!q.order.includes(+d.dsp)) q.order.push(+d.dsp); render(); }
   else if (d.dsx != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; q.order.splice(+d.dsx, 1); render(); }
   else if (d.hzc != null) hzlAnswer(+d.hzc);

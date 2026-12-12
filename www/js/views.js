@@ -951,11 +951,16 @@ export function dini(c) {
   if (!D) return `${backBtn('rehber')}<p class="err">Dini eğitim içeriği yüklenemedi.</p>`;
   const warn = D.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(D.note)}</p>`;
   if (!z) return `${backBtn('rehber')}<h1>🌙 Dini eğitim</h1><p class="muted" style="margin-top:-6px">Kısa etkinliklerle temel dini bilgiler. Her tur birkaç dakika sürer.</p>
-    <div class="modes">${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
+    <div class="modes">${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : g.id === 'haf' ? 'çift' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
   const g = DN.byId(z.id), n = z.ids.length, head = `<button class="btn alt" data-dng="">‹ Dini eğitim</button><h1 style="margin-bottom:0">${g.icon} ${esc(g.title)}</h1>`;
   if (z.end) return head + `<div class="card q"><div style="font-size:52px">${z.out.rec ? '🏆' : z.score ? '🎉' : '💪'}</div>
-    <h2 style="margin:4px 0">${z.score} puan</h2><p>${z.ok} / ${n} doğru${z.out.rec ? '<br><b>Yeni rekor!</b>' : `<br><span class="muted">Rekorunuz: ${z.out.best}</span>`}${z.xp ? `<br>+${z.xp} günlük puan` : ''}</p>
+    <h2 style="margin:4px 0">${z.score} puan</h2><p>${z.id === 'haf' ? `${n} çifti ${z.moves} hamlede buldunuz` : `${z.ok} / ${n} doğru`}${z.out.rec ? '<br><b>Yeni rekor!</b>' : `<br><span class="muted">Rekorunuz: ${z.out.best}</span>`}${z.xp ? `<br>+${z.xp} günlük puan` : ''}</p>
     <div class="btns" style="justify-content:center"><button class="btn" data-dng="${g.id}">Yeniden oyna</button><button class="btn alt" data-dng="">Diğer etkinlikler</button></div></div>`;
+  if (z.id === 'haf') {
+    const H = DN.itemsOf(D, 'haf'), card = (id, k) => { const x = H.find(h => h.id === id), up = z.open.includes(k) || z.got.includes(k);
+      return `<button class="hfk${z.got.includes(k) ? ' ok' : up ? ' up' : ''}" data-dnh="${k}"${up ? ' disabled' : ''} aria-label="${up ? esc(x.tr) : 'Kapalı kart'}">${up ? `<span class="ic">${x.icon}</span><b>${esc(x.tr)}</b><span class="ar" dir="rtl">${esc(x.ar)}</span>` : '<span class="q">?</span>'}</button>`; };
+    return head + `<p class="muted" style="margin:2px 0 10px">${z.moves} hamle · ${z.got.length / 2} / ${n} çift</p><div class="hfg">${z.deck.map(card).join('')}</div>` + warn;
+  }
   const it = DN.itemsOf(D, z.id).find(x => x.id === z.ids[z.i]), q = z.q;
   const step = `<p class="muted" style="margin:2px 0 10px">${g.id === 'sir' ? 'Etkinlik' : 'Soru'} ${z.i + 1} / ${n} · ${z.score} puan</p>`;
   const next = `<div class="btns" style="justify-content:center"><button class="btn gold" id="dnNext">${z.i + 1 < n ? 'Sonraki ›' : 'Sonucu gör'}</button></div>`;

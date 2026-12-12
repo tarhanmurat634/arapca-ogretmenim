@@ -60,3 +60,14 @@ test('dini eğitim Rehber\'den açılır ve çevrimdışı önbellekte', () => {
   assert.match(v, /data-go="dini"/);
   assert.ok(sw.includes('./js/dini.js') && sw.includes('./data/dini.json'));
 });
+
+test('hafıza oyunu: deste, puan, içerik', () => {
+  const H = DN.itemsOf(D, 'haf');
+  assert.ok(H.length >= DN.TUR.haf);
+  for (const x of H) assert.ok(x.tr && x.icon && x.ar);
+  const d = DN.deck(['a', 'b', 'c'], seeded(7));
+  assert.equal(d.length, 6); assert.deepEqual([...d].sort(), ['a', 'a', 'b', 'b', 'c', 'c']);
+  assert.equal(DN.hafScore(6), 18, 'en iyi oyun');
+  assert.equal(DN.hafScore(10), 14);
+  assert.equal(DN.hafScore(60), 1, 'en az 1 puan');
+});

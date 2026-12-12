@@ -3,6 +3,7 @@
 //  - Doğru mu, yanlış mı?: cümleye karar vermek.
 //  - Bulmaca: soruyu okuyup karışık harflere dokunarak cevabı kurmak.
 //  - Sıralama: maddeleri doğru sıraya dokunarak dizmek.
+//  - Hafıza oyunu: kapalı kartları ikişer çevirip eşlerini bulmak.
 // Sonuç: S.dini = { bilgi|dy|bul|sir: { best, n, d, seen: { id: kaç kez } } }
 
 export const GAMES = [
@@ -10,9 +11,10 @@ export const GAMES = [
   { id: 'dy', icon: '✅', title: 'Doğru mu, yanlış mı?', hint: 'Cümle doğru mu, yanlış mı? Karar verin.', key: 'dy' },
   { id: 'bul', icon: '🧩', title: 'Bulmaca', hint: 'Harflere sırayla dokunup cevabı tamamlayın.', key: 'items' },
   { id: 'sir', icon: '🔢', title: 'Sıralama', hint: 'Maddelere doğru sırayla dokunun.', key: 'sirala' },
+  { id: 'haf', icon: '🃏', title: 'Hafıza oyunu', hint: 'Kartları ikişer çevirip eşlerini bulun.', key: 'hafiza' },
 ];
 export const byId = id => GAMES.find(g => g.id === id);
-export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5 };   // bir turdaki soru / etkinlik sayısı
+export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5, haf: 6 };   // hafıza oyununda: çift sayısı   // bir turdaki soru / etkinlik sayısı
 /** Etkinliğin soruları (dini.json içinden) */
 export const itemsOf = (D, id) => (D && D[byId(id).key]) || [];
 export const EKSTRA = 0;   // cevaba eklenen şaşırtmaca harf sayısı (basit kalsın diye yok)
@@ -57,6 +59,12 @@ export function hint(fill, t, a) {
   const i = t.findIndex((ch, j) => ch === L[k] && !keep.includes(j));
   return i < 0 ? keep : [...keep, i];
 }
+
+/* ---------- Hafıza oyunu ---------- */
+/** Kart destesi: her kavramdan iki kart, karışık (kavram kimlikleri). */
+export const deck = (ids, rnd = Math.random) => shuffle([...ids, ...ids], rnd);
+/** Puan: hamle azaldıkça artar (en iyi oyun: çift sayısı kadar hamle). */
+export const hafScore = (moves, pairs = TUR.haf) => Math.max(1, pairs * 3 - Math.max(0, moves - pairs));
 
 /* ---------- Sıralama ---------- */
 /** Maddeleri karıştırır (doğru sırada çıkmasın). Madde sıra numaralarını döndürür. */

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.3.0 (2026-12-12)
+- **🃏 Hafıza oyunu** (Rehber > Dini eğitim): 12 kapalı kart ikişer çevrilir, eşleri bulunur. Kartlarda dini kavramın resmi, Türkçesi ve Arapçası var (cami, Kâbe, Kur'an, dua, tesbih, sadaka, ezan, hilal, zemzem, hurma, iftar, kandil, selam, bayram). Az hamleyle bitiren daha çok puan alır; rekor saklanır.
+
 ## 2.2.0 (2026-12-12)
 - **Dini eğitim** (Rehber > Dini eğitim): kısa turlarla temel dini bilgiler. **🏆 Bilgi yarışması** (üç şıktan doğrusu, 10 soru), **✅ Doğru mu, yanlış mı?** (10 cümle, her cevaptan sonra kısa açıklama), **🧩 Bulmaca** (soruyu okuyup cevabın harflerine sırayla dokunmak; Sil, İpucu, Geç; doğru cevabın Arapçası da gösterilir), **🔢 Sıralama** (İslam'ın ve imanın şartları, abdest, namazda bir rekât, umre, peygamberler, sureler, hicrî aylar; 5 etkinlik). Az sorulan sorular önce gelir, rekorlar saklanır, günlük puana en çok 10 eklenir. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
 
