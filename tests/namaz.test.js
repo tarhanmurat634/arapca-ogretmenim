@@ -53,5 +53,5 @@ test('müezzinlik: ezan, kamet ve tesbihat adımları', () => {
   assert.equal(ez[ez.length - 1].tl, 'Lâ ilâhe illallâh');
   const v = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8');
   assert.match(v, /data-go="muezzin"/);
-  assert.doesNotMatch(v.slice(v.indexOf('export function muezzin')), /data-say=/, 'müezzinlikte Arapça telefon sesiyle okunmaz');
+  assert.doesNotMatch(v.slice(v.indexOf('export function muezzin')), /data-say=|mzSay/, 'müezzinlikte telefon sesiyle okuma yok');
 });

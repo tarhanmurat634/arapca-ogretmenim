@@ -1066,8 +1066,7 @@ export function muezzin(c) {
       <div class="tl">${esc(it.tl)}</div>${it.tr ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}${duaSes(c, it)}${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}</div>`; };
   const lines = st.lines ? `<div class="mzl">${st.lines.map(l => `<div class="mzline"><div class="ar" dir="rtl">${esc(l.ar)}</div><div class="tl">${esc(l.tl)}${l.n > 1 ? ` <b>(${l.n} kez)</b>` : ''}${l.note ? ` <small class="muted">· ${esc(l.note)}</small>` : ''}</div><div class="tr">${esc(l.tr)}</div></div>`).join('')}</div>` : '';
   const ex = st.extra ? `<div class="mzd"><b>${esc(st.extra.title)}</b><div class="dtext" dir="rtl">${esc(st.extra.ar)}</div><div class="tl">${esc(st.extra.tl)}</div><p style="margin:6px 0 0">${esc(st.extra.tr)}</p>${rec('ezan-dua')}</div>` : '';
-  return head + `<div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span>
-      <button class="ib ghost" id="mzSay" aria-label="Açıklamayı sesli oku">${I.spk}</button></div>
+  return head + `<div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span></div>
       <p style="font-size:17px;line-height:1.55">${esc(st.t)}</p>${rec(st.id)}${lines}${ex}${(st.dua || []).map(dua).join('')}
       ${st.fatiha ? '<div class="btns"><button class="btn alt" data-sure="1">📖 Fâtiha suresini aç</button></div>' : ''}</div>
     <div class="nzbar"><button class="btn alt" id="mzPrev"${i === 0 ? ' disabled' : ''}>‹ Geri</button><b>${i + 1} / ${L.length}</b><button class="btn gold" id="mzNext"${i === L.length - 1 ? ' disabled' : ''}>İleri ›</button></div>

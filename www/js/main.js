@@ -453,7 +453,6 @@ const actions = {
   dnNext() { dnNext(); },
   mzPrev() { if (ui.mz.i > 0) { dkStop(); HZ.stop(); ui.mz.i--; render(); window.scrollTo(0, 0); } },
   mzNext() { dkStop(); HZ.stop(); ui.mz.i++; render(); window.scrollTo(0, 0); },
-  mzSay() { const st = data.muezzin && data.muezzin.steps[ui.mz.i]; if (st) speech.speak((st.title + '. ' + st.t).replace(/[“”]/g, ''), 1, 'tr-TR'); },
   nzPrev() { if (ui.nz.i > 0) { dkStop(); ui.nz.i--; render(); window.scrollTo(0, 0); } },
   nzNext() { dkStop(); ui.nz.i++; render(); window.scrollTo(0, 0); },
   dnDel() { const q = ui.dn && ui.dn.q; if (!q || !q.fill.length) return; q.fill.pop(); dnFill(); },
