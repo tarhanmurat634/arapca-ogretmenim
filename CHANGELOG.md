@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.16.0 (2026-12-12)
+- **👨‍👩‍👧 Aile yarışması** (Rehber > Dini eğitim): Aynı telefonda 2-6 kişi sırayla soru cevaplar. Oyuncuların adları yazılır, kişi başı 3, 5 veya 10 soru seçilir; ekranda sıranın kimde olduğu ve herkesin puanı görünür, her doğru cevap 1 puan. Sorular dini eğitim bölümündeki bilgi, yarışma ve doğru-yanlış sorularından gelir; daha önce sorulmayanlar önce sorulur. Sonda sıralama (🥇🥈🥉) gösterilir, beraberlik de olur. "Aynı kişilerle yeniden" ile tekrar oynanır, adlar bir sonraki sefere hatırlanır. Oyun sırasında geri tuşuna basılırsa önce sorulur.
+
 ## 2.15.0 (2026-12-12)
 - **📗 Hatim planı** (Rehber): Kur'an-ı Kerim'i 7, 10, 15, 30, 60 veya 120 günde bitirmek için plan. 30 cüz tek tek işaretlenir; uygulama günde kaç cüz okunacağını, plana göre ileride mi geride mi olduğunuzu ve sıradaki cüzü gösterir, bugüne kadar okunmuş olması gereken cüzler sarı çerçeveyle belirir. Süre değiştirilince işaretler korunur. "Her gün hatırlat" ile saat 20:00'ye bir hatırlatma kurulur (Hatırlatmalar sayfasından değiştirilebilir). Hatim bitince tebrik edilir, hatim duaları açılır ve kaç hatim yapıldığı saklanır. Uygulama Kur'an metni göstermez; okuma kendi mushafınızdan yapılır. Bilgiler yalnızca telefonda saklanır.
 

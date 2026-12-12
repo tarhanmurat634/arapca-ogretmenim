@@ -10,6 +10,7 @@ import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
 import * as HT from './hatim.js';
+import * as AF from './aile.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -45,7 +46,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -106,6 +107,7 @@ window.aoBack = () => {
   if (ui.cur === 'cumleler' && ui.km === 'hikaye' && ui.hky) { dyStop(); if (ui.hkq != null) ui.hkq = null; else ui.hky = ''; ui.hkp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy && ui.dyUmre) { dyStop(); ui.dy = ''; ui.dyp = null; ui.dyUmre = false; ui.km = 'cumle'; go('umre', true); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'aile' && ui.af.z) { if (ui.af.z.end) actions.afSetup(); else actions.afQuit(); return true; }
   if (ui.cur === 'dini' && ui.dn) { ui.dn = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
@@ -403,6 +405,10 @@ function typeKey(k) {
 }
 
 /* ---------- Diyalog ---------- */
+function afQ() { const z = ui.af.z; z.q = AF.ask(AF.pool(data.dini).find(x => x.id === z.ids[z.i])); }
+function afStart(list) {
+  const f = ui.af; f.names = AF.names(list); f.z = AF.start(f.names, f.tur, AF.pool(data.dini), (S.aile && S.aile.seen) || {}); afQ(); render(); window.scrollTo(0, 0);
+}
 function confirmBox(msg, yes) {
   const m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = `<div class="card" role="dialog" aria-modal="true"><p>${esc(msg)}</p><div class="btns"><button class="btn" data-y>Evet</button><button class="btn alt" data-n>Vazgeç</button></div></div>`;
@@ -468,6 +474,12 @@ const actions = {
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
   dnNext() { dnNext(); },
+  afAdd() { const f = ui.af; if (f.names.length < AF.MAX) { f.names.push(''); render(); const n = $(`[data-afn="${f.names.length - 1}"]`); if (n) n.focus(); } },
+  afStart() { afStart(ui.af.names); },
+  afAgain() { afStart(ui.af.z.players.map(p => p.name)); },
+  afSetup() { ui.af.z = null; render(); window.scrollTo(0, 0); },
+  afNext() { const z = ui.af.z; if (!z || !z.q || z.q.pick == null) return; if (AF.next(z)) { AF.finish(S, z); save(); if (AF.winners(z.players).length) FX.celebrate(S); } else afQ(); render(); window.scrollTo(0, 0); },
+  afQuit() { confirmBox('Yarışma bitirilsin mi? Puanlar kaydedilmez.', () => { ui.af.z = null; render(); window.scrollTo(0, 0); }); },
   yJ50() { const z = ui.dn; if (!z || z.id !== 'yar' || z.j50 || z.q.pick != null) return; z.j50 = true; z.q.hide = DN.half(z.q.opts, dnItem().o[0]); render(); },
   yPas() { const z = ui.dn; if (!z || z.id !== 'yar' || z.jpas || z.q.pick != null) return;
     const items = DN.itemsOf(data.dini, 'yar'), nid = DN.swap(items, z.ids, z.ids[z.i], (S.dini && S.dini.yar && S.dini.yar.seen) || {});
@@ -748,6 +760,9 @@ document.addEventListener('click', e => {
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
   else if (d.ynb != null) yarPick(+d.ynb);
+  else if (d.afx != null) { const f = ui.af; if (f.names.length > AF.MIN) f.names.splice(+d.afx, 1); render(); }
+  else if (d.aft) { ui.af.tur = +d.aft; render(); }
+  else if (d.afa != null) { const z = ui.af.z; if (z && z.q && z.q.pick == null) { FX.feedback(S, AF.answer(z, +d.afa)); render(); } }
   else if (d.hpl) { const keep = HT.active(S); HT.start(S, +d.hpl, dayKey(), keep); ui.ht.plan = false; save(); toast(keep ? 'Süre ' + d.hpl + ' gün oldu.' : 'Hatim planı başladı: ' + d.hpl + ' gün, ' + HT.perDay(+d.hpl) + '.'); render(); }
   else if (d.hcz) { const fin = HT.toggle(S, +d.hcz, dayKey()); save(); if (fin) FX.celebrate(S); render(); }
   else if (d.kzm) { ui.kz.m = d.kzm; ui.kz.conf = null; render(); }
@@ -854,6 +869,7 @@ document.addEventListener('input', e => {
   else if (e.target.id === 'typed' && T) T.typed = e.target.value;
   else if (e.target.id === 'alLabel' || e.target.id === 'alTime') ui[e.target.id] = e.target.value;
   else if (e.target.dataset.cf) { S.card[e.target.dataset.cf] = e.target.value.slice(0, 60); save(); }
+  else if (e.target.dataset.afn) { const f = ui.af; if (f.names) f.names[+e.target.dataset.afn] = e.target.value; }
   else if (e.target.dataset.zf) { S.zk[e.target.dataset.zf] = e.target.value; save(); const r = $('#zkRes'); if (r) r.innerHTML = V.zekatRes(S); }
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
 });

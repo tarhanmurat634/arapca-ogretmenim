@@ -34,6 +34,7 @@ import * as HT from './hatim.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
+import * as AF from './aile.js';
 import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
@@ -56,14 +57,14 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', lisans: 'ayarlar' };
-export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
+export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
   if (v === 'test') return T && T.lesson ? 'ders' : (T && T.from === 'ogren' ? 'dersler' : (T && T.from) || 'home');
@@ -970,7 +971,7 @@ export function dini(c) {
   if (!D) return `${backBtn('rehber')}<p class="err">Dini eğitim içeriği yüklenemedi.</p>`;
   const warn = D.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(D.note)}</p>`;
   if (!z) return `${backBtn('rehber')}<h1>🌙 Dini eğitim</h1><p class="muted" style="margin-top:-6px">Kısa etkinliklerle temel dini bilgiler. Her tur birkaç dakika sürer.</p>
-    <div class="modes"><button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Evde yapılacak dini el işleri ve etkinlikler, adım adım.</small></button>${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : DN.PAIRS.includes(g.id) ? 'çift' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
+    <div class="modes"><button class="mode" data-go="aile"><b>👨‍👩‍👧 Aile yarışması</b><small>Aynı telefonda 2-6 kişi sırayla soru cevaplar; en çok bilen kazanır.${S.aile && S.aile.n ? ` · ${S.aile.n} oyun oynandı` : ''}</small></button><button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Evde yapılacak dini el işleri ve etkinlikler, adım adım.</small></button>${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : DN.PAIRS.includes(g.id) ? 'çift' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
   const g = DN.byId(z.id), n = z.ids.length, head = `<button class="btn alt" data-dng="">‹ Dini eğitim</button><h1 style="margin-bottom:0">${g.icon} ${esc(g.title)}</h1>`;
   if (z.end) return head + `<div class="card q"><div style="font-size:52px">${z.out.rec ? '🏆' : z.score ? '🎉' : '💪'}</div>
     <h2 style="margin:4px 0">${z.score} puan</h2><p>${z.id === 'yar' ? (z.over === 'win' ? `${n} sorunun hepsini bildiniz!` : z.over === 'quit' ? `${z.ok} soruyu bildiniz ve kazancınızla çekildiniz.` : `${z.ok} soruyu bildiniz. Yanlış cevapla yarışma bitti${z.score ? ', baraj puanınız kaldı' : ''}.`) : z.id === 'haf' ? `${n} çifti ${z.moves} hamlede buldunuz` : z.id === 'esl' ? `${n} çifti ${z.miss ? z.miss + ' yanlışla' : 'hiç yanlış yapmadan'} eşleştirdiniz` : `${z.ok} / ${n} doğru`}${z.out.rec ? '<br><b>Yeni rekor!</b>' : `<br><span class="muted">Rekorunuz: ${z.out.best}</span>`}${z.xp ? `<br>+${z.xp} günlük puan` : ''}</p>
@@ -1081,6 +1082,33 @@ export function kible(c) {
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
 /* ---------- Hatim planı (hatim.js): Kur'an metni yok, yalnızca takip ---------- */
+export function aile(c) {
+  const { S, ui, data } = c, D = data.dini, f = ui.af, z = f.z, head = `${backBtn('dini')}<h1>👨‍👩‍👧 Aile yarışması</h1>`;
+  if (!D) return head + '<p class="err">Sorular yüklenemedi.</p>';
+  if (!f.names) f.names = S.aile && S.aile.names && S.aile.names.length >= AF.MIN ? S.aile.names.slice(0, AF.MAX) : ['', ''];
+  const warn = D.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(D.note)}</p>`;
+  const board = (P, on) => `<div class="afb">${P.map((p, k) => `<span class="afp${k === on ? ' on' : ''}"><b>${esc(p.name)}</b> ${p.score}</span>`).join('')}</div>`;
+  if (!z) return head + `<p class="muted" style="margin-top:-6px">Telefon elden ele dolaşır: herkes sırası gelince kendi sorusunu cevaplar. Her doğru cevap 1 puan.</p>
+    <div class="card"><b>Oyuncular</b>${f.names.map((n, k) => `<div class="row afr"><span class="afno">${k + 1}</span><input class="grow" data-afn="${k}" value="${esc(n)}" maxlength="${AF.AD}" placeholder="${k + 1}. oyuncunun adı" aria-label="${k + 1}. oyuncunun adı">${f.names.length > AF.MIN ? `<button class="btn alt" data-afx="${k}" aria-label="${k + 1}. oyuncuyu çıkar">✕</button>` : ''}</div>`).join('')}
+      ${f.names.length < AF.MAX ? '<div class="btns"><button class="btn alt" id="afAdd">＋ Oyuncu ekle</button></div>' : ''}</div>
+    <div class="card"><b>Kişi başı soru</b><div class="seg sub" style="margin-top:8px">${AF.TURLAR.map(t => `<button data-aft="${t}" aria-pressed="${t === f.tur}">${t} soru</button>`).join('')}</div>
+      <p class="muted" style="margin:8px 0 0">Toplam ${f.names.length * f.tur} soru.</p></div>
+    <div class="btns" style="justify-content:center"><button class="btn gold big" id="afStart">Yarışmayı başlat</button></div>${warn}`;
+  if (z.end) {
+    const R = AF.ranking(z.players), W = AF.winners(z.players), md = ['🥇', '🥈', '🥉'];
+    return head + `<div class="card q"><div style="font-size:52px">🏆</div><h2 style="margin:4px 0">${W.length === 0 ? 'Bu sefer kimse bilemedi' : W.length === 1 ? `Kazanan: ${esc(W[0])}` : `Berabere: ${W.map(esc).join(', ')}`}</h2><p class="muted">Tebrikler, hepiniz kazandınız; birlikte öğrendiniz!</p></div>
+      <div class="card">${R.map(p => `<div class="row afs"><span class="afm">${md[p.rank - 1] || p.rank + '.'}</span><b class="grow">${esc(p.name)}</b><b>${p.score} / ${z.tur}</b></div>`).join('')}</div>
+      <div class="btns" style="justify-content:center"><button class="btn gold" id="afAgain">Aynı kişilerle yeniden</button><button class="btn alt" id="afSetup">Oyuncuları değiştir</button></div>`;
+  }
+  const it = AF.pool(D).find(x => x.id === z.ids[z.i]), q = z.q, who = AF.turnOf(z), done = q.pick != null, ok = done && q.pick === q.right, nx = z.players[(who + 1) % z.players.length];
+  const opts = q.opts.map((o, k) => `<button class="btn${done ? (k === q.right ? '' : k === q.pick ? ' bad' : ' alt') : ' alt'}" data-afa="${k}"${done ? ' disabled' : ''}>${esc(o)}</button>`).join('');
+  return head + board(z.players, who) + `<p class="muted" style="margin:8px 0 4px">${AF.roundOf(z)}. tur / ${z.tur} · Soru ${z.i + 1} / ${z.ids.length}</p>
+    <div class="card"><p class="afw">Sıra: <b>${esc(z.players[who].name)}</b></p><p style="font-size:20px;margin:0 0 12px"><b>${esc(it.q)}</b></p><div class="gopts hzlo" style="grid-template-columns:1fr">${opts}</div>
+    ${done ? `<div class="card" style="margin-top:10px"><b>${ok ? `✅ Doğru! ${esc(z.players[who].name)} 1 puan aldı.` : `💡 Doğrusu: ${esc(q.opts[q.right])}`}</b>${it.info ? `<p class="muted" style="margin:6px 0 0">${esc(it.info)}</p>` : ''}</div>
+      <div class="btns" style="justify-content:center"><button class="btn gold" id="afNext">${z.i + 1 < z.ids.length ? `Sıradaki: ${esc(nx.name)} ›` : 'Sonucu gör'}</button></div>` : ''}</div>
+    <div class="btns" style="justify-content:center"><button class="btn alt" id="afQuit">Yarışmayı bitir</button></div>${warn}`;
+}
+
 export function hatim(c) {
   const { S, ui } = c, today = dayKey(), H = HT.get(S), head = `${backBtn('rehber')}<h1>📗 Hatim planı</h1>`;
   const alarm = (S.alarms || []).find(a => a.label === HT_ALARM);
