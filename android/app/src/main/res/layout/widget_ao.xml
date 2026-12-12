@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ana ekran kutucuğu: sıradaki namaz vakti ve günün kelimesi. Dokununca uygulama açılır. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg">
+
+    <TextView
+        android:id="@+id/wSehir"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#CFE6DE"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="@string/app_name" />
+
+    <TextView
+        android:id="@+id/wVakit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:text="@string/widget_ac" />
+
+    <TextView
+        android:id="@+id/wAr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="#F2D48A"
+        android:textSize="24sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textDirection="rtl"
+        android:gravity="end"
+        android:text="" />
+
+    <TextView
+        android:id="@+id/wAlt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:text="" />
+</LinearLayout>

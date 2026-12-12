@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AlarmPlugin.class);   // susturana kadar çalan alarmlar
+        registerPlugin(WidgetPlugin.class);  // ana ekran kutucuğu
         super.onCreate(savedInstanceState);
         alarmSustur(getIntent());
         geriTusu();

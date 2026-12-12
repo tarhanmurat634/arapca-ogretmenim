@@ -12,6 +12,7 @@ import * as KZ from './kaza.js';
 import * as HT from './hatim.js';
 import * as AF from './aile.js';
 import * as KR from './kayit.js';
+import * as WG from './widget.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -433,7 +434,7 @@ const actions = {
   copyDiag() { copy(speech.diagText(), 'Tanı metni kopyalandı.'); },
   copyReport() { copy(report(), 'Hata raporu kopyalandı.'); },
   clearErr() { store.clearErrors(); render(); },
-  styleChip() { const k = Object.keys(V.STYLES); S.style = k[(k.indexOf(S.style) + 1) % k.length]; save(); render(); toast('Konuşma tarzı: ' + V.STYLES[S.style]); },
+  styleChip() { const k = Object.keys(V.STYLES); S.style = k[(k.indexOf(S.style) + 1) % k.length]; save(); render(); widgetSync(); toast('Konuşma tarzı: ' + V.STYLES[S.style]); },
   bkCopy() { S.lastBackup = dayKey(); save(); copy(store.exportBackup(S), 'Yedek kopyalandı. Güvenli bir yere yapıştırın.'); },
   bkFile() {
     S.lastBackup = dayKey(); save();
@@ -856,7 +857,7 @@ document.addEventListener('click', e => {
   else if (d.ndel) { if (confirm('Bu kayıt defterden silinsin mi?')) { DF.remove(S, d.ndel); store.save(S); render(); } }
   else if (d.nsay) { cvSpeak(d.ntxt, d.nsay); }
   else if (d.cvsp != null) { const m = ui.cv.conv[+d.cvsp]; if (m && m.out) cvSpeak(m.out, m.to); }
-  else if (d.style) { S.style = d.style; save(); render(); }
+  else if (d.style) { S.style = d.style; save(); render(); widgetSync(); }
   else if (d.gender) { S.gender = d.gender; save(); render(); }
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
   else if (d.hza != null) hzPlay(+d.hza, true);
@@ -883,7 +884,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
-  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); }
+  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); }
   else if (e.target.dataset.uchk) { if (e.target.checked) S.uchk[e.target.dataset.uchk] = 1; else delete S.uchk[e.target.dataset.uchk]; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
@@ -984,6 +985,9 @@ async function cvTurn(who) {
 }
 
 /** Alarm açıldığında: izin iste, sonra kur. */
+/** Ana ekran kutucuğunun verisi (Android): sıradaki vakit ve günün kelimesi */
+const widgetSync = () => { try { WG.sync(S.city && P.city(data.cities, S.city), openWords(), S.style); } catch (e) { store.logError('Kutucuk: ' + e.message); } };
+
 async function alarmsOn() {
   if (notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi; alarm çalmayacak.'); return; }
   notify.syncAlarms(S);
@@ -1021,12 +1025,12 @@ async function start() {
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
-  notify.syncStudy(S); notify.syncAlarms(S);
+  notify.syncStudy(S); notify.syncAlarms(S); widgetSync();
   // Uygulamaya her dönüşte (ör. tam saat izni açıldıktan sonra) hatırlatma ve alarmlar yeniden kurulur.
   let lastSync = Date.now();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
-    lastSync = Date.now(); notify.syncStudy(S); notify.syncAlarms(S);
+    lastSync = Date.now(); notify.syncStudy(S); notify.syncAlarms(S); widgetSync();
     if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
   });
   tbGuide(false);

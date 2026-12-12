@@ -4,4 +4,6 @@
     <string name="title_activity_main">Arapça Öğretmenim</string>
     <string name="package_name">com.arapcaogretmenim.app</string>
     <string name="custom_url_scheme">com.arapcaogretmenim.app</string>
+    <string name="widget_desc">Sıradaki namaz vakti ve günün Arapça kelimesi</string>
+    <string name="widget_ac">Uygulamayı bir kez açın</string>
 </resources>

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.18.0 (2026-12-12)
+- **📱 Ana ekran kutucuğu** (Android): Telefonun ana ekranına eklenebilen kutucuk. Seçtiğiniz şehrin sıradaki namaz vaktini (ör. "İkindi 15:24") ve günün Arapça kelimesini (Arapçası, okunuşu, anlamı) gösterir; dokununca uygulama açılır. Kutucuk internet kullanmaz: uygulama her açıldığında önümüzdeki 7 günün vakitleri ve kelimeleri hazırlanır, kutucuk vakit girince ve gece yarısı kendini yeniler. 7 günden uzun süre uygulama açılmazsa "uygulamayı açın" yazar. Eklemek için: ana ekranda boş yere basılı tutun > Widget'lar (Araçlar) > Arapça Öğretmenim.
+
 ## 2.17.0 (2026-12-12)
 - **🎙 Kendi sesini kaydet ve dinle** (Harfler ve Konuşma pratiği): Harf kartında ve her cümle kartında **🎙 Kaydet** düğmesi. Basınca kayıt başlar (düğme kırmızı yanıp söner), **⏹ Bitir** ile ya da 8 saniye sonra kendiliğinden durur. **▶ Sesim** ile kendi sesinizi dinleyip örnekle (Harfi dinle / 🔊) karşılaştırırsınız. Kayıt yalnızca uygulama açıkken telefonun belleğinde durur: dosyaya yazılmaz, hiçbir yere gönderilmez; başka sayfaya geçince kayıt durur. İlk kullanımda telefon mikrofon izni sorar. Gizlilik politikası ve Ayarlar'daki gizlilik notu buna göre güncellendi.
 
