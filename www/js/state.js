@@ -44,6 +44,7 @@ export const DEFAULTS = () => ({
   dini: {},     // Dini eğitim etkinlikleri: id -> {best, n, d, seen}
   etkinlik: {}, // El işi ve etkinlik: id -> yapıldığı gün
   anlam: {},    // Namazda ne diyorum?: söz id -> { best, n }
+  hatim: {},    // Hatim planı (hatim.js): { start, days, done: { cüz: gün }, n, last }
   kaza: {},     // Kaza takibi (kaza.js): { n: vakit -> borç, oruc, gun, ram, ramEk }
   defter: [],    // Defterim: çeviriden kaydedilen cümleler {id, from, to, src, out, d, b, due} (yalnızca telefonda)
   onboarded: false,

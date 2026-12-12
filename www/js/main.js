@@ -9,6 +9,7 @@ import * as H from './harf.js';
 import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
+import * as HT from './hatim.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -44,7 +45,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -473,6 +474,13 @@ const actions = {
     if (!nid) return toast('Bu zorlukta başka soru kalmadı.'); z.ids[z.i] = nid; z.jpas = true; dnQ(); render(); },
   yQuit() { const z = ui.dn; if (!z || z.id !== 'yar' || z.over || z.q.pick != null && z.q.opts[z.q.pick] !== dnItem().o[0]) return; z.over = 'quit'; z.score = DN.prize(z.c); dnNext(); },
   mzPrev() { if (ui.mz.i > 0) { dkStop(); HZ.stop(); ui.mz.i--; render(); window.scrollTo(0, 0); } },
+  htPlan() { ui.ht.plan = true; render(); window.scrollTo(0, 0); },
+  htCancel() { ui.ht.plan = false; render(); },
+  htYeni() { const go2 = () => { HT.start(S, HT.get(S).days || 30, dayKey()); save(); render(); window.scrollTo(0, 0); }; if (HT.status(S, dayKey()).finished || !HT.doneCount(S)) go2(); else confirmBox('İşaretlediğiniz cüzler silinip yeni hatime başlansın mı?', go2); },
+  htDua() { ui.dc = 'hatim'; go('dualar'); window.scrollTo(0, 0); },
+  htAlarm() { if ((S.alarms || []).some(a => a.label === V.HT_ALARM)) { go('hatirlat'); return; }
+    const a = N.newAlarm(S.alarms, V.HT_ALARM, '20:00', [0, 1, 2, 3, 4, 5, 6]); if (!a) { toast('Daha fazla alarm kurulamıyor.'); return; }
+    S.alarms.push(a); save(); render(); alarmsOn(); toast('Her gün 20:00’de hatırlatacağım. Saati Hatırlatmalar bölümünden değiştirebilirsiniz.'); },
   kzGeri() { if (!ui.kz.last) return; KZ.geri(S, ui.kz.last, dayKey()); ui.kz.last = null; save(); render(); },
   kzEkle() { const m = $('#kzMiktar'), v = $('#kzVitir'); ui.kz.miktar = m ? m.value : ''; ui.kz.vitir = v ? v.checked : true;
     const n = Math.floor(Number(ui.kz.miktar)); if (!(n > 0)) return toast('Önce bir sayı yazın.'); ui.kz.conf = { d: n * KZ.BIRIM[ui.kz.birim], vitir: ui.kz.vitir, n }; render(); },
@@ -740,6 +748,8 @@ document.addEventListener('click', e => {
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
   else if (d.ynb != null) yarPick(+d.ynb);
+  else if (d.hpl) { const keep = HT.active(S); HT.start(S, +d.hpl, dayKey(), keep); ui.ht.plan = false; save(); toast(keep ? 'Süre ' + d.hpl + ' gün oldu.' : 'Hatim planı başladı: ' + d.hpl + ' gün, ' + HT.perDay(+d.hpl) + '.'); render(); }
+  else if (d.hcz) { const fin = HT.toggle(S, +d.hcz, dayKey()); save(); if (fin) FX.celebrate(S); render(); }
   else if (d.kzm) { ui.kz.m = d.kzm; ui.kz.conf = null; render(); }
   else if (d.kzb) { const m = $('#kzMiktar'), v = $('#kzVitir'); if (m) ui.kz.miktar = m.value; if (v) ui.kz.vitir = v.checked; ui.kz.birim = d.kzb; render(); }
   else if (d.kzp) { KZ.add(S, d.kzp, 1); ui.kz.last = null; save(); render(); }

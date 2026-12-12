@@ -30,6 +30,7 @@ import * as LS from './lisans.js';
 import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
+import * as HT from './hatim.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
@@ -55,13 +56,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -384,6 +385,7 @@ export function rehber(c) {
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="namaz"><b>🧎 Namaz nasıl kılınır?</b><small>Dört mezhebe göre adım adım: sabah, akşam ve dört rekâtlı namazlar.</small></button>
+  <button class="mode" data-go="hatim"><b>📗 Hatim planı</b><small>${HT.active(S) ? `${HT.doneCount(S)} / 30 cüz okundu.` : 'Kur’an’ı kaç günde bitireceğinizi seçin, okuduğunuz cüzleri işaretleyin.'}</small></button>
   <button class="mode" data-go="kaza"><b>📋 Kaza takibi</b><small>${(() => { const n = KZ.toplam(S), o = KZ.get(S).oruc; return n || o ? `${n ? n + ' kaza namazı' : ''}${n && o ? ', ' : ''}${o ? o + ' gün kaza orucu' : ''} kaldı.` : 'Kaza namazı sayacı, Ramazan oruç takvimi ve kaza orucu.'; })()}</small></button>
   <button class="mode" data-go="anlam"><b>💬 Namazda ne diyorum?</b><small>Namazda söylenen sözler kelime kelime: her Arapça kelimenin anlamı.</small></button>
   <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
@@ -1078,6 +1080,27 @@ export function kible(c) {
 }
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
+/* ---------- Hatim planı (hatim.js): Kur'an metni yok, yalnızca takip ---------- */
+export function hatim(c) {
+  const { S, ui } = c, today = dayKey(), H = HT.get(S), head = `${backBtn('rehber')}<h1>📗 Hatim planı</h1>`;
+  const alarm = (S.alarms || []).find(a => a.label === HT_ALARM);
+  const plans = sel => `<div class="hpl">${HT.PLANS.map(d => `<button class="btn ${sel === d ? '' : 'alt'}" data-hpl="${d}"><b>${d} gün</b><small>${HT.perDay(d)}</small></button>`).join('')}</div>`;
+  if (!HT.active(S) || ui.ht.plan) return head + `<p class="muted" style="margin-top:-6px">Kur’an-ı Kerim’i kaç günde bitirmek istiyorsunuz? Okuduğunuz cüzleri işaretleyin; uygulama plana göre nerede olduğunuzu gösterir.${H.n ? ` Şimdiye kadar <b>${H.n}</b> hatim tamamladınız.` : ''}</p>
+    ${plans(HT.active(S) ? H.days : 0)}${HT.active(S) ? `<p class="muted" style="font-size:14px">Süreyi değiştirince işaretlediğiniz cüzler kalır.</p><div class="btns"><button class="btn alt" id="htCancel">Vazgeç</button></div>` : ''}
+    <p class="muted" style="font-size:14px">📖 Okumak için kendi Mushaf’ınızı kullanın. Bir cüz yaklaşık 20 sayfadır.</p>`;
+  const st = HT.status(S, today), nx = HT.next(S);
+  const msg = st.finished ? '🎉 Hatim tamamlandı! Allah kabul etsin.' : st.over ? `⏳ Plan süresi doldu; ${30 - st.done} cüz kaldı. Süreyi uzatabilirsiniz.` : st.diff >= 0 ? (st.diff ? `🌟 Plandan ${st.diff} cüz ilerdesiniz.` : '✅ Plana göre gidiyorsunuz.') : `📌 Plana göre ${-st.diff} cüz geridesiniz.`;
+  return head + `<div class="card"><div class="row"><b class="grow">${H.days} günlük plan · ${HT.perDay(H.days)}</b><span class="muted">${st.day}. gün</span></div>
+      <div class="bar" style="margin:8px 0"><i style="width:${st.done / 30 * 100}%"></i></div><div class="row"><b class="grow">${st.done} / 30 cüz</b>${st.finished ? '' : `<span class="muted">${st.left} gün kaldı</span>`}</div>
+      <p style="margin:8px 0 0">${msg}${!st.finished && nx ? `<br>Sıradaki: <b>${nx}. cüz</b>` : ''}</p></div>
+    ${st.finished ? `<div class="card" style="text-align:center"><div style="font-size:48px">🎉</div><b>${H.n}. hatminiz tamamlandı.</b><div class="btns" style="justify-content:center"><button class="btn gold" id="htDua">🤲 Hatim duaları</button><button class="btn alt" id="htYeni">Yeni hatim başlat</button></div></div>` : ''}
+    <div class="card"><b>Okuduğunuz cüze dokunun</b><div class="htg">${Array.from({ length: 30 }, (_, k) => k + 1).map(k => `<button class="htc${H.done[k] ? ' ok' : k <= st.expected && !st.finished ? ' due' : ''}" data-hcz="${k}" aria-pressed="${!!H.done[k]}">${k}${H.done[k] ? '<span>✓</span>' : ''}</button>`).join('')}</div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">Sarı çerçeveli cüzler plana göre bugüne kadar okunmuş olmalı.</p></div>
+    <div class="btns"><button class="btn alt" id="htAlarm">${alarm ? `⏰ Hatırlatma: ${alarm.time}${alarm.on ? '' : ' (kapalı)'}` : '⏰ Her gün hatırlat'}</button><button class="btn alt" id="htPlan">Süreyi değiştir</button>${st.finished ? '' : '<button class="btn alt" id="htYeni">Baştan başla</button>'}</div>
+    ${H.n ? `<p class="muted">Tamamlanan hatim: <b>${H.n}</b></p>` : ''}<p class="muted" style="font-size:14px">📖 Okumak için kendi Mushaf’ınızı kullanın. Bilgiler yalnızca telefonunuzda saklanır.</p>`;
+}
+export const HT_ALARM = 'Kur’an okuma (hatim)';
+
 /* ---------- Kaza takibi (kaza.js): yalnızca telefonda saklanır ---------- */
 export function kaza(c) {
   const { S, ui } = c, z = ui.kz, K = KZ.get(S), today = dayKey();

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.15.0 (2026-12-12)
+- **📗 Hatim planı** (Rehber): Kur'an-ı Kerim'i 7, 10, 15, 30, 60 veya 120 günde bitirmek için plan. 30 cüz tek tek işaretlenir; uygulama günde kaç cüz okunacağını, plana göre ileride mi geride mi olduğunuzu ve sıradaki cüzü gösterir, bugüne kadar okunmuş olması gereken cüzler sarı çerçeveyle belirir. Süre değiştirilince işaretler korunur. "Her gün hatırlat" ile saat 20:00'ye bir hatırlatma kurulur (Hatırlatmalar sayfasından değiştirilebilir). Hatim bitince tebrik edilir, hatim duaları açılır ve kaç hatim yapıldığı saklanır. Uygulama Kur'an metni göstermez; okuma kendi mushafınızdan yapılır. Bilgiler yalnızca telefonda saklanır.
+
 ## 2.14.0 (2026-12-12)
 - **🎭 Umre konuşma pratiği** (Rehber > Umre ve Hac > Konuşma pratiği): Umrede sık karşılaşılan 5 durum için kısa diyaloglar: Harem'e taksiyle (pazarlık), otele giriş, Harem'de yol sormak (zemzem, abdest yeri, tavaf alanı), hediyelik alışveriş (tesbih, hurma) ve "Kafilemi kaybettim". Konuşma pratiğindeki gibi dinlenir ve **Rol yap** ile bir taraf söylenir. Bu diyaloglar derslerde ilerlemeyi beklemeden açıktır; telefonun geri tuşu Umre sayfasına döner.
 
