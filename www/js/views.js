@@ -53,13 +53,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -382,6 +382,7 @@ export function rehber(c) {
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="namaz"><b>🧎 Namaz nasıl kılınır?</b><small>Dört mezhebe göre adım adım: sabah, akşam ve dört rekâtlı namazlar.</small></button>
+  <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button>
   <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;
 }
@@ -1044,4 +1045,25 @@ export function kible(c) {
     <p class="muted" id="kbHint" style="text-align:center;margin-top:0">Telefonu düz tutun ve yavaşça kendi çevrenizde dönün.</p></div>
     <div class="card"><b>🕋 ${esc(ct.name)} için kıble: ${q}°</b><p class="muted" style="margin:4px 0 0">Kuzeyden saat yönünde ${q} derece · Kâbe'ye kuş uçuşu ${km.toLocaleString('tr-TR')} km</p></div>
     <p class="muted" style="font-size:14px">Yön, seçtiğiniz il merkezinin koordinatına göre hesaplanır; aynı il içinde fark çok küçüktür. Pusula metal eşyalardan, mıknatıslardan ve elektronik cihazlardan etkilenir. Yön tutarsız görünürse telefonu havada birkaç kez 8 çizerek hareket ettirin. Kesin yön için caminin kıblesini esas alın.</p>`;
+}
+
+/* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
+export function muezzin(c) {
+  const { ui, data } = c, M = data.muezzin, head = `${backBtn('rehber')}<h1>Müezzinlik</h1>`;
+  if (!M) return head + '<p class="err">Müezzinlik bölümü yüklenemedi.</p>';
+  const L = M.steps, i = Math.min(ui.mz.i, L.length - 1), st = L[i], K = data.duaKayit && data.duaKayit.files || {};
+  const items = data.dualar ? data.dualar.cats.flatMap(x => x.items) : [];
+  const rec = id => K[id] ? `<div class="btns"><button class="btn" data-dk="${esc(id)}">${c.ui.dk === id ? '⏹ Durdur' : '▶ Dinle'}</button></div>` : '';
+  const dua = id => { const it = items.find(x => x.id === id); if (!it) return '';
+    return `<div class="mzd"><b>${esc(it.title)}</b>${it.parts.map(p => `<div class="${p.q ? 'qtext' : 'dtext'}" dir="rtl">${esc(p.ar)}${p.q ? ` <small class="qref">(${esc(p.q)})</small>` : ''}</div>`).join('')}
+      <div class="tl">${esc(it.tl)}</div>${it.tr ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}${duaSes(c, it)}${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}</div>`; };
+  const lines = st.lines ? `<div class="mzl">${st.lines.map(l => `<div class="mzline"><div class="ar" dir="rtl">${esc(l.ar)}</div><div class="tl">${esc(l.tl)}${l.n > 1 ? ` <b>(${l.n} kez)</b>` : ''}${l.note ? ` <small class="muted">· ${esc(l.note)}</small>` : ''}</div><div class="tr">${esc(l.tr)}</div></div>`).join('')}</div>` : '';
+  const ex = st.extra ? `<div class="mzd"><b>${esc(st.extra.title)}</b><div class="dtext" dir="rtl">${esc(st.extra.ar)}</div><div class="tl">${esc(st.extra.tl)}</div><p style="margin:6px 0 0">${esc(st.extra.tr)}</p>${rec('ezan-dua')}</div>` : '';
+  return head + `<div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span>
+      <button class="ib ghost" id="mzSay" aria-label="Açıklamayı sesli oku">${I.spk}</button></div>
+      <p style="font-size:17px;line-height:1.55">${esc(st.t)}</p>${rec(st.id)}${lines}${ex}${(st.dua || []).map(dua).join('')}
+      ${st.fatiha ? '<div class="btns"><button class="btn alt" data-sure="1">📖 Fâtiha suresini aç</button></div>' : ''}</div>
+    <div class="nzbar"><button class="btn alt" id="mzPrev"${i === 0 ? ' disabled' : ''}>‹ Geri</button><b>${i + 1} / ${L.length}</b><button class="btn gold" id="mzNext"${i === L.length - 1 ? ' disabled' : ''}>İleri ›</button></div>
+    ${(st.id === 'ezan' || st.id === 'kamet') && !K[st.id] ? '<p class="muted" style="font-size:14px">🔈 Ezan ve kamet telefonun yapay sesiyle okunmaz. Bir müezzinin kaydı eklenince burada dinlenebilecek.</p>' : ''}
+    ${M.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(M.note)}</p>`}`;
 }

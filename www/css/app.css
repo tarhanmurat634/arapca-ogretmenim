@@ -354,3 +354,5 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .kbring{fill:var(--card);stroke:var(--line);stroke-width:3}.kbdial.ok .kbring{stroke:var(--g);stroke-width:5}
 .kbt{font-size:15px;font-weight:700;fill:var(--muted,#888)}.kbt.n{fill:#c0392b}.kbq{stroke:var(--gold,#c8901e);stroke-width:2;stroke-dasharray:4 4}
 .kbneedle polygon,.kbneedle circle{fill:var(--gold,#c8901e)}.kbdeg{margin:4px 0;font-size:26px}.kbmsg{margin:6px 0 2px}.kbmsg.ok{color:var(--g)}
+.mzl{display:grid;gap:6px;margin:8px 0}.mzline{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--g) 7%,var(--card))}.mzline .ar{font-size:24px}.mzline .tr{font-size:14px;color:var(--muted,#777)}
+.mzd{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.mzd .dtext,.mzd .qtext{font-size:22px;margin-top:6px}

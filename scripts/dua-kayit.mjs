@@ -4,6 +4,8 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const root = new URL('../www/', import.meta.url);
 const ids = new Set(JSON.parse(readFileSync(new URL('data/rehber/dualar.json', root), 'utf8')).cats.flatMap(c => c.items.map(i => i.id)));
+// Müezzinlik bölümündeki ezan ve kamet kayıtları da bu klasöre konur (ezan.mp3, kamet.mp3, ezan-dua.mp3).
+for (const id of ['ezan', 'kamet', 'ezan-dua']) ids.add(id);
 const files = {}, bad = [];
 for (const f of readdirSync(new URL('ses/dua/', root)).sort()) {
   const m = f.match(/^(.+)\.(mp3|m4a)$/); if (!m) continue;

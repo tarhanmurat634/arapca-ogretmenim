@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.7.0 (2026-12-12)
+- **📢 Müezzinlik** (Rehber): 9 adımda ezan, kamet ve namaz sonrası tesbihat. Ezan ve kametin her cümlesi Arapçası, okunuşu, anlamı ve kaç kez söylendiğiyle gösterilir (sabah ezanına özel cümle ve ezan duası dahil; kametin diğer mezheplerdeki farkı notta). Ardından Allâhümme ente's-selâm, Âyete'l-Kürsî, 33'er tesbih (sayaçlı), tevhid, dua ve Fâtiha'ya geçiş gelir. 🔊 düğmesi adımın Türkçe açıklamasını okur; ezan, kamet ve dualar telefonun yapay sesiyle okunmaz, müezzin kaydı eklenince dinlenebilecek. Ayetler test sürümünde hafız sesiyle dinlenebilir. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.6.0 (2026-12-12)
 - **🧭 Kıble yönü** (Rehber): Seçilen şehre göre kıble açısı ve Kâbe'ye uzaklık hesaplanır; pusula, telefonun yön algılayıcısıyla kıbleyi gösterir ("45° sağa dönün", "Kıbleye dönüksünüz"). İnternet ve konum izni gerekmez. Pusulası olmayan telefonda kıble açısı yazıyla gösterilir; Mekke seçiliyse pusula yerine Kâbe'yi görerek yönelme notu çıkar.
 

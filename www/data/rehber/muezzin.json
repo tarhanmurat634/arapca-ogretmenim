@@ -1,0 +1,192 @@
+{
+ "reviewed": false,
+ "note": "Bu bölüm Türkiye'de camilerde yaygın olan uygulamaya göre hazırlanmıştır ve hoca kontrolü bekleniyor. Bölgeye ve mezhebe göre küçük farklar olabilir.",
+ "steps": [
+  {
+   "id": "ezan",
+   "icon": "📢",
+   "title": "Ezan",
+   "lines": [
+    {
+     "ar": "اللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ",
+     "tl": "Allâhü ekber, Allâhü ekber",
+     "tr": "Allah en büyüktür, Allah en büyüktür.",
+     "n": 2
+    },
+    {
+     "ar": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ",
+     "tl": "Eşhedü en lâ ilâhe illallâh",
+     "tr": "Şahitlik ederim ki Allah'tan başka ilah yoktur.",
+     "n": 2
+    },
+    {
+     "ar": "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ",
+     "tl": "Eşhedü enne Muhammeden Rasûlullâh",
+     "tr": "Şahitlik ederim ki Muhammed Allah'ın elçisidir.",
+     "n": 2
+    },
+    {
+     "ar": "حَيَّ عَلَى الصَّلَاةِ",
+     "tl": "Hayye ale's-salâh",
+     "tr": "Haydi namaza!",
+     "n": 2
+    },
+    {
+     "ar": "حَيَّ عَلَى الْفَلَاحِ",
+     "tl": "Hayye ale'l-felâh",
+     "tr": "Haydi kurtuluşa!",
+     "n": 2
+    },
+    {
+     "ar": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
+     "tl": "Es-salâtü hayrun mine'n-nevm",
+     "tr": "Namaz uykudan hayırlıdır.",
+     "n": 2,
+     "note": "Yalnızca sabah ezanında"
+    },
+    {
+     "ar": "اللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ",
+     "tl": "Allâhü ekber, Allâhü ekber",
+     "tr": "Allah en büyüktür, Allah en büyüktür.",
+     "n": 1
+    },
+    {
+     "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+     "tl": "Lâ ilâhe illallâh",
+     "tr": "Allah'tan başka ilah yoktur.",
+     "n": 1
+    }
+   ],
+   "t": "Ezan, namaz vaktinin girdiğini bildirmek için okunur. Müezzin kıbleye döner, işaret parmaklarını kulaklarına koyar ve ezanı ağır ağır, yüksek sesle okur. “Hayye ale's-salâh” derken yüzünü sağa, “Hayye ale'l-felâh” derken sola çevirir. Sabah ezanında “Hayye ale'l-felâh”tan sonra “Es-salâtü hayrun mine'n-nevm” iki kez söylenir. Ezanı duyan kişi cümleleri sessizce tekrar eder; ezan bitince ezan duası okunur.",
+   "extra": {
+    "title": "Ezan duası",
+    "ar": "اللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+    "tl": "Allâhümme rabbe hâzihi'd-da'veti't-tâmmeti ve's-salâti'l-kâimeti, âti Muhammeden el-vesîlete ve'l-fadîlete, ve'b'ashü makâmen mahmûdeni'llezî vaadteh.",
+    "tr": "Allah'ım! Bu eksiksiz davetin ve kılınacak namazın Rabbi! Muhammed'e vesîleyi ve fazileti ver, onu vaat ettiğin makam-ı mahmûda ulaştır."
+   }
+  },
+  {
+   "id": "kamet",
+   "icon": "🧍",
+   "title": "Kamet",
+   "lines": [
+    {
+     "ar": "اللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ",
+     "tl": "Allâhü ekber, Allâhü ekber",
+     "tr": "Allah en büyüktür, Allah en büyüktür.",
+     "n": 2
+    },
+    {
+     "ar": "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ",
+     "tl": "Eşhedü en lâ ilâhe illallâh",
+     "tr": "Şahitlik ederim ki Allah'tan başka ilah yoktur.",
+     "n": 2
+    },
+    {
+     "ar": "أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ",
+     "tl": "Eşhedü enne Muhammeden Rasûlullâh",
+     "tr": "Şahitlik ederim ki Muhammed Allah'ın elçisidir.",
+     "n": 2
+    },
+    {
+     "ar": "حَيَّ عَلَى الصَّلَاةِ",
+     "tl": "Hayye ale's-salâh",
+     "tr": "Haydi namaza!",
+     "n": 2
+    },
+    {
+     "ar": "حَيَّ عَلَى الْفَلَاحِ",
+     "tl": "Hayye ale'l-felâh",
+     "tr": "Haydi kurtuluşa!",
+     "n": 2
+    },
+    {
+     "ar": "قَدْ قَامَتِ الصَّلَاةُ",
+     "tl": "Kad kâmeti's-salâh",
+     "tr": "Namaz başladı.",
+     "n": 2
+    },
+    {
+     "ar": "اللّٰهُ أَكْبَرُ اللّٰهُ أَكْبَرُ",
+     "tl": "Allâhü ekber, Allâhü ekber",
+     "tr": "Allah en büyüktür, Allah en büyüktür.",
+     "n": 1
+    },
+    {
+     "ar": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+     "tl": "Lâ ilâhe illallâh",
+     "tr": "Allah'tan başka ilah yoktur.",
+     "n": 1
+    }
+   ],
+   "t": "Kamet, farz namaza başlarken cemaatin ayağa kalkması için getirilir. Ezan gibidir; ondan biraz daha hızlı okunur ve “Hayye ale'l-felâh”tan sonra iki kez “Kad kâmeti's-salâh” denir. Hanefîlerde kamet cümleleri ezandaki gibi tekrar edilir; Şâfiî, Mâlikî ve Hanbelîlerde cümlelerin çoğu bir kez söylenir."
+  },
+  {
+   "id": "selam",
+   "icon": "🤲",
+   "title": "Allâhümme ente's-selâm",
+   "dua": [
+    "tsb-selam"
+   ],
+   "t": "Farz namazın selamından hemen sonra okunur. Ardından namazın son sünneti varsa kılınır."
+  },
+  {
+   "id": "giris",
+   "icon": "✨",
+   "title": "Sübhânallâhi ve'l-hamdü lillâh",
+   "dua": [
+    "tsb-giris"
+   ],
+   "t": "Sünnetten sonra müezzin tesbihata bu sözlerle başlar."
+  },
+  {
+   "id": "kursi",
+   "icon": "📖",
+   "title": "Âyete'l-Kürsî",
+   "dua": [
+    "tsb-euzu",
+    "tsb-kursi"
+   ],
+   "t": "Eûzü besmele çekilir ve Âyete'l-Kürsî okunur. Kur'an ayeti olduğu için telefon sesiyle okunmaz; test sürümünde hafız sesiyle dinlenebilir."
+  },
+  {
+   "id": "tesbih",
+   "icon": "📿",
+   "title": "Tesbihler",
+   "dua": [
+    "tsb-subhanallah",
+    "tsb-elhamdulillah",
+    "tsb-allahuekber"
+   ],
+   "t": "Müezzin “Sübhânallâh” der; cemaat 33 kez “Sübhânallâh”, ardından 33 kez “Elhamdülillâh” ve 33 kez “Allâhü ekber” der. Sayaçla sayabilirsiniz."
+  },
+  {
+   "id": "tehlil",
+   "icon": "☝️",
+   "title": "Lâ ilâhe illallâhü vahdehû",
+   "dua": [
+    "tsb-tehlil"
+   ],
+   "t": "Tesbihlerden sonra okunur ve tesbihler 100'e tamamlanır."
+  },
+  {
+   "id": "dua",
+   "icon": "🤲",
+   "title": "Dua",
+   "dua": [
+    "tsb-dua"
+   ],
+   "t": "Eller açılarak dua edilir. Duanın belirli bir metni yoktur; dilediğiniz duayı okuyabilirsiniz. Dua “Âmin” ile bitirilir."
+  },
+  {
+   "id": "bitis",
+   "icon": "🕋",
+   "title": "Bitiriş",
+   "dua": [
+    "tsb-son"
+   ],
+   "fatiha": true,
+   "t": "Duanın sonunda Sâffât sûresinin son üç ayeti okunur, ardından Fâtiha okunur."
+  }
+ ]
+}

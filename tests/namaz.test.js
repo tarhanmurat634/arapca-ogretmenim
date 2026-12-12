@@ -39,3 +39,19 @@ test('namaz rehberi: mezhep farkları doğru yerde', () => {
   assert.match(step('maliki', 2, 'selam'), /bir kez/);
   assert.equal(NZ.speakText({ title: 'Rükû', text: '“Allâhü ekber” deyin.' }), 'Rükû. Allâhü ekber deyin.');
 });
+
+test('müezzinlik: ezan, kamet ve tesbihat adımları', () => {
+  const M = JSON.parse(readFileSync(new URL('../www/data/rehber/muezzin.json', import.meta.url), 'utf8'));
+  assert.equal(M.reviewed, false); assert.match(M.note, /kontrol/);
+  assert.deepEqual(M.steps.map(s => s.id), ['ezan', 'kamet', 'selam', 'giris', 'kursi', 'tesbih', 'tehlil', 'dua', 'bitis']);
+  for (const s of M.steps) { assert.ok(s.t.length > 20); for (const id of s.dua || []) assert.ok(duaIds.has(id), id); }
+  const ez = M.steps[0].lines, km = M.steps[1].lines, w = L => L.map(l => l.tl);
+  // Ezan: 4 tekbir, 2+2+2+2 şehadet ve çağrı, (sabahta) 2, 2 tekbir, 1 tevhid
+  assert.equal(ez.reduce((n, l) => n + (l.note ? 0 : l.n), 0), 12, 'sabah dışı ezan: 2+2+2+2+2 tekbir/şehadet/çağrı, 1 tekbir çifti, 1 tevhid');
+  assert.ok(w(ez).includes("Es-salâtü hayrun mine'n-nevm") && !w(km).includes("Es-salâtü hayrun mine'n-nevm"));
+  assert.ok(w(km).includes("Kad kâmeti's-salâh") && !w(ez).includes("Kad kâmeti's-salâh"));
+  assert.equal(ez[ez.length - 1].tl, 'Lâ ilâhe illallâh');
+  const v = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8');
+  assert.match(v, /data-go="muezzin"/);
+  assert.doesNotMatch(v.slice(v.indexOf('export function muezzin')), /data-say=/, 'müezzinlikte Arapça telefon sesiyle okunmaz');
+});

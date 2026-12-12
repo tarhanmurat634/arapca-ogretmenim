@@ -42,7 +42,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -73,7 +73,7 @@ function render() {
   if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
   if (ui.cur === 'kible') kbStart(); else KB.stop();  // kurma işlemi bitsin diye kısa bekleme
-  if (['sure', 'sureler', 'dualar'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar'].includes(ui.cur)) render(); }); }
+  if (['sure', 'sureler', 'dualar', 'muezzin'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar', 'muezzin'].includes(ui.cur)) render(); }); }
   if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
@@ -87,7 +87,7 @@ const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
-  if (['sure', 'dualar', 'namaz'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
+  if (['sure', 'dualar', 'namaz', 'muezzin'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (ui.cur === 'hizli' && v !== ui.cur) hzlStop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
@@ -118,7 +118,7 @@ async function hzDownload(list) {
   const z = ui.hz; if (z.dl) return;
   list = list || HZ.files(data.sureler.surahs);
   z.dl = [0, list.length]; render();
-  try { await HZ.download(list, (a, t, f) => { z.dl = [a, t]; if (f && z.have && z.have.add) z.have.add(f); if (ui.cur === 'sure' || ui.cur === 'dualar') render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
+  try { await HZ.download(list, (a, t, f) => { z.dl = [a, t]; if (f && z.have && z.have.add) z.have.add(f); if (['sure', 'dualar', 'muezzin'].includes(ui.cur)) render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
   catch (e) { store.logError('Hafız sesi indirilemedi: ' + (e && e.message)); toast('İndirme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin; kaldığı yerden sürer.'); }
   z.dl = null; z.have = null; render();   // render yeniden sayar (okuyucuların inen dosya sayıları da)
 }
@@ -438,6 +438,9 @@ const actions = {
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
   dnNext() { dnNext(); },
+  mzPrev() { if (ui.mz.i > 0) { dkStop(); HZ.stop(); ui.mz.i--; render(); window.scrollTo(0, 0); } },
+  mzNext() { dkStop(); HZ.stop(); ui.mz.i++; render(); window.scrollTo(0, 0); },
+  mzSay() { const st = data.muezzin && data.muezzin.steps[ui.mz.i]; if (st) speech.speak((st.title + '. ' + st.t).replace(/[“”]/g, ''), 1, 'tr-TR'); },
   nzPrev() { if (ui.nz.i > 0) { dkStop(); ui.nz.i--; render(); window.scrollTo(0, 0); } },
   nzNext() { dkStop(); ui.nz.i++; render(); window.scrollTo(0, 0); },
   nzSay() { const N = data.namaz; if (!N) return; const st = NZ.steps(N, S.mezhep || 'hanefi', ui.nz.r)[ui.nz.i]; if (st) speech.speak(NZ.speakText(st), 1, 'tr-TR'); },
@@ -584,8 +587,8 @@ function dkPlay(id) {
   dkStop(); HZ.stop();
   if (!dkAudio) {
     dkAudio = new Audio();
-    dkAudio.addEventListener('ended', () => { ui.dk = null; if (ui.cur === 'dualar') render(); });
-    dkAudio.addEventListener('error', () => { if (!ui.dk) return; store.logError('Dua kaydı çalınamadı: ' + ui.dk); ui.dk = null; if (ui.cur === 'dualar') render(); });
+    dkAudio.addEventListener('ended', () => { ui.dk = null; if (['dualar', 'namaz', 'muezzin'].includes(ui.cur)) render(); });
+    dkAudio.addEventListener('error', () => { if (!ui.dk) return; store.logError('Dua kaydı çalınamadı: ' + ui.dk); ui.dk = null; if (['dualar', 'namaz', 'muezzin'].includes(ui.cur)) render(); });
   }
   ui.dk = id; dkAudio.src = 'ses/dua/' + f;
   dkAudio.play().catch(e => { store.logError('Dua kaydı: ' + e.message); ui.dk = null; render(); });
@@ -704,7 +707,7 @@ document.addEventListener('click', e => {
   else if (d.dym) { dyStop(); ui.dym = d.dym; ui.dyp = null; render(); }
   else if (d.dyrole) { dyStop(); ui.dyp = { role: d.dyrole, i: 0, sc: {}, xp: {}, hint: false, res: null }; render(); dyAdvance(); }
   else if (d.dk) { if (ui.dk === d.dk) dkStop(); else dkPlay(d.dk); render(); }
-  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { HZ.play(fs, f => { ui.hz.cur = f; if (ui.cur === 'dualar') render(); }); } }
+  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { HZ.play(fs, f => { ui.hz.cur = f; if (['dualar', 'namaz', 'muezzin'].includes(ui.cur)) render(); }); } }
   else if (d.tsb) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb); if (!it) return; ui.tsb = ui.tsb || {}; const n = Math.min(it.count, (ui.tsb[d.tsb] || 0) + 1); ui.tsb[d.tsb] = n;
     if (n >= it.count) { FX.buzz(S, [30, 50, 60]); FX.chime(S, 'ok'); } else FX.buzz(S, 12);
     const w = b.closest('.tsb'); if (w) w.outerHTML = V.tsbBtn(d.tsb, n, it.count); }
@@ -900,7 +903,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.gram, data.dia, data.hik, data.duaKayit, data.dini] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {
