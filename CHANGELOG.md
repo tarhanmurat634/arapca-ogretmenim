@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 1.13.2 (2026-12-12)
+- **Sure dinlerken tekrar sayısı değiştirilebilir:** "Her ayeti kaç kez okusun?" seçimi okuma sırasında da hemen geçerli olur (azaltınca kalan tekrarlar atlanır, artırınca o ayetten itibaren uygulanır). Sure başındaki besmele bir kez okunur.
+- Düzeltme: Sure sayfasında ayetin yanındaki 🔊 (tek ayet dinle) düğmesi 1.13.0'dan beri çalışmıyordu (hızlı tur oyunuyla aynı düğme adı). Düzeltildi.
+- Düzeltme: Hikâyeler, Harfler > Okuma'daki "Hece oku / Kelime oku" düğmeleriyle aynı adı kullanıyordu; bir hikâye açıldıktan sonra okuma alıştırması karışabiliyordu. Ayrıldı. Aynı ad çakışmasını artık otomatik bir test engelliyor.
+
 ## 1.13.1 (2026-12-11)
 - **Lisanslar ve kaynaklar** (Ayarlar > Lisanslar ve kaynaklar): kullanılan açık kaynak kütüphaneler (Capacitor, ML Kit eklentisi, adhan…), yazı tipleri (Figtree, Noto Naskh Arabic, Amiri Quran), Kur'an metninin kaynağı (quran-json, CC BY 4.0) ve lisans metinleri. Ayarlar'ın altına telif satırı eklendi. Paket listesi ile lisans sayfasının uyumu testle denetlenir.
 

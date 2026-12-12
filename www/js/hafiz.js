@@ -90,13 +90,27 @@ async function src(f) {
   return window.Capacitor.convertFileSrc(u.uri);
 }
 
-/** Listeyi sırayla çalar. onChange(o anki dosya ya da null) */
-export async function play(list, onChange) {
+/**
+ * Bir dosya bitince sıradaki adım: aynı dosyayı tekrar mı, sonrakine mi geçilir, yoksa bitti mi (null).
+ * i: dosya sırası, r: bu dosyanın kaçıncı tekrarı bitti (0'dan), rep: şu anki tekrar sayısı (okurken değişebilir),
+ * once: listenin başındaki tekrar edilmeyecek dosya sayısı (ör. sure başındaki besmele).
+ */
+export function step(i, r, rep, len, once = 0) {
+  if (i >= once && r + 1 < Math.max(1, rep)) return { i, r: r + 1 };
+  return i + 1 < len ? { i: i + 1, r: 0 } : null;
+}
+
+/** Listeyi sırayla çalar. onChange(o anki dosya ya da null). rep: tekrar sayısı ya da onu veren fonksiyon (okurken değiştirilebilir). */
+export async function play(list, onChange, rep = 1, once = 0) {
   stop();
-  P.list = list; P.i = 0; P.onChange = onChange;
+  P.list = list; P.i = 0; P.r = 0; P.onChange = onChange; P.rep = rep; P.once = once;
   if (!P.audio) {
     P.audio = new Audio();
-    P.audio.addEventListener('ended', () => { P.i++; if (P.i < P.list.length) next(); else { P.onChange && P.onChange(null); } });
+    P.audio.addEventListener('ended', () => {
+      const n = typeof P.rep === 'function' ? P.rep() : P.rep, nx = step(P.i, P.r, n, P.list.length, P.once);
+      if (!nx) { P.onChange && P.onChange(null); return; }
+      P.i = nx.i; P.r = nx.r; next();
+    });
     P.audio.addEventListener('error', () => { logError('Hafız sesi çalınamadı: ' + P.list[P.i]); stop(); });
   }
   await next();
@@ -107,5 +121,5 @@ async function next() {
 }
 export function stop() {
   if (P.audio) { P.audio.pause(); P.audio.removeAttribute('src'); }
-  const cb = P.onChange; P.list = []; P.i = 0; P.onChange = null; cb && cb(null);
+  const cb = P.onChange; P.list = []; P.i = 0; P.r = 0; P.onChange = null; cb && cb(null);
 }

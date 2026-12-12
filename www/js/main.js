@@ -95,7 +95,7 @@ function go(v, back = false) {
 window.aoBack = () => {
   const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
   if (ui.cur === 'dilbilgisi' && ui.gt) { if (ui.gq != null) ui.gq = null; else ui.gt = ''; ui.gp = null; render(); window.scrollTo(0, 0); return true; }
-  if (ui.cur === 'cumleler' && ui.km === 'hikaye' && ui.hk) { dyStop(); if (ui.hkq != null) ui.hkq = null; else ui.hk = ''; ui.hkp = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'cumleler' && ui.km === 'hikaye' && ui.hky) { dyStop(); if (ui.hkq != null) ui.hkq = null; else ui.hky = ''; ui.hkp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
@@ -119,10 +119,10 @@ async function hzDownload(list) {
 /** ai'den başlayarak çalar; tek: yalnızca o ayet. Sure başında besmele (Fâtiha ve Tevbe hariç). */
 function hzPlay(ai, tek) {
   const s = data.sureler.surahs.find(x => x.n === ui.sure); if (!s) return;
-  const rep = ui.hz.rep || 1;
-  let list = tek ? HZ.playlist(s.n, ai + 1, rep, ai + 1) : HZ.playlist(s.n, s.ayahs.length, rep, ai + 1);
-  if (!tek && ai === 0 && s.n !== 1 && s.n !== 9) list = [HZ.file(1, 1), ...list];
-  HZ.play(list, f => { const yeni = f && f !== ui.hz.cur; ui.hz.cur = f; if (ui.cur === 'sure') { render(); if (yeni) follow(); } });
+  // Tekrar sayısı her ayetin sonunda o anki seçimden okunur: okurken değiştirilebilir.
+  let list = tek ? HZ.playlist(s.n, ai + 1, 1, ai + 1) : HZ.playlist(s.n, s.ayahs.length, 1, ai + 1), once = 0;
+  if (!tek && ai === 0 && s.n !== 1 && s.n !== 9) { list = [HZ.file(1, 1), ...list]; once = 1; }   // besmele bir kez
+  HZ.play(list, f => { const yeni = f && f !== ui.hz.cur; ui.hz.cur = f; if (ui.cur === 'sure') { render(); if (yeni) follow(); } }, () => ui.hz.rep || 1, once);
 }
 /** Okunan ayeti ekranın ortasına getirir (sure dinlerken takip). */
 function follow() {
@@ -516,7 +516,7 @@ function dkPlay(id) {
 }
 
 /* ---------- Kısa hikâyeler ---------- */
-const hkCur = () => data.hik && data.hik.stories.find(x => x.id === ui.hk);
+const hkCur = () => data.hik && data.hik.stories.find(x => x.id === ui.hky);
 /** Hikâyeyi cümle cümle okur; okunan cümle ekranın ortasına gelir. */
 async function hkPlayAll(rate) {
   const h = hkCur(); if (!h) return; const tok = ++dyTok;
@@ -603,14 +603,14 @@ document.addEventListener('click', e => {
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();
   else if (d.hzl) hzlStart(d.hzl);
-  else if (d.hza != null) hzlAnswer(+d.hza);
+  else if (d.hzc != null) hzlAnswer(+d.hzc);
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
   else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
   else if (d.dc) { ui.dc = d.dc; render(); }
   else if (d.km) { dyStop(); ui.km = d.km; render(); }
-  else if (d.hk != null) { dyStop(); ui.hk = d.hk; ui.hkq = null; ui.hkp = null; render(); window.scrollTo(0, 0); }
+  else if (d.hky != null) { dyStop(); ui.hky = d.hky; ui.hkq = null; ui.hkp = null; render(); window.scrollTo(0, 0); }
   else if (d.hkq != null) { dyStop(); ui.hkq = d.hkq === '' ? null : +d.hkq; ui.hkp = null; if (ui.hkq === 0) ui.hkok = 0; hkEnd(); render(); window.scrollTo(0, 0); }
   else if (d.hkans != null && ui.hkp == null) hkAnswer(+d.hkans);
   else if (d.dy != null) { dyStop(); ui.dy = d.dy; ui.dym = 'dinle'; ui.dyp = null; render(); window.scrollTo(0, 0); }
@@ -676,7 +676,7 @@ document.addEventListener('click', e => {
   else if (d.gender) { S.gender = d.gender; save(); render(); }
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
   else if (d.hza != null) hzPlay(+d.hza, true);
-  else if (d.hzr) { ui.hz.rep = +d.hzr; render(); }
+  else if (d.hzr) { ui.hz.rep = +d.hzr; render(); }   // çalarken de geçerli (hzPlay tekrarı her ayet sonunda okur)
   else if (actions[b.id]) actions[b.id]();
 });
 document.addEventListener('input', e => {

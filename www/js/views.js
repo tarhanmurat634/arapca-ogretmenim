@@ -870,12 +870,12 @@ function hikayeler(c) {
   const { S, ui, data } = c, H = data.hik;
   if (!H) return '<p class="err">Hikâyeler yüklenemedi.</p>';
   const open = H.stories.filter(h => HK.isOpen(h, data.topics, c.open.sentences)), locked = H.stories.length - open.length;
-  const h = open.find(x => x.id === ui.hk);
+  const h = open.find(x => x.id === ui.hky);
   if (!h) return `<p class="muted" style="margin-top:-6px">Kısa, kolay hikâyeler. Dinleyin, okuyun, sonra <b>Anladım mı?</b> sorularını cevaplayın.</p>
-  <div class="lessons">${open.map(x => { const r = S.hik && S.hik[x.id]; return `<button class="lesson ${HK.done(S, x.id) ? 'done' : ''}" data-hk="${esc(x.id)}"><span class="no">${x.icon}</span><b>${esc(x.title)}</b><small>${esc(x.desc)} · ${x.lines.length} cümle</small><span class="stars">${r ? r.ok + '/' + r.n : 'Yeni'}</span></button>`; }).join('')}</div>
+  <div class="lessons">${open.map(x => { const r = S.hik && S.hik[x.id]; return `<button class="lesson ${HK.done(S, x.id) ? 'done' : ''}" data-hky="${esc(x.id)}"><span class="no">${x.icon}</span><b>${esc(x.title)}</b><small>${esc(x.desc)} · ${x.lines.length} cümle</small><span class="stars">${r ? r.ok + '/' + r.n : 'Yeni'}</span></button>`; }).join('')}</div>
   ${locked ? `<div class="card level future" style="text-align:center"><b>🔒 ${locked} hikâye daha</b><p class="muted" style="margin-bottom:0">Dersler bölümünde ilerledikçe yeni konuşma konularıyla birlikte açılır.</p></div>` : ''}
   <p class="muted" style="font-size:13px">${esc(H.note)}</p>`;
-  let out = `<button class="btn alt" data-hk="">‹ Hikâyeler</button><h2 style="margin:8px 0">${h.icon} ${esc(h.title)}</h2>`;
+  let out = `<button class="btn alt" data-hky="">‹ Hikâyeler</button><h2 style="margin:8px 0">${h.icon} ${esc(h.title)}</h2>`;
   if (ui.hkq == null) {
     const tr = !!ui.hktr;
     return out + `<div class="btns" style="margin-top:0">${ui.dyplay ? '<button class="btn" id="dyStop">⏹ Durdur</button>' : '<button class="btn" id="hkAll">▶ Dinle</button>'}<button class="btn alt" id="hkSlow">🐢 Yavaş</button><button class="btn alt" id="hkTr" aria-pressed="${tr}">${tr ? 'Türkçeyi gizle' : 'Türkçeyi göster'}</button></div>
@@ -886,7 +886,7 @@ function hikayeler(c) {
   if (ui.hkq >= n) {
     const ok = ui.hkok || 0, pass = HK.passed(ok, n);
     return out + `<div class="card" style="text-align:center"><div style="font-size:44px">${pass ? '🎉' : '💪'}</div><h2 style="margin:6px 0">${ok} / ${n} doğru</h2><p class="muted">${pass ? 'Hikâyeyi anladınız.' : 'Hikâyeyi bir kez daha dinleyip okuyun, sonra tekrar deneyin.'}</p></div>
-      <div class="btns" style="justify-content:center"><button class="btn" data-hkq="0">Tekrar</button><button class="btn alt" data-hkq="">Hikâyeye dön</button><button class="btn alt" data-hk="">Diğer hikâyeler</button></div>`;
+      <div class="btns" style="justify-content:center"><button class="btn" data-hkq="0">Tekrar</button><button class="btn alt" data-hkq="">Hikâyeye dön</button><button class="btn alt" data-hky="">Diğer hikâyeler</button></div>`;
   }
   const q = h.quiz[ui.hkq], ans = ui.hkp != null, right = ans && q.options[ui.hkp] === q.answer;
   const opt = (o, i) => `<button class="btn ${ans && o === q.answer ? '' : 'alt'}" data-hkans="${i}" ${ans ? 'disabled' : ''} style="${ans && i === ui.hkp && !right ? 'border-color:var(--bad,#c0392b)' : ''}">${esc(o)}</button>`;
@@ -909,11 +909,11 @@ export function hizli(c) {
   const cls = (val, i) => fb ? (val === q.answer ? '' : fb.i === i ? ' bad' : ' alt') : ' alt';
   let body;
   if (Z.id === 'dy') body = `<div class="ar" dir="rtl" style="font-size:40px">${esc(ar)}</div><p style="font-size:22px;margin:6px 0 14px"><span class="muted" style="font-size:16px">Anlamı:</span> <b>${esc(q.shown)}</b></p>
-    <div class="gopts hzlo"><button class="btn${cls(true, 1)}" data-hza="1" ${dis}>✅ Doğru</button><button class="btn${cls(false, 0)}" data-hza="0" ${dis}>❌ Yanlış</button></div>`;
+    <div class="gopts hzlo"><button class="btn${cls(true, 1)}" data-hzc="1" ${dis}>✅ Doğru</button><button class="btn${cls(false, 0)}" data-hzc="0" ${dis}>❌ Yanlış</button></div>`;
   else if (Z.id === 'kulak') body = `<button class="btn alt" data-say="${esc(ar)}" style="margin-bottom:12px">${I.spk} Tekrar dinle</button>
-    <div class="gopts hzlo img">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hza="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
+    <div class="gopts hzlo img">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hzc="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
   else body = `<div class="ar" dir="rtl" style="font-size:40px;margin-bottom:12px">${esc(ar)}</div>
-    <div class="gopts hzlo">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hza="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
+    <div class="gopts hzlo">${q.options.map((o, i) => `<button class="btn${cls(o, i)}" data-hzc="${i}" ${dis}>${esc(o)}</button>`).join('')}</div>`;
   return head + `<div class="hzlbar"><span>⏱ <b id="hzlT">${Math.max(0, Math.ceil((Z.endAt - Date.now()) / 1000))}</b> sn</span><span>Puan <b>${Z.score}</b></span>${Z.streak >= 3 ? `<span>🔥 ${Z.streak}</span>` : ''}</div>
   <div class="card q" style="text-align:center">${body}</div>`;
 }

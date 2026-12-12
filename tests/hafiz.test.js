@@ -49,3 +49,21 @@ test('hafız: sure sesi için gereken dosyalar (besmele dahil)', () => {
   assert.deepEqual(HZ.surahFiles(s(1)), HZ.playlist(1, 7));
   assert.deepEqual(HZ.surahFiles(s(112)), ['001001.mp3', ...HZ.playlist(112, 4)]);
 });
+
+test('hafız: tekrar sayısı okurken değişebilir (her ayet sonunda o anki seçim)', () => {
+  // 3 tekrar seçiliyken: aynı ayet tekrar
+  assert.deepEqual(HZ.step(0, 0, 3, 4), { i: 0, r: 1 });
+  assert.deepEqual(HZ.step(0, 2, 3, 4), { i: 1, r: 0 });
+  // okurken 3'ten 1'e düşürüldü: kalan tekrarlar atlanır, sonraki ayete geçilir
+  assert.deepEqual(HZ.step(0, 1, 1, 4), { i: 1, r: 0 });
+  // 1'den 5'e çıkarıldı: o ayet de 5'e tamamlanır
+  assert.deepEqual(HZ.step(2, 0, 5, 4), { i: 2, r: 1 });
+  // son ayet bitince null
+  assert.equal(HZ.step(3, 0, 1, 4), null);
+  // sure başındaki besmele (once=1) tekrar edilmez
+  assert.deepEqual(HZ.step(0, 0, 5, 4, 1), { i: 1, r: 0 });
+  assert.deepEqual(HZ.step(1, 0, 5, 4, 1), { i: 1, r: 1 });
+  // sure ekranı tekrarı listeye gömmez, o anki seçimi verir
+  const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
+  assert.match(m, /\(\) => ui\.hz\.rep \|\| 1/);
+});

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 // Uygulamanın her kod dosyası sözdizimi hatasız olmalı: tek bir hata bütün uygulamanın açılmasını engeller.
@@ -29,4 +29,11 @@ test('birleştirme işareti kalmamış', async () => {
   const walk = d => readdirSync(d).flatMap(f => { const p = new URL(f, d); return statSync(p).isDirectory() ? (f === 'vendor' || f === 'fonts' ? [] : walk(new URL(f + '/', d))) : [p]; });
   const files = [...walk(new URL('../www/', import.meta.url)), ...walk(new URL('../tests/', import.meta.url)), ...walk(new URL('../content/', import.meta.url))].filter(p => /\.(js|json|html|css|md)$/.test(p.pathname));
   for (const p of files) assert.ok(!/^(<{7} |={7}$|>{7} )/m.test(readFileSync(p, 'utf8')), 'birleştirme işareti: ' + p.pathname);
+});
+
+test('sözdizimi: tıklama işleyicisinde her data- adı tek bir dala bağlı', () => {
+  const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
+  const keys = [...m.matchAll(/^\s*(?:else )?if \(d\.(\w+)/gm)].map(x => x[1]);
+  const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
+  assert.deepEqual(dup, [], 'aynı data- adı iki dalda: ' + dup.join(', '));
 });
