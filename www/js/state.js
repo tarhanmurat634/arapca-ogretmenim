@@ -40,6 +40,7 @@ export const DEFAULTS = () => ({
   dia: {},      // Diyaloglar: id -> en iyi rol yapma sonucu {pct, d}
   hik: {},      // Kısa hikâyeler: id -> en iyi anlama sonucu {ok, n, d}
   hiz: {},      // Hızlı tur oyunları: id -> {best, n, d}
+  mezhep: 'hanefi',   // Namaz rehberinde seçili mezhep
   dini: {},     // Dini eğitim etkinlikleri: id -> {best, n, d, seen}
   defter: [],    // Defterim: çeviriden kaydedilen cümleler {id, from, to, src, out, d, b, due} (yalnızca telefonda)
   onboarded: false,

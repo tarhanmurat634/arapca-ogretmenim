@@ -27,6 +27,7 @@ import * as DY from './diyalog.js';
 import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
 import * as DN from './dini.js';
+import * as NZ from './namaz.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -39,7 +40,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -83,7 +84,7 @@ const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
-  if ((ui.cur === 'sure' || ui.cur === 'dualar') && v !== ui.cur) { HZ.stop(); dkStop(); }
+  if (['sure', 'dualar', 'namaz'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (ui.cur === 'hizli' && v !== ui.cur) hzlStop();
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
@@ -419,6 +420,9 @@ const actions = {
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
   dnNext() { dnNext(); },
+  nzPrev() { if (ui.nz.i > 0) { dkStop(); ui.nz.i--; render(); window.scrollTo(0, 0); } },
+  nzNext() { dkStop(); ui.nz.i++; render(); window.scrollTo(0, 0); },
+  nzSay() { const N = data.namaz; if (!N) return; const st = NZ.steps(N, S.mezhep || 'hanefi', ui.nz.r)[ui.nz.i]; if (st) speech.speak(NZ.speakText(st), 1, 'tr-TR'); },
   dnDel() { const q = ui.dn && ui.dn.q; if (!q || !q.fill.length) return; q.fill.pop(); dnFill(); },
   dnHint() { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok') return; q.hints++; q.fill = DN.hint(q.fill, q.t, dnItem().a); dnFill(); },
   dnSkip() { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.res = 'show'; dnDone(false, 0); },
@@ -559,7 +563,7 @@ let dkAudio = null;
 function dkStop() { if (dkAudio) { dkAudio.pause(); dkAudio.removeAttribute('src'); } ui.dk = null; }
 function dkPlay(id) {
   const f = data.duaKayit && data.duaKayit.files[id]; if (!f) return;
-  dkStop(); HZ.stop(); speech.stop && speech.stop();
+  dkStop(); HZ.stop();
   if (!dkAudio) {
     dkAudio = new Audio();
     dkAudio.addEventListener('ended', () => { ui.dk = null; if (ui.cur === 'dualar') render(); });
@@ -658,6 +662,9 @@ document.addEventListener('click', e => {
   else if (d.game != null) startGame();
   else if (d.hzl) hzlStart(d.hzl);
   else if (d.dng != null) dnStart(d.dng);
+  else if (d.nzm) { S.mezhep = d.nzm; save(); render(); }
+  else if (d.nzr) { ui.nz.r = +d.nzr; ui.nz.i = 0; render(); }
+  else if (d.nzt != null) { ui.dc = 'tesbihat'; go('dualar'); }
   else if (d.dnb != null) { const z = ui.dn; if (!z || z.q.pick != null) return; z.q.pick = +d.dnb; dnDone(z.q.opts[z.q.pick] === dnItem().o[0], z.q.opts[z.q.pick] === dnItem().o[0] ? 1 : 0); }
   else if (d.dnd != null) { const z = ui.dn; if (!z || z.q.pick != null) return; z.q.pick = d.dnd === '1'; const ok = z.q.pick === dnItem().a; dnDone(ok, ok ? 1 : 0); }
   else if (d.dnt != null) { const q = ui.dn && ui.dn.q, i = +d.dnt; if (!q || q.res === 'ok' || q.res === 'show' || q.fill.includes(i) || q.fill.length >= DN.letters(dnItem().a).length) return; q.fill.push(i); dnFill(); }
@@ -679,7 +686,7 @@ document.addEventListener('click', e => {
   else if (d.dym) { dyStop(); ui.dym = d.dym; ui.dyp = null; render(); }
   else if (d.dyrole) { dyStop(); ui.dyp = { role: d.dyrole, i: 0, sc: {}, xp: {}, hint: false, res: null }; render(); dyAdvance(); }
   else if (d.dk) { if (ui.dk === d.dk) dkStop(); else dkPlay(d.dk); render(); }
-  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { speech.stop && speech.stop(); HZ.play(fs, f => { ui.hz.cur = f; if (ui.cur === 'dualar') render(); }); } }
+  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { HZ.play(fs, f => { ui.hz.cur = f; if (ui.cur === 'dualar') render(); }); } }
   else if (d.tsb) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb); if (!it) return; ui.tsb = ui.tsb || {}; const n = Math.min(it.count, (ui.tsb[d.tsb] || 0) + 1); ui.tsb[d.tsb] = n;
     if (n >= it.count) { FX.buzz(S, [30, 50, 60]); FX.chime(S, 'ok'); } else FX.buzz(S, 12);
     const w = b.closest('.tsb'); if (w) w.outerHTML = V.tsbBtn(d.tsb, n, it.count); }
@@ -875,7 +882,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.gram, data.dia, data.hik, data.duaKayit, data.dini] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.gram, data.dia, data.hik, data.duaKayit, data.dini] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

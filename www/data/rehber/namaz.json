@@ -1,0 +1,285 @@
+{
+ "reviewed": false,
+ "note": "Bu rehber temel ilmihal bilgilerine göre hazırlanmıştır ve hoca kontrolü bekleniyor. Mezheplerin kendi içinde farklı görüşler de bulunabilir; emin olmadığınız konuyu bir hocaya danışın.",
+ "mezhepler": [
+  {
+   "id": "hanefi",
+   "name": "Hanefî"
+  },
+  {
+   "id": "safii",
+   "name": "Şâfiî"
+  },
+  {
+   "id": "maliki",
+   "name": "Mâlikî"
+  },
+  {
+   "id": "hanbeli",
+   "name": "Hanbelî"
+  }
+ ],
+ "namazlar": [
+  {
+   "r": 2,
+   "title": "2 rekât · Sabah",
+   "namaz": "sabah"
+  },
+  {
+   "r": 3,
+   "title": "3 rekât · Akşam",
+   "namaz": "akşam"
+  },
+  {
+   "r": 4,
+   "title": "4 rekât · Öğle, ikindi, yatsı",
+   "namaz": "öğle"
+  }
+ ],
+ "notes": {
+  "tehiyyat": "Şâfiî ve Mâlikîlerde Ettehiyyâtü'nün sözlerinde küçük farklar vardır; burada Hanefî ve Hanbelîlerin okuduğu metin verilmiştir."
+ },
+ "steps": [
+  {
+   "id": "hazirlik",
+   "icon": "💧",
+   "title": "Hazırlık",
+   "t": "Abdestli olun. Bedeninizin, elbisenizin ve namaz kılacağınız yerin temiz olduğundan emin olun. Avret yerlerini örtün, namaz vaktinin girdiğini bilin ve kıbleye yönelin. Bu şartlar dört mezhepte ortaktır."
+  },
+  {
+   "id": "niyet",
+   "icon": "💭",
+   "title": "Niyet",
+   "t": "Hangi namazı kılacağınıza kalben niyet edin. Örneğin: “Niyet ettim Allah rızası için bugünkü {namaz} namazının farzını kılmaya.”",
+   "m": {
+    "hanefi": "Niyetin kalple yapılması yeterlidir; dille de söylenmesi güzel görülmüştür.",
+    "safii": "Niyet, iftitah tekbiriyle birlikte kalpten yapılır; dille söylemek sünnettir.",
+    "maliki": "Niyet kalple yapılır; dille söylemeye gerek yoktur.",
+    "hanbeli": "Niyet kalple yapılır; dille söylemek şart değildir."
+   }
+  },
+  {
+   "id": "tekbir",
+   "icon": "🙌",
+   "title": "İftitah tekbiri",
+   "ar": [
+    [
+     "اللّٰهُ أَكْبَرُ",
+     "Allâhü ekber"
+    ]
+   ],
+   "t": "Ellerinizi kaldırıp “Allâhü ekber” diyerek namaza başlayın.",
+   "m": {
+    "hanefi": "Erkekler başparmakları kulak yumuşaklarına değecek şekilde ellerini kaldırır; kadınlar ellerini omuz hizasına kaldırır.",
+    "safii": "Eller omuz hizasına kaldırılır; başparmaklar kulak yumuşakları hizasındadır.",
+    "maliki": "Eller omuz ya da göğüs hizasına kaldırılır.",
+    "hanbeli": "Eller omuz hizasına ya da kulak hizasına kaldırılır."
+   }
+  },
+  {
+   "id": "kiyam",
+   "icon": "🧍",
+   "title": "Kıyam ve kıraat",
+   "fatiha": true,
+   "dua": {
+    "hanefi": [
+     "subhaneke"
+    ],
+    "hanbeli": [
+     "subhaneke"
+    ]
+   },
+   "m": {
+    "hanefi": "Erkekler sağ eli sol elin üzerine koyup göbek altında bağlar; kadınlar ellerini göğüs üzerinde bağlar. Sırasıyla Sübhâneke, Eûzü-Besmele ve Fâtiha okunur, gizlice “Âmin” denir. Ardından bir sure ya da en az üç kısa ayet okunur.",
+    "safii": "Sağ el sol elin üzerine konup göğüs altı ile göbek üstü arasında tutulur. İftitah duası okunur, Eûzü çekilir ve Besmele ile birlikte Fâtiha okunur; Şâfiîlere göre Besmele Fâtiha'nın bir ayetidir. “Âmin” denir, ardından bir sure okunur.",
+    "maliki": "Meşhur görüşe göre farz namazlarda eller iki yana salınır. Farz namazda iftitah duası, Eûzü ve Besmele okunmaz; tekbirden sonra doğrudan Fâtiha okunur, “Âmin” denir, ardından bir sure okunur.",
+    "hanbeli": "Sağ el sol elin üzerine konup göbek altında tutulur. Sübhâneke, Eûzü ve gizlice Besmele okunur, sonra Fâtiha okunur, “Âmin” denir ve bir sure okunur."
+   }
+  },
+  {
+   "id": "ruku",
+   "icon": "🙇",
+   "title": "Rükû",
+   "ar": [
+    [
+     "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+     "Sübhâne rabbiye'l-azîm"
+    ]
+   ],
+   "t": "“Allâhü ekber” diyerek eğilin. Ellerinizle dizlerinizi tutun, sırtınızı ve başınızı düz tutun.",
+   "m": {
+    "hanefi": "Rükûda üç kez “Sübhâne rabbiye'l-azîm” denir.",
+    "safii": "Rükûya eğilirken eller tekbirdeki gibi kaldırılır. Rükûda üç kez “Sübhâne rabbiye'l-azîm” denir.",
+    "maliki": "Rükûda “Sübhâne rabbiye'l-azîm” gibi tesbihler okunur; belirli bir sayı yoktur.",
+    "hanbeli": "Rükûya eğilirken eller tekbirdeki gibi kaldırılır. Rükûda “Sübhâne rabbiye'l-azîm” denir; bir kez söylemek vaciptir, üç kez söylemek sünnettir."
+   }
+  },
+  {
+   "id": "kavme",
+   "icon": "🧍",
+   "title": "Rükûdan doğrulma",
+   "ar": [
+    [
+     "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+     "Semiallâhü limen hamideh"
+    ],
+    [
+     "رَبَّنَا لَكَ الْحَمْدُ",
+     "Rabbenâ leke'l-hamd"
+    ]
+   ],
+   "t": "“Semiallâhü limen hamideh” diyerek doğrulun; ayakta “Rabbenâ leke'l-hamd” deyin ve bir an dimdik durun.",
+   "m": {
+    "safii": "Doğrulurken eller yine omuz hizasına kaldırılır.",
+    "hanbeli": "Doğrulurken eller yine omuz hizasına kaldırılır."
+   }
+  },
+  {
+   "id": "secde",
+   "icon": "🛐",
+   "title": "Secdeler",
+   "ar": [
+    [
+     "سُبْحَانَ رَبِّيَ الْأَعْلٰى",
+     "Sübhâne rabbiye'l-a'lâ"
+    ]
+   ],
+   "t": "“Allâhü ekber” diyerek secdeye varın: alın, burun, iki el, iki diz ve ayak parmakları yere değer. “Sübhâne rabbiye'l-a'lâ” deyin. Sonra “Allâhü ekber” diyerek oturun, ardından ikinci secdeyi aynı şekilde yapın.",
+   "m": {
+    "hanefi": "Secdeye giderken önce dizler, sonra eller yere konur. Secdede tesbih üç kez söylenir. İki secde arasında kısa bir süre oturulur.",
+    "safii": "Secdeye giderken önce dizler, sonra eller yere konur. Secdede tesbih üç kez söylenir. İki secde arasında oturup “Rabbiğfirlî verhamnî…” diye dua etmek sünnettir.",
+    "maliki": "Secdeye giderken önce eller, sonra dizler yere konur. Secdede tesbih okunur; belirli bir sayı yoktur.",
+    "hanbeli": "Secdeye giderken önce dizler, sonra eller yere konur. Secde tesbihini bir kez söylemek vaciptir. İki secde arasında “Rabbiğfirlî” demek de vaciptir."
+   }
+  },
+  {
+   "id": "kalkis",
+   "icon": "⬆️",
+   "title": "İkinci rekâta kalkış",
+   "fatiha": true,
+   "t": "“Allâhü ekber” diyerek ayağa kalkın.",
+   "m": {
+    "hanefi": "Oturmadan doğrudan ayağa kalkılır. İkinci rekâtta Sübhâneke okunmaz; Besmele, Fâtiha ve bir sure okunur.",
+    "safii": "İkinci secdeden sonra kısa bir oturuş yapılır (istirahat oturuşu), sonra ellerden destek alarak kalkılır. Eûzü, Besmele ile Fâtiha ve bir sure okunur.",
+    "maliki": "Ayağa kalkılır; Fâtiha ve bir sure okunur.",
+    "hanbeli": "Oturmadan ayağa kalkılır; gizlice Besmele, Fâtiha ve bir sure okunur."
+   }
+  },
+  {
+   "id": "rekat2",
+   "icon": "🔁",
+   "title": "İkinci rekâtın rükû ve secdeleri",
+   "t": "Rükû, doğrulma ve iki secde birinci rekâttaki gibi yapılır.",
+   "m2": {
+    "hanefi": "Hanefîlere göre sabah namazında kunut okunmaz.",
+    "safii": "Sabah namazında ikinci rekâtın rükûsundan doğrulunca kunut duası okunur (sünnet).",
+    "maliki": "Sabah namazında ikinci rekâtta, rükûdan önce gizlice kunut duası okunur (müstehap).",
+    "hanbeli": "Hanbelîlere göre sabah namazında kunut okunmaz."
+   }
+  },
+  {
+   "id": "ilkoturus",
+   "icon": "🧎",
+   "title": "İlk oturuş",
+   "r": [
+    3,
+    4
+   ],
+   "dua": {
+    "hanefi": [
+     "tehiyyat"
+    ],
+    "safii": [
+     "tehiyyat"
+    ],
+    "maliki": [
+     "tehiyyat"
+    ],
+    "hanbeli": [
+     "tehiyyat"
+    ]
+   },
+   "m": {
+    "hanefi": "İkinci rekâtın secdelerinden sonra oturulur. Erkekler sol ayağını yere yatırıp üzerine oturur, sağ ayağını dik tutar; kadınlar iki ayağını sağ tarafa çıkarıp yere oturur. Yalnızca Ettehiyyâtü okunur, sonra “Allâhü ekber” diyerek üçüncü rekâta kalkılır.",
+    "safii": "Sol ayak üzerine oturulur, sağ ayak dik tutulur. Ettehiyyâtü okunur. “Allâhü ekber” diyerek kalkılır; kalkarken eller omuz hizasına kaldırılır.",
+    "maliki": "Sol kalça üzerine oturulur, sol ayak sağ ayağın altından çıkarılır. Teşehhüd okunur ve “Allâhü ekber” diyerek kalkılır.",
+    "hanbeli": "Sol ayak üzerine oturulur, sağ ayak dik tutulur. Ettehiyyâtü okunur ve “Allâhü ekber” diyerek kalkılır."
+   }
+  },
+  {
+   "id": "rekat3",
+   "icon": "3️⃣",
+   "title": "Üçüncü rekât",
+   "r": [
+    3,
+    4
+   ],
+   "fatiha": true,
+   "t": "Ayağa kalkınca yalnızca Fâtiha okunur, sure eklenmez. Sonra rükû ve iki secde yapılır.",
+   "m": {
+    "hanefi": "Ayağa kalkınca Besmele ve Fâtiha okunur, sure eklenmez. Sonra rükû ve iki secde yapılır."
+   }
+  },
+  {
+   "id": "rekat4",
+   "icon": "4️⃣",
+   "title": "Dördüncü rekât",
+   "r": [
+    4
+   ],
+   "t": "Dördüncü rekât, üçüncü rekât gibi kılınır: yalnızca Fâtiha okunur, sonra rükû ve iki secde yapılır."
+  },
+  {
+   "id": "sonoturus",
+   "icon": "🧎",
+   "title": "Son oturuş",
+   "dua": {
+    "hanefi": [
+     "tehiyyat",
+     "salli",
+     "barik",
+     "rabbena-atina",
+     "rabbenagfirli"
+    ],
+    "safii": [
+     "tehiyyat",
+     "salli",
+     "barik"
+    ],
+    "maliki": [
+     "tehiyyat",
+     "salli",
+     "barik"
+    ],
+    "hanbeli": [
+     "tehiyyat",
+     "salli",
+     "barik"
+    ]
+   },
+   "m": {
+    "hanefi": "Son rekâtın secdelerinden sonra ilk oturuştaki gibi oturulur. Ettehiyyâtü, Allâhümme salli, Allâhümme bârik ve Rabbenâ duaları okunur. Kelime-i şehadette sağ elin işaret parmağı kaldırılır.",
+    "safii": "Son oturuşta sol kalça üzerine oturulur, sol ayak sağ ayağın altından çıkarılır. Ettehiyyâtü okunur, Peygamberimize salavat getirilir (bu oturuşta farzdır) ve dua edilir. Kelime-i şehadette sağ elin işaret parmağı kaldırılır.",
+    "maliki": "Sol kalça üzerine oturulur. Teşehhüd okunur, salavat getirilir ve dua edilir. Teşehhüd boyunca sağ elin işaret parmağı hafifçe oynatılır.",
+    "hanbeli": "{oturus} Ettehiyyâtü ve salavat okunur, sonra dua edilir. Kelime-i şehadette sağ elin işaret parmağı kaldırılır."
+   }
+  },
+  {
+   "id": "selam",
+   "icon": "👋",
+   "title": "Selam",
+   "ar": [
+    [
+     "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+     "Esselâmü aleyküm ve rahmetullâh"
+    ]
+   ],
+   "m": {
+    "hanefi": "Önce sağa, sonra sola “Esselâmü aleyküm ve rahmetullâh” diyerek selam verilir. Namazdan sonra tesbihat yapılır.",
+    "safii": "Sağa ve sola selam verilir; birinci selam farz, ikincisi sünnettir. Namazdan sonra tesbihat yapılır.",
+    "maliki": "Yalnız kılan kişi sağa doğru bir kez “Esselâmü aleyküm” der; bu selam farzdır. Namazdan sonra tesbihat yapılır.",
+    "hanbeli": "Sağa ve sola “Esselâmü aleyküm ve rahmetullâh” diyerek selam verilir; iki selam da farzdır. Namazdan sonra tesbihat yapılır."
+   }
+  }
+ ]
+}

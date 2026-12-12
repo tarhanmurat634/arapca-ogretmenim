@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.5.0 (2026-12-12)
+- **🧎 Namaz nasıl kılınır?** (Rehber): Dört mezhebe göre (Hanefî, Şâfiî, Mâlikî, Hanbelî) adım adım namaz rehberi: sabah (2 rekât), akşam (3 rekât) ve dört rekâtlı namazlar. Her adımda mezhebin farkları (ellerin bağlanışı, el kaldırma, secdeye iniş, oturuş, kunut, selam), söylenen sözlerin Arapçası ve okunuşu, okunacak dualar (Ettehiyyâtü, salli-bârik, Rabbenâ) ve Fâtiha'ya geçiş düğmesi var. 🔊 düğmesi adımın Türkçe açıklamasını sesli okur. Seçilen mezhep saklanır. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.4.0 (2026-12-12)
 - **🕌 Yakındaki camiler** (Rehber > Namaz vakitleri): Düğmeye basınca telefonun harita uygulamasında yakındaki camiler açılır; uzaklık ve yol tarifi orada görünür. Uygulama konum izni istemez, konumu almaz.
 
