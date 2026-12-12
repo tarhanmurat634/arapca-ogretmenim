@@ -28,6 +28,8 @@ import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
 import * as DN from './dini.js';
 import * as NZ from './namaz.js';
+import * as KB from './kible.js';
+import * as P from './prayer.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -69,7 +71,8 @@ function render() {
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
-  if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);  // kurma işlemi bitsin diye kısa bekleme
+  if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
+  if (ui.cur === 'kible') kbStart(); else KB.stop();  // kurma işlemi bitsin diye kısa bekleme
   if (['sure', 'sureler', 'dualar'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar'].includes(ui.cur)) render(); }); }
   if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
@@ -294,6 +297,21 @@ function hzlEnd() {
   Z.end = true; Z.fb = null; Z.res = HZL.finish(S, Z.id, Z.score, today); Z.xp = HZL.xpFor(Z.score);
   if (Z.xp) { C.addXp(S, Z.xp, today); progress(before); }
   save(); render(); if (Z.score) FX.celebrate(S); showQueue();
+}
+
+/* ---------- Kıble pusulası (kible.js): ekranın tamamı yenilenmez, yalnızca ibre ve yazı ---------- */
+function kbStart() {
+  const ct = S.city && P.city(data.cities, S.city); if (!ct) return KB.stop();
+  const q = KB.bearing(ct.lat, ct.lon);
+  KB.start(h => {
+    const dial = $('#kbDial'); if (!dial) return;
+    dial.style.transform = `rotate(${-h}deg)`;
+    const t = KB.turn(h, q), ok = KB.aligned(h, q), msg = $('#kbMsg');
+    $('#kbHead').textContent = Math.round(h) + '°';
+    msg.textContent = ok ? 'Kıbleye dönüksünüz' : Math.round(Math.abs(t)) + '° ' + (t > 0 ? 'sağa' : 'sola') + ' dönün';
+    msg.classList.toggle('ok', ok); dial.classList.toggle('ok', ok);
+    $('#kbHint').textContent = ok ? 'Kâbe tam karşınızda.' : 'Telefonu düz tutun ve yavaşça kendi çevrenizde dönün.';
+  }, () => { const m = $('#kbMsg'); if (m && m.textContent.startsWith('Pusula bekleniyor')) { m.textContent = 'Pusula bulunamadı'; $('#kbHint').textContent = 'Telefonunuzda yön algılayıcı (pusula) yok ya da çalışmıyor. Aşağıdaki açıyı, bildiğiniz bir yönden (ör. güneşin doğduğu taraf doğudur) yararlanarak kullanabilirsiniz.'; } });
 }
 
 /* ---------- Dini eğitim (dini.js) ---------- */

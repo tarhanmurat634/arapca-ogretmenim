@@ -25,6 +25,7 @@ import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
 import * as DN from './dini.js';
 import * as NZ from './namaz.js';
+import * as KB from './kible.js';
 import * as LS from './lisans.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
@@ -52,13 +53,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -376,6 +377,7 @@ export function rehber(c) {
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
+  <button class="mode" data-go="kible"><b>🧭 Kıble yönü</b><small>${(() => { const ct = S.city && P.city(c.data.cities, S.city); return ct ? esc(ct.name) + ' için kıble ' + Math.round(KB.bearing(ct.lat, ct.lon)) + '° · pusula ile bulun' : 'Şehrinizi seçin, pusula ile kıbleyi bulun.'; })()}</small></button>
   <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre ve hac rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
@@ -1022,4 +1024,24 @@ export function namaz(c) {
       ${st.id === 'selam' ? '<div class="btns"><button class="btn alt" data-nzt>📿 Namaz tesbihatı</button></div>' : ''}</div>
     <div class="nzbar"><button class="btn alt" id="nzPrev"${i === 0 ? ' disabled' : ''}>‹ Geri</button><b>${i + 1} / ${L.length}</b><button class="btn gold" id="nzNext"${i === L.length - 1 ? ' disabled' : ''}>İleri ›</button></div>
     ${N.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(N.note)}</p>`}`;
+}
+
+/* ---------- Kıble yönü (kible.js) ---------- */
+export function kible(c) {
+  const { S, data } = c, ct = S.city && P.city(data.cities, S.city);
+  const sel = `<label for="citySel" class="muted">Şehir</label><select id="citySel"><option value="">Şehir seçin</option>${data.cities.map(x => `<option value="${x[0]}" ${S.city === x[0] ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</select>`;
+  const head = `${backBtn('rehber')}<h1>Kıble yönü</h1>`;
+  if (!ct) return head + sel + '<p class="muted">Kıble yönünü hesaplamak için şehrinizi seçin. Konum izni gerekmez.</p>';
+  const q = Math.round(KB.bearing(ct.lat, ct.lon)), km = Math.round(KB.distance(ct.lat, ct.lon));
+  if (km < 25) return head + sel + `<div class="card"><b>🕋 ${esc(ct.name)}</b><p style="margin:6px 0 0">Kâbe'ye çok yakınsınız. Burada pusula yerine Kâbe'yi ya da Mescid-i Haram'ın yönünü görerek yönelin; şehir içindeki her noktada kıble yönü farklıdır.</p></div>`;
+  const ticks = [['K', 0], ['D', 90], ['G', 180], ['B', 270]].map(([t, a]) => `<text x="${100 + 78 * Math.sin(a * Math.PI / 180)}" y="${100 - 78 * Math.cos(a * Math.PI / 180) + 6}" text-anchor="middle" class="kbt${t === 'K' ? ' n' : ''}">${t}</text>`).join('');
+  return head + sel + `<div class="kbbox"><div class="kbwrap">
+    <svg id="kbDial" viewBox="0 0 200 200" class="kbdial"><circle cx="100" cy="100" r="94" class="kbring"/>${ticks}
+      <g transform="rotate(${q} 100 100)"><line x1="100" y1="100" x2="100" y2="22" class="kbq"/><text x="100" y="20" text-anchor="middle" font-size="22">🕋</text></g></svg>
+    <svg viewBox="0 0 200 200" class="kbneedle"><polygon points="100,30 106,100 94,100" /><circle cx="100" cy="100" r="6"/></svg></div>
+    <p class="kbdeg"><b id="kbHead">–</b><br><small class="muted">Telefonun yönü</small></p>
+    <h2 id="kbMsg" class="kbmsg">Pusula bekleniyor…</h2>
+    <p class="muted" id="kbHint" style="text-align:center;margin-top:0">Telefonu düz tutun ve yavaşça kendi çevrenizde dönün.</p></div>
+    <div class="card"><b>🕋 ${esc(ct.name)} için kıble: ${q}°</b><p class="muted" style="margin:4px 0 0">Kuzeyden saat yönünde ${q} derece · Kâbe'ye kuş uçuşu ${km.toLocaleString('tr-TR')} km</p></div>
+    <p class="muted" style="font-size:14px">Yön, seçtiğiniz il merkezinin koordinatına göre hesaplanır; aynı il içinde fark çok küçüktür. Pusula metal eşyalardan, mıknatıslardan ve elektronik cihazlardan etkilenir. Yön tutarsız görünürse telefonu havada birkaç kez 8 çizerek hareket ettirin. Kesin yön için caminin kıblesini esas alın.</p>`;
 }

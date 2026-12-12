@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.6.0 (2026-12-12)
+- **🧭 Kıble yönü** (Rehber): Seçilen şehre göre kıble açısı ve Kâbe'ye uzaklık hesaplanır; pusula, telefonun yön algılayıcısıyla kıbleyi gösterir ("45° sağa dönün", "Kıbleye dönüksünüz"). İnternet ve konum izni gerekmez. Pusulası olmayan telefonda kıble açısı yazıyla gösterilir; Mekke seçiliyse pusula yerine Kâbe'yi görerek yönelme notu çıkar.
+
 ## 2.5.0 (2026-12-12)
 - **🧎 Namaz nasıl kılınır?** (Rehber): Dört mezhebe göre (Hanefî, Şâfiî, Mâlikî, Hanbelî) adım adım namaz rehberi: sabah (2 rekât), akşam (3 rekât) ve dört rekâtlı namazlar. Her adımda mezhebin farkları (ellerin bağlanışı, el kaldırma, secdeye iniş, oturuş, kunut, selam), söylenen sözlerin Arapçası ve okunuşu, okunacak dualar (Ettehiyyâtü, salli-bârik, Rabbenâ) ve Fâtiha'ya geçiş düğmesi var. 🔊 düğmesi adımın Türkçe açıklamasını sesli okur. Seçilen mezhep saklanır. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
 
