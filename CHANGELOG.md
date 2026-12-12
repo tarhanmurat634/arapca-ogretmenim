@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.0.0 (2026-12-12)
+- **2.0.0: Google Play kapalı test için ilk paket.** 1.13.2 ile aynı içerik. Hafız sesi Play sürümünde kayıt izni gelene kadar kapalıdır; dini içerikteki "kontrol aşamasındadır" notları kontrol bitene kadar durur.
+
 ## 1.13.2 (2026-12-12)
 - **Sure dinlerken tekrar sayısı değiştirilebilir:** "Her ayeti kaç kez okusun?" seçimi okuma sırasında da hemen geçerli olur (azaltınca kalan tekrarlar atlanır, artırınca o ayetten itibaren uygulanır). Sure başındaki besmele bir kez okunur.
 - Düzeltme: Sure sayfasında ayetin yanındaki 🔊 (tek ayet dinle) düğmesi 1.13.0'dan beri çalışmıyordu (hızlı tur oyunuyla aynı düğme adı). Düzeltildi.
