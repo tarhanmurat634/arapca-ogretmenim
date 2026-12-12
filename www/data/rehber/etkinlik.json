@@ -1,0 +1,252 @@
+{
+ "note": "Küçükler makas, yapıştırıcı ve boncuk gibi malzemeleri bir büyüğün yanında kullanmalıdır.",
+ "items": [
+  {
+   "id": "fener",
+   "icon": "🏮",
+   "title": "Kâğıttan Ramazan feneri",
+   "time": "30 dk",
+   "level": "Kolay",
+   "mat": [
+    "Renkli karton (A4)",
+    "Makas",
+    "Yapıştırıcı",
+    "İp veya kurdele",
+    "Cetvel ve kalem"
+   ],
+   "steps": [
+    "Kartonu uzun kenarından ikiye katlayın.",
+    "Katlanan kenardan başlayıp karşı kenara 2 cm kalana kadar, 2 cm arayla düz çizgiler çizin.",
+    "Çizgileri büyük birinin yardımıyla makasla kesin.",
+    "Kartonu açın ve kısa kenarlarını birleştirip yapıştırarak silindir yapın; fener şişkin görünecek.",
+    "Üst tarafa 1 cm genişliğinde bir kâğıt şerit yapıştırarak sap yapın.",
+    "Feneri iple pencereye ya da iftar sofrasının yanına asın."
+   ],
+   "ar": "فَانُوس",
+   "tl": "fânûs",
+   "tr": "fener",
+   "tip": "Ramazan ayında evinizi süslemek için birkaç renkte fener yapıp bir ipe dizebilirsiniz."
+  },
+  {
+   "id": "hilal",
+   "icon": "🌙",
+   "title": "Hilal ve yıldız süsü",
+   "time": "20 dk",
+   "level": "Kolay",
+   "mat": [
+    "Sarı ve beyaz karton",
+    "Makas",
+    "Kalem",
+    "Bardak veya kapak (daire çizmek için)",
+    "İp, bant"
+   ],
+   "steps": [
+    "Bardağın ağzını sarı kartona koyup bir daire çizin.",
+    "Bardağı biraz kaydırıp ikinci bir daire çizin; iki daire arasında kalan ince parça hilaldir.",
+    "Hilali kesin.",
+    "Beyaz kartona beş köşeli küçük yıldızlar çizip kesin.",
+    "Yıldızları farklı uzunluktaki iplere bantlayın ve hilalin altına asın."
+   ],
+   "ar": "هِلَال",
+   "tl": "hilâl",
+   "tr": "hilal, yeni ay",
+   "tip": "Hicrî aylar hilalin görülmesiyle başlar. Akşamları gökyüzüne bakıp ayın şeklini birkaç gün takip edebilirsiniz."
+  },
+  {
+   "id": "kabe",
+   "icon": "🕋",
+   "title": "Kâbe maketi",
+   "time": "40 dk",
+   "level": "Orta",
+   "mat": [
+    "Küp şeklinde küçük bir kutu",
+    "Siyah kâğıt veya siyah boya",
+    "Sarı (altın renkli) kâğıt şerit",
+    "Yapıştırıcı",
+    "Makas"
+   ],
+   "steps": [
+    "Kutunun her yüzünü siyah kâğıtla kaplayın ya da siyaha boyayın.",
+    "Sarı kâğıttan 1–2 cm genişliğinde uzun bir şerit kesin.",
+    "Şeridi kutunun üst kısmına, dört yüzü dolaşacak şekilde kuşak gibi yapıştırın.",
+    "Bir yüzün alt köşesine yakın sarı küçük bir dikdörtgen yapıştırarak kapıyı yapın.",
+    "Maketi düz bir yere koyun; etrafına daire şeklinde küçük kâğıt insanlar dizerek tavafı canlandırabilirsiniz."
+   ],
+   "ar": "الْكَعْبَة",
+   "tl": "el-Kâbe",
+   "tr": "Kâbe",
+   "tip": "Kâbe, Mekke’deki Mescid-i Harâm’ın ortasındadır. Müslümanlar namazda Kâbe’nin bulunduğu yöne, kıbleye döner."
+  },
+  {
+   "id": "tesbih",
+   "icon": "📿",
+   "title": "Kendi tesbihini yap",
+   "time": "30 dk",
+   "level": "Kolay",
+   "mat": [
+    "33 adet boncuk",
+    "1 adet büyük boncuk (imame)",
+    "2 adet farklı renk boncuk (durak, isteğe bağlı)",
+    "Sağlam ip veya misina",
+    "Makas"
+   ],
+   "steps": [
+    "İpin bir ucuna, boncuklar kaçmasın diye düğüm atın.",
+    "Boncukları ipe tek tek dizin; 11. ve 22. boncuktan sonra birer durak boncuğu koyarak tesbihi üçe bölebilirsiniz.",
+    "33 boncuk dizildikten sonra ipin iki ucunu birleştirip düğümleyin.",
+    "İki ucu büyük boncuktan (imameden) geçirip tekrar düğümleyin.",
+    "Fazla ipi kesin. Tesbihiniz hazır; namazdan sonra 33’er kez tesbih çekebilirsiniz."
+   ],
+   "ar": "مِسْبَحَة",
+   "tl": "misbaha",
+   "tr": "tesbih",
+   "tip": "Küçük çocuklar boncuk yutabilir; boncuklu işleri bir büyüğün gözetiminde yapın."
+  },
+  {
+   "id": "cami",
+   "icon": "🕌",
+   "title": "Cami maketi",
+   "time": "45 dk",
+   "level": "Orta",
+   "mat": [
+    "Ayakkabı kutusu",
+    "İki adet kâğıt havlu rulosu",
+    "Plastik top yarısı veya kâğıttan kubbe",
+    "Boya veya renkli kâğıt",
+    "Yapıştırıcı, makas"
+   ],
+   "steps": [
+    "Ayakkabı kutusunu ters çevirip boyayın; bu caminin gövdesi olacak.",
+    "Kutunun üstünün ortasına kubbeyi yapıştırın.",
+    "Kâğıt havlu rulolarını boyayıp minare olarak kutunun iki yanına dik yapıştırın.",
+    "Rulo uçlarına kâğıttan külah yapıp yapıştırın; minareye şerefe için ince bir kâğıt halka ekleyin.",
+    "Gövdeye kemerli kapı ve pencereler çizin."
+   ],
+   "ar": "مَسْجِد",
+   "tl": "mescid",
+   "tr": "mescit, cami",
+   "tip": "Minareden ezan okunur; ezan okuyana müezzin denir. Uygulamadaki Müezzinlik bölümüne de göz atabilirsiniz.",
+   "go": "muezzin"
+  },
+  {
+   "id": "iyilik",
+   "icon": "🫙",
+   "title": "İyilik kavanozu",
+   "time": "15 dk + her gün",
+   "level": "Kolay",
+   "mat": [
+    "Boş, temiz bir kavanoz",
+    "Renkli kâğıtlar",
+    "Kalem",
+    "Etiket veya kurdele"
+   ],
+   "steps": [
+    "Kavanozu etiket ve kurdeleyle süsleyin, üzerine “İyilik kavanozu” yazın.",
+    "Renkli kâğıtları küçük şeritler hâlinde kesin.",
+    "Her gün yaptığınız bir iyiliği (anneye yardım, selam vermek, paylaşmak gibi) bir şeride yazın.",
+    "Şeridi katlayıp kavanoza atın.",
+    "Hafta sonu kavanozu birlikte açıp yapılan iyilikleri okuyun."
+   ],
+   "ar": "حَسَنَة",
+   "tl": "hasene",
+   "tr": "iyilik, güzel iş",
+   "tip": "Ramazan ayında her gün bir şerit atarak bayrama kadar kavanozu doldurmayı hedefleyebilirsiniz."
+  },
+  {
+   "id": "zincir",
+   "icon": "⛓️",
+   "title": "Ramazan zinciri (geri sayım)",
+   "time": "30 dk",
+   "level": "Kolay",
+   "mat": [
+    "Renkli kâğıtlar",
+    "Makas",
+    "Yapıştırıcı veya zımba",
+    "Kalem"
+   ],
+   "steps": [
+    "Kâğıtlardan 30 adet, yaklaşık 2 × 15 cm şerit kesin.",
+    "Şeritleri 1’den 30’a kadar numaralayın.",
+    "30 numaralı şeridi halka yapıp yapıştırın.",
+    "Sıradaki şeridi önceki halkanın içinden geçirip yapıştırarak zinciri 1’e kadar uzatın.",
+    "Zinciri asın; Ramazan’ın her günü bir halka koparın. Halkalar bitince bayram gelmiş demektir."
+   ],
+   "ar": "رَمَضَان",
+   "tl": "Ramazân",
+   "tr": "Ramazan ayı",
+   "tip": "Her halkanın içine o gün okunacak kısa bir dua ya da yapılacak bir iyilik yazabilirsiniz."
+  },
+  {
+   "id": "seccade",
+   "icon": "🧎",
+   "title": "Seccade tasarla",
+   "time": "25 dk",
+   "level": "Kolay",
+   "mat": [
+    "Büyük beyaz kâğıt veya karton",
+    "Kurşun kalem, cetvel",
+    "Boya kalemleri"
+   ],
+   "steps": [
+    "Kâğıdı dik tutun ve kenarlarından 2 cm içeriye bir çerçeve çizin.",
+    "Üst tarafa, mihrap gibi kemerli bir şekil çizin.",
+    "Kemerin içini ve çerçeveyi tekrar eden desenlerle (çiçek, yıldız, geometrik şekil) süsleyin.",
+    "Seccadelerde insan ve hayvan resmi yerine desenler kullanılır; siz de desen tercih edin.",
+    "Boyayıp duvarınıza asın."
+   ],
+   "ar": "سَجَّادَة",
+   "tl": "seccâde",
+   "tr": "seccade",
+   "tip": "Seccade kelimesi “secde” ile aynı köktendir: üzerinde secde edilen yer."
+  },
+  {
+   "id": "bayram",
+   "icon": "💌",
+   "title": "Bayram kartı",
+   "time": "20 dk",
+   "level": "Kolay",
+   "mat": [
+    "Renkli karton",
+    "Boya kalemleri",
+    "Sim veya çıkartma (isteğe bağlı)"
+   ],
+   "steps": [
+    "Kartonu ikiye katlayıp kart yapın.",
+    "Ön yüze hilal, yıldız, fener veya cami çizin.",
+    "İç tarafa Arapça “عِيد مُبَارَك” (îd mübârek: bayramınız mübarek olsun) yazın; altına Türkçesini ekleyin.",
+    "Kartı göndereceğiniz kişinin adını ve kendi adınızı yazın.",
+    "Bayram sabahı büyüklerinize verin."
+   ],
+   "ar": "عِيد",
+   "tl": "îd",
+   "tr": "bayram",
+   "tip": "Bayramda büyüklerin eli öpülür, küçükler sevindirilir, küs olanlar barıştırılır."
+  },
+  {
+   "id": "kible",
+   "icon": "🧭",
+   "title": "Evinde kıbleyi işaretle",
+   "time": "15 dk",
+   "level": "Kolay",
+   "mat": [
+    "Karton",
+    "Makas",
+    "Kalem",
+    "Bant",
+    "Telefon (uygulamadaki Kıble yönü bölümü)"
+   ],
+   "steps": [
+    "Kartondan büyük bir ok çizip kesin; üzerine “Kıble” yazın.",
+    "Uygulamada Rehber > Kıble yönü bölümünü açın ve şehrinizi seçin.",
+    "Telefonu düz tutup pusulanın gösterdiği yöne dönün.",
+    "Oku, ucu kıbleyi gösterecek şekilde namaz kıldığınız odanın duvarına ya da yere bantlayın.",
+    "Evdekilere kıbleyi gösterin."
+   ],
+   "ar": "قِبْلَة",
+   "tl": "kıble",
+   "tr": "kıble, namazda dönülen yön",
+   "tip": "Pusula, telefonu demir eşyalardan ve mıknatıslardan uzak tutunca daha doğru gösterir.",
+   "go": "kible"
+  }
+ ]
+}

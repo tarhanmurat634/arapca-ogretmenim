@@ -42,6 +42,7 @@ export const DEFAULTS = () => ({
   hiz: {},      // Hızlı tur oyunları: id -> {best, n, d}
   mezhep: 'hanefi',   // Namaz rehberinde seçili mezhep
   dini: {},     // Dini eğitim etkinlikleri: id -> {best, n, d, seen}
+  etkinlik: {}, // El işi ve etkinlik: id -> yapıldığı gün
   defter: [],    // Defterim: çeviriden kaydedilen cümleler {id, from, to, src, out, d, b, due} (yalnızca telefonda)
   onboarded: false,
   fx: { snd: true, vib: true },  // ses efekti, titreşim

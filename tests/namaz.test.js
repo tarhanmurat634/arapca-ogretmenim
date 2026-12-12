@@ -67,3 +67,13 @@ test('esmâ-ül hüsnâ: 99 isim, sıra, kayıt adları, telefon sesi yok', () =
   const k = readFileSync(new URL('../scripts/dua-kayit.mjs', import.meta.url), 'utf8'); assert.match(k, /esma-/);
   assert.match(readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8'), /rehber\/esma\.json/);
 });
+
+test('el işi ve etkinlik: kartlar, adımlar, kelimeler, bağlantılar', () => {
+  const A = JSON.parse(readFileSync(new URL('../www/data/rehber/etkinlik.json', import.meta.url), 'utf8'));
+  assert.ok(A.items.length >= 8); assert.match(A.note, /büyüğün/);
+  assert.equal(new Set(A.items.map(x => x.id)).size, A.items.length);
+  for (const x of A.items) { assert.ok(x.steps.length >= 4 && x.mat.length >= 2, x.id); assert.match(x.ar, /^[؀-ۿ\s]+$/, x.id); assert.ok(!x.go || ['kible', 'muezzin'].includes(x.go)); }
+  const v = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8');
+  assert.equal((v.match(/data-go="etkinlik"/g) || []).length, 2, 'Rehber ve Dini eğitimden açılır');
+  assert.match(readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8'), /rehber\/etkinlik\.json/);
+});

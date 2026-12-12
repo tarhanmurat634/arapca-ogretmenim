@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.11.0 (2026-12-12)
+- **🎨 El işi ve etkinlik** (Rehber ve Dini eğitim): Evde ailece yapılacak 10 el işi: Ramazan feneri, hilal ve yıldız süsü, Kâbe maketi, kendi tesbihini yap, cami maketi, iyilik kavanozu, Ramazan zinciri, seccade tasarla, bayram kartı ve evinde kıbleyi işaretle. Her birinde malzemeler, tek tek işaretlenen adımlar, bir Arapça kelime (🔊 ile dinlenir), kısa bilgi ve "🎉 Yaptım!" düğmesi var; yapılanlar listede ✓ ile görünür. Küçüklerin makas ve boncuğu bir büyükle kullanması hatırlatılır.
+
 ## 2.10.0 (2026-12-12)
 - **✨ Esmâ-ül Hüsnâ** (Rehber): Allah'ın 99 güzel ismi; her birinin Arapçası, okunuşu ve anlamı. **📋 Liste** ile hepsi görülür, bir isme dokununca **🃏 Tek tek** görünümünde büyük olarak açılır; ‹ Önceki / Sonraki › ile gezilir. İsimler telefonun yapay sesiyle okunmaz: bir hocanın sesiyle kaydı eklenince (her isim için `esma-1.mp3` … `esma-99.mp3`, hepsi için `esma.mp3`) dinleme düğmeleri kendiliğinden çıkar. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
 
