@@ -37,7 +37,7 @@ Bu dosya, hangi özelliğin hangi sırayla yapılacağını gösterir. Yeni bir 
 | 1.9 | **Diyaloglar ve kısa hikâyeler:** seviyeye göre, sesli, rol oyunu (siz bir tarafı söylersiniz). Yeni oyunlar (hızlı tur) ödül olarak açılır | Kelime ve dilbilgisinden sonra gerçek kullanım |
 | 2.0 | **Google Play yayını** (önce kapalı test, sonra herkese). Yayından önce zorunlu olanlar: gizlilik politikası (mikrofon izni nedeniyle Play ister), Play yükleme anahtarı (sizde saklanır), Play geliştirici hesabı (tek seferlik ücret; kullanıcı onayıyla, paylaşmaya hazır olunca). Not: GitHub'dan dosyayla kurulumda Play Protect "tanınmayan geliştirici" uyarısı verebilir; Play'den dağıtımda bu uyarı çıkmaz | Dağıtım ve otomatik güncelleme |
 | 2.x | **Kişiselleştirme ve koruma** (kullanım başlayınca): görünüm ayarları, favoriler, kelimeye not, kendi kelimelerim, düzeltme önerisi; lisans ve telif satırı, Lisanslar sayfası, sahiplik kontrol listesi, depoyu gizleme, alan adı, marka tescili | Kullanıcı geri bildirimine göre şekillenir |
-| Ayrı depo | **İngilizce Öğretmenim:** ayrı depoda, bu kodun kopyasıyla başlar. Plan: [INGILIZCE_PLAN.md](INGILIZCE_PLAN.md) | Kullanıcı isteğiyle öne alındı; Arapça uygulamanın sırasını etkilemez |
+| 2.x | **Öğretmenim ailesi:** aynı koddan ayrı uygulamalar (ör. İngilizce Öğretmenim). Altyapı şimdiden dil ayarı tek dosyada olacak şekilde hazırlanır | Arapça yayınlandıktan sonra |
 | Sonra | Hesap ve bulut yedek, yapay zekâ öğretmen, web sürümü, abonelik | Sunucu ve maliyet gerektirir. Her biri ayrıca onay ister |
 
 ## Yayına hazırlık (2.0 öncesi)
