@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.13.0 (2026-12-12)
+- **📋 Kaza takibi** (Rehber): **Kaza namazı** sayacı: sabah, öğle, ikindi, akşam, yatsı ve vitir (Hanefî) için ayrı borç; "✓ Kıldım" ile düşer, yanlışlıkla basılırsa geri alınır, "bugün kaç kaza kıldınız" görünür. Kılınmayan gün, ay veya yıllar "Toplu ekle" ile, onay sorularak eklenir. **Oruç** bölümünde kaza orucu borcu ve 30 günlük Ramazan takvimi (✓ tuttum / ✗ tutamadım; yıllar ayrı); tutulamayan günler tek dokunuşla borca eklenir, aynı gün iki kez eklenmez. Bilgiler yalnızca telefonda saklanır; Rehber düğmesinde kalan borç görünür.
+
 ## 2.12.0 (2026-12-12)
 - **💬 Namazda ne diyorum?** (Rehber ve Namaz sayfası): Namazda ve tesbihatta söylenen 13 söz kelime kelime: tekbir, Sübhâneke, rükû ve secde tesbihleri, rükûdan doğrulurken söylenenler, Ettehiyyâtü, Allâhümme salli/bârik, selam, Allâhümme ente's-selâm, tesbihat sözleri ve ezan. Her kelimenin Arapçası, okunuşu ve anlamı yan yana. **📖 Anlamıyla** okunur, **🙈 Gizli** modunda anlam tahmin edilip kelimeye dokunularak açılır, **🎯 Kendini dene** ile her kelimenin anlamı üç şıktan bulunur; tam bilinen sözlere ✓ konur. Ayet olan dualar, meal verilmemesi için bu bölüme alınmadı. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
 

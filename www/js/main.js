@@ -8,6 +8,7 @@ import * as CV from './ceviri.js';
 import * as H from './harf.js';
 import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
+import * as KZ from './kaza.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -43,7 +44,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -471,6 +472,16 @@ const actions = {
     if (!nid) return toast('Bu zorlukta başka soru kalmadı.'); z.ids[z.i] = nid; z.jpas = true; dnQ(); render(); },
   yQuit() { const z = ui.dn; if (!z || z.id !== 'yar' || z.over || z.q.pick != null && z.q.opts[z.q.pick] !== dnItem().o[0]) return; z.over = 'quit'; z.score = DN.prize(z.c); dnNext(); },
   mzPrev() { if (ui.mz.i > 0) { dkStop(); HZ.stop(); ui.mz.i--; render(); window.scrollTo(0, 0); } },
+  kzGeri() { if (!ui.kz.last) return; KZ.geri(S, ui.kz.last, dayKey()); ui.kz.last = null; save(); render(); },
+  kzEkle() { const m = $('#kzMiktar'), v = $('#kzVitir'); ui.kz.miktar = m ? m.value : ''; ui.kz.vitir = v ? v.checked : true;
+    const n = Math.floor(Number(ui.kz.miktar)); if (!(n > 0)) return toast('Önce bir sayı yazın.'); ui.kz.conf = { d: n * KZ.BIRIM[ui.kz.birim], vitir: ui.kz.vitir, n }; render(); },
+  kzOnay() { const f = ui.kz.conf; if (!f) return; KZ.toplu(S, f.n, ui.kz.birim, f.vitir); ui.kz.conf = null; ui.kz.miktar = ''; ui.kz.last = null; save(); toast('Kaza borcu eklendi.'); render(); },
+  kzVaz() { ui.kz.conf = null; render(); },
+  kzOrucEksi() { if (KZ.oruc(S, -1)) { FX.feedback(S, true); save(); } render(); },
+  kzOrucArti() { KZ.oruc(S, 1); save(); render(); },
+  kzYPrev() { ui.kz.y--; render(); },
+  kzYNext() { ui.kz.y++; render(); },
+  kzRamEkle() { const n = KZ.ramEkle(S, ui.kz.y); save(); if (n) toast(n + ' gün kaza orucu borcunuza eklendi.'); render(); },
   anNext() { const q = ui.an.q; if (!q) return; if (q.i + 1 < q.ks.length) { q.i++; anQ(); render(); return; }
     q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
   anAgain() { anTest(); render(); },
@@ -728,6 +739,11 @@ document.addEventListener('click', e => {
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
   else if (d.ynb != null) yarPick(+d.ynb);
+  else if (d.kzm) { ui.kz.m = d.kzm; ui.kz.conf = null; render(); }
+  else if (d.kzb) { const m = $('#kzMiktar'), v = $('#kzVitir'); if (m) ui.kz.miktar = m.value; if (v) ui.kz.vitir = v.checked; ui.kz.birim = d.kzb; render(); }
+  else if (d.kzp) { KZ.add(S, d.kzp, 1); ui.kz.last = null; save(); render(); }
+  else if (d.kzk) { if (KZ.kildim(S, d.kzk, dayKey())) { ui.kz.last = d.kzk; FX.feedback(S, true); save(); } render(); }
+  else if (d.kzd != null) { KZ.cycle(S, ui.kz.y, +d.kzd); save(); render(); }
   else if (d.anx) { ui.an = { id: d.anx, m: ui.an.m, open: [], q: null }; if (ui.an.m === 'test') anTest(); render(); }
   else if (d.anm) { ui.an.m = d.anm; ui.an.open = []; if (d.anm === 'test') anTest(); render(); }
   else if (d.anw != null) { const k = +d.anw, o = ui.an.open; if (ui.an.m === 'gizli') { ui.an.open = o.includes(k) ? o.filter(x => x !== k) : [...o, k]; render(); } }

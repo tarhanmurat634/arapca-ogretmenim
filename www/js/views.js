@@ -29,6 +29,7 @@ import * as KB from './kible.js';
 import * as LS from './lisans.js';
 import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
+import * as KZ from './kaza.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
@@ -54,13 +55,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -383,6 +384,7 @@ export function rehber(c) {
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="namaz"><b>🧎 Namaz nasıl kılınır?</b><small>Dört mezhebe göre adım adım: sabah, akşam ve dört rekâtlı namazlar.</small></button>
+  <button class="mode" data-go="kaza"><b>📋 Kaza takibi</b><small>${(() => { const n = KZ.toplam(S), o = KZ.get(S).oruc; return n || o ? `${n ? n + ' kaza namazı' : ''}${n && o ? ', ' : ''}${o ? o + ' gün kaza orucu' : ''} kaldı.` : 'Kaza namazı sayacı, Ramazan oruç takvimi ve kaza orucu.'; })()}</small></button>
   <button class="mode" data-go="anlam"><b>💬 Namazda ne diyorum?</b><small>Namazda söylenen sözler kelime kelime: her Arapça kelimenin anlamı.</small></button>
   <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
   <button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Fener, Kâbe maketi, tesbih, iyilik kavanozu… Adım adım, her birinde bir Arapça kelime.</small></button>
@@ -1074,6 +1076,34 @@ export function kible(c) {
 }
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
+/* ---------- Kaza takibi (kaza.js): yalnızca telefonda saklanır ---------- */
+export function kaza(c) {
+  const { S, ui } = c, z = ui.kz, K = KZ.get(S), today = dayKey();
+  const head = `${backBtn('rehber')}<h1>📋 Kaza takibi</h1><div class="seg"><button data-kzm="namaz" aria-pressed="${z.m === 'namaz'}">🧎 Kaza namazı</button><button data-kzm="oruc" aria-pressed="${z.m === 'oruc'}">🌙 Oruç</button></div>`;
+  const foot = '<p class="muted" style="font-size:14px">🔒 Bu bilgiler yalnızca telefonunuzda saklanır. Kaza borcunun hesabı ve kılınış sırası mezhebe göre değişebilir; emin olmadığınız durumda hocanıza danışın.</p>';
+  if (z.m === 'oruc') {
+    const y = z.y, R = KZ.ram(S, y), n = KZ.ramSay(S, y), yeni = n.kaza - ((K.ramEk || {})[y] || 0);
+    return head + `<div class="card kzo"><div class="grow"><b>Kaza orucu borcu</b><div class="kzn">${K.oruc}</div><small class="muted">gün</small></div>
+        <div class="btns" style="justify-content:center"><button class="btn alt" id="kzOrucEksi"${K.oruc ? '' : ' disabled'}>✓ Bir gün tuttum</button><button class="btn alt" id="kzOrucArti">＋ Borç ekle</button></div></div>
+      <div class="card"><div class="row"><button class="ib ghost" id="kzYPrev" aria-label="Önceki yıl">‹</button><b class="grow" style="text-align:center">Ramazan ${y}</b><button class="ib ghost" id="kzYNext" aria-label="Sonraki yıl">›</button></div>
+        <p class="muted" style="margin:4px 0 8px;font-size:14px">Güne dokunun: bir kez ✓ tuttum, iki kez ✗ tutamadım, üç kez boş.</p>
+        <div class="kzg">${R.map((v, d) => `<button class="kzd${v === 1 ? ' ok' : v === 2 ? ' bad' : ''}" data-kzd="${d}" aria-label="${d + 1}. gün">${d + 1}<span>${v === 1 ? '✓' : v === 2 ? '✗' : ''}</span></button>`).join('')}</div>
+        <p style="margin:8px 0 0">✓ ${n.tuttu} gün tuttunuz${n.kaza ? ` · ✗ ${n.kaza} gün tutamadınız` : ''}</p>
+        ${yeni > 0 ? `<div class="btns"><button class="btn gold" id="kzRamEkle">Tutamadığım ${yeni} günü kaza borcuma ekle</button></div>` : ''}</div>` + foot;
+  }
+  const rows = KZ.VAKIT.map(([v, t]) => `<div class="kzr"><b class="grow">${t}${v === 'vitir' ? ' <small class="muted">(Hanefî)</small>' : ''}</b><span class="kzn">${K.n[v]}</span>
+    <button class="ib ghost" data-kzp="${v}" aria-label="${t} borcunu bir artır">＋</button><button class="btn" data-kzk="${v}"${K.n[v] ? '' : ' disabled'}>✓ Kıldım</button></div>`).join('');
+  const cf = z.conf;
+  const toplu = cf ? `<div class="card" style="border-color:#c8901e"><b>Emin misiniz?</b><p style="margin:6px 0">${KZ.VAKIT.filter(([v]) => v !== 'vitir' || cf.vitir).map(x => x[1]).join(', ')} vakitlerinin her birine <b>${cf.d}</b> kaza eklenecek.</p>
+      <div class="btns"><button class="btn gold" id="kzOnay">Evet, ekle</button><button class="btn alt" id="kzVaz">Vazgeç</button></div></div>`
+    : `<details class="card"${K.n.sabah || K.n.ogle ? '' : ' open'}><summary><b>Toplu ekle</b> <small class="muted">(ör. kılınmayan yıllar)</small></summary>
+      <div class="row" style="margin-top:8px;gap:8px"><input id="kzMiktar" type="number" min="1" inputmode="numeric" value="${esc(z.miktar || '')}" placeholder="Sayı" style="width:90px"><div class="seg" style="flex:1;margin:0">${[['gun', 'gün'], ['ay', 'ay'], ['yil', 'yıl']].map(([k, t]) => `<button data-kzb="${k}" aria-pressed="${z.birim === k}">${t}</button>`).join('')}</div></div>
+      <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="kzVitir"${z.vitir ? ' checked' : ''}> Vitir namazını da ekle (Hanefî)</label>
+      <p class="muted" style="font-size:13px;margin:6px 0 0">1 ay 30 gün, 1 yıl 365 gün sayılır.</p><div class="btns"><button class="btn" id="kzEkle">Ekle</button></div></details>`;
+  return head + `<div class="card"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><b>Kalan kaza namazı</b><div class="muted" style="font-size:14px">Bugün ${KZ.bugun(S, today)} kaza kıldınız</div></div><span class="kzn kzbig">${KZ.toplam(S)}</span></div></div>
+    <div class="card kzl">${rows}${z.last ? `<div class="btns"><button class="btn alt" id="kzGeri">↶ Son “Kıldım”ı geri al (${esc((KZ.VAKIT.find(x => x[0] === z.last) || [])[1] || '')})</button></div>` : ''}</div>${toplu}` + foot;
+}
+
 /* ---------- Namazda ne diyorum? (anlam.js) ---------- */
 export function anlam(c) {
   const { S, ui, data } = c, A = data.anlam, head = `${backBtn('rehber')}<h1>💬 Namazda ne diyorum?</h1>`;
