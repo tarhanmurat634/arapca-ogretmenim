@@ -55,3 +55,15 @@ test('müezzinlik: ezan, kamet ve tesbihat adımları', () => {
   assert.match(v, /data-go="muezzin"/);
   assert.doesNotMatch(v.slice(v.indexOf('export function muezzin')), /data-say=|mzSay/, 'müezzinlikte telefon sesiyle okuma yok');
 });
+
+test('esmâ-ül hüsnâ: 99 isim, sıra, kayıt adları, telefon sesi yok', () => {
+  const E = JSON.parse(readFileSync(new URL('../www/data/rehber/esma.json', import.meta.url), 'utf8'));
+  assert.equal(E.reviewed, false); assert.equal(E.names.length, 99);
+  E.names.forEach((x, i) => { assert.equal(x.n, i + 1); assert.ok(x.ar && x.tl && x.tr, x.n); assert.match(x.ar, /^[؀-ۿ\s]+$/, x.tl); });
+  assert.equal(new Set(E.names.map(x => x.tl)).size, 99);
+  assert.equal(E.names[0].tl, 'Allah'); assert.equal(E.names[1].tl, 'er-Rahmân'); assert.equal(E.names[98].tl, 'es-Sabûr');
+  const v = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8'), f = v.slice(v.indexOf('export function esma'), v.indexOf('export function muezzin'));
+  assert.match(v, /data-go="esma"/); assert.doesNotMatch(f, /data-say=|speak/);
+  const k = readFileSync(new URL('../scripts/dua-kayit.mjs', import.meta.url), 'utf8'); assert.match(k, /esma-/);
+  assert.match(readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8'), /rehber\/esma\.json/);
+});

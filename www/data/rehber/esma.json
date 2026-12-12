@@ -1,0 +1,601 @@
+{
+ "reviewed": false,
+ "note": "Esmâ-ül Hüsnâ listesi, Türkiye'de yaygın olan Tirmizî rivayetindeki sıraya göre hazırlanmıştır; yazım, okunuş ve anlamlar hoca kontrolü bekliyor.",
+ "info": "Esmâ-ül Hüsnâ, “en güzel isimler” demektir: Allah'ın güzel isimleri. Müslümanlar Allah'ı bu isimlerle anar ve bu isimlerle dua eder.",
+ "names": [
+  {
+   "n": 1,
+   "ar": "الله",
+   "tl": "Allah",
+   "tr": "Bütün güzel isimleri kendinde toplayan, ibadete layık tek ilah"
+  },
+  {
+   "n": 2,
+   "ar": "الرَّحْمٰنُ",
+   "tl": "er-Rahmân",
+   "tr": "Dünyada bütün yaratılmışlara merhamet eden"
+  },
+  {
+   "n": 3,
+   "ar": "الرَّحِيمُ",
+   "tl": "er-Rahîm",
+   "tr": "Ahirette müminlere sonsuz merhamet eden"
+  },
+  {
+   "n": 4,
+   "ar": "الْمَلِكُ",
+   "tl": "el-Melik",
+   "tr": "Bütün kâinatın, mülkün sahibi"
+  },
+  {
+   "n": 5,
+   "ar": "الْقُدُّوسُ",
+   "tl": "el-Kuddûs",
+   "tr": "Her türlü eksiklikten uzak, tertemiz"
+  },
+  {
+   "n": 6,
+   "ar": "السَّلَامُ",
+   "tl": "es-Selâm",
+   "tr": "Esenlik veren, kullarını tehlikelerden koruyan"
+  },
+  {
+   "n": 7,
+   "ar": "الْمُؤْمِنُ",
+   "tl": "el-Mü'min",
+   "tr": "Güven veren, kalplere iman nuru veren"
+  },
+  {
+   "n": 8,
+   "ar": "الْمُهَيْمِنُ",
+   "tl": "el-Müheymin",
+   "tr": "Her şeyi gözetip koruyan"
+  },
+  {
+   "n": 9,
+   "ar": "الْعَزِيزُ",
+   "tl": "el-Azîz",
+   "tr": "İzzet sahibi, hiç yenilmeyen"
+  },
+  {
+   "n": 10,
+   "ar": "الْجَبَّارُ",
+   "tl": "el-Cebbâr",
+   "tr": "Dilediğini yaptırmaya gücü yeten, kırıkları onaran"
+  },
+  {
+   "n": 11,
+   "ar": "الْمُتَكَبِّرُ",
+   "tl": "el-Mütekebbir",
+   "tr": "Büyüklükte eşi benzeri olmayan"
+  },
+  {
+   "n": 12,
+   "ar": "الْخَالِقُ",
+   "tl": "el-Hâlık",
+   "tr": "Her şeyi yoktan yaratan"
+  },
+  {
+   "n": 13,
+   "ar": "الْبَارِئُ",
+   "tl": "el-Bâri'",
+   "tr": "Her şeyi kusursuz ve uyumlu yaratan"
+  },
+  {
+   "n": 14,
+   "ar": "الْمُصَوِّرُ",
+   "tl": "el-Musavvir",
+   "tr": "Varlıklara şekil ve suret veren"
+  },
+  {
+   "n": 15,
+   "ar": "الْغَفَّارُ",
+   "tl": "el-Gaffâr",
+   "tr": "Günahları çokça bağışlayan"
+  },
+  {
+   "n": 16,
+   "ar": "الْقَهَّارُ",
+   "tl": "el-Kahhâr",
+   "tr": "Her şeye galip gelen"
+  },
+  {
+   "n": 17,
+   "ar": "الْوَهَّابُ",
+   "tl": "el-Vehhâb",
+   "tr": "Karşılıksız, bol bol veren"
+  },
+  {
+   "n": 18,
+   "ar": "الرَّزَّاقُ",
+   "tl": "er-Rezzâk",
+   "tr": "Bütün canlıların rızkını veren"
+  },
+  {
+   "n": 19,
+   "ar": "الْفَتَّاحُ",
+   "tl": "el-Fettâh",
+   "tr": "Hayır kapılarını açan, sıkıntıları gideren"
+  },
+  {
+   "n": 20,
+   "ar": "الْعَلِيمُ",
+   "tl": "el-Alîm",
+   "tr": "Her şeyi en iyi bilen"
+  },
+  {
+   "n": 21,
+   "ar": "الْقَابِضُ",
+   "tl": "el-Kâbıd",
+   "tr": "Dilediğinin rızkını daraltan"
+  },
+  {
+   "n": 22,
+   "ar": "الْبَاسِطُ",
+   "tl": "el-Bâsıt",
+   "tr": "Dilediğinin rızkını genişleten"
+  },
+  {
+   "n": 23,
+   "ar": "الْخَافِضُ",
+   "tl": "el-Hâfıd",
+   "tr": "Dilediğini alçaltan"
+  },
+  {
+   "n": 24,
+   "ar": "الرَّافِعُ",
+   "tl": "er-Râfi'",
+   "tr": "Dilediğini yükselten"
+  },
+  {
+   "n": 25,
+   "ar": "الْمُعِزُّ",
+   "tl": "el-Muiz",
+   "tr": "Dilediğine izzet ve şeref veren"
+  },
+  {
+   "n": 26,
+   "ar": "الْمُذِلُّ",
+   "tl": "el-Müzil",
+   "tr": "Dilediğini zillete düşüren"
+  },
+  {
+   "n": 27,
+   "ar": "السَّمِيعُ",
+   "tl": "es-Semî'",
+   "tr": "Her şeyi işiten"
+  },
+  {
+   "n": 28,
+   "ar": "الْبَصِيرُ",
+   "tl": "el-Basîr",
+   "tr": "Her şeyi gören"
+  },
+  {
+   "n": 29,
+   "ar": "الْحَكَمُ",
+   "tl": "el-Hakem",
+   "tr": "Hükmeden, hakkı yerine getiren"
+  },
+  {
+   "n": 30,
+   "ar": "الْعَدْلُ",
+   "tl": "el-Adl",
+   "tr": "Mutlak adalet sahibi"
+  },
+  {
+   "n": 31,
+   "ar": "اللَّطِيفُ",
+   "tl": "el-Latîf",
+   "tr": "Lütfu bol, en ince işleri bilen"
+  },
+  {
+   "n": 32,
+   "ar": "الْخَبِيرُ",
+   "tl": "el-Habîr",
+   "tr": "Her şeyin iç yüzünden haberdar olan"
+  },
+  {
+   "n": 33,
+   "ar": "الْحَلِيمُ",
+   "tl": "el-Halîm",
+   "tr": "Cezalandırmada acele etmeyen, yumuşak davranan"
+  },
+  {
+   "n": 34,
+   "ar": "الْعَظِيمُ",
+   "tl": "el-Azîm",
+   "tr": "Büyüklüğünün sınırı olmayan"
+  },
+  {
+   "n": 35,
+   "ar": "الْغَفُورُ",
+   "tl": "el-Gafûr",
+   "tr": "Affı ve bağışlaması bol olan"
+  },
+  {
+   "n": 36,
+   "ar": "الشَّكُورُ",
+   "tl": "eş-Şekûr",
+   "tr": "Az amele çok sevap veren"
+  },
+  {
+   "n": 37,
+   "ar": "الْعَلِيُّ",
+   "tl": "el-Aliyy",
+   "tr": "Pek yüce olan"
+  },
+  {
+   "n": 38,
+   "ar": "الْكَبِيرُ",
+   "tl": "el-Kebîr",
+   "tr": "Pek büyük olan"
+  },
+  {
+   "n": 39,
+   "ar": "الْحَفِيظُ",
+   "tl": "el-Hafîz",
+   "tr": "Her şeyi koruyan"
+  },
+  {
+   "n": 40,
+   "ar": "الْمُقِيتُ",
+   "tl": "el-Mukît",
+   "tr": "Her canlının gıdasını veren"
+  },
+  {
+   "n": 41,
+   "ar": "الْحَسِيبُ",
+   "tl": "el-Hasîb",
+   "tr": "Kullarını hesaba çeken, kuluna yeten"
+  },
+  {
+   "n": 42,
+   "ar": "الْجَلِيلُ",
+   "tl": "el-Celîl",
+   "tr": "Celâl ve azamet sahibi"
+  },
+  {
+   "n": 43,
+   "ar": "الْكَرِيمُ",
+   "tl": "el-Kerîm",
+   "tr": "Keremi, cömertliği bol olan"
+  },
+  {
+   "n": 44,
+   "ar": "الرَّقِيبُ",
+   "tl": "er-Rakîb",
+   "tr": "Her an gözeten"
+  },
+  {
+   "n": 45,
+   "ar": "الْمُجِيبُ",
+   "tl": "el-Mücîb",
+   "tr": "Duaları kabul eden"
+  },
+  {
+   "n": 46,
+   "ar": "الْوَاسِعُ",
+   "tl": "el-Vâsi'",
+   "tr": "İlmi ve rahmeti her şeyi kuşatan"
+  },
+  {
+   "n": 47,
+   "ar": "الْحَكِيمُ",
+   "tl": "el-Hakîm",
+   "tr": "Her işi hikmetli olan"
+  },
+  {
+   "n": 48,
+   "ar": "الْوَدُودُ",
+   "tl": "el-Vedûd",
+   "tr": "Kullarını seven, sevilmeye en layık olan"
+  },
+  {
+   "n": 49,
+   "ar": "الْمَجِيدُ",
+   "tl": "el-Mecîd",
+   "tr": "Şanı ve şerefi yüce olan"
+  },
+  {
+   "n": 50,
+   "ar": "الْبَاعِثُ",
+   "tl": "el-Bâis",
+   "tr": "Ölüleri dirilten, peygamber gönderen"
+  },
+  {
+   "n": 51,
+   "ar": "الشَّهِيدُ",
+   "tl": "eş-Şehîd",
+   "tr": "Her şeye şahit olan"
+  },
+  {
+   "n": 52,
+   "ar": "الْحَقُّ",
+   "tl": "el-Hakk",
+   "tr": "Varlığı gerçek ve değişmeyen"
+  },
+  {
+   "n": 53,
+   "ar": "الْوَكِيلُ",
+   "tl": "el-Vekîl",
+   "tr": "Kendine güvenenlerin işini en güzel şekilde sonuçlandıran"
+  },
+  {
+   "n": 54,
+   "ar": "الْقَوِيُّ",
+   "tl": "el-Kaviyy",
+   "tr": "Pek güçlü olan"
+  },
+  {
+   "n": 55,
+   "ar": "الْمَتِينُ",
+   "tl": "el-Metîn",
+   "tr": "Gücü hiç tükenmeyen, çok sağlam"
+  },
+  {
+   "n": 56,
+   "ar": "الْوَلِيُّ",
+   "tl": "el-Veliyy",
+   "tr": "Müminlerin dostu ve yardımcısı"
+  },
+  {
+   "n": 57,
+   "ar": "الْحَمِيدُ",
+   "tl": "el-Hamîd",
+   "tr": "Övülmeye en layık olan"
+  },
+  {
+   "n": 58,
+   "ar": "الْمُحْصِي",
+   "tl": "el-Muhsî",
+   "tr": "Her şeyin sayısını bilen"
+  },
+  {
+   "n": 59,
+   "ar": "الْمُبْدِئُ",
+   "tl": "el-Mübdi'",
+   "tr": "İlk defa yaratan"
+  },
+  {
+   "n": 60,
+   "ar": "الْمُعِيدُ",
+   "tl": "el-Muîd",
+   "tr": "Öldükten sonra yeniden yaratan"
+  },
+  {
+   "n": 61,
+   "ar": "الْمُحْيِي",
+   "tl": "el-Muhyî",
+   "tr": "Hayat veren"
+  },
+  {
+   "n": 62,
+   "ar": "الْمُمِيتُ",
+   "tl": "el-Mümît",
+   "tr": "Ölümü yaratan"
+  },
+  {
+   "n": 63,
+   "ar": "الْحَيُّ",
+   "tl": "el-Hayy",
+   "tr": "Ezelî ve ebedî hayat sahibi, diri"
+  },
+  {
+   "n": 64,
+   "ar": "الْقَيُّومُ",
+   "tl": "el-Kayyûm",
+   "tr": "Her şeyi ayakta tutan"
+  },
+  {
+   "n": 65,
+   "ar": "الْوَاجِدُ",
+   "tl": "el-Vâcid",
+   "tr": "İstediğini istediği anda bulan"
+  },
+  {
+   "n": 66,
+   "ar": "الْمَاجِدُ",
+   "tl": "el-Mâcid",
+   "tr": "Kadri ve şanı büyük olan"
+  },
+  {
+   "n": 67,
+   "ar": "الْوَاحِدُ",
+   "tl": "el-Vâhid",
+   "tr": "Tek olan, eşi ve benzeri olmayan"
+  },
+  {
+   "n": 68,
+   "ar": "الصَّمَدُ",
+   "tl": "es-Samed",
+   "tr": "Hiçbir şeye muhtaç olmayan, her şeyin kendisine muhtaç olduğu"
+  },
+  {
+   "n": 69,
+   "ar": "الْقَادِرُ",
+   "tl": "el-Kâdir",
+   "tr": "Her şeye gücü yeten"
+  },
+  {
+   "n": 70,
+   "ar": "الْمُقْتَدِرُ",
+   "tl": "el-Muktedir",
+   "tr": "Kudreti sonsuz olan"
+  },
+  {
+   "n": 71,
+   "ar": "الْمُقَدِّمُ",
+   "tl": "el-Mukaddim",
+   "tr": "Dilediğini öne alan"
+  },
+  {
+   "n": 72,
+   "ar": "الْمُؤَخِّرُ",
+   "tl": "el-Muahhir",
+   "tr": "Dilediğini geriye bırakan"
+  },
+  {
+   "n": 73,
+   "ar": "الْأَوَّلُ",
+   "tl": "el-Evvel",
+   "tr": "Başlangıcı olmayan"
+  },
+  {
+   "n": 74,
+   "ar": "الْآخِرُ",
+   "tl": "el-Âhir",
+   "tr": "Sonu olmayan"
+  },
+  {
+   "n": 75,
+   "ar": "الظَّاهِرُ",
+   "tl": "ez-Zâhir",
+   "tr": "Varlığı her şeyde açıkça görünen"
+  },
+  {
+   "n": 76,
+   "ar": "الْبَاطِنُ",
+   "tl": "el-Bâtın",
+   "tr": "Zâtının mahiyeti akıllardan gizli olan"
+  },
+  {
+   "n": 77,
+   "ar": "الْوَالِي",
+   "tl": "el-Vâlî",
+   "tr": "Bütün kâinatı yöneten"
+  },
+  {
+   "n": 78,
+   "ar": "الْمُتَعَالِي",
+   "tl": "el-Müteâlî",
+   "tr": "Yaratılmışlara benzemekten pek yüce olan"
+  },
+  {
+   "n": 79,
+   "ar": "الْبَرُّ",
+   "tl": "el-Berr",
+   "tr": "İyiliği ve ihsanı bol olan"
+  },
+  {
+   "n": 80,
+   "ar": "التَّوَّابُ",
+   "tl": "et-Tevvâb",
+   "tr": "Tövbeleri kabul eden"
+  },
+  {
+   "n": 81,
+   "ar": "الْمُنْتَقِمُ",
+   "tl": "el-Müntekım",
+   "tr": "Suçluları adaletle cezalandıran"
+  },
+  {
+   "n": 82,
+   "ar": "الْعَفُوُّ",
+   "tl": "el-Afüvv",
+   "tr": "Affı çok olan"
+  },
+  {
+   "n": 83,
+   "ar": "الرَّءُوفُ",
+   "tl": "er-Raûf",
+   "tr": "Çok şefkatli olan"
+  },
+  {
+   "n": 84,
+   "ar": "مَالِكُ الْمُلْكِ",
+   "tl": "Mâlikü'l-mülk",
+   "tr": "Mülkün ebedî sahibi"
+  },
+  {
+   "n": 85,
+   "ar": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+   "tl": "Zü'l-celâli ve'l-ikrâm",
+   "tr": "Celâl ve ikram sahibi"
+  },
+  {
+   "n": 86,
+   "ar": "الْمُقْسِطُ",
+   "tl": "el-Muksit",
+   "tr": "Her işini adaletle yapan"
+  },
+  {
+   "n": 87,
+   "ar": "الْجَامِعُ",
+   "tl": "el-Câmi'",
+   "tr": "Dilediğini dilediği yerde toplayan"
+  },
+  {
+   "n": 88,
+   "ar": "الْغَنِيُّ",
+   "tl": "el-Ganiyy",
+   "tr": "Hiçbir şeye muhtaç olmayan"
+  },
+  {
+   "n": 89,
+   "ar": "الْمُغْنِي",
+   "tl": "el-Mugnî",
+   "tr": "Dilediğini zengin eden"
+  },
+  {
+   "n": 90,
+   "ar": "الْمَانِعُ",
+   "tl": "el-Mâni'",
+   "tr": "Dilemediği şeye engel olan"
+  },
+  {
+   "n": 91,
+   "ar": "الضَّارُّ",
+   "tl": "ed-Dârr",
+   "tr": "Zarar verecek şeyleri de yaratan"
+  },
+  {
+   "n": 92,
+   "ar": "النَّافِعُ",
+   "tl": "en-Nâfi'",
+   "tr": "Fayda verecek şeyleri yaratan"
+  },
+  {
+   "n": 93,
+   "ar": "النُّورُ",
+   "tl": "en-Nûr",
+   "tr": "Âlemleri nurlandıran"
+  },
+  {
+   "n": 94,
+   "ar": "الْهَادِي",
+   "tl": "el-Hâdî",
+   "tr": "Hidayete erdiren, doğru yolu gösteren"
+  },
+  {
+   "n": 95,
+   "ar": "الْبَدِيعُ",
+   "tl": "el-Bedî'",
+   "tr": "Eşsiz ve örneksiz yaratan"
+  },
+  {
+   "n": 96,
+   "ar": "الْبَاقِي",
+   "tl": "el-Bâkî",
+   "tr": "Varlığı sonsuz olan"
+  },
+  {
+   "n": 97,
+   "ar": "الْوَارِثُ",
+   "tl": "el-Vâris",
+   "tr": "Her şey yok olduktan sonra kalan, her şeyin asıl sahibi"
+  },
+  {
+   "n": 98,
+   "ar": "الرَّشِيدُ",
+   "tl": "er-Reşîd",
+   "tr": "Bütün işleri doğru ve yerinde olan"
+  },
+  {
+   "n": 99,
+   "ar": "الصَّبُورُ",
+   "tl": "es-Sabûr",
+   "tr": "Çok sabırlı olan, cezada acele etmeyen"
+  }
+ ]
+}

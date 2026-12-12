@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.10.0 (2026-12-12)
+- **✨ Esmâ-ül Hüsnâ** (Rehber): Allah'ın 99 güzel ismi; her birinin Arapçası, okunuşu ve anlamı. **📋 Liste** ile hepsi görülür, bir isme dokununca **🃏 Tek tek** görünümünde büyük olarak açılır; ‹ Önceki / Sonraki › ile gezilir. İsimler telefonun yapay sesiyle okunmaz: bir hocanın sesiyle kaydı eklenince (her isim için `esma-1.mp3` … `esma-99.mp3`, hepsi için `esma.mp3`) dinleme düğmeleri kendiliğinden çıkar. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.9.0 (2026-12-12)
 - **🎤 Yarışma** (Rehber > Dini eğitim): 10 soruluk yarışma; ilk 4 soru kolay, sonraki 3 orta, son 3 zor. Her doğru cevap bir puan basamağı çıkarır (1'den 50 puana). 5. ve 8. sorular barajdır: oraya ulaşınca yanlış cevapta bile o puan kalır. İki joker var: **½ Yarı yarıya** (bir yanlış şık kalkar) ve **⏭ Pas** (aynı zorlukta başka soru gelir). İstenince **🏳️ Çekil** ile kazanılan puanla bitirilir. 46 soru; rekor saklanır. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
 

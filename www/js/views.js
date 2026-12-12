@@ -53,13 +53,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -383,6 +383,7 @@ export function rehber(c) {
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="namaz"><b>🧎 Namaz nasıl kılınır?</b><small>Dört mezhebe göre adım adım: sabah, akşam ve dört rekâtlı namazlar.</small></button>
   <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
+  <button class="mode" data-go="esma"><b>✨ Esmâ-ül Hüsnâ</b><small>Allah'ın 99 güzel ismi: Arapçası, okunuşu ve anlamı.</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button>
   <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;
 }
@@ -1069,6 +1070,26 @@ export function kible(c) {
 }
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
+/* ---------- Esmâ-ül Hüsnâ: insan sesi kaydı (www/ses/dua/esma-N.mp3, hepsi: esma.mp3); telefon sesi yok ---------- */
+export function esma(c) {
+  const { ui, data } = c, E = data.esma, head = `${backBtn('rehber')}<h1>✨ Esmâ-ül Hüsnâ</h1>`;
+  if (!E) return head + '<p class="err">Esmâ-ül Hüsnâ yüklenemedi.</p>';
+  const K = data.duaKayit && data.duaKayit.files || {}, z = ui.es, L = E.names;
+  const play = (id, t) => K[id] ? `<button class="btn" data-dk="${id}">${ui.dk === id ? '⏹ Durdur' : '▶ ' + t}</button>` : '';
+  const anyRec = L.some(x => K['esma-' + x.n]);
+  const note = K.esma || anyRec ? '' : '<p class="muted" style="font-size:14px">🔈 İsimler telefonun yapay sesiyle okunmaz. Bir hocanın sesiyle kaydı eklenince burada dinlenebilecek.</p>';
+  const seg = `<div class="seg"><button data-esm="liste" aria-pressed="${z.m === 'liste'}">📋 Liste</button><button data-esm="kart" aria-pressed="${z.m === 'kart'}">🃏 Tek tek</button></div>`;
+  const warn = E.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(E.note)}</p>`;
+  if (z.m === 'kart') {
+    const i = Math.max(0, Math.min(z.i, L.length - 1)), x = L[i];
+    return head + seg + `<div class="card esk"><div class="muted">${x.n} / ${L.length}</div><div class="ar" dir="rtl">${esc(x.ar)}</div><b class="tl">${esc(x.tl)}</b><p>${esc(x.tr)}</p>
+      ${K['esma-' + x.n] ? `<div class="btns" style="justify-content:center">${play('esma-' + x.n, 'Dinle')}</div>` : ''}</div>
+      <div class="nzbar"><button class="btn alt" id="esPrev"${i === 0 ? ' disabled' : ''}>‹ Önceki</button><b>${x.n}</b><button class="btn gold" id="esNext"${i === L.length - 1 ? ' disabled' : ''}>Sonraki ›</button></div>${note}${warn}`;
+  }
+  return head + `<p class="muted" style="margin-top:-6px">${esc(E.info)}</p>${K.esma ? `<div class="btns">${play('esma', 'Hepsini dinle')}</div>` : ''}${seg}
+    <div class="esl">${L.map((x, k) => `<button class="esi" data-esi="${k}"><span class="no">${x.n}</span><span class="ar" dir="rtl">${esc(x.ar)}</span><b>${esc(x.tl)}</b><small>${esc(x.tr)}</small></button>`).join('')}</div>${note}${warn}`;
+}
+
 export function muezzin(c) {
   const { ui, data } = c, M = data.muezzin, head = `${backBtn('rehber')}<h1>Müezzinlik</h1>`;
   if (!M) return head + '<p class="err">Müezzinlik bölümü yüklenemedi.</p>';
