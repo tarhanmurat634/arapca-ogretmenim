@@ -56,7 +56,13 @@ Notlar:
 - **Android yedeği:** `allowBackup="true"`. Bu, kullanıcının kendi Google yedeğidir; beyan gerektirmez.
 - **Hafız sesi eklenirse:** ses dosyaları everyayah.com'dan indirilir; kullanıcıdan veri gönderilmez, beyan değişmez. Gizlilik politikasına bir satır eklenir.
 
+## 6b. Reklam kimliği (Advertising ID)
+
+Uygulama reklam kimliği kullanıyor mu? **Hayır.** (1.13.1 paketinin izin listesi kontrol edildi: `AD_ID` izni yok.)
+
 ## 7. İzin beyanları
+
+Paketteki izinler (1.13.1 APK'sından okundu, 12 Aralık 2026): INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, VIBRATE, WAKE_LOCK. Hassas izinlerden yalnızca aşağıdakiler beyan ister.
 
 ### Tam saatli alarm (SCHEDULE_EXACT_ALARM)
 

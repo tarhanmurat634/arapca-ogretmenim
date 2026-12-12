@@ -1,5 +1,7 @@
 # Google Play'e çıkış: adım adım
 
+Play Console'da tıklama tıklama yapılacaklar: `play-adim-adim.md`.
+
 Durum: 11 Aralık 2026, sürüm 1.13.0.
 
 ## A. Hazır olanlar ✅
