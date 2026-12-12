@@ -118,10 +118,97 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 };
 
+/* ---------- Kardeş profilleri ----------
+ * Aynı telefonda birden çok kişi. Açık olan profilin verisi her zaman KEY'de ('ao.v1') durur; böylece
+ * uygulamanın geri kalanı değişmez. Diğer profiller 'ao.profil.<id>' anahtarlarında saklanır.
+ * Liste: 'ao.profiller' = { active, list: [{ id, name, icon }] }. Liste yoksa tek kişilik eski düzen sürer.
+ * İlk profil (mevcut kullanıcı) her zaman 'p1'dir. Hiçbir profil verisi geçişte silinmez.
+ */
+export const PROF_KEY = 'ao.profiller';
+export const PROF_MAX = 6;
+export const ICONS = ['🧒', '👧', '👦', '👩', '👨', '🧕', '👵', '👴'];
+/** Telefonun ortak ayarları: profil değişince de aynı kalır (alarmlar, şehir, ses, görünüm). */
+export const SHARED = ['city', 'alarms', 'remind', 'voice', 'rate', 'theme', 'fs', 'fx', 'mezhep'];
+const pKey = id => 'ao.profil.' + id;
+
+export function profiles() {
+  try { const o = JSON.parse(ls.get(PROF_KEY) || 'null'); return o && Array.isArray(o.list) && o.list.length ? o : null; } catch (e) { return null; }
+}
+const activeId = () => { const P = profiles(); return P ? P.active : 'p1'; };
+const snapKey = () => { const id = activeId(); return id === 'p1' ? SNAP_KEY : SNAP_KEY + '.' + id; };
+
+/** Profil listesini başlatır (ilk kez ikinci profil eklenirken): mevcut kullanıcı p1 olur. */
+function initProfiles(S) {
+  let P = profiles();
+  if (!P) { P = { active: 'p1', list: [{ id: 'p1', name: (S.name || '').trim() || 'Ben', icon: ICONS[3] }] }; S.pid = 'p1'; }
+  return P;
+}
+
+/** Yeni profil ekler (açık profil değişmez). Eklenen profili döndürür ya da hata metni fırlatır. */
+export function addProfile(S, name, icon) {
+  const P = initProfiles(S);
+  if (P.list.length >= PROF_MAX) throw new Error('En fazla ' + PROF_MAX + ' profil olabilir.');
+  const nm = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+  if (!nm) throw new Error('Bir ad yazın.');
+  if (P.list.some(p => p.name.toLocaleLowerCase('tr') === nm.toLocaleLowerCase('tr'))) throw new Error('Bu adla bir profil zaten var.');
+  let n = 2; while (P.list.some(p => p.id === 'p' + n)) n++;
+  const p = { id: 'p' + n, name: nm, icon: ICONS.includes(icon) ? icon : ICONS[0] };
+  const fresh = DEFAULTS(); fresh.name = nm; fresh.pid = p.id;
+  if (!ls.set(pKey(p.id), JSON.stringify(fresh))) throw new Error('Telefonda yer kalmadı; profil eklenemedi.');
+  P.list.push(p);
+  if (!ls.set(PROF_KEY, JSON.stringify(P))) throw new Error('Profil listesi kaydedilemedi.');
+  ls.set(KEY, JSON.stringify(Object.assign(S, { pid: S.pid || 'p1' })));
+  return p;
+}
+
+/**
+ * Başka profile geçer. Önce açık profilin kopyası yazılır ve geri okunup doğrulanır; doğrulanamazsa
+ * hiçbir şey değişmez. Ortak ayarlar (SHARED) yeni profile taşınır. Yeni profilin verisini döndürür.
+ */
+export function switchProfile(S, toId) {
+  const P = profiles();
+  if (!P || !P.list.some(p => p.id === toId)) throw new Error('Profil bulunamadı.');
+  if (toId === P.active) return S;
+  const cur = Object.assign({}, S, { pid: P.active }), txt = JSON.stringify(cur);
+  if (!ls.set(pKey(P.active), txt) || ls.get(pKey(P.active)) !== txt) throw new Error('Şu anki profil kaydedilemedi; geçiş yapılmadı.');
+  let raw = null;
+  try { raw = JSON.parse(ls.get(pKey(toId)) || 'null'); } catch (e) { raw = null; }
+  let next;
+  try { next = raw ? migrate(raw) : DEFAULTS(); } catch (e) { throw new Error('Profilin kaydı okunamadı; geçiş yapılmadı.'); }
+  SHARED.forEach(k => { if (k in cur) next[k] = JSON.parse(JSON.stringify(cur[k])); });
+  next.pid = toId;
+  if (!next.name) next.name = P.list.find(p => p.id === toId).name;
+  if (!ls.set(KEY, JSON.stringify(next))) throw new Error('Telefonda yer kalmadı; geçiş yapılmadı.');
+  P.active = toId; ls.set(PROF_KEY, JSON.stringify(P));
+  return next;
+}
+
+/** Açık olmayan bir profili siler. Verisi 'ao.profil.silinen.<id>' anahtarında yedek olarak kalır. */
+export function removeProfile(id) {
+  const P = profiles();
+  if (!P || id === P.active || id === 'p1') throw new Error('Bu profil silinemez.');
+  const data = ls.get(pKey(id));
+  if (data) ls.set(pKey('silinen.' + id), data);
+  P.list = P.list.filter(p => p.id !== id);
+  ls.set(PROF_KEY, JSON.stringify(P));
+  try { localStorage.removeItem(pKey(id)); } catch (e) { }
+}
+
+/** Profilin adını ve simgesini değiştirir. */
+export function editProfile(id, name, icon) {
+  const P = profiles(), p = P && P.list.find(x => x.id === id); if (!p) return false;
+  const nm = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 20);
+  if (nm) p.name = nm; if (ICONS.includes(icon)) p.icon = icon;
+  return ls.set(PROF_KEY, JSON.stringify(P));
+}
+
 export function load() {
   let raw = null;
   try { raw = JSON.parse(ls.get(KEY) || 'null'); } catch (e) { logError('Kayıt okunamadı: ' + e.message); }
   if (!raw) return DEFAULTS();
+  // Profil geçişi yarıda kaldıysa (ör. telefon kapandı) liste, kayıttaki profile göre düzeltilir.
+  const P = profiles();
+  if (P && raw.pid && raw.pid !== P.active && P.list.some(p => p.id === raw.pid)) { P.active = raw.pid; ls.set(PROF_KEY, JSON.stringify(P)); }
   try {
     return migrate(raw, (n, copy) => ls.set('ao.yedek.sema' + n, JSON.stringify(copy)));
   } catch (e) {
@@ -132,6 +219,7 @@ export function load() {
 }
 
 export function save(S) {
+  const P = profiles(); if (P) S.pid = P.active;
   ls.set(KEY, JSON.stringify(S));
   autoSnapshot(S);
 }
@@ -139,14 +227,15 @@ export function save(S) {
 /** Günde bir kez yerel otomatik yedek; son 3 gün tutulur. */
 function autoSnapshot(S) {
   let list = [];
-  try { list = JSON.parse(ls.get(SNAP_KEY) || '[]'); } catch (e) { }
+  const k = snapKey();
+  try { list = JSON.parse(ls.get(k) || '[]'); } catch (e) { }
   const d = dayKey();
   list = list.filter(x => x.d !== d);
   list.unshift({ d, data: S });
-  ls.set(SNAP_KEY, JSON.stringify(list.slice(0, 3)));
+  ls.set(k, JSON.stringify(list.slice(0, 3)));
 }
 export function snapshots() {
-  try { return JSON.parse(ls.get(SNAP_KEY) || '[]'); } catch (e) { return []; }
+  try { return JSON.parse(ls.get(snapKey()) || '[]'); } catch (e) { return []; }
 }
 
 /** Kullanıcının saklayabileceği yedek metni. */

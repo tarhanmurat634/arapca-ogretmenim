@@ -11,7 +11,7 @@ import { weekReport, forecast, boxes, addDays } from './srs.js';
 import * as W from './rewards.js';
 import { lessonOf } from './course.js';
 import { dayKey } from './util.js';
-import { errors, snapshots } from './state.js';
+import { errors, snapshots, profiles, ICONS, PROF_MAX } from './state.js';
 import * as N from './reminders.js';
 import * as P from './prayer.js';
 import * as Z from './zekat.js';
@@ -58,13 +58,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
 export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
+  profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
 export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -119,7 +119,9 @@ export function home(c) {
   const { S, daily, byId } = c;
   const learned = Object.keys(S.learned).length, wc = c.review.length;
   const d = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
-  if (!S.onboarded) return tanis(c);
+  const PR = profiles(), me = PR && PR.list.find(p => p.id === PR.active);
+  const pchip = me ? `<button class="btn alt prch" data-go="profil">${me.icon} ${esc(me.name)} · Profili değiştir</button>` : '';
+  if (!S.onboarded) return pchip + tanis(c);
   const welcome = S.placed ? '' : `<div class="card welcome"><h2 style="margin-top:0">${S.name ? 'Hoş geldiniz ' + esc(S.name) + '!' : 'Hoş geldiniz!'}</h2><p>Size uygun derslerden başlamak için seviyenizi belirleyelim. Sınav 15 soru, yaklaşık 3 dakika sürer. Bilmediğiniz soruda “Bilmiyorum” deyin.</p>
   <div class="btns"><button class="btn gold" data-place>Seviye sınavına başla</button><button class="btn alt" data-zero>Sıfırdan başlayacağım</button></div></div>`;
   const nx = c.next;
@@ -127,7 +129,7 @@ export function home(c) {
   const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
   const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
-  return `${notes}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
+  return `${notes}${pchip}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
   ${bulBox(c)}
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
@@ -674,6 +676,7 @@ export function ayarlar(c) {
   <p class="muted">Fasih: standart Arapça. Mısır ve Şam: günlük konuşma dili.</p>
   <h2>Profil</h2><label for="nameIn" class="muted">Adınız (tebriklerde kullanılır, yalnızca bu telefonda kalır)</label>
   <input id="nameIn" maxlength="${W.NAME_MAX}" value="${esc(S.name)}" placeholder="Adınız">
+  <div class="btns"><button class="btn alt" data-go="profil">👨‍👩‍👧 Kardeş profilleri${profiles() ? ` (${profiles().list.length})` : ''}</button></div>
   <p class="muted" style="margin:12px 0 6px">Öğrenme amaçlarınız (birden fazla seçebilirsiniz)</p>${reasonChips(S)}
   <h2>Günlük hedef</h2><div class="seg">${GOALS.map(([g, t]) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${t} · ${g}</button>`).join('')}</div>
   <h2>Haftalık hedef</h2><div class="seg">${W.WEEK_DAYS.map(n => `<button data-week="${n}" aria-pressed="${S.weekDays === n}">${n} gün</button>`).join('')}</div>
@@ -1091,6 +1094,22 @@ export function kible(c) {
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
 /* ---------- Hatim planı (hatim.js): Kur'an metni yok, yalnızca takip ---------- */
+/* ---------- Kardeş profilleri (state.js) ---------- */
+export function profil(c) {
+  const { S, ui } = c, P = profiles(), f = ui.pr;
+  const list = P ? P.list : [{ id: 'p1', name: S.name || 'Ben', icon: ICONS[3] }], act = P ? P.active : 'p1';
+  const row = p => `<div class="card row prr"><span class="pri">${p.icon}</span><b class="grow">${esc(p.name)}</b>${p.id === act ? '<span class="prk">Açık</span>'
+    : `<button class="btn" data-prg="${p.id}">Geç</button>${p.id !== 'p1' ? `<button class="btn alt" data-prd="${p.id}" aria-label="${esc(p.name)} profilini sil">🗑</button>` : ''}`}</div>`;
+  return `${backBtn('ayarlar')}<h1>👨‍👩‍👧 Kardeş profilleri</h1>
+    <p class="muted" style="margin-top:-6px">Aynı telefonu birden çok kişi kullanıyorsa her biri kendi profilinde çalışsın. Dersler, kelimeler, puanlar, seri, rozetler ve oyun rekorları her profilde ayrı tutulur.</p>
+    ${list.map(row).join('')}
+    ${list.length < PROF_MAX ? `<div class="card"><b>＋ Yeni profil</b>
+      <input id="prName" class="prin" maxlength="20" placeholder="Adı (ör. Zeynep)" value="${esc(f.name)}" style="width:100%;margin-top:8px">
+      <div class="prics">${ICONS.map(i => `<button data-pri="${i}" aria-pressed="${f.icon === i}" aria-label="Simge ${i}">${i}</button>`).join('')}</div>
+      <div class="btns"><button class="btn gold" id="prAdd">Profili ekle</button></div></div>` : `<p class="muted">En fazla ${PROF_MAX} profil olabilir.</p>`}
+    <p class="muted" style="font-size:14px">Şehir, alarmlar ve hatırlatmalar, ses ve görünüm ayarları bütün profillerde ortaktır. Yedek alırken (Ayarlar > Yedekleme) yalnızca açık olan profil yedeklenir; her profil için ayrı yedek alın. Bilgiler yalnızca bu telefonda saklanır.</p>`;
+}
+
 export function aile(c) {
   const { S, ui, data } = c, D = data.dini, f = ui.af, z = f.z, head = `${backBtn('dini')}<h1>👨‍👩‍👧 Aile yarışması</h1>`;
   if (!D) return head + '<p class="err">Sorular yüklenemedi.</p>';

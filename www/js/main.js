@@ -48,7 +48,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -408,6 +408,15 @@ function typeKey(k) {
 }
 
 /* ---------- Diyalog ---------- */
+/** Başka profile geçer: veriler state.js'te güvenle değiştirilir, sonra uygulama baştan yüklenir. */
+function prSwitch(id) {
+  try {
+    KR.stop(); KR.stopPlay();
+    const next = store.switchProfile(S, id), p = store.profiles().list.find(x => x.id === id);
+    try { sessionStorage.setItem('ao.prmsg', p.icon + ' ' + p.name + ' profili açıldı.'); } catch (e) { }
+    S = next; location.hash = '#home'; location.reload();
+  } catch (e) { toast(e.message); store.logError('Profil geçişi: ' + e.message); }
+}
 function afQ() { const z = ui.af.z; z.q = AF.ask(AF.pool(data.dini).find(x => x.id === z.ids[z.i])); }
 function afStart(list) {
   const f = ui.af; f.names = AF.names(list); f.z = AF.start(f.names, f.tur, AF.pool(data.dini), (S.aile && S.aile.seen) || {}); afQ(); render(); window.scrollTo(0, 0);
@@ -477,6 +486,10 @@ const actions = {
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
   dnNext() { dnNext(); },
+  prAdd() {
+    try { const p = store.addProfile(S, ui.pr.name, ui.pr.icon); ui.pr.name = ''; render(); toast(p.icon + ' ' + p.name + ' eklendi. Geçmek için “Geç”e dokunun.'); }
+    catch (e) { toast(e.message); }
+  },
   afAdd() { const f = ui.af; if (f.names.length < AF.MAX) { f.names.push(''); render(); const n = $(`[data-afn="${f.names.length - 1}"]`); if (n) n.focus(); } },
   afStart() { afStart(ui.af.names); },
   afAgain() { afStart(ui.af.z.players.map(p => p.name)); },
@@ -765,6 +778,9 @@ document.addEventListener('click', e => {
   else if (d.ynb != null) yarPick(+d.ynb);
   else if (d.krec) { if (KR.recording() === d.krec) KR.stop(); else { KR.start(d.krec, render).then(err => { if (err) toast(err); }); } }
   else if (d.kply) { KR.play(d.kply, render); }
+  else if (d.pri) { ui.pr.icon = d.pri; render(); }
+  else if (d.prg) { prSwitch(d.prg); }
+  else if (d.prd) { const p = (store.profiles() || { list: [] }).list.find(x => x.id === d.prd); if (p) confirmBox('“' + p.name + '” profili silinsin mi? Bu profilin dersleri ve puanları silinir. (Başka profiller etkilenmez.)', () => { try { store.removeProfile(p.id); toast('Profil silindi: ' + p.name); } catch (e) { toast(e.message); } render(); }); }
   else if (d.afx != null) { const f = ui.af; if (f.names.length > AF.MIN) f.names.splice(+d.afx, 1); render(); }
   else if (d.aft) { ui.af.tur = +d.aft; render(); }
   else if (d.afa != null) { const z = ui.af.z; if (z && z.q && z.q.pick == null) { FX.feedback(S, AF.answer(z, +d.afa)); render(); } }
@@ -874,6 +890,7 @@ document.addEventListener('input', e => {
   else if (e.target.id === 'typed' && T) T.typed = e.target.value;
   else if (e.target.id === 'alLabel' || e.target.id === 'alTime') ui[e.target.id] = e.target.value;
   else if (e.target.dataset.cf) { S.card[e.target.dataset.cf] = e.target.value.slice(0, 60); save(); }
+  else if (e.target.id === 'prName') ui.pr.name = e.target.value;
   else if (e.target.dataset.afn) { const f = ui.af; if (f.names) f.names[+e.target.dataset.afn] = e.target.value; }
   else if (e.target.dataset.zf) { S.zk[e.target.dataset.zf] = e.target.value; save(); const r = $('#zkRes'); if (r) r.innerHTML = V.zekatRes(S); }
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
@@ -883,7 +900,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
-  else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
+  else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); const PR = store.profiles(); if (PR && S.name) store.editProfile(PR.active, S.name); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
   else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); }
   else if (e.target.dataset.uchk) { if (e.target.checked) S.uchk[e.target.dataset.uchk] = 1; else delete S.uchk[e.target.dataset.uchk]; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
@@ -1039,6 +1056,7 @@ async function start() {
     const busy = document.activeElement && document.activeElement.tagName === 'SELECT';
     if (ui.cur === 'vakit' && !busy && !document.querySelector('.modal')) render();
   }, 30000);
+  try { const m = sessionStorage.getItem('ao.prmsg'); if (m) { sessionStorage.removeItem('ao.prmsg'); toast(m); } } catch (e) { }
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));
   let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
