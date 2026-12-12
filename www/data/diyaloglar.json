@@ -448,6 +448,346 @@
      "s": "saglik-8"
     }
    ]
+  },
+  {
+   "id": "umre-taksi",
+   "topic": "ulasim",
+   "icon": "🚕",
+   "title": "Harem'e taksiyle",
+   "desc": "Pazarlık edip Harem’e gitmek",
+   "roles": {
+    "a": "Siz",
+    "b": "Taksici"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "السَّلَامُ عَلَيْكُمْ.",
+     "tl": "es-selâmu aleyküm",
+     "tr": "Selamün aleyküm."
+    },
+    {
+     "who": "b",
+     "ar": "وَعَلَيْكُمُ السَّلَامُ، إِلَى أَيْنَ؟",
+     "tl": "ve aleykümü's-selâm, ilâ eyne?",
+     "tr": "Aleyküm selam, nereye?"
+    },
+    {
+     "who": "a",
+     "ar": "إِلَى الْحَرَمِ مِنْ فَضْلِكَ.",
+     "tl": "ile'l-harem min fadlik",
+     "tr": "Harem'e lütfen."
+    },
+    {
+     "who": "a",
+     "ar": "كَمِ الْأُجْرَةُ؟",
+     "tl": "kemi'l-ucra?",
+     "tr": "Ücret ne kadar?"
+    },
+    {
+     "who": "b",
+     "ar": "ثَلَاثُونَ رِيَالًا.",
+     "tl": "selâsûne riyâlen",
+     "tr": "Otuz riyal."
+    },
+    {
+     "who": "a",
+     "ar": "عِشْرُونَ رِيَالًا؟",
+     "tl": "ışrûne riyâlen?",
+     "tr": "Yirmi riyal olur mu?"
+    },
+    {
+     "who": "b",
+     "ar": "خَمْسَةٌ وَعِشْرُونَ.",
+     "tl": "hamsetun ve ışrûn",
+     "tr": "Yirmi beş."
+    },
+    {
+     "who": "a",
+     "ar": "حَسَنًا، تَوَكَّلْنَا عَلَى اللّٰهِ.",
+     "tl": "hasenen, tevekkelnâ alallâh",
+     "tr": "Tamam, Allah’a tevekkül ettik (gidelim)."
+    },
+    {
+     "who": "b",
+     "ar": "وَصَلْنَا.",
+     "tl": "vasalnâ",
+     "tr": "Geldik."
+    },
+    {
+     "who": "a",
+     "ar": "قِفْ هُنَا مِنْ فَضْلِكَ. جَزَاكَ اللّٰهُ خَيْرًا.",
+     "tl": "kıf hunâ min fadlik. cezâkellâhu hayran",
+     "tr": "Burada durun lütfen. Allah razı olsun."
+    }
+   ],
+   "always": true
+  },
+  {
+   "id": "umre-otel",
+   "topic": "otel",
+   "icon": "🏨",
+   "title": "Otele giriş",
+   "desc": "Resepsiyonda kayıt",
+   "roles": {
+    "a": "Siz",
+    "b": "Resepsiyon"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "السَّلَامُ عَلَيْكُمْ، عِنْدِي حَجْزٌ.",
+     "tl": "es-selâmu aleyküm, indî hacz",
+     "tr": "Selamün aleyküm, rezervasyonum var."
+    },
+    {
+     "who": "b",
+     "ar": "وَعَلَيْكُمُ السَّلَامُ، مَا اسْمُكَ؟",
+     "tl": "ve aleykümü's-selâm, me'smük?",
+     "tr": "Aleyküm selam, adınız ne?"
+    },
+    {
+     "who": "a",
+     "ar": "اِسْمِي أَحْمَدُ، أَنَا مِنْ تُرْكِيَا.",
+     "tl": "ismî Ahmed, ene min Turkiyâ",
+     "tr": "Adım Ahmed, Türkiye’denim."
+    },
+    {
+     "who": "b",
+     "ar": "جَوَازُ السَّفَرِ مِنْ فَضْلِكَ.",
+     "tl": "cevâzu's-sefer min fadlik",
+     "tr": "Pasaportunuz lütfen."
+    },
+    {
+     "who": "a",
+     "ar": "تَفَضَّلْ.",
+     "tl": "tefaddal",
+     "tr": "Buyurun."
+    },
+    {
+     "who": "b",
+     "ar": "غُرْفَتُكَ فِي الطَّابِقِ الْخَامِسِ.",
+     "tl": "ğurfetuke fi't-tâbıkı'l-hâmis",
+     "tr": "Odanız beşinci katta."
+    },
+    {
+     "who": "a",
+     "ar": "مَتَى الْفُطُورُ؟",
+     "tl": "metâ'l-futûr?",
+     "tr": "Kahvaltı ne zaman?"
+    },
+    {
+     "who": "b",
+     "ar": "مِنَ السَّاعَةِ السَّادِسَةِ إِلَى الْعَاشِرَةِ.",
+     "tl": "mine's-sâati's-sâdiseti ile'l-âşira",
+     "tr": "Saat altıdan ona kadar."
+    },
+    {
+     "who": "a",
+     "ar": "هَلِ الْفُنْدُقُ قَرِيبٌ مِنَ الْحَرَمِ؟",
+     "tl": "heli'l-funduku karîbun mine'l-harem?",
+     "tr": "Otel Harem’e yakın mı?"
+    },
+    {
+     "who": "b",
+     "ar": "نَعَمْ، عَشْرُ دَقَائِقَ مَشْيًا.",
+     "tl": "neam, aşru dakâika meşyen",
+     "tr": "Evet, yürüyerek on dakika."
+    },
+    {
+     "who": "a",
+     "ar": "شُكْرًا.",
+     "tl": "şukran",
+     "tr": "Teşekkürler."
+    }
+   ],
+   "always": true
+  },
+  {
+   "id": "umre-harem",
+   "topic": "yol-sorma",
+   "icon": "🕋",
+   "title": "Harem'de yol sormak",
+   "desc": "Zemzem, abdest yeri, tavaf alanı",
+   "roles": {
+    "a": "Siz",
+    "b": "Görevli"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "لَوْ سَمَحْتَ، أَيْنَ مَاءُ زَمْزَمَ؟",
+     "tl": "lev semaht, eyne mâu zemzem?",
+     "tr": "Bakar mısınız, zemzem suyu nerede?"
+    },
+    {
+     "who": "b",
+     "ar": "هُنَاكَ، عَلَى الْيَمِينِ.",
+     "tl": "hunâke, ale'l-yemîn",
+     "tr": "Şurada, sağda."
+    },
+    {
+     "who": "a",
+     "ar": "وَأَيْنَ مَكَانُ الْوُضُوءِ؟",
+     "tl": "ve eyne mekânü'l-vudû'?",
+     "tr": "Abdest alma yeri nerede?"
+    },
+    {
+     "who": "b",
+     "ar": "خَارِجَ الْمَسْجِدِ، قُرْبَ الْبَابِ.",
+     "tl": "hârice'l-mescid, kurbe'l-bâb",
+     "tr": "Mescidin dışında, kapının yanında."
+    },
+    {
+     "who": "a",
+     "ar": "أَيْنَ الطَّرِيقُ إِلَى الْمَطَافِ؟",
+     "tl": "eyne't-tarîku ile'l-metâf?",
+     "tr": "Tavaf alanına yol nereden?"
+    },
+    {
+     "who": "b",
+     "ar": "اِمْشِ مُسْتَقِيمًا ثُمَّ انْزِلِ الدَّرَجَ.",
+     "tl": "imşi mustakîmen summe'nzili'd-derec",
+     "tr": "Düz yürüyün, sonra merdivenden inin."
+    },
+    {
+     "who": "a",
+     "ar": "جَزَاكَ اللّٰهُ خَيْرًا.",
+     "tl": "cezâkellâhu hayran",
+     "tr": "Allah razı olsun."
+    },
+    {
+     "who": "b",
+     "ar": "وَإِيَّاكَ.",
+     "tl": "ve iyyâk",
+     "tr": "Sizden de."
+    }
+   ],
+   "always": true
+  },
+  {
+   "id": "umre-carsi",
+   "topic": "alisveris",
+   "icon": "🛍️",
+   "title": "Hediyelik alışveriş",
+   "desc": "Tesbih ve hurma almak",
+   "roles": {
+    "a": "Siz",
+    "b": "Satıcı"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "بِكَمْ هٰذِهِ الْمِسْبَحَةُ؟",
+     "tl": "bikem hâzihi'l-misbaha?",
+     "tr": "Bu tesbih kaç para?"
+    },
+    {
+     "who": "b",
+     "ar": "بِعِشْرِينَ رِيَالًا.",
+     "tl": "bi-ışrîne riyâlen",
+     "tr": "Yirmi riyal."
+    },
+    {
+     "who": "a",
+     "ar": "غَالٍ! هَلْ يُوجَدُ خَصْمٌ؟",
+     "tl": "gâlin! hel yûcedu hasm?",
+     "tr": "Pahalı! İndirim var mı?"
+    },
+    {
+     "who": "b",
+     "ar": "خُذْهَا بِخَمْسَةَ عَشَرَ.",
+     "tl": "huzhâ bi-hamsete aşer",
+     "tr": "On beşe alın."
+    },
+    {
+     "who": "a",
+     "ar": "وَأُرِيدُ تَمْرًا أَيْضًا.",
+     "tl": "ve urîdu temran eyden",
+     "tr": "Hurma da istiyorum."
+    },
+    {
+     "who": "b",
+     "ar": "كَمْ كِيلُو؟",
+     "tl": "kem kîlû?",
+     "tr": "Kaç kilo?"
+    },
+    {
+     "who": "a",
+     "ar": "كِيلُو وَاحِدٌ مِنْ فَضْلِكَ.",
+     "tl": "kîlû vâhid min fadlik",
+     "tr": "Bir kilo lütfen."
+    },
+    {
+     "who": "a",
+     "ar": "هَلْ تَقْبَلُ الْبِطَاقَةَ؟",
+     "tl": "hel takbelu'l-bitâka?",
+     "tr": "Kart geçiyor mu?"
+    },
+    {
+     "who": "b",
+     "ar": "نَعَمْ، تَفَضَّلْ.",
+     "tl": "neam, tefaddal",
+     "tr": "Evet, buyurun."
+    }
+   ],
+   "always": true
+  },
+  {
+   "id": "umre-kayip",
+   "topic": "saglik",
+   "icon": "🆘",
+   "title": "Kafilemi kaybettim",
+   "desc": "Görevliden yardım istemek",
+   "roles": {
+    "a": "Siz",
+    "b": "Görevli"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "ar": "لَوْ سَمَحْتَ، سَاعِدْنِي.",
+     "tl": "lev semaht, sâidnî",
+     "tr": "Bakar mısınız, bana yardım edin."
+    },
+    {
+     "who": "b",
+     "ar": "مَا الْمُشْكِلَةُ؟",
+     "tl": "me'l-müşkile?",
+     "tr": "Sorun ne?"
+    },
+    {
+     "who": "a",
+     "ar": "ضَيَّعْتُ مَجْمُوعَتِي.",
+     "tl": "dayya’tu mecmû’atî",
+     "tr": "Kafilemi kaybettim."
+    },
+    {
+     "who": "b",
+     "ar": "مَا اسْمُ الْفُنْدُقِ؟",
+     "tl": "me'smu'l-funduk?",
+     "tr": "Otelin adı ne?"
+    },
+    {
+     "who": "a",
+     "ar": "هٰذِهِ بِطَاقَتِي.",
+     "tl": "hâzihî bitâkatî",
+     "tr": "Bu benim kartım."
+    },
+    {
+     "who": "b",
+     "ar": "لَا تَقْلَقْ، اِجْلِسْ هُنَا.",
+     "tl": "lâ taklak, ijlis hunâ",
+     "tr": "Merak etmeyin, burada oturun."
+    },
+    {
+     "who": "a",
+     "ar": "شُكْرًا جَزِيلًا.",
+     "tl": "şukran cezîlen",
+     "tr": "Çok teşekkürler."
+    }
+   ],
+   "always": true
   }
  ]
 }

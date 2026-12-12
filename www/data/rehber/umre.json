@@ -531,6 +531,20 @@
    ]
   },
   {
+   "id": "konusma",
+   "icon": "🎭",
+   "title": "Konuşma pratiği",
+   "kind": "dialogs",
+   "note": "Umrede sık karşılaşılan durumlar. Önce dinleyin, sonra “Rol yap” ile bir tarafı siz söyleyin; uygulama öbür tarafı okur.",
+   "items": [
+    "umre-taksi",
+    "umre-otel",
+    "umre-harem",
+    "umre-carsi",
+    "umre-kayip"
+   ]
+  },
+  {
    "id": "selam",
    "icon": "👋",
    "title": "Selamlaşma ve nezaket",

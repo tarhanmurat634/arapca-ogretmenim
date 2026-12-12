@@ -103,6 +103,7 @@ window.aoBack = () => {
   const m = document.querySelector('.modal'); if (m) { m.remove(); showQueue(); return true; }
   if (ui.cur === 'dilbilgisi' && ui.gt) { if (ui.gq != null) ui.gq = null; else ui.gt = ''; ui.gp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'hikaye' && ui.hky) { dyStop(); if (ui.hkq != null) ui.hkq = null; else ui.hky = ''; ui.hkp = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy && ui.dyUmre) { dyStop(); ui.dy = ''; ui.dyp = null; ui.dyUmre = false; ui.km = 'cumle'; go('umre', true); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'dini' && ui.dn) { ui.dn = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
@@ -766,7 +767,8 @@ document.addEventListener('click', e => {
   else if (d.hky != null) { dyStop(); ui.hky = d.hky; ui.hkq = null; ui.hkp = null; render(); window.scrollTo(0, 0); }
   else if (d.hkq != null) { dyStop(); ui.hkq = d.hkq === '' ? null : +d.hkq; ui.hkp = null; if (ui.hkq === 0) ui.hkok = 0; hkEnd(); render(); window.scrollTo(0, 0); }
   else if (d.hkans != null && ui.hkp == null) hkAnswer(+d.hkans);
-  else if (d.dy != null) { dyStop(); ui.dy = d.dy; ui.dym = 'dinle'; ui.dyp = null; render(); window.scrollTo(0, 0); }
+  else if (d.dyu) { dyStop(); ui.km = 'diyalog'; ui.dyUmre = true; ui.dy = d.dyu; ui.dym = 'dinle'; ui.dyp = null; go('cumleler'); window.scrollTo(0, 0); }
+  else if (d.dy != null) { dyStop(); ui.dyUmre = false; ui.dy = d.dy; ui.dym = 'dinle'; ui.dyp = null; render(); window.scrollTo(0, 0); }
   else if (d.dym) { dyStop(); ui.dym = d.dym; ui.dyp = null; render(); }
   else if (d.dyrole) { dyStop(); ui.dyp = { role: d.dyrole, i: 0, sc: {}, xp: {}, hint: false, res: null }; render(); dyAdvance(); }
   else if (d.dk) { if (ui.dk === d.dk) dkStop(); else dkPlay(d.dk); render(); }

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.14.0 (2026-12-12)
+- **🎭 Umre konuşma pratiği** (Rehber > Umre ve Hac > Konuşma pratiği): Umrede sık karşılaşılan 5 durum için kısa diyaloglar: Harem'e taksiyle (pazarlık), otele giriş, Harem'de yol sormak (zemzem, abdest yeri, tavaf alanı), hediyelik alışveriş (tesbih, hurma) ve "Kafilemi kaybettim". Konuşma pratiğindeki gibi dinlenir ve **Rol yap** ile bir taraf söylenir. Bu diyaloglar derslerde ilerlemeyi beklemeden açıktır; telefonun geri tuşu Umre sayfasına döner.
+
 ## 2.13.0 (2026-12-12)
 - **📋 Kaza takibi** (Rehber): **Kaza namazı** sayacı: sabah, öğle, ikindi, akşam, yatsı ve vitir (Hanefî) için ayrı borç; "✓ Kıldım" ile düşer, yanlışlıkla basılırsa geri alınır, "bugün kaç kaza kıldınız" görünür. Kılınmayan gün, ay veya yıllar "Toplu ekle" ile, onay sorularak eklenir. **Oruç** bölümünde kaza orucu borcu ve 30 günlük Ramazan takvimi (✓ tuttum / ✗ tutamadım; yıllar ayrı); tutulamayan günler tek dokunuşla borca eklenir, aynı gün iki kez eklenmez. Bilgiler yalnızca telefonda saklanır; Rehber düğmesinde kalan borç görünür.
 

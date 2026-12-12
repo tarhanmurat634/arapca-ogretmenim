@@ -13,6 +13,7 @@ export function lines(dlg, sById) {
 
 /** Diyalog açık mı? Bağlı olduğu konuşma konusunun en az bir cümlesi açılmışsa. */
 export const isOpen = (dlg, topics, openSentences) => {
+  if (dlg.always) return true;   // Umre konuşmaları: derslerdeki ilerlemeyi beklemeden açık
   const t = topics.find(x => x.id === dlg.topic);
   return !!(t && t.items.some(x => openSentences.has(x.id)));
 };

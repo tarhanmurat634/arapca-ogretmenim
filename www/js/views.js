@@ -463,6 +463,8 @@ export function umre(c) {
   let body;
   if (s.kind === 'steps') body = umreSteps(s, ui);
   else if (s.kind === 'check') body = umreCheck(s, S);
+  else if (s.kind === 'dialogs') { const D = data.dia ? data.dia.dialogs : [];
+    body = `<div class="lessons">${s.items.map(id => D.find(x => x.id === id)).filter(Boolean).map(x => { const r = S.dia && S.dia[x.id]; return `<button class="lesson ${r && r.pct >= 70 ? 'done' : ''}" data-dyu="${esc(x.id)}"><span class="no">${x.icon}</span><b>${esc(x.title)}</b><small>${esc(x.desc)} · ${x.lines.length} satır${r ? ` · en iyi %${r.pct}` : ''}</small></button>`; }).join('')}</div>`; }
   else if (s.kind === 'info') body = `<div class="card"><ul class="plain">${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
   else if (s.kind === 'signs') body = `<div class="signs">${s.items.map((x, i) => `<button class="sign" data-show="${s.id}:${i}"><span class="ar">${esc(x.ar)}</span><small>${esc(x.tr)}</small></button>`).join('')}</div>`;
   else body = s.items.map((x, i) => `<div class="card word row"><div class="grow"><div class="ar" style="font-size:24px">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div></div>`

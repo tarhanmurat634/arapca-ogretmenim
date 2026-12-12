@@ -27,3 +27,17 @@ test('namazda ne diyorum: kendini dene şıkları ve kayıt', () => {
   const T = A.items.find(x => x.id === 'tekbir').words; const o = AN.options(T, 0, pool); assert.equal(o.length, 3, 'kısa sözde havuzdan tamamlanır');
   const S = {}; assert.equal(AN.finish(S, 'tekbir', 1, 2), true); assert.equal(AN.finish(S, 'tekbir', 1, 2), false); assert.deepEqual(S.anlam.tekbir, { best: 1, n: 2 });
 });
+
+test('umre konuşmaları: her zaman açık, umre sayfasından bağlı, satırlar tam', async () => {
+  const DY = await import('../www/js/diyalog.js');
+  const D = j('diyaloglar.json'), U = j('rehber/umre.json'), T = j('topics.json');
+  const sec = U.sections.find(s => s.id === 'konusma'); assert.equal(sec.kind, 'dialogs');
+  for (const id of sec.items) {
+    const d = D.dialogs.find(x => x.id === id); assert.ok(d, id); assert.equal(d.always, true);
+    assert.ok(T.some(t => t.id === d.topic), d.topic);
+    assert.equal(DY.isOpen(d, T, new Set()), true, 'derslerde ilerleme olmadan da açık');
+    for (const l of DY.lines(d, {})) { assert.ok(l.ar && l.tl && l.tr && ['a', 'b'].includes(l.who), id); assert.match(l.ar, /^[؀-ۿ\s.،؟!]+$/, id); }
+    assert.ok(d.lines.some(l => l.who === 'a') && d.lines.some(l => l.who === 'b'));
+  }
+  assert.equal(DY.isOpen(D.dialogs[0], T, new Set()), false, 'diğer diyaloglar eskisi gibi kilitli');
+});
