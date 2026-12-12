@@ -1,0 +1,85 @@
+// Dini eğitim etkinlikleri (DOM'suz, testli). İçerik data/dini.json'da, kontrol aşamasında.
+//  - Bilgi yarışması: üç şıktan doğrusunu seçmek.
+//  - Doğru mu, yanlış mı?: cümleye karar vermek.
+//  - Bulmaca: soruyu okuyup karışık harflere dokunarak cevabı kurmak.
+//  - Sıralama: maddeleri doğru sıraya dokunarak dizmek.
+// Sonuç: S.dini = { bilgi|dy|bul|sir: { best, n, d, seen: { id: kaç kez } } }
+
+export const GAMES = [
+  { id: 'bilgi', icon: '🏆', title: 'Bilgi yarışması', hint: 'Üç şıktan doğrusunu seçin.', key: 'bilgi' },
+  { id: 'dy', icon: '✅', title: 'Doğru mu, yanlış mı?', hint: 'Cümle doğru mu, yanlış mı? Karar verin.', key: 'dy' },
+  { id: 'bul', icon: '🧩', title: 'Bulmaca', hint: 'Harflere sırayla dokunup cevabı tamamlayın.', key: 'items' },
+  { id: 'sir', icon: '🔢', title: 'Sıralama', hint: 'Maddelere doğru sırayla dokunun.', key: 'sirala' },
+];
+export const byId = id => GAMES.find(g => g.id === id);
+export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5 };   // bir turdaki soru / etkinlik sayısı
+/** Etkinliğin soruları (dini.json içinden) */
+export const itemsOf = (D, id) => (D && D[byId(id).key]) || [];
+export const EKSTRA = 0;   // cevaba eklenen şaşırtmaca harf sayısı (basit kalsın diye yok)
+const ABC = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+
+/** Cevabın harfleri (Türkçe büyük harf) */
+export const letters = a => [...String(a).toLocaleUpperCase('tr')].filter(ch => ABC.includes(ch));
+
+const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/** Seçilecek harfler: cevabın harfleri + birkaç şaşırtmaca, karışık. */
+export function tiles(a, rnd = Math.random, extra = EKSTRA) {
+  const L = letters(a), pool = [...ABC].filter(ch => !L.includes(ch));
+  const more = shuffle(pool, rnd).slice(0, extra);
+  let t = shuffle([...L, ...more], rnd);
+  // Harfler cevapla aynı sırada çıkmasın
+  for (let k = 0; k < 5 && t.slice(0, L.length).join('') === L.join(''); k++) t = shuffle(t, rnd);
+  return t;
+}
+
+/** Şıkları karıştırır; doğru cevap her zaman ilk sıradaki (o[0]). */
+export const options = (o, rnd = Math.random) => shuffle(o, rnd);
+
+/** Tur soruları: en az sorulanlar önce, aynı sayıdakiler karışık. */
+export function round(items, seen = {}, rnd = Math.random, n = TUR.bul) {
+  return shuffle(items, rnd).sort((x, y) => (seen[x.id] || 0) - (seen[y.id] || 0)).slice(0, n).map(x => x.id);
+}
+
+/** Kutulara dizilen harfler (seçilen taş sıraları) cevaba eşit mi? */
+export const word = (fill, t) => fill.map(i => t[i]).join('');
+export const isRight = (fill, t, a) => word(fill, t) === letters(a).join('');
+
+/**
+ * İpucu: doğru giden baştaki harfler kalır, gerisi boşalır, sıradaki doğru harf konur.
+ * Yeni fill dizisini döndürür (cevap tamsa aynısını).
+ */
+export function hint(fill, t, a) {
+  const L = letters(a);
+  let k = 0; while (k < fill.length && k < L.length && t[fill[k]] === L[k]) k++;
+  const keep = fill.slice(0, k);
+  if (k >= L.length) return keep;
+  const i = t.findIndex((ch, j) => ch === L[k] && !keep.includes(j));
+  return i < 0 ? keep : [...keep, i];
+}
+
+/* ---------- Sıralama ---------- */
+/** Maddeleri karıştırır (doğru sırada çıkmasın). Madde sıra numaralarını döndürür. */
+export function mix(n, rnd = Math.random) {
+  const ids = [...Array(n).keys()];
+  let t = shuffle(ids, rnd);
+  for (let k = 0; k < 5 && n > 1 && t.every((x, i) => x === i); k++) t = shuffle(ids, rnd);
+  return t;
+}
+/** Dizilen sıra (madde numaraları) için her yerin doğru mu olduğu */
+export const marks = order => order.map((x, i) => x === i);
+export const ordered = (order, n) => order.length === n && order.every((x, i) => x === i);
+
+/** Bulmaca ve sıralamada puan: ipucusuz / ilk denemede 2, ipuçlu / tekrar denemede 1, cevabı görüp geçince 0. Yarışma ve doğru-yanlışta doğru başına 1. */
+export const points = (ok, hints) => !ok ? 0 : hints ? 1 : 2;
+/** Günlük puan: tur puanının yarısı, en çok 10. */
+export const xpFor = score => Math.min(10, Math.ceil(score / 2));
+
+/** Turu kaydeder (kind: etkinlik id); yeni rekor mu döndürür. */
+export function finish(S, kind, ids, score, today) {
+  if (!S.dini || typeof S.dini !== 'object') S.dini = {};
+  const B = S.dini[kind] = S.dini[kind] || {}, rec = (B.n || 0) > 0 && score > (B.best || 0);
+  B.seen = B.seen || {}; ids.forEach(id => { B.seen[id] = (B.seen[id] || 0) + 1; });
+  B.best = Math.max(score, B.best || 0); B.n = (B.n || 0) + 1; B.d = today;
+  return { rec, best: B.best };
+}

@@ -23,6 +23,7 @@ import * as DS from './duases.js';
 import * as DY from './diyalog.js';
 import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
+import * as DN from './dini.js';
 import * as LS from './lisans.js';
 import * as HZ from './hafiz.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
@@ -50,13 +51,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -377,7 +378,8 @@ export function rehber(c) {
   <button class="mode" data-go="umre"><b>🕋 Umre ve Hac</b><small>Adım adım umre ve hac rehberi, hazırlık listesi, yolculukta lazım olacak cümleler, Benim kartım.</small></button>
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
-  <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button></div>`;
+  <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button>
+  <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;
 }
 
 const vakitLine = c => { const ct = c.S.city && P.city(c.data.cities, c.S.city); if (!ct) return 'Şehrinizi seçin, internetsiz görün.'; const s = P.status(ct); return esc(ct.name) + ' · ' + (s.next ? s.next.label + ' ' + P.hm(ct, s.next.at) : ''); };
@@ -941,4 +943,48 @@ export function lisans(c) {
   <details class="card"><summary><b>Apache License 2.0</b></summary><p class="muted" style="font-size:13px">${esc(LS.APACHE)}</p></details>
   <details class="card"><summary><b>SIL Open Font License 1.1</b></summary><p class="muted" style="font-size:13px">${esc(LS.OFL)}</p></details>
   <details class="card"><summary><b>CC BY 4.0</b></summary><p class="muted" style="font-size:13px">${esc(LS.CCBY)}</p></details>`;
+}
+
+/* ---------- Dini eğitim etkinlikleri (dini.js) ---------- */
+export function dini(c) {
+  const { S, ui, data } = c, D = data.dini, z = ui.dn;
+  if (!D) return `${backBtn('rehber')}<p class="err">Dini eğitim içeriği yüklenemedi.</p>`;
+  const warn = D.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(D.note)}</p>`;
+  if (!z) return `${backBtn('rehber')}<h1>🌙 Dini eğitim</h1><p class="muted" style="margin-top:-6px">Kısa etkinliklerle temel dini bilgiler. Her tur birkaç dakika sürer.</p>
+    <div class="modes">${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
+  const g = DN.byId(z.id), n = z.ids.length, head = `<button class="btn alt" data-dng="">‹ Dini eğitim</button><h1 style="margin-bottom:0">${g.icon} ${esc(g.title)}</h1>`;
+  if (z.end) return head + `<div class="card q"><div style="font-size:52px">${z.out.rec ? '🏆' : z.score ? '🎉' : '💪'}</div>
+    <h2 style="margin:4px 0">${z.score} puan</h2><p>${z.ok} / ${n} doğru${z.out.rec ? '<br><b>Yeni rekor!</b>' : `<br><span class="muted">Rekorunuz: ${z.out.best}</span>`}${z.xp ? `<br>+${z.xp} günlük puan` : ''}</p>
+    <div class="btns" style="justify-content:center"><button class="btn" data-dng="${g.id}">Yeniden oyna</button><button class="btn alt" data-dng="">Diğer etkinlikler</button></div></div>`;
+  const it = DN.itemsOf(D, z.id).find(x => x.id === z.ids[z.i]), q = z.q;
+  const step = `<p class="muted" style="margin:2px 0 10px">${g.id === 'sir' ? 'Etkinlik' : 'Soru'} ${z.i + 1} / ${n} · ${z.score} puan</p>`;
+  const next = `<div class="btns" style="justify-content:center"><button class="btn gold" id="dnNext">${z.i + 1 < n ? 'Sonraki ›' : 'Sonucu gör'}</button></div>`;
+  const info = (ok, txt, extra = '') => `<div class="card" style="margin-top:10px"><b>${ok ? '✅ Doğru!' : '💡 Doğrusu:'}</b>${extra}${txt ? `<p class="muted" style="margin:6px 0 0">${esc(txt)}</p>` : ''}</div>`;
+  let body = '';
+  if (z.id === 'bilgi') {
+    const done = q.pick != null, right = it.o[0];
+    body = `<p style="font-size:20px;margin:0 0 12px"><b>${esc(it.q)}</b></p><div class="gopts hzlo" style="grid-template-columns:1fr">${q.opts.map((o, i) => `<button class="btn${done ? (o === right ? '' : i === q.pick ? ' bad' : ' alt') : ' alt'}" data-dnb="${i}"${done ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>`
+      + (done ? info(q.opts[q.pick] === right, '', q.opts[q.pick] === right ? '' : ' ' + esc(right)) + next : '');
+  } else if (z.id === 'dy') {
+    const done = q.pick != null, cls = v => done ? (v === it.a ? '' : v === q.pick ? ' bad' : ' alt') : ' alt';
+    body = `<p style="font-size:21px;margin:0 0 12px"><b>${esc(it.q)}</b></p><div class="gopts hzlo" style="grid-template-columns:1fr"><button class="btn${cls(true)}" data-dnd="1"${done ? ' disabled' : ''}>Doğru</button><button class="btn${cls(false)}" data-dnd="0"${done ? ' disabled' : ''}>Yanlış</button></div>`
+      + (done ? info(q.pick === it.a, it.info, q.pick === it.a ? '' : ` Bu cümle ${it.a ? 'doğrudur' : 'yanlıştır'}.`) + next : '');
+  } else if (z.id === 'bul') {
+    const L = DN.letters(it.a), done = q.res === 'ok' || q.res === 'show', shown = q.res === 'show' ? L.map((_, k) => k) : null;
+    const box = k => { const ch = shown ? L[k] : q.fill[k] != null ? q.t[q.fill[k]] : ''; return `<button class="bmk${q.res === 'bad' ? ' bad' : done ? ' ok' : ''}" data-dnf="${k}"${done || q.fill[k] == null ? ' disabled' : ''} aria-label="${ch ? ch + ' harfini kaldır' : 'Boş kutu'}">${esc(ch)}</button>`; };
+    body = `<p style="font-size:20px;margin:0 0 12px"><b>${esc(it.q)}</b></p><div class="bmrow">${L.map((_, k) => box(k)).join('')}</div>
+      ${q.res === 'bad' ? '<p style="text-align:center;margin:6px 0 0;color:var(--bad,#c0392b)">Olmadı. Harfe dokunup kaldırın ya da Sil ile düzeltin.</p>' : ''}
+      ${done ? '' : `<div class="bmrow tiles">${q.t.map((ch, i) => `<button class="bmt" data-dnt="${i}"${q.fill.includes(i) ? ' disabled' : ''}>${esc(ch)}</button>`).join('')}</div>
+      <div class="btns" style="justify-content:center"><button class="btn alt" id="dnDel"${q.fill.length ? '' : ' disabled'}>⌫ Sil</button><button class="btn alt" id="dnHint">💡 İpucu</button><button class="btn alt" id="dnSkip">Geç</button></div>`}`
+      + (done ? info(q.res === 'ok', it.info, ` <span class="ar" dir="rtl" style="font-size:24px;display:block;margin-top:4px">${esc(it.ar)}</span>`) + next : '');
+  } else if (z.id === 'sir') {
+    const done = q.res === 'ok' || q.res === 'show', ord = q.res === 'show' ? it.items.map((_, k) => k) : q.order, mk = q.res === 'bad' ? DN.marks(ord) : null;
+    body = `<p style="font-size:20px;margin:0 0 4px"><b>${esc(it.q)}</b></p><p class="muted" style="margin:0 0 10px">${done ? '' : 'Maddelere doğru sırayla dokunun. Dizdiğiniz maddeye dokunursanız geri alınır.'}</p>
+      <div class="srl">${ord.map((x, k) => `<button class="srm on${mk ? (mk[k] ? ' ok' : ' bad') : done ? ' ok' : ''}" data-dsx="${k}"${done || mk ? ' disabled' : ''}><span class="no">${k + 1}</span>${esc(it.items[x])}</button>`).join('')}</div>
+      ${done || mk ? '' : `<div class="srl">${q.mix.filter(x => !q.order.includes(x)).map(x => `<button class="srm" data-dsp="${x}"><span class="no">·</span>${esc(it.items[x])}</button>`).join('')}</div>`}
+      ${mk ? `<p style="color:var(--bad,#c0392b);margin:8px 0 0">${mk.filter(Boolean).length} / ${mk.length} madde yerinde. Kırmızılar yanlış yerde.</p><div class="btns" style="justify-content:center"><button class="btn" id="dsRetry">Tekrar dene</button><button class="btn alt" id="dnSkip">Doğrusunu göster</button></div>`
+        : done ? info(q.res === 'ok', it.info) + next
+        : `<div class="btns" style="justify-content:center"><button class="btn gold" id="dsChk"${q.order.length === it.items.length ? '' : ' disabled'}>Kontrol et</button>${q.order.length ? '<button class="btn alt" id="dsClr">Temizle</button>' : ''}</div>`}`;
+  }
+  return head + step + `<div class="card">${body}</div>` + warn;
 }

@@ -1,0 +1,958 @@
+{
+ "note": "Sorular ve açıklamalar kontrol aşamasındadır (hoca kontrolü bekleniyor).",
+ "reviewed": false,
+ "cats": {
+  "ibadet": "İbadet",
+  "kuran": "Kur'an",
+  "peygamber": "Peygamberler",
+  "hac": "Hac ve umre",
+  "iman": "İman"
+ },
+ "items": [
+  {
+   "id": "b01",
+   "cat": "ibadet",
+   "q": "Günde beş vakit kılınan, İslam'ın şartlarından olan ibadet",
+   "a": "NAMAZ",
+   "ar": "الصَّلَاة",
+   "info": "Arapçada \"salât\" denir."
+  },
+  {
+   "id": "b02",
+   "cat": "ibadet",
+   "q": "Ramazan ayında tan yerinin ağarmasından güneş batıncaya kadar yemeyip içmemek",
+   "a": "ORUÇ",
+   "ar": "الصَّوْم",
+   "info": "Arapçada \"savm\" ya da \"sıyâm\" denir."
+  },
+  {
+   "id": "b03",
+   "cat": "ibadet",
+   "q": "Zengin Müslümanın malının belli bir kısmını ihtiyaç sahiplerine vermesi",
+   "a": "ZEKAT",
+   "ar": "الزَّكَاة",
+   "info": "İslam'ın beş şartından biridir."
+  },
+  {
+   "id": "b04",
+   "cat": "ibadet",
+   "q": "Gücü yeten Müslümana ömründe bir kez farz olan Kâbe ziyareti",
+   "a": "HAC",
+   "ar": "الحَجّ",
+   "info": "Belirli günlerde, belirli yerlerde yapılır."
+  },
+  {
+   "id": "b05",
+   "cat": "ibadet",
+   "q": "Namaz vaktinin geldiğini bildiren çağrı",
+   "a": "EZAN",
+   "ar": "الأَذَان",
+   "info": "Günde beş kez okunur."
+  },
+  {
+   "id": "b06",
+   "cat": "ibadet",
+   "q": "Namazdan önce el, yüz, kol ve ayakları yıkayarak yapılan temizlik",
+   "a": "ABDEST",
+   "ar": "الوُضُوء",
+   "info": "Arapçası \"vudû\"dur; \"abdest\" Farsça kökenlidir."
+  },
+  {
+   "id": "b07",
+   "cat": "ibadet",
+   "q": "Su bulunmadığında ya da kullanılamadığında temiz toprakla alınan abdest",
+   "a": "TEYEMMÜM",
+   "ar": "التَّيَمُّم",
+   "info": "Kur'an'da Nisâ ve Mâide surelerinde geçer."
+  },
+  {
+   "id": "b08",
+   "cat": "ibadet",
+   "q": "Namaz kılarken yönelinen yön, Kâbe'nin yönü",
+   "a": "KIBLE",
+   "ar": "القِبْلَة",
+   "info": "Bütün Müslümanlar namazda Kâbe'ye yönelir."
+  },
+  {
+   "id": "b09",
+   "cat": "ibadet",
+   "q": "Müslümanların toplanıp namaz kıldığı yer",
+   "a": "CAMİ",
+   "ar": "الجَامِع",
+   "info": "Küçüğüne \"mescit\" denir (مَسْجِد)."
+  },
+  {
+   "id": "b10",
+   "cat": "ibadet",
+   "q": "Cuma günü öğle vaktinde cemaatle kılınan namaz",
+   "a": "CUMA",
+   "ar": "الجُمُعَة",
+   "info": "Kur'an'da Cuma suresinde emredilir."
+  },
+  {
+   "id": "b11",
+   "cat": "ibadet",
+   "q": "Oruç tutan kişinin akşam güneş batınca orucunu açması",
+   "a": "İFTAR",
+   "ar": "الإِفْطَار",
+   "info": "Hurma ya da su ile açmak sünnettir."
+  },
+  {
+   "id": "b12",
+   "cat": "ibadet",
+   "q": "Oruç tutmak için tan yeri ağarmadan önce yenen yemek",
+   "a": "SAHUR",
+   "ar": "السَّحُور",
+   "info": "Peygamberimiz sahurda bereket olduğunu bildirmiştir."
+  },
+  {
+   "id": "b13",
+   "cat": "ibadet",
+   "q": "Ramazan ayında, bayramdan önce ihtiyaç sahiplerine verilen sadaka",
+   "a": "FİTRE",
+   "ar": "زَكَاة الفِطْر",
+   "info": "\"Fıtır sadakası\" da denir."
+  },
+  {
+   "id": "b14",
+   "cat": "ibadet",
+   "q": "Kurban Bayramı'nda Allah rızası için kesilen hayvan",
+   "a": "KURBAN",
+   "ar": "الأُضْحِيَة",
+   "info": "Arapçada \"udhiyye\" denir."
+  },
+  {
+   "id": "b15",
+   "cat": "ibadet",
+   "q": "Namazda ellerini dizlere koyarak eğilmek",
+   "a": "RÜKU",
+   "ar": "الرُّكُوع",
+   "info": "Rükûda \"Sübhâne rabbiye'l-azîm\" denir."
+  },
+  {
+   "id": "b16",
+   "cat": "ibadet",
+   "q": "Namazda alnı ve burnu yere koymak",
+   "a": "SECDE",
+   "ar": "السُّجُود",
+   "info": "Kulun Rabbine en yakın olduğu andır."
+  },
+  {
+   "id": "b17",
+   "cat": "ibadet",
+   "q": "Namazın sonunda başı sağa ve sola çevirerek verilen",
+   "a": "SELAM",
+   "ar": "السَّلَام",
+   "info": "\"Esselâmü aleyküm ve rahmetullah\" denir."
+  },
+  {
+   "id": "b18",
+   "cat": "ibadet",
+   "q": "Allah'a el açıp yalvarmak, istekte bulunmak",
+   "a": "DUA",
+   "ar": "الدُّعَاء",
+   "info": "Peygamberimiz \"Dua ibadettir\" buyurmuştur."
+  },
+  {
+   "id": "b19",
+   "cat": "ibadet",
+   "q": "Allah'ı anmak, adını dille ve kalple tekrarlamak",
+   "a": "ZİKİR",
+   "ar": "الذِّكْر",
+   "info": "\"Kalpler ancak Allah'ı anmakla huzur bulur.\" (Ra'd 28)"
+  },
+  {
+   "id": "b20",
+   "cat": "ibadet",
+   "q": "Günaha pişman olup bir daha yapmamaya karar vererek Allah'a dönmek",
+   "a": "TÖVBE",
+   "ar": "التَّوْبَة",
+   "info": "Kur'an'da Tevbe adında bir sure de vardır."
+  },
+  {
+   "id": "b21",
+   "cat": "kuran",
+   "q": "Müslümanların kutsal kitabı",
+   "a": "KURAN",
+   "ar": "القُرْآن",
+   "info": "Peygamberimize 23 yılda indirilmiştir."
+  },
+  {
+   "id": "b22",
+   "cat": "kuran",
+   "q": "Kur'an'ın ilk suresi, her namazda okunan sure",
+   "a": "FATİHA",
+   "ar": "الفَاتِحَة",
+   "info": "\"Açış, başlangıç\" anlamına gelir."
+  },
+  {
+   "id": "b23",
+   "cat": "kuran",
+   "q": "Kur'an'ın son suresi",
+   "a": "NAS",
+   "ar": "النَّاس",
+   "info": "\"İnsanlar\" anlamına gelir."
+  },
+  {
+   "id": "b24",
+   "cat": "kuran",
+   "q": "Kur'an'ın en uzun suresi; Âyetü'l-Kürsî de bu surededir",
+   "a": "BAKARA",
+   "ar": "البَقَرَة",
+   "info": "\"İnek\" anlamına gelir."
+  },
+  {
+   "id": "b25",
+   "cat": "kuran",
+   "q": "Kur'an'ın en kısa suresi (üç ayet)",
+   "a": "KEVSER",
+   "ar": "الكَوْثَر",
+   "info": "\"Bol hayır\" anlamına gelir."
+  },
+  {
+   "id": "b26",
+   "cat": "kuran",
+   "q": "\"Kul hüvallâhü ehad\" diye başlayan, Allah'ın birliğini anlatan sure",
+   "a": "İHLAS",
+   "ar": "الإِخْلَاص",
+   "info": "\"Samimiyet, katıksız inanç\" anlamına gelir."
+  },
+  {
+   "id": "b27",
+   "cat": "kuran",
+   "q": "Kâbe'yi yıkmaya gelen ordunun bindiği hayvanın adını taşıyan sure",
+   "a": "FİL",
+   "ar": "الفِيل",
+   "info": "Ebrehe'nin ordusu anlatılır."
+  },
+  {
+   "id": "b28",
+   "cat": "kuran",
+   "q": "Kur'an'ın indirilmeye başlandığı ay",
+   "a": "RAMAZAN",
+   "ar": "رَمَضَان",
+   "info": "Bakara suresi 185. ayette bildirilir."
+  },
+  {
+   "id": "b29",
+   "cat": "kuran",
+   "q": "Kur'an'ın indirildiği, bin aydan hayırlı gece",
+   "a": "KADİR",
+   "ar": "لَيْلَة القَدْر",
+   "info": "Kadir suresinde anlatılır."
+  },
+  {
+   "id": "b30",
+   "cat": "kuran",
+   "q": "\"Bismillâhirrahmânirrahîm\" sözünün adı",
+   "a": "BESMELE",
+   "ar": "البَسْمَلَة",
+   "info": "Her işe Allah'ın adıyla başlamak demektir."
+  },
+  {
+   "id": "b31",
+   "cat": "kuran",
+   "q": "Kur'an'ı ezberleyen kişiye verilen ad",
+   "a": "HAFIZ",
+   "ar": "الحَافِظ",
+   "info": "\"Koruyan, ezberleyen\" anlamına gelir."
+  },
+  {
+   "id": "b32",
+   "cat": "kuran",
+   "q": "Peygamberimize vahiy getiren melek",
+   "a": "CEBRAİL",
+   "ar": "جِبْرِيل",
+   "info": "Kur'an'da adı geçer (Bakara 97)."
+  },
+  {
+   "id": "b33",
+   "cat": "peygamber",
+   "q": "Son peygamberin adı",
+   "a": "MUHAMMED",
+   "ar": "مُحَمَّد",
+   "info": "\"Çok övülmüş\" anlamına gelir."
+  },
+  {
+   "id": "b34",
+   "cat": "peygamber",
+   "q": "İlk insan ve ilk peygamber",
+   "a": "ADEM",
+   "ar": "آدَم",
+   "info": "Bütün insanların atasıdır."
+  },
+  {
+   "id": "b35",
+   "cat": "peygamber",
+   "q": "Tufanda inananları gemiye bindiren peygamber",
+   "a": "NUH",
+   "ar": "نُوح",
+   "info": "Kur'an'da Nûh adında bir sure vardır."
+  },
+  {
+   "id": "b36",
+   "cat": "peygamber",
+   "q": "Kâbe'yi oğlu İsmail ile birlikte yükselten peygamber",
+   "a": "İBRAHİM",
+   "ar": "إِبْرَاهِيم",
+   "info": "Bakara suresi 127. ayette anlatılır."
+  },
+  {
+   "id": "b37",
+   "cat": "peygamber",
+   "q": "Kendisine Tevrat verilen peygamber",
+   "a": "MUSA",
+   "ar": "مُوسَى",
+   "info": "Kur'an'da adı en çok geçen peygamberdir."
+  },
+  {
+   "id": "b38",
+   "cat": "peygamber",
+   "q": "Kendisine Zebur verilen peygamber",
+   "a": "DAVUD",
+   "ar": "دَاوُود",
+   "info": "Nisâ suresi 163. ayette bildirilir."
+  },
+  {
+   "id": "b39",
+   "cat": "peygamber",
+   "q": "Kendisine İncil verilen peygamber",
+   "a": "İSA",
+   "ar": "عِيسَى",
+   "info": "Annesi Hz. Meryem'dir."
+  },
+  {
+   "id": "b40",
+   "cat": "peygamber",
+   "q": "Balığın karnında kalıp Allah'a dua eden peygamber",
+   "a": "YUNUS",
+   "ar": "يُونُس",
+   "info": "Duası: \"Lâ ilâhe illâ ente sübhâneke…\""
+  },
+  {
+   "id": "b41",
+   "cat": "peygamber",
+   "q": "Kardeşleri tarafından kuyuya atılan peygamber",
+   "a": "YUSUF",
+   "ar": "يُوسُف",
+   "info": "Kıssası Yûsuf suresinde anlatılır."
+  },
+  {
+   "id": "b42",
+   "cat": "peygamber",
+   "q": "Peygamberimizin ilk eşi, ilk iman eden kişi",
+   "a": "HATİCE",
+   "ar": "خَدِيجَة",
+   "info": "Peygamberimizi her zaman desteklemiştir."
+  },
+  {
+   "id": "b43",
+   "cat": "peygamber",
+   "q": "Peygamberimize ilk vahyin geldiği mağara",
+   "a": "HİRA",
+   "ar": "حِرَاء",
+   "info": "Mekke yakınındaki Nur dağındadır."
+  },
+  {
+   "id": "b44",
+   "cat": "peygamber",
+   "q": "Peygamberimizin Mekke'den Medine'ye göçü",
+   "a": "HİCRET",
+   "ar": "الهِجْرَة",
+   "info": "Hicrî takvim bu olayla başlar."
+  },
+  {
+   "id": "b45",
+   "cat": "peygamber",
+   "q": "Medine'nin hicretten önceki adı",
+   "a": "YESRİB",
+   "ar": "يَثْرِب",
+   "info": "Ahzâb suresi 13. ayette geçer."
+  },
+  {
+   "id": "b46",
+   "cat": "peygamber",
+   "q": "Peygamberimizin bir gecede Mescid-i Haram'dan Mescid-i Aksâ'ya götürülmesi",
+   "a": "İSRA",
+   "ar": "الإِسْرَاء",
+   "info": "İsrâ suresinin ilk ayetinde anlatılır."
+  },
+  {
+   "id": "b47",
+   "cat": "peygamber",
+   "q": "Peygamberimizin göklere yükselmesi",
+   "a": "MİRAC",
+   "ar": "المِعْرَاج",
+   "info": "\"Yükseliş merdiveni\" anlamına gelir."
+  },
+  {
+   "id": "b48",
+   "cat": "hac",
+   "q": "Kâbe'nin bulunduğu şehir",
+   "a": "MEKKE",
+   "ar": "مَكَّة",
+   "info": "Peygamberimiz bu şehirde doğmuştur."
+  },
+  {
+   "id": "b49",
+   "cat": "hac",
+   "q": "Peygamberimizin kabrinin bulunduğu şehir",
+   "a": "MEDİNE",
+   "ar": "المَدِينَة",
+   "info": "\"Şehir\" anlamına gelir."
+  },
+  {
+   "id": "b50",
+   "cat": "hac",
+   "q": "Mekke'de, etrafında tavaf edilen kutsal yapı",
+   "a": "KABE",
+   "ar": "الكَعْبَة",
+   "info": "\"Beytullah\" (Allah'ın evi) de denir."
+  },
+  {
+   "id": "b51",
+   "cat": "hac",
+   "q": "Kâbe'nin etrafında yedi kez dönmek",
+   "a": "TAVAF",
+   "ar": "الطَّوَاف",
+   "info": "Hac ve umrenin bir parçasıdır."
+  },
+  {
+   "id": "b52",
+   "cat": "hac",
+   "q": "Safâ ile Merve tepeleri arasında yedi kez gidip gelmek",
+   "a": "SAY",
+   "ar": "السَّعْي",
+   "info": "Hz. Hacer'in su aramasını hatırlatır."
+  },
+  {
+   "id": "b53",
+   "cat": "hac",
+   "q": "Hac ya da umre için girilen hal ve giyilen dikişsiz örtüler",
+   "a": "İHRAM",
+   "ar": "الإِحْرَام",
+   "info": "İhramlıyken bazı şeyler yasaktır."
+  },
+  {
+   "id": "b54",
+   "cat": "hac",
+   "q": "Hacıların arefe günü vakfe yaptığı yer",
+   "a": "ARAFAT",
+   "ar": "عَرَفَات",
+   "info": "Arafat'ta vakfe haccın olmazsa olmazıdır."
+  },
+  {
+   "id": "b55",
+   "cat": "hac",
+   "q": "Mekke'de, Kâbe'nin yakınından çıkan bereketli su",
+   "a": "ZEMZEM",
+   "ar": "زَمْزَم",
+   "info": "Hz. Hacer ve İsmail için çıkmıştır."
+  },
+  {
+   "id": "b56",
+   "cat": "iman",
+   "q": "Allah'ın bir olduğuna inanmak",
+   "a": "TEVHİD",
+   "ar": "التَّوْحِيد",
+   "info": "İslam inancının temelidir."
+  }
+ ],
+ "sirala": [
+  {
+   "id": "islam",
+   "q": "İslam'ın şartlarını sırala",
+   "items": [
+    "Kelime-i şehadet getirmek",
+    "Namaz kılmak",
+    "Oruç tutmak",
+    "Zekât vermek",
+    "Hacca gitmek"
+   ],
+   "info": "İlmihallerde yaygın olan sıra. Bazı hadis rivayetlerinde hac, oruçtan önce sayılır."
+  },
+  {
+   "id": "iman",
+   "q": "İmanın şartlarını Âmentü'deki sırayla diz",
+   "items": [
+    "Allah'a inanmak",
+    "Meleklere inanmak",
+    "Kitaplara inanmak",
+    "Peygamberlere inanmak",
+    "Ahiret gününe inanmak",
+    "Kadere, hayır ve şerrin Allah'tan olduğuna inanmak"
+   ],
+   "info": "Âmentü duasındaki sıra."
+  },
+  {
+   "id": "vakit",
+   "q": "Günlük namaz vakitlerini sırala",
+   "items": [
+    "Sabah",
+    "Öğle",
+    "İkindi",
+    "Akşam",
+    "Yatsı"
+   ],
+   "info": "Gün, sabah namazıyla başlar."
+  },
+  {
+   "id": "abdest",
+   "q": "Abdestin alınışını sırala",
+   "items": [
+    "Elleri bileklere kadar yıkamak",
+    "Ağza su vermek",
+    "Burna su vermek",
+    "Yüzü yıkamak",
+    "Kolları dirseklerle birlikte yıkamak",
+    "Başı meshetmek",
+    "Kulakları ve enseyi meshetmek",
+    "Ayakları topuklarla birlikte yıkamak"
+   ],
+   "info": "Sünnete uygun alınışı (Hanefî mezhebine göre)."
+  },
+  {
+   "id": "rekat",
+   "q": "Namazda bir rekâtın sırasını diz",
+   "items": [
+    "Ayakta durup Kur'an okumak (kıyam)",
+    "Eğilmek (rükû)",
+    "Rükûdan doğrulmak (kavme)",
+    "Birinci secde",
+    "İki secde arası oturmak (celse)",
+    "İkinci secde"
+   ],
+   "info": "Namaz, iftitah tekbiriyle başlar; her rekât bu sırayla kılınır."
+  },
+  {
+   "id": "umre",
+   "q": "Umrenin yapılışını sırala",
+   "items": [
+    "İhrama girmek",
+    "Kâbe'yi tavaf etmek",
+    "Safâ ile Merve arasında say yapmak",
+    "Saçları kestirmek (tıraş)"
+   ],
+   "info": "Tıraştan sonra ihramdan çıkılır."
+  },
+  {
+   "id": "peygamber",
+   "q": "Peygamberleri zaman sırasına diz",
+   "items": [
+    "Hz. Âdem",
+    "Hz. Nûh",
+    "Hz. İbrâhim",
+    "Hz. Mûsâ",
+    "Hz. Îsâ",
+    "Hz. Muhammed"
+   ],
+   "info": "Hz. Muhammed son peygamberdir."
+  },
+  {
+   "id": "sure",
+   "q": "Sureleri Kur'an'daki sırasına diz",
+   "items": [
+    "Fâtiha",
+    "Bakara",
+    "Yâsîn",
+    "Mülk",
+    "Nebe",
+    "İhlâs"
+   ],
+   "info": "Fâtiha 1., Bakara 2., Yâsîn 36., Mülk 67., Nebe 78., İhlâs 112. suredir."
+  },
+  {
+   "id": "aylar",
+   "q": "Bu hicrî ayları sırala",
+   "items": [
+    "Recep",
+    "Şaban",
+    "Ramazan",
+    "Şevval"
+   ],
+   "info": "Recep, Şaban ve Ramazan \"üç aylar\"dır; Ramazan Bayramı Şevval'in ilk günüdür."
+  }
+ ],
+ "dy": [
+  {
+   "id": "d01",
+   "q": "Hayvanlara eziyet etmek doğrudur.",
+   "a": false,
+   "info": "İslam, hayvanlara merhamet etmeyi emreder."
+  },
+  {
+   "id": "d02",
+   "q": "Namaz günde beş vakit kılınır.",
+   "a": true,
+   "info": "Sabah, öğle, ikindi, akşam ve yatsı."
+  },
+  {
+   "id": "d03",
+   "q": "Oruç, güneş doğunca başlar.",
+   "a": false,
+   "info": "Oruç, tan yeri ağarınca (imsak vaktinde) başlar ve güneş batınca biter."
+  },
+  {
+   "id": "d04",
+   "q": "Kur'an'da 114 sure vardır.",
+   "a": true,
+   "info": "İlki Fâtiha, sonuncusu Nâs suresidir."
+  },
+  {
+   "id": "d05",
+   "q": "Kâbe, Medine'dedir.",
+   "a": false,
+   "info": "Kâbe Mekke'dedir. Medine'de Peygamberimizin mescidi vardır."
+  },
+  {
+   "id": "d06",
+   "q": "Yalan söylemek günahtır.",
+   "a": true,
+   "info": "Doğruluk, Müslümanın en güzel özelliklerindendir."
+  },
+  {
+   "id": "d07",
+   "q": "Anne babaya \"öf\" bile denmemelidir.",
+   "a": true,
+   "info": "İsrâ suresi 23. ayette bildirilir."
+  },
+  {
+   "id": "d08",
+   "q": "Zekât, İslam'ın şartlarından biridir.",
+   "a": true,
+   "info": "İslam'ın beş şartı: kelime-i şehadet, namaz, oruç, zekât ve hac."
+  },
+  {
+   "id": "d09",
+   "q": "Abdest almadan namaz kılınabilir.",
+   "a": false,
+   "info": "Namaz için abdest şarttır."
+  },
+  {
+   "id": "d10",
+   "q": "Kur'an'ın ilk suresi Fâtiha'dır.",
+   "a": true,
+   "info": "Fâtiha \"açış, başlangıç\" demektir."
+  },
+  {
+   "id": "d11",
+   "q": "Hz. Muhammed son peygamberdir.",
+   "a": true,
+   "info": "Ahzâb suresi 40. ayette bildirilir."
+  },
+  {
+   "id": "d12",
+   "q": "Gıybet, yani birini arkasından çekiştirmek, zararsız bir sohbettir.",
+   "a": false,
+   "info": "Gıybet Kur'an'da yasaklanmıştır (Hucurât 12)."
+  },
+  {
+   "id": "d13",
+   "q": "Selamı yaymak güzel bir davranıştır.",
+   "a": true,
+   "info": "Selamlaşmak sevgiyi artırır."
+  },
+  {
+   "id": "d14",
+   "q": "Kurban Bayramı, Ramazan ayının bitiminde kutlanır.",
+   "a": false,
+   "info": "Ramazan'ın bitiminde Ramazan Bayramı kutlanır. Kurban Bayramı Zilhicce ayındadır."
+  },
+  {
+   "id": "d15",
+   "q": "Hac, her Müslümana her yıl farzdır.",
+   "a": false,
+   "info": "Hac, gücü yeten Müslümana ömründe bir kez farzdır."
+  },
+  {
+   "id": "d16",
+   "q": "Peygamberimiz Mekke'de doğmuştur.",
+   "a": true,
+   "info": "Peygamberimiz Mekke'de doğdu, 53 yaşında Medine'ye hicret etti."
+  },
+  {
+   "id": "d17",
+   "q": "Yetimin malını haksız yere yemek büyük günahtır.",
+   "a": true,
+   "info": "Nisâ suresi 10. ayette bildirilir."
+  },
+  {
+   "id": "d18",
+   "q": "Temizlik imanın yarısıdır.",
+   "a": true,
+   "info": "Peygamberimizin hadisidir (Müslim)."
+  },
+  {
+   "id": "d19",
+   "q": "Sadaka vermek malı azaltır.",
+   "a": false,
+   "info": "Peygamberimiz \"Sadaka malı eksiltmez\" buyurmuştur (Müslim)."
+  },
+  {
+   "id": "d20",
+   "q": "Cuma namazı cemaatle kılınır.",
+   "a": true,
+   "info": "Cuma günü öğle vaktinde camide kılınır."
+  },
+  {
+   "id": "d21",
+   "q": "Teyemmüm suyla alınır.",
+   "a": false,
+   "info": "Teyemmüm, su bulunmadığında temiz toprakla alınır."
+  },
+  {
+   "id": "d22",
+   "q": "İsraf etmek, yani bir şeyi gereğinden fazla harcamak doğru değildir.",
+   "a": true,
+   "info": "\"Yiyin, için fakat israf etmeyin.\" (A'râf 31)"
+  },
+  {
+   "id": "d23",
+   "q": "Kur'an, Ramazan ayında indirilmeye başlanmıştır.",
+   "a": true,
+   "info": "Bakara suresi 185. ayette bildirilir."
+  },
+  {
+   "id": "d24",
+   "q": "Komşuya iyilik etmek önemli değildir.",
+   "a": false,
+   "info": "İslam, komşuya iyilik etmeyi emreder (Nisâ 36)."
+  }
+ ],
+ "bilgi": [
+  {
+   "id": "k01",
+   "q": "Peygamberimizin annesinin adı nedir?",
+   "o": [
+    "Hz. Âmine",
+    "Hz. Hatice",
+    "Hz. Fâtıma"
+   ]
+  },
+  {
+   "id": "k02",
+   "q": "Peygamberimizin babasının adı nedir?",
+   "o": [
+    "Abdullah",
+    "Ebû Tâlib",
+    "Abdülmuttalib"
+   ]
+  },
+  {
+   "id": "k03",
+   "q": "Peygamberimizin sütannesi kimdir?",
+   "o": [
+    "Hz. Halîme",
+    "Hz. Âişe",
+    "Hz. Sümeyye"
+   ]
+  },
+  {
+   "id": "k04",
+   "q": "Annesi vefat edince Peygamberimize bakan dedesi kimdir?",
+   "o": [
+    "Abdülmuttalib",
+    "Ebû Tâlib",
+    "Abbas"
+   ]
+  },
+  {
+   "id": "k05",
+   "q": "Peygamberimizin kızı ve Hz. Ali'nin eşi kimdir?",
+   "o": [
+    "Hz. Fâtıma",
+    "Hz. Zeyneb",
+    "Hz. Rukiyye"
+   ]
+  },
+  {
+   "id": "k06",
+   "q": "İlk halife kimdir?",
+   "o": [
+    "Hz. Ebû Bekir",
+    "Hz. Ömer",
+    "Hz. Osman"
+   ]
+  },
+  {
+   "id": "k07",
+   "q": "Kur'an'ı ilk kez kitap hâlinde bir araya toplatan halife kimdir?",
+   "o": [
+    "Hz. Ebû Bekir",
+    "Hz. Ömer",
+    "Hz. Ali"
+   ]
+  },
+  {
+   "id": "k08",
+   "q": "Kur'an kaç cüzdür?",
+   "o": [
+    "30",
+    "40",
+    "114"
+   ]
+  },
+  {
+   "id": "k09",
+   "q": "İlk inen ayetler hangi surededir?",
+   "o": [
+    "Alak",
+    "Fâtiha",
+    "Bakara"
+   ]
+  },
+  {
+   "id": "k10",
+   "q": "İlk inen ayetin ilk emri nedir?",
+   "o": [
+    "Oku",
+    "Yaz",
+    "Söyle"
+   ]
+  },
+  {
+   "id": "k11",
+   "q": "Peygamberimiz kaç yaşında peygamber oldu?",
+   "o": [
+    "40",
+    "25",
+    "63"
+   ]
+  },
+  {
+   "id": "k12",
+   "q": "Peygamberimiz kaç yaşında vefat etti?",
+   "o": [
+    "63",
+    "40",
+    "70"
+   ]
+  },
+  {
+   "id": "k13",
+   "q": "Peygamberimiz hangi şehre hicret etti?",
+   "o": [
+    "Medine",
+    "Kudüs",
+    "Taif"
+   ]
+  },
+  {
+   "id": "k14",
+   "q": "Hicret yolculuğunda Peygamberimizin yol arkadaşı kimdir?",
+   "o": [
+    "Hz. Ebû Bekir",
+    "Hz. Ali",
+    "Hz. Ömer"
+   ]
+  },
+  {
+   "id": "k15",
+   "q": "Hicrette Peygamberimizin saklandığı mağara hangisidir?",
+   "o": [
+    "Sevr",
+    "Hira",
+    "Uhud"
+   ]
+  },
+  {
+   "id": "k16",
+   "q": "Mescid-i Aksâ hangi şehirdedir?",
+   "o": [
+    "Kudüs",
+    "Mekke",
+    "Şam"
+   ]
+  },
+  {
+   "id": "k17",
+   "q": "Müslümanların ilk kıblesi neresidir?",
+   "o": [
+    "Mescid-i Aksâ",
+    "Kâbe",
+    "Mescid-i Nebevî"
+   ]
+  },
+  {
+   "id": "k18",
+   "q": "Ezanı ilk okuyan sahabi kimdir?",
+   "o": [
+    "Hz. Bilâl",
+    "Hz. Ömer",
+    "Hz. Hamza"
+   ]
+  },
+  {
+   "id": "k19",
+   "q": "Beş vakit namazda bir günde toplam kaç rekât farz kılınır?",
+   "o": [
+    "17",
+    "40",
+    "5"
+   ]
+  },
+  {
+   "id": "k20",
+   "q": "Sabah namazının farzı kaç rekâttır?",
+   "o": [
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "id": "k21",
+   "q": "Akşam namazının farzı kaç rekâttır?",
+   "o": [
+    "3",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "id": "k22",
+   "q": "Hangi ayda oruç tutmak farzdır?",
+   "o": [
+    "Ramazan",
+    "Şaban",
+    "Recep"
+   ]
+  },
+  {
+   "id": "k23",
+   "q": "Allah'ın güzel isimlerine ne denir?",
+   "o": [
+    "Esmâ-i Hüsnâ",
+    "Âmentü",
+    "Kelime-i tevhid"
+   ]
+  },
+  {
+   "id": "k24",
+   "q": "Kur'an'da adı geçen tek kadın kimdir?",
+   "o": [
+    "Hz. Meryem",
+    "Hz. Hatice",
+    "Hz. Âişe"
+   ]
+  },
+  {
+   "id": "k25",
+   "q": "Altın, para ve ticaret malında zekât oranı nedir?",
+   "o": [
+    "Kırkta bir",
+    "Onda bir",
+    "Yarısı"
+   ]
+  },
+  {
+   "id": "k26",
+   "q": "İslam tarihinin ilk büyük savaşı hangisidir?",
+   "o": [
+    "Bedir",
+    "Uhud",
+    "Hendek"
+   ]
+  }
+ ]
+}

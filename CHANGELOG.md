@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.2.0 (2026-12-12)
+- **Dini eğitim** (Rehber > Dini eğitim): kısa turlarla temel dini bilgiler. **🏆 Bilgi yarışması** (üç şıktan doğrusu, 10 soru), **✅ Doğru mu, yanlış mı?** (10 cümle, her cevaptan sonra kısa açıklama), **🧩 Bulmaca** (soruyu okuyup cevabın harflerine sırayla dokunmak; Sil, İpucu, Geç; doğru cevabın Arapçası da gösterilir), **🔢 Sıralama** (İslam'ın ve imanın şartları, abdest, namazda bir rekât, umre, peygamberler, sureler, hicrî aylar; 5 etkinlik). Az sorulan sorular önce gelir, rekorlar saklanır, günlük puana en çok 10 eklenir. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.1.0 (2026-12-12)
 - **Hafız seçimi** (yalnızca test sürümünde): Sure sayfasındaki hafız sesi kutusundan okuyucu seçilir: **Mahir el-Muaykılî**, **Muhammed Sıddîk el-Minşâvî (mürettel)** ve **Minşâvî (muallim)**, yani her ayetten sonra çocukların tekrar ettiği öğretim kaydı. Her okuyucu ayrı indirilir (yaklaşık 26, 78 ve 143 MB) ve ayrı silinir; inmiş olanın yanında ✓ görünür. Seçim saklanır, dualardaki ayetler de seçili hafızla okunur. Daha önce indirilen Mahir sesi yeniden inmez. Play sürümünde her okuyucu kendi kullanım izni gelene kadar kapalıdır.
 

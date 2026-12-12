@@ -26,6 +26,7 @@ import * as DS from './duases.js';
 import * as DY from './diyalog.js';
 import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
+import * as DN from './dini.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -97,6 +98,7 @@ window.aoBack = () => {
   if (ui.cur === 'dilbilgisi' && ui.gt) { if (ui.gq != null) ui.gq = null; else ui.gt = ''; ui.gp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'hikaye' && ui.hky) { dyStop(); if (ui.hkq != null) ui.hkq = null; else ui.hky = ''; ui.hkp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'dini' && ui.dn) { ui.dn = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
     if (Date.now() - lastBack < 2500) return false;
@@ -293,6 +295,35 @@ function hzlEnd() {
   save(); render(); if (Z.score) FX.celebrate(S); showQueue();
 }
 
+/* ---------- Dini eğitim (dini.js) ---------- */
+function dnStart(id) {
+  const g = DN.byId(id); if (!g) { ui.dn = null; render(); window.scrollTo(0, 0); return; }
+  const items = DN.itemsOf(data.dini, id), seen = (S.dini && S.dini[id] && S.dini[id].seen) || {};
+  ui.dn = { id, ids: DN.round(items, seen, Math.random, DN.TUR[id]), i: 0, score: 0, ok: 0, end: false };
+  dnQ(); if (ui.cur !== 'dini') go('dini'); else { render(); window.scrollTo(0, 0); }
+}
+const dnItem = () => { const z = ui.dn; return DN.itemsOf(data.dini, z.id).find(x => x.id === z.ids[z.i]); };
+function dnQ() {
+  const z = ui.dn, it = dnItem();
+  z.q = z.id === 'bilgi' ? { opts: DN.options(it.o), pick: null } : z.id === 'dy' ? { pick: null }
+    : z.id === 'bul' ? { t: DN.tiles(it.a), fill: [], hints: 0, res: null } : { mix: DN.mix(it.items.length), order: [], tries: 0, res: null };
+}
+/** Bir soru bitti: puan ekle, ses/titreşim geri bildirimi */
+function dnDone(ok, pts) { const z = ui.dn; if (ok) z.ok++; z.score += pts; FX.feedback(S, ok); render(); }
+function dnNext() {
+  const z = ui.dn; if (!z) return;
+  if (z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
+  const today = dayKey(), before = C.xpOn(S, today);
+  z.end = true; z.out = DN.finish(S, z.id, z.ids, z.score, today); z.xp = DN.xpFor(z.score);
+  if (z.xp) { C.addXp(S, z.xp, today); progress(before); }
+  save(); render(); window.scrollTo(0, 0); if (z.score) FX.celebrate(S); showQueue();
+}
+function dnFill() {   // bulmacada kutular dolunca kontrol
+  const z = ui.dn, q = z.q, it = dnItem(), L = DN.letters(it.a);
+  if (q.fill.length < L.length) { q.res = null; return render(); }
+  if (DN.isRight(q.fill, q.t, it.a)) { q.res = 'ok'; dnDone(true, DN.points(true, q.hints)); } else { q.res = 'bad'; FX.feedback(S, false); render(); }
+}
+
 function answer(o) { T.picked = o; finishQ(o === T.qs[T.i].id); }  // '?' = Bilmiyorum
 function check(skip) {
   const w = byId[T.qs[T.i].id], el = $('#typed');
@@ -372,6 +403,14 @@ const actions = {
   dyRec() { dyRec(); },
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
+  dnNext() { dnNext(); },
+  dnDel() { const q = ui.dn && ui.dn.q; if (!q || !q.fill.length) return; q.fill.pop(); dnFill(); },
+  dnHint() { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok') return; q.hints++; q.fill = DN.hint(q.fill, q.t, dnItem().a); dnFill(); },
+  dnSkip() { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.res = 'show'; dnDone(false, 0); },
+  dsChk() { const q = ui.dn && ui.dn.q, it = dnItem(); if (!q || q.order.length !== it.items.length) return; q.tries++;
+    if (DN.ordered(q.order, it.items.length)) { q.res = 'ok'; dnDone(true, DN.points(true, q.tries > 1)); } else { q.res = 'bad'; FX.feedback(S, false); render(); } },
+  dsRetry() { const q = ui.dn && ui.dn.q; if (!q) return; q.order = []; q.res = null; render(); },
+  dsClr() { const q = ui.dn && ui.dn.q; if (!q) return; q.order = []; render(); },
   hkTr() { ui.hktr = !ui.hktr; render(); },
   dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
@@ -603,6 +642,13 @@ document.addEventListener('click', e => {
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();
   else if (d.hzl) hzlStart(d.hzl);
+  else if (d.dng != null) dnStart(d.dng);
+  else if (d.dnb != null) { const z = ui.dn; if (!z || z.q.pick != null) return; z.q.pick = +d.dnb; dnDone(z.q.opts[z.q.pick] === dnItem().o[0], z.q.opts[z.q.pick] === dnItem().o[0] ? 1 : 0); }
+  else if (d.dnd != null) { const z = ui.dn; if (!z || z.q.pick != null) return; z.q.pick = d.dnd === '1'; const ok = z.q.pick === dnItem().a; dnDone(ok, ok ? 1 : 0); }
+  else if (d.dnt != null) { const q = ui.dn && ui.dn.q, i = +d.dnt; if (!q || q.res === 'ok' || q.res === 'show' || q.fill.includes(i) || q.fill.length >= DN.letters(dnItem().a).length) return; q.fill.push(i); dnFill(); }
+  else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
+  else if (d.dsp != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; if (!q.order.includes(+d.dsp)) q.order.push(+d.dsp); render(); }
+  else if (d.dsx != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; q.order.splice(+d.dsx, 1); render(); }
   else if (d.hzc != null) hzlAnswer(+d.hzc);
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
@@ -813,7 +859,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.gram, data.dia, data.hik, data.duaKayit] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.gram, data.dia, data.hik, data.duaKayit, data.dini] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {
