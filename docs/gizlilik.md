@@ -1,6 +1,6 @@
 # Gizlilik Politikası: Arapça Öğretmenim
 
-Yürürlük tarihi: 10 Aralık 2026
+Yürürlük tarihi: 10 Aralık 2026 (son güncelleme: 12 Aralık 2026, "Kendi sesini kaydet" eklendi)
 
 **Kısaca:** Arapça Öğretmenim'de hesap yoktur. Uygulamanın bir sunucusu, reklamı ve kendi kullanım ölçümü (analitik) yoktur; ilerlemeniz ve ayarlarınız yalnızca telefonunuzda saklanır. Tek istisna: konuşarak çeviri özelliğini kullanırsanız, bu özelliği sağlayan Google ML Kit, aracın çalışmasıyla ilgili teknik bilgileri Google'a gönderir (aşağıda 3. bölüm). Çevirdiğiniz metin gönderilmez.
 
@@ -23,7 +23,7 @@ Bu bilgiler bize ya da üçüncü kişilere gönderilmez. Uygulamayı kaldırdı
 
 | İzin | Neden |
 | --- | --- |
-| Mikrofon | Telaffuz alıştırmasında ve konuşarak çeviride söylediğinizi yazıya çevirmek için. Mikrofon yalnızca siz düğmeye bastığınızda açılır. Uygulama sesinizi kaydetmez ve saklamaz. |
+| Mikrofon | Telaffuz alıştırmasında ve konuşarak çeviride söylediğinizi yazıya çevirmek için; ayrıca "🎙 Kaydet" düğmesine bastığınızda kendi sesinizi dinleyip örnekle karşılaştırmanız için. Mikrofon yalnızca siz düğmeye bastığınızda açılır. "Kaydet" ile alınan ses yalnızca uygulama açıkken telefonun belleğinde durur: dosyaya yazılmaz, hiçbir yere gönderilmez, uygulama kapanınca silinir. Uygulama bunun dışında sesinizi kaydetmez ve saklamaz. |
 | Bildirimler | Günlük çalışma hatırlatması ve kurduğunuz alarmlar için. |
 | Tam saatli alarm | Alarmların ve hatırlatmaların tam saatinde gelmesi için (isteğe bağlı, telefon ayarlarından verilir). |
 | Telefon açılınca başlatma | Telefon yeniden başladığında alarmları yeniden kurmak için. |

@@ -11,6 +11,7 @@ import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
 import * as HT from './hatim.js';
 import * as AF from './aile.js';
+import * as KR from './kayit.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -94,6 +95,7 @@ function go(v, back = false) {
   if (['sure', 'dualar', 'namaz', 'muezzin', 'esma'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (ui.cur === 'hizli' && v !== ui.cur) hzlStop();
+  if (v !== ui.cur) { KR.stop(); KR.stopPlay(); }
   if (v !== ui.cur) { ui.prev = ui.cur; if (!back) { hist.push(ui.cur); if (hist.length > 40) hist.shift(); } }
   if (v === 'home') hist.length = 0;
   ui.cur = v; render(); window.scrollTo(0, 0);
@@ -760,6 +762,8 @@ document.addEventListener('click', e => {
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
   else if (d.ynb != null) yarPick(+d.ynb);
+  else if (d.krec) { if (KR.recording() === d.krec) KR.stop(); else { KR.start(d.krec, render).then(err => { if (err) toast(err); }); } }
+  else if (d.kply) { KR.play(d.kply, render); }
   else if (d.afx != null) { const f = ui.af; if (f.names.length > AF.MIN) f.names.splice(+d.afx, 1); render(); }
   else if (d.aft) { ui.af.tur = +d.aft; render(); }
   else if (d.afa != null) { const z = ui.af.z; if (z && z.q && z.q.pick == null) { FX.feedback(S, AF.answer(z, +d.afa)); render(); } }

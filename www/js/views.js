@@ -35,6 +35,7 @@ import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
 import * as AF from './aile.js';
+import * as KR from './kayit.js';
 import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
@@ -251,11 +252,19 @@ function birlesik(c) {
   <p class="muted" style="font-size:14px">Sola bağlanmayan 6 harf: <span class="ar" dir="rtl" style="display:inline-block">ا د ذ ر ز و</span> Bunlardan sonra gelen harf yeni bir parça gibi başlar.</p>`;
 }
 
+/** Kendi sesini kaydet ve dinle düğmeleri (kayıt yalnızca bellekte, kayit.js) */
+export function recUi(key) {
+  if (!KR.supported()) return '';
+  const on = KR.recording() === key;
+  return `<button class="btn ${on ? 'krec' : 'alt'}" data-krec="${esc(key)}">${on ? '⏹ Bitir' : '🎙 Kaydet'}</button>${KR.has(key) && !on ? `<button class="btn alt" data-kply="${esc(key)}">${KR.playingKey() === key ? '⏹ Durdur' : '▶ Sesim'}</button>` : ''}`;
+}
+const recNote = '<p class="muted" style="font-size:13px;margin:6px 0 0">🎙 Kaydınızı dinleyip örnekle karşılaştırın. Kayıt yalnızca uygulama açıkken telefonda durur, hiçbir yere gönderilmez.</p>';
+
 function harfKart(c) {
   const L = c.data.letters[c.ui.letter], h = L.ch, j = !NOJOIN.includes(h);
   const forms = [['Tek', h], ['Başta', j ? h + 'ـ' : h], ['Ortada', j ? 'ـ' + h + 'ـ' : 'ـ' + h], ['Sonda', 'ـ' + h]];
   return `<h1>${c.data.letters.length} harf</h1><div class="card"><div class="lbig"><div class="glyph ar">${esc(h)}</div><div><div style="font-size:22px;font-weight:800">${esc(L.tr)} <span class="ar" style="font-weight:600">${esc(L.name)}</span></div><div class="muted">${esc(L.sound)}</div>
-  <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button><button class="btn alt" data-tbgo="${c.ui.letter}">✏️ Tahtada yaz</button></div></div></div>
+  <div class="btns"><button class="btn" data-say="${esc(L.name)}">Harfi dinle</button>${recUi('h' + c.ui.letter)}<button class="btn alt" data-tbgo="${c.ui.letter}">✏️ Tahtada yaz</button></div>${KR.has('h' + c.ui.letter) ? recNote : ''}</div></div>
   <div class="forms">${forms.map(f => `<div><div class="ar">${esc(f[1])}</div><small>${f[0]}</small></div>`).join('')}</div>
   <div class="row" style="margin-top:12px"><div class="grow"><span class="ar" style="font-size:28px">${esc(L.ex.ar)}</span> <span class="tl">${esc(L.ex.tl)}</span> · <b>${esc(L.ex.tr)}</b></div><button class="ib" data-say="${esc(L.ex.ar)}" aria-label="Örneği dinle">${I.spk}</button></div></div>
   <div class="letters" dir="rtl">${c.data.letters.map((l, i) => `<button class="ar" data-letter="${i}" aria-pressed="${i === c.ui.letter}" aria-label="${esc(l.tr)}">${esc(l.ch)}</button>`).join('')}</div>`;
@@ -287,7 +296,7 @@ export function cumleler(c) {
   return `${head}
   <div class="chips">${open.map(x => `<button data-topic="${esc(x.id)}" aria-pressed="${x.id === t.id}">${esc(x.title)}</button>`).join('')}${locked ? `<button disabled>🔒 ${locked} konu daha</button>` : ''}</div>
   ${t.items.map(s => { const v = say(s, S); return `<div class="card sent"><div class="ar">${esc(v.ar)}</div><div class="tl">${esc(v.tl)}</div><div class="tr">${esc(s.tr)}</div>
-  <div class="btns"><button class="ib" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-slow="${esc(v.ar)}">Yavaş dinle</button><button class="btn" data-rec="${esc(s.id)}">${I.mic}Söyle</button></div><div class="res" id="res-${esc(s.id)}"></div></div>`; }).join('')}`;
+  <div class="btns"><button class="ib" data-say="${esc(v.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-slow="${esc(v.ar)}">Yavaş dinle</button><button class="btn" data-rec="${esc(s.id)}">${I.mic}Söyle</button>${recUi('s' + s.id)}</div>${KR.has('s' + s.id) ? recNote : ''}<div class="res" id="res-${esc(s.id)}"></div></div>`; }).join('')}`;
 }
 
 export function scoreHtml(r) {
@@ -694,7 +703,7 @@ export function ayarlar(c) {
   <div class="btns" style="margin-top:0"><button class="btn alt" id="copyReport">Hata raporunu kopyala</button>${errs.length ? '<button class="btn alt" id="clearErr">Kayıtları temizle</button>' : ''}</div></div>
 
   <h2>Gizlilik</h2><div class="card"><p style="margin-top:0">Hesap, reklam ve kullanım ölçümü yok. İlerlemeniz ve ayarlarınız yalnızca bu telefonda saklanır; bize ya da başka bir şirkete gönderilmez.</p>
-  <p class="muted">Mikrofon yalnızca siz düğmeye basınca açılır. Söyledikleriniz telefonun konuşma tanıma hizmetiyle (çoğu telefonda Google) yazıya çevrilir. Çeviri telefonda yapılır; çevirdiğiniz metin gönderilmez. Dil paketleri bir kez Google'dan indirilir; Google'ın çeviri aracı, çalışmasıyla ilgili teknik bilgileri (cihaz modeli, uygulama sürümü, hata kodları) Google'a gönderir.</p>
+  <p class="muted">Mikrofon yalnızca siz düğmeye basınca açılır. Söyledikleriniz telefonun konuşma tanıma hizmetiyle (çoğu telefonda Google) yazıya çevrilir. “🎙 Kaydet” ile aldığınız ses yalnızca uygulama açıkken telefonda durur, hiçbir yere gönderilmez. Çeviri telefonda yapılır; çevirdiğiniz metin gönderilmez. Dil paketleri bir kez Google'dan indirilir; Google'ın çeviri aracı, çalışmasıyla ilgili teknik bilgileri (cihaz modeli, uygulama sürümü, hata kodları) Google'a gönderir.</p>
   <p class="muted" style="margin-bottom:0">Soru, öneri ve hata bildirimi: <a href="mailto:arapcaogretmenim.destek@gmail.com">arapcaogretmenim.destek@gmail.com</a></p></div>
 
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>

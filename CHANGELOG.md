@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.17.0 (2026-12-12)
+- **🎙 Kendi sesini kaydet ve dinle** (Harfler ve Konuşma pratiği): Harf kartında ve her cümle kartında **🎙 Kaydet** düğmesi. Basınca kayıt başlar (düğme kırmızı yanıp söner), **⏹ Bitir** ile ya da 8 saniye sonra kendiliğinden durur. **▶ Sesim** ile kendi sesinizi dinleyip örnekle (Harfi dinle / 🔊) karşılaştırırsınız. Kayıt yalnızca uygulama açıkken telefonun belleğinde durur: dosyaya yazılmaz, hiçbir yere gönderilmez; başka sayfaya geçince kayıt durur. İlk kullanımda telefon mikrofon izni sorar. Gizlilik politikası ve Ayarlar'daki gizlilik notu buna göre güncellendi.
+
 ## 2.16.0 (2026-12-12)
 - **👨‍👩‍👧 Aile yarışması** (Rehber > Dini eğitim): Aynı telefonda 2-6 kişi sırayla soru cevaplar. Oyuncuların adları yazılır, kişi başı 3, 5 veya 10 soru seçilir; ekranda sıranın kimde olduğu ve herkesin puanı görünür, her doğru cevap 1 puan. Sorular dini eğitim bölümündeki bilgi, yarışma ve doğru-yanlış sorularından gelir; daha önce sorulmayanlar önce sorulur. Sonda sıralama (🥇🥈🥉) gösterilir, beraberlik de olur. "Aynı kişilerle yeniden" ile tekrar oynanır, adlar bir sonraki sefere hatırlanır. Oyun sırasında geri tuşuna basılırsa önce sorulur.
 
