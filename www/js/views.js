@@ -382,6 +382,8 @@ export function rehber(c) {
   <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;
 }
 
+/** Yakındaki camiler: telefonun harita uygulamasında "cami" araması (uygulama konum izni istemez). */
+export const CAMI_URL = () => NATIVE ? 'geo:0,0?q=cami' : 'https://www.google.com/maps/search/cami';
 const vakitLine = c => { const ct = c.S.city && P.city(c.data.cities, c.S.city); if (!ct) return 'Şehrinizi seçin, internetsiz görün.'; const s = P.status(ct); return esc(ct.name) + ' · ' + (s.next ? s.next.label + ' ' + P.hm(ct, s.next.at) : ''); };
 
 export function vakit(c) {
@@ -396,6 +398,8 @@ export function vakit(c) {
     <p class="muted" style="margin-top:12px">Yarın: ${tm.map(v => v.label + ' ' + P.hm(ct, v.at)).join(' · ')}</p>`;
   }
   return `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Namaz vakitleri</h1>${sel}${body}
+  <div class="card" style="margin-top:12px"><a class="btn" id="camiler" style="text-decoration:none" href="${esc(CAMI_URL())}"${NATIVE ? "" : " target=\"_blank\" rel=\"noopener\""}>🕌 Yakındaki camiler</a>
+  <p class="muted" style="font-size:14px;margin:8px 0 0">Telefonunuzun harita uygulamasında yakındaki camiler açılır; uzaklığı ve yol tarifini orada görürsünüz. Uygulama konumunuzu almaz.</p></div>
   <p class="muted" style="font-size:14px">Vakitler internetsiz, Diyanet'in kullandığı yöntemle il merkezi için hesaplanır. İlçenizde ve Diyanet'in yayımladığı takvimde 1-2 dakika fark olabilir; ihtiyat için resmî takvimi esas alın.</p>`;
 }
 

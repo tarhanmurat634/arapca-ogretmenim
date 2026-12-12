@@ -71,3 +71,9 @@ test('hafıza oyunu: deste, puan, içerik', () => {
   assert.equal(DN.hafScore(10), 14);
   assert.equal(DN.hafScore(60), 1, 'en az 1 puan');
 });
+
+test('yakındaki camiler: harita uygulamasını açar, konum izni eklenmez', () => {
+  const v = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8'), man = readFileSync(new URL('../android/app/src/main/AndroidManifest.xml', import.meta.url), 'utf8');
+  assert.match(v, /geo:0,0\?q=cami/);
+  assert.doesNotMatch(man, /ACCESS_(FINE|COARSE)_LOCATION/);
+});

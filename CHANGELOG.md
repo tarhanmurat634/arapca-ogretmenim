@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.4.0 (2026-12-12)
+- **🕌 Yakındaki camiler** (Rehber > Namaz vakitleri): Düğmeye basınca telefonun harita uygulamasında yakındaki camiler açılır; uzaklık ve yol tarifi orada görünür. Uygulama konum izni istemez, konumu almaz.
+
 ## 2.3.0 (2026-12-12)
 - **🃏 Hafıza oyunu** (Rehber > Dini eğitim): 12 kapalı kart ikişer çevrilir, eşleri bulunur. Kartlarda dini kavramın resmi, Türkçesi ve Arapçası var (cami, Kâbe, Kur'an, dua, tesbih, sadaka, ezan, hilal, zemzem, hurma, iftar, kandil, selam, bayram). Az hamleyle bitiren daha çok puan alır; rekor saklanır.
 
