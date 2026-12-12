@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.12.0 (2026-12-12)
+- **💬 Namazda ne diyorum?** (Rehber ve Namaz sayfası): Namazda ve tesbihatta söylenen 13 söz kelime kelime: tekbir, Sübhâneke, rükû ve secde tesbihleri, rükûdan doğrulurken söylenenler, Ettehiyyâtü, Allâhümme salli/bârik, selam, Allâhümme ente's-selâm, tesbihat sözleri ve ezan. Her kelimenin Arapçası, okunuşu ve anlamı yan yana. **📖 Anlamıyla** okunur, **🙈 Gizli** modunda anlam tahmin edilip kelimeye dokunularak açılır, **🎯 Kendini dene** ile her kelimenin anlamı üç şıktan bulunur; tam bilinen sözlere ✓ konur. Ayet olan dualar, meal verilmemesi için bu bölüme alınmadı. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.11.0 (2026-12-12)
 - **🎨 El işi ve etkinlik** (Rehber ve Dini eğitim): Evde ailece yapılacak 10 el işi: Ramazan feneri, hilal ve yıldız süsü, Kâbe maketi, kendi tesbihini yap, cami maketi, iyilik kavanozu, Ramazan zinciri, seccade tasarla, bayram kartı ve evinde kıbleyi işaretle. Her birinde malzemeler, tek tek işaretlenen adımlar, bir Arapça kelime (🔊 ile dinlenir), kısa bilgi ve "🎉 Yaptım!" düğmesi var; yapılanlar listede ✓ ile görünür. Küçüklerin makas ve boncuğu bir büyükle kullanması hatırlatılır.
 

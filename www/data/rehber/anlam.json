@@ -1,0 +1,675 @@
+{
+ "reviewed": false,
+ "note": "Kelime anlamları kontrol aşamasındadır (hoca kontrolü bekleniyor). Ayet olan dualar, meal verilmemesi için bu bölüme alınmadı.",
+ "items": [
+  {
+   "id": "tekbir",
+   "title": "Tekbir",
+   "when": "Namaza başlarken ve her harekete geçerken",
+   "words": [
+    {
+     "ar": "اللّٰهُ",
+     "tl": "Allâhu",
+     "tr": "Allah"
+    },
+    {
+     "ar": "أَكْبَرُ",
+     "tl": "ekber",
+     "tr": "en büyüktür"
+    }
+   ],
+   "tr": "Allah en büyüktür."
+  },
+  {
+   "id": "subhaneke",
+   "src": "subhaneke",
+   "title": "Sübhâneke",
+   "when": "Kıyamda, iftitah tekbirinden sonra",
+   "words": [
+    {
+     "ar": "سُبْحَانَكَ",
+     "tl": "sübhâneke",
+     "tr": "seni her eksiklikten uzak tutarım"
+    },
+    {
+     "ar": "اللّٰهُمَّ",
+     "tl": "Allâhümme",
+     "tr": "Allah’ım"
+    },
+    {
+     "ar": "وَبِحَمْدِكَ",
+     "tl": "ve bi hamdik",
+     "tr": "ve seni hamdinle överim"
+    },
+    {
+     "ar": "وَتَبَارَكَ",
+     "tl": "ve tebâreke",
+     "tr": "ve mübarektir"
+    },
+    {
+     "ar": "اسْمُكَ",
+     "tl": "ismük",
+     "tr": "senin adın"
+    },
+    {
+     "ar": "وَتَعَالٰى",
+     "tl": "ve teâlâ",
+     "tr": "ve yücedir"
+    },
+    {
+     "ar": "جَدُّكَ",
+     "tl": "ceddük",
+     "tr": "senin şanın"
+    },
+    {
+     "ar": "وَلَا إِلٰهَ",
+     "tl": "ve lâ ilâhe",
+     "tr": "ve ilah yoktur"
+    },
+    {
+     "ar": "غَيْرُكَ",
+     "tl": "ğayrük",
+     "tr": "senden başka"
+    }
+   ]
+  },
+  {
+   "id": "ruku",
+   "title": "Rükû tesbihi",
+   "when": "Rükûda (en az üç kez)",
+   "words": [
+    {
+     "ar": "سُبْحَانَ",
+     "tl": "sübhâne",
+     "tr": "her eksiklikten uzak tutarım"
+    },
+    {
+     "ar": "رَبِّيَ",
+     "tl": "Rabbiye",
+     "tr": "Rabbimi"
+    },
+    {
+     "ar": "الْعَظِيمِ",
+     "tl": "'l-azîm",
+     "tr": "büyük olan"
+    }
+   ],
+   "tr": "Büyük olan Rabbimi her türlü eksiklikten uzak tutarım."
+  },
+  {
+   "id": "kavme",
+   "title": "Rükûdan doğrulurken",
+   "when": "Rükûdan kalkarken ve ayakta dururken",
+   "words": [
+    {
+     "ar": "سَمِعَ",
+     "tl": "semia",
+     "tr": "işitti"
+    },
+    {
+     "ar": "اللّٰهُ",
+     "tl": "Allâhu",
+     "tr": "Allah"
+    },
+    {
+     "ar": "لِمَنْ",
+     "tl": "li men",
+     "tr": "kimseyi"
+    },
+    {
+     "ar": "حَمِدَهُ",
+     "tl": "hamideh",
+     "tr": "O’na hamd eden"
+    },
+    {
+     "ar": "رَبَّنَا",
+     "tl": "Rabbenâ",
+     "tr": "Rabbimiz"
+    },
+    {
+     "ar": "لَكَ",
+     "tl": "leke",
+     "tr": "sana"
+    },
+    {
+     "ar": "الْحَمْدُ",
+     "tl": "'l-hamd",
+     "tr": "hamd (övgü)"
+    }
+   ],
+   "tr": "Allah, kendisine hamd edeni işitti. Rabbimiz, hamd sanadır."
+  },
+  {
+   "id": "secde",
+   "title": "Secde tesbihi",
+   "when": "Secdede (en az üç kez)",
+   "words": [
+    {
+     "ar": "سُبْحَانَ",
+     "tl": "sübhâne",
+     "tr": "her eksiklikten uzak tutarım"
+    },
+    {
+     "ar": "رَبِّيَ",
+     "tl": "Rabbiye",
+     "tr": "Rabbimi"
+    },
+    {
+     "ar": "الْأَعْلٰى",
+     "tl": "'l-a'lâ",
+     "tr": "en yüce olan"
+    }
+   ],
+   "tr": "En yüce olan Rabbimi her türlü eksiklikten uzak tutarım."
+  },
+  {
+   "id": "tehiyyat",
+   "src": "tehiyyat",
+   "title": "Ettehiyyâtü",
+   "when": "Oturuşlarda",
+   "words": [
+    {
+     "ar": "اَلتَّحِيَّاتُ",
+     "tl": "ettehiyyâtü",
+     "tr": "bütün saygılar ve selamlar"
+    },
+    {
+     "ar": "لِلّٰهِ",
+     "tl": "lillâhi",
+     "tr": "Allah’adır"
+    },
+    {
+     "ar": "وَالصَّلَوَاتُ",
+     "tl": "vessalevâtü",
+     "tr": "ve dualar"
+    },
+    {
+     "ar": "وَالطَّيِّبَاتُ",
+     "tl": "vettayyibât",
+     "tr": "ve güzel söz ve işler"
+    },
+    {
+     "ar": "اَلسَّلَامُ",
+     "tl": "esselâmü",
+     "tr": "selam"
+    },
+    {
+     "ar": "عَلَيْكَ",
+     "tl": "aleyke",
+     "tr": "senin üzerine"
+    },
+    {
+     "ar": "أَيُّهَا النَّبِيُّ",
+     "tl": "eyyühen-nebiyyü",
+     "tr": "ey Peygamber"
+    },
+    {
+     "ar": "وَرَحْمَةُ اللّٰهِ",
+     "tl": "ve rahmetullâhi",
+     "tr": "ve Allah’ın rahmeti"
+    },
+    {
+     "ar": "وَبَرَكَاتُهُ",
+     "tl": "ve berakâtüh",
+     "tr": "ve O’nun bereketleri"
+    },
+    {
+     "ar": "اَلسَّلَامُ",
+     "tl": "esselâmü",
+     "tr": "selam"
+    },
+    {
+     "ar": "عَلَيْنَا",
+     "tl": "aleynâ",
+     "tr": "bizim üzerimize"
+    },
+    {
+     "ar": "وَعَلٰى",
+     "tl": "ve alâ",
+     "tr": "ve üzerine"
+    },
+    {
+     "ar": "عِبَادِ اللّٰهِ",
+     "tl": "ibâdillâhi",
+     "tr": "Allah’ın kullarının"
+    },
+    {
+     "ar": "الصَّالِحِينَ",
+     "tl": "'s-sâlihîn",
+     "tr": "salih (iyi) olan"
+    },
+    {
+     "ar": "أَشْهَدُ",
+     "tl": "eşhedü",
+     "tr": "şahitlik ederim"
+    },
+    {
+     "ar": "أَنْ لَا إِلٰهَ",
+     "tl": "en lâ ilâhe",
+     "tr": "ilah olmadığına"
+    },
+    {
+     "ar": "إِلَّا اللّٰهُ",
+     "tl": "illallâh",
+     "tr": "Allah’tan başka"
+    },
+    {
+     "ar": "وَأَشْهَدُ",
+     "tl": "ve eşhedü",
+     "tr": "ve şahitlik ederim"
+    },
+    {
+     "ar": "أَنَّ مُحَمَّدًا",
+     "tl": "enne Muhammeden",
+     "tr": "Muhammed’in"
+    },
+    {
+     "ar": "عَبْدُهُ",
+     "tl": "abdühû",
+     "tr": "O’nun kulu"
+    },
+    {
+     "ar": "وَرَسُولُهُ",
+     "tl": "ve rasûlüh",
+     "tr": "ve elçisi olduğuna"
+    }
+   ]
+  },
+  {
+   "id": "salli",
+   "src": "salli",
+   "title": "Allâhümme salli",
+   "when": "Son oturuşta, Ettehiyyâtü’den sonra",
+   "words": [
+    {
+     "ar": "اَللّٰهُمَّ",
+     "tl": "Allâhümme",
+     "tr": "Allah’ım"
+    },
+    {
+     "ar": "صَلِّ",
+     "tl": "salli",
+     "tr": "rahmet et"
+    },
+    {
+     "ar": "عَلٰى مُحَمَّدٍ",
+     "tl": "alâ Muhammedin",
+     "tr": "Muhammed’e"
+    },
+    {
+     "ar": "وَعَلٰى آلِ مُحَمَّدٍ",
+     "tl": "ve alâ âli Muhammed",
+     "tr": "ve Muhammed’in ailesine"
+    },
+    {
+     "ar": "كَمَا",
+     "tl": "kemâ",
+     "tr": "… gibi"
+    },
+    {
+     "ar": "صَلَّيْتَ",
+     "tl": "salleyte",
+     "tr": "rahmet ettiğin"
+    },
+    {
+     "ar": "عَلٰى إِبْرَاهِيمَ",
+     "tl": "alâ İbrâhîme",
+     "tr": "İbrahim’e"
+    },
+    {
+     "ar": "وَعَلٰى آلِ إِبْرَاهِيمَ",
+     "tl": "ve alâ âli İbrâhîm",
+     "tr": "ve İbrahim’in ailesine"
+    },
+    {
+     "ar": "إِنَّكَ",
+     "tl": "inneke",
+     "tr": "şüphesiz sen"
+    },
+    {
+     "ar": "حَمِيدٌ",
+     "tl": "hamîdün",
+     "tr": "övülmeye layıksın"
+    },
+    {
+     "ar": "مَجِيدٌ",
+     "tl": "mecîd",
+     "tr": "şanı yücesin"
+    }
+   ]
+  },
+  {
+   "id": "barik",
+   "src": "barik",
+   "title": "Allâhümme bârik",
+   "when": "Son oturuşta, Allâhümme salli’den sonra",
+   "words": [
+    {
+     "ar": "اَللّٰهُمَّ",
+     "tl": "Allâhümme",
+     "tr": "Allah’ım"
+    },
+    {
+     "ar": "بَارِكْ",
+     "tl": "bârik",
+     "tr": "bereket ver"
+    },
+    {
+     "ar": "عَلٰى مُحَمَّدٍ",
+     "tl": "alâ Muhammedin",
+     "tr": "Muhammed’e"
+    },
+    {
+     "ar": "وَعَلٰى آلِ مُحَمَّدٍ",
+     "tl": "ve alâ âli Muhammed",
+     "tr": "ve Muhammed’in ailesine"
+    },
+    {
+     "ar": "كَمَا",
+     "tl": "kemâ",
+     "tr": "… gibi"
+    },
+    {
+     "ar": "بَارَكْتَ",
+     "tl": "bârakte",
+     "tr": "bereket verdiğin"
+    },
+    {
+     "ar": "عَلٰى إِبْرَاهِيمَ",
+     "tl": "alâ İbrâhîme",
+     "tr": "İbrahim’e"
+    },
+    {
+     "ar": "وَعَلٰى آلِ إِبْرَاهِيمَ",
+     "tl": "ve alâ âli İbrâhîm",
+     "tr": "ve İbrahim’in ailesine"
+    },
+    {
+     "ar": "إِنَّكَ",
+     "tl": "inneke",
+     "tr": "şüphesiz sen"
+    },
+    {
+     "ar": "حَمِيدٌ",
+     "tl": "hamîdün",
+     "tr": "övülmeye layıksın"
+    },
+    {
+     "ar": "مَجِيدٌ",
+     "tl": "mecîd",
+     "tr": "şanı yücesin"
+    }
+   ]
+  },
+  {
+   "id": "selam",
+   "title": "Selam",
+   "when": "Namazı bitirirken, önce sağa sonra sola",
+   "words": [
+    {
+     "ar": "اَلسَّلَامُ",
+     "tl": "esselâmü",
+     "tr": "selam (esenlik)"
+    },
+    {
+     "ar": "عَلَيْكُمْ",
+     "tl": "aleyküm",
+     "tr": "sizin üzerinize"
+    },
+    {
+     "ar": "وَرَحْمَةُ اللّٰهِ",
+     "tl": "ve rahmetullâh",
+     "tr": "ve Allah’ın rahmeti"
+    }
+   ],
+   "tr": "Selam ve Allah’ın rahmeti üzerinize olsun."
+  },
+  {
+   "id": "tsb-selam",
+   "src": "tsb-selam",
+   "title": "Allâhümme ente's-selâm",
+   "when": "Selamdan hemen sonra",
+   "words": [
+    {
+     "ar": "اَللّٰهُمَّ",
+     "tl": "Allâhümme",
+     "tr": "Allah’ım"
+    },
+    {
+     "ar": "أَنْتَ",
+     "tl": "ente",
+     "tr": "sen"
+    },
+    {
+     "ar": "السَّلَامُ",
+     "tl": "'s-selâmü",
+     "tr": "Selâm’sın (her eksiklikten uzak)"
+    },
+    {
+     "ar": "وَمِنْكَ",
+     "tl": "ve minke",
+     "tr": "ve senden"
+    },
+    {
+     "ar": "السَّلَامُ",
+     "tl": "'s-selâm",
+     "tr": "esenlik (gelir)"
+    },
+    {
+     "ar": "تَبَارَكْتَ",
+     "tl": "tebârekte",
+     "tr": "sen ne yücesin"
+    },
+    {
+     "ar": "يَا",
+     "tl": "yâ",
+     "tr": "ey"
+    },
+    {
+     "ar": "ذَا الْجَلَالِ",
+     "tl": "ze'l-celâli",
+     "tr": "celâl (yücelik) sahibi"
+    },
+    {
+     "ar": "وَالْإِكْرَامِ",
+     "tl": "ve'l-ikrâm",
+     "tr": "ve ikram sahibi"
+    }
+   ]
+  },
+  {
+   "id": "tsb-giris",
+   "src": "tsb-giris",
+   "title": "Sübhânallâhi ve'l-hamdü lillâhi",
+   "when": "Tesbihatın başında",
+   "words": [
+    {
+     "ar": "سُبْحَانَ اللّٰهِ",
+     "tl": "sübhânallâhi",
+     "tr": "Allah’ı her eksiklikten uzak tutarım"
+    },
+    {
+     "ar": "وَالْحَمْدُ لِلّٰهِ",
+     "tl": "ve'l-hamdü lillâhi",
+     "tr": "ve hamd Allah’adır"
+    },
+    {
+     "ar": "وَلَا إِلٰهَ",
+     "tl": "ve lâ ilâhe",
+     "tr": "ve ilah yoktur"
+    },
+    {
+     "ar": "إِلَّا اللّٰهُ",
+     "tl": "illallâhü",
+     "tr": "Allah’tan başka"
+    },
+    {
+     "ar": "وَاللّٰهُ",
+     "tl": "vallâhü",
+     "tr": "ve Allah"
+    },
+    {
+     "ar": "أَكْبَرُ",
+     "tl": "ekber",
+     "tr": "en büyüktür"
+    },
+    {
+     "ar": "وَلَا حَوْلَ",
+     "tl": "ve lâ havle",
+     "tr": "ve güç yoktur"
+    },
+    {
+     "ar": "وَلَا قُوَّةَ",
+     "tl": "ve lâ kuvvete",
+     "tr": "ve kuvvet yoktur"
+    },
+    {
+     "ar": "إِلَّا بِاللّٰهِ",
+     "tl": "illâ billâhi",
+     "tr": "ancak Allah’ladır"
+    },
+    {
+     "ar": "الْعَلِيِّ",
+     "tl": "'l-aliyyi",
+     "tr": "yüce olan"
+    },
+    {
+     "ar": "الْعَظِيمِ",
+     "tl": "'l-azîm",
+     "tr": "büyük olan"
+    }
+   ]
+  },
+  {
+   "id": "tsb-tehlil",
+   "src": "tsb-tehlil",
+   "title": "Lâ ilâhe illallâhü vahdehû",
+   "when": "Tesbihlerden sonra",
+   "words": [
+    {
+     "ar": "لَا إِلٰهَ",
+     "tl": "lâ ilâhe",
+     "tr": "ilah yoktur"
+    },
+    {
+     "ar": "إِلَّا اللّٰهُ",
+     "tl": "illallâhü",
+     "tr": "Allah’tan başka"
+    },
+    {
+     "ar": "وَحْدَهُ",
+     "tl": "vahdehû",
+     "tr": "O tektir"
+    },
+    {
+     "ar": "لَا شَرِيكَ",
+     "tl": "lâ şerîke",
+     "tr": "ortağı yoktur"
+    },
+    {
+     "ar": "لَهُ",
+     "tl": "leh",
+     "tr": "O’nun"
+    },
+    {
+     "ar": "لَهُ الْمُلْكُ",
+     "tl": "lehü'l-mülkü",
+     "tr": "mülk O’nundur"
+    },
+    {
+     "ar": "وَلَهُ الْحَمْدُ",
+     "tl": "ve lehü'l-hamdü",
+     "tr": "ve hamd O’nadır"
+    },
+    {
+     "ar": "وَهُوَ",
+     "tl": "ve hüve",
+     "tr": "ve O"
+    },
+    {
+     "ar": "عَلٰى كُلِّ شَيْءٍ",
+     "tl": "alâ külli şey'in",
+     "tr": "her şeye"
+    },
+    {
+     "ar": "قَدِيرٌ",
+     "tl": "kadîr",
+     "tr": "gücü yetendir"
+    }
+   ]
+  },
+  {
+   "id": "ezan",
+   "title": "Ezanın sözleri",
+   "when": "Ezan ve kamette",
+   "words": [
+    {
+     "ar": "اللّٰهُ أَكْبَرُ",
+     "tl": "Allâhü ekber",
+     "tr": "Allah en büyüktür"
+    },
+    {
+     "ar": "أَشْهَدُ",
+     "tl": "eşhedü",
+     "tr": "şahitlik ederim"
+    },
+    {
+     "ar": "أَنْ لَا إِلٰهَ",
+     "tl": "en lâ ilâhe",
+     "tr": "ilah olmadığına"
+    },
+    {
+     "ar": "إِلَّا اللّٰهُ",
+     "tl": "illallâh",
+     "tr": "Allah’tan başka"
+    },
+    {
+     "ar": "أَنَّ مُحَمَّدًا",
+     "tl": "enne Muhammeden",
+     "tr": "Muhammed’in"
+    },
+    {
+     "ar": "رَسُولُ اللّٰهِ",
+     "tl": "Rasûlullâh",
+     "tr": "Allah’ın elçisi olduğuna"
+    },
+    {
+     "ar": "حَيَّ",
+     "tl": "hayye",
+     "tr": "haydi, gelin"
+    },
+    {
+     "ar": "عَلَى الصَّلَاةِ",
+     "tl": "ale's-salâh",
+     "tr": "namaza"
+    },
+    {
+     "ar": "عَلَى الْفَلَاحِ",
+     "tl": "ale'l-felâh",
+     "tr": "kurtuluşa"
+    },
+    {
+     "ar": "الصَّلَاةُ",
+     "tl": "es-salâtü",
+     "tr": "namaz"
+    },
+    {
+     "ar": "خَيْرٌ",
+     "tl": "hayrun",
+     "tr": "daha hayırlıdır"
+    },
+    {
+     "ar": "مِنَ النَّوْمِ",
+     "tl": "mine'n-nevm",
+     "tr": "uykudan"
+    },
+    {
+     "ar": "قَدْ قَامَتِ",
+     "tl": "kad kâmeti",
+     "tr": "başladı (kalktı)"
+    }
+   ],
+   "tr": "Allah en büyüktür. Şahitlik ederim ki Allah’tan başka ilah yoktur. Şahitlik ederim ki Muhammed Allah’ın elçisidir. Haydi namaza, haydi kurtuluşa! (Sabah ezanında: Namaz uykudan hayırlıdır. Kamette: Namaz başladı.)"
+  }
+ ]
+}

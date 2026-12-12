@@ -7,6 +7,7 @@ import * as V from './views.js';
 import * as CV from './ceviri.js';
 import * as H from './harf.js';
 import * as HZ from './hafiz.js';
+import * as AN from './anlam.js';
 import { APP_VERSION } from './version.js';
 import { buildQuiz, checkTyped, KINDS, MIXED } from './quiz.js';
 import * as C from './course.js';
@@ -42,7 +43,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -366,6 +367,10 @@ function yarPick(k) {
   else { z.score = DN.kept(z.c); z.over = 'lost'; }
   FX.feedback(S, ok); render();
 }
+/* ---------- Namazda ne diyorum? ---------- */
+const anWords = () => { const A = data.anlam; return ((A && (A.items.find(x => x.id === ui.an.id) || A.items[0])) || { words: [] }).words; };
+function anQ() { const q = ui.an.q, A = data.anlam; q.pick = null; q.opts = AN.options(anWords(), q.ks[q.i], A.items.flatMap(x => x.words.map(w => w.tr))); }
+function anTest() { if (!data.anlam) return; ui.an.q = { ks: AN.order(anWords()), i: 0, ok: 0, done: false }; anQ(); }
 function dnNext() {
   const z = ui.dn; if (!z) return;
   if (!DN.PAIRS.includes(z.id) && !z.over && z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
@@ -466,6 +471,9 @@ const actions = {
     if (!nid) return toast('Bu zorlukta başka soru kalmadı.'); z.ids[z.i] = nid; z.jpas = true; dnQ(); render(); },
   yQuit() { const z = ui.dn; if (!z || z.id !== 'yar' || z.over || z.q.pick != null && z.q.opts[z.q.pick] !== dnItem().o[0]) return; z.over = 'quit'; z.score = DN.prize(z.c); dnNext(); },
   mzPrev() { if (ui.mz.i > 0) { dkStop(); HZ.stop(); ui.mz.i--; render(); window.scrollTo(0, 0); } },
+  anNext() { const q = ui.an.q; if (!q) return; if (q.i + 1 < q.ks.length) { q.i++; anQ(); render(); return; }
+    q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
+  anAgain() { anTest(); render(); },
   etDone() { if (!ui.et.id) return; const first = !(S.etkinlik && S.etkinlik[ui.et.id]); S.etkinlik = Object.assign({}, S.etkinlik, { [ui.et.id]: dayKey() }); save(); FX.celebrate(S); toast(first ? 'Tebrikler! Etkinlik tamamlandı.' : 'Tebrikler, bir kez daha yaptınız!'); render(); },
   esPrev() { dkStop(); ui.es.i--; render(); window.scrollTo(0, 0); },
   esNext() { dkStop(); ui.es.i++; render(); window.scrollTo(0, 0); },
@@ -720,6 +728,10 @@ document.addEventListener('click', e => {
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
   else if (d.ynb != null) yarPick(+d.ynb);
+  else if (d.anx) { ui.an = { id: d.anx, m: ui.an.m, open: [], q: null }; if (ui.an.m === 'test') anTest(); render(); }
+  else if (d.anm) { ui.an.m = d.anm; ui.an.open = []; if (d.anm === 'test') anTest(); render(); }
+  else if (d.anw != null) { const k = +d.anw, o = ui.an.open; if (ui.an.m === 'gizli') { ui.an.open = o.includes(k) ? o.filter(x => x !== k) : [...o, k]; render(); } }
+  else if (d.ant != null) { const q = ui.an.q; if (!q || q.pick != null) return; q.pick = +d.ant; const ok = q.opts[q.pick] === anWords()[q.ks[q.i]].tr; if (ok) q.ok++; FX.feedback(S, ok); render(); }
   else if (d.eti != null) { ui.et = { id: d.eti, steps: [] }; render(); window.scrollTo(0, 0); }
   else if (d.ets != null) { const k = +d.ets, s = ui.et.steps; ui.et.steps = s.includes(k) ? s.filter(x => x !== k) : [...s, k]; render(); }
   else if (d.esm) { dkStop(); ui.es.m = d.esm; render(); }
@@ -938,7 +950,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

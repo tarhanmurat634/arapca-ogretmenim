@@ -28,6 +28,7 @@ import * as NZ from './namaz.js';
 import * as KB from './kible.js';
 import * as LS from './lisans.js';
 import * as HZ from './hafiz.js';
+import * as AN from './anlam.js';
 import { B as BOARD, COLORS, SIZES } from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
@@ -53,13 +54,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', lisans: 'ayarlar' };
+  hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -382,6 +383,7 @@ export function rehber(c) {
   <button class="mode" data-go="zekat"><b>💰 Zekât ve fitre</b><small>Kimler verir, kimlere verilir, zekât hesaplama.</small></button>
   <button class="mode" data-go="sureler"><b>📖 Sureler</b><small>${(() => { const n = E.due(S, dayKey()).filter(x => typeof x === 'number').length; return n ? n + ' sure bugün tekrar bekliyor' : 'Kelime kelime anlam ve ezber yöntemleri.'; })()}</small></button>
   <button class="mode" data-go="namaz"><b>🧎 Namaz nasıl kılınır?</b><small>Dört mezhebe göre adım adım: sabah, akşam ve dört rekâtlı namazlar.</small></button>
+  <button class="mode" data-go="anlam"><b>💬 Namazda ne diyorum?</b><small>Namazda söylenen sözler kelime kelime: her Arapça kelimenin anlamı.</small></button>
   <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
   <button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Fener, Kâbe maketi, tesbih, iyilik kavanozu… Adım adım, her birinde bir Arapça kelime.</small></button>
   <button class="mode" data-go="esma"><b>✨ Esmâ-ül Hüsnâ</b><small>Allah'ın 99 güzel ismi: Arapçası, okunuşu ve anlamı.</small></button>
@@ -1047,6 +1049,7 @@ export function namaz(c) {
       ${st.dua.map(dua).join('')}${st.dua.includes('tehiyyat') && mz !== 'hanefi' && mz !== 'hanbeli' ? `<p class="muted" style="font-size:13px">${esc(N.notes.tehiyyat)}</p>` : ''}
       ${st.id === 'selam' ? '<div class="btns"><button class="btn alt" data-nzt>📿 Namaz tesbihatı</button></div>' : ''}</div>
     <div class="nzbar"><button class="btn alt" id="nzPrev"${i === 0 ? ' disabled' : ''}>‹ Geri</button><b>${i + 1} / ${L.length}</b><button class="btn gold" id="nzNext"${i === L.length - 1 ? ' disabled' : ''}>İleri ›</button></div>
+    <div class="btns" style="justify-content:center"><button class="btn alt" data-go="anlam">💬 Namazda ne diyorum? Kelime kelime anlamı</button></div>
     ${N.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(N.note)}</p>`}`;
 }
 
@@ -1071,6 +1074,33 @@ export function kible(c) {
 }
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
+/* ---------- Namazda ne diyorum? (anlam.js) ---------- */
+export function anlam(c) {
+  const { S, ui, data } = c, A = data.anlam, head = `${backBtn('rehber')}<h1>💬 Namazda ne diyorum?</h1>`;
+  if (!A) return head + '<p class="err">Bu bölüm yüklenemedi.</p>';
+  const z = ui.an, t = A.items.find(x => x.id === z.id) || A.items[0], W = t.words, rec = S.anlam || {};
+  const src = t.src && data.dualar ? data.dualar.cats.flatMap(x => x.items).find(x => x.id === t.src) : null, full = t.tr || (src && src.tr) || '';
+  const chips = `<div class="chips">${A.items.map(x => { const r = rec[x.id]; return `<button data-anx="${x.id}" aria-pressed="${x.id === t.id}">${esc(x.title)}${r && r.best >= r.n ? ' ✓' : ''}</button>`; }).join('')}</div>`;
+  const seg = `<div class="seg"><button data-anm="oku" aria-pressed="${z.m === 'oku'}">📖 Anlamıyla</button><button data-anm="gizli" aria-pressed="${z.m === 'gizli'}">🙈 Gizli</button><button data-anm="test" aria-pressed="${z.m === 'test'}">🎯 Kendini dene</button></div>`;
+  const top = head + `<p class="muted" style="margin-top:-6px">Her gün söylediğimiz sözlerin her kelimesi ne demek? Bir söz seçin.</p>${chips}
+    <div class="card" style="padding:10px 14px"><b style="font-size:19px">${esc(t.title)}</b><div class="muted" style="font-size:14px">🕐 ${esc(t.when)}</div></div>${seg}`;
+  const warn = A.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(A.note)}</p>`;
+  if (z.m === 'test') {
+    const q = z.q;
+    if (q.done) return top + `<div class="card q"><div style="font-size:48px">${q.ok === q.ks.length ? '🏆' : '💪'}</div><h2 style="margin:4px 0">${q.ok} / ${q.ks.length}</h2><p>${q.ok === q.ks.length ? 'Hepsini bildiniz!' : 'Yanlış olanlara “Anlamıyla” bölümünden tekrar bakabilirsiniz.'}${q.rec ? '<br><b>Yeni rekor!</b>' : ''}</p>
+      <div class="btns" style="justify-content:center"><button class="btn" id="anAgain">Yeniden dene</button><button class="btn alt" data-anm="oku">📖 Anlamıyla</button></div></div>` + warn;
+    const w = W[q.ks[q.i]], picked = q.pick != null, right = w.tr;
+    return top + `<p class="muted" style="margin:2px 0 8px">Soru ${q.i + 1} / ${q.ks.length} · ${q.ok} doğru</p>
+      <div class="card" style="text-align:center"><div class="ar" dir="rtl" style="font-size:40px;line-height:1.7">${esc(w.ar)}</div><i class="tl">${esc(w.tl)}</i><p class="muted" style="margin:6px 0 0">Bu ne demek?</p></div>
+      <div class="gopts hzlo" style="grid-template-columns:1fr">${q.opts.map((o, k) => `<button class="btn${picked ? (o === right ? '' : k === q.pick ? ' bad' : ' alt') : ' alt'}" data-ant="${k}"${picked ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+      ${picked ? `<div class="btns" style="justify-content:center"><button class="btn gold" id="anNext">${q.i + 1 < q.ks.length ? 'Sonraki ›' : 'Sonucu gör'}</button></div>` : ''}` + warn;
+  }
+  const hide = z.m === 'gizli';
+  return top + `${hide ? '<p class="muted" style="margin:0 0 8px">Anlamını tahmin edin, sonra kelimeye dokunup bakın.</p>' : ''}
+    <div class="anl" dir="rtl">${W.map((w, k) => { const show = !hide || z.open.includes(k); return `<button class="anw${show ? '' : ' kapali'}" data-anw="${k}" dir="ltr"><span class="ar" dir="rtl">${esc(w.ar)}</span><i>${esc(w.tl)}</i><b>${show ? esc(w.tr) : '?'}</b></button>`; }).join('')}</div>
+    ${full ? `<div class="card"><b>Tamamının anlamı</b><p style="margin:6px 0 0">${hide && z.open.length < W.length ? '<span class="muted">Bütün kelimeleri açınca görünür.</span>' : esc(full)}</p></div>` : ''}` + warn;
+}
+
 /* ---------- El işi ve etkinlik ---------- */
 export function etkinlik(c) {
   const { S, ui, data } = c, A = data.etkinlik, done = S.etkinlik || {};
