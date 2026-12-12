@@ -88,3 +88,15 @@ test('eşleştirme: veri, puan ve sütunlar', () => {
   assert.equal(DN.eslScore(0, 5), 10); assert.equal(DN.eslScore(3, 5), 7); assert.equal(DN.eslScore(50, 5), 1);
   assert.ok(DN.PAIRS.includes('esl') && DN.byId('esl').key === 'eslesme');
 });
+
+test('yarışma: zorluk sırası, basamak, baraj ve jokerler', () => {
+  const Y = DN.itemsOf(D, 'yar');
+  for (const lv of [1, 2, 3]) assert.ok(Y.filter(x => x.lv === lv).length >= 12, 'zorluk ' + lv);
+  for (const x of Y) { assert.equal(x.o.length, 3); assert.equal(new Set(x.o).size, 3, x.id); }
+  const ids = DN.yarRound(Y, {}), lv = ids.map(id => Y.find(x => x.id === id).lv);
+  assert.equal(ids.length, DN.TUR.yar); assert.deepEqual(lv, [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
+  assert.equal(DN.prize(0), 0); assert.equal(DN.prize(10), 50); assert.equal(DN.LADDER.length, 10);
+  assert.equal(DN.kept(4), 0); assert.equal(DN.kept(5), 10); assert.equal(DN.kept(7), 10); assert.equal(DN.kept(9), 30);
+  const nid = DN.swap(Y, ids, ids[8], {}); assert.ok(nid && !ids.includes(nid) && Y.find(x => x.id === nid).lv === 3);
+  const opts = ['a', 'b', 'c']; for (let k = 0; k < 20; k++) assert.notEqual(opts[DN.half(opts, 'b')], 'b');
+});

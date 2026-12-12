@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.9.0 (2026-12-12)
+- **🎤 Yarışma** (Rehber > Dini eğitim): 10 soruluk yarışma; ilk 4 soru kolay, sonraki 3 orta, son 3 zor. Her doğru cevap bir puan basamağı çıkarır (1'den 50 puana). 5. ve 8. sorular barajdır: oraya ulaşınca yanlış cevapta bile o puan kalır. İki joker var: **½ Yarı yarıya** (bir yanlış şık kalkar) ve **⏭ Pas** (aynı zorlukta başka soru gelir). İstenince **🏳️ Çekil** ile kazanılan puanla bitirilir. 46 soru; rekor saklanır. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
+
 ## 2.8.1 (2026-12-12)
 - **Müezzinlik** bölümündeki 🔊 sesli okuma düğmesi kaldırıldı (telefonun yapay sesiyle açıklama okuması istenmedi).
 

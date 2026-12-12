@@ -1172,5 +1172,467 @@
    "l": "Fâtiha suresi",
    "r": "Yedi ayet"
   }
+ ],
+ "yarisma": [
+  {
+   "id": "y101",
+   "lv": 1,
+   "q": "İslam'ın şartları kaç tanedir?",
+   "o": [
+    "5",
+    "6",
+    "4"
+   ]
+  },
+  {
+   "id": "y102",
+   "lv": 1,
+   "q": "İmanın şartları kaç tanedir?",
+   "o": [
+    "6",
+    "5",
+    "7"
+   ]
+  },
+  {
+   "id": "y103",
+   "lv": 1,
+   "q": "Müslümanların kutsal kitabı hangisidir?",
+   "o": [
+    "Kur'an-ı Kerim",
+    "Tevrat",
+    "Zebur"
+   ]
+  },
+  {
+   "id": "y104",
+   "lv": 1,
+   "q": "Peygamberimizin adı nedir?",
+   "o": [
+    "Hz. Muhammed",
+    "Hz. Musa",
+    "Hz. İsa"
+   ]
+  },
+  {
+   "id": "y105",
+   "lv": 1,
+   "q": "Namazda hangi yöne dönülür?",
+   "o": [
+    "Kıbleye (Kâbe'ye)",
+    "Doğuya",
+    "Kuzeye"
+   ]
+  },
+  {
+   "id": "y106",
+   "lv": 1,
+   "q": "Günde kaç vakit namaz kılınır?",
+   "o": [
+    "5",
+    "3",
+    "7"
+   ]
+  },
+  {
+   "id": "y107",
+   "lv": 1,
+   "q": "Ramazan ayının bitiminde hangi bayram kutlanır?",
+   "o": [
+    "Ramazan Bayramı",
+    "Kurban Bayramı",
+    "Kandil"
+   ]
+  },
+  {
+   "id": "y108",
+   "lv": 1,
+   "q": "Namazdan önce alınan temizliğe ne denir?",
+   "o": [
+    "Abdest",
+    "Sahur",
+    "İftar"
+   ]
+  },
+  {
+   "id": "y109",
+   "lv": 1,
+   "q": "Orucu açarken yenen yemeğe ne denir?",
+   "o": [
+    "İftar",
+    "Sahur",
+    "Teravih"
+   ]
+  },
+  {
+   "id": "y110",
+   "lv": 1,
+   "q": "Kâbe hangi şehirdedir?",
+   "o": [
+    "Mekke",
+    "Medine",
+    "Kudüs"
+   ]
+  },
+  {
+   "id": "y111",
+   "lv": 1,
+   "q": "Müslümanların toplu namaz kıldığı yere ne denir?",
+   "o": [
+    "Cami",
+    "Minare",
+    "Kürsü"
+   ]
+  },
+  {
+   "id": "y112",
+   "lv": 1,
+   "q": "Namaz vaktini bildirmek için ne okunur?",
+   "o": [
+    "Ezan",
+    "Hutbe",
+    "Mevlid"
+   ]
+  },
+  {
+   "id": "y113",
+   "lv": 1,
+   "q": "“Esselâmü aleyküm” diyene ne cevap verilir?",
+   "o": [
+    "Ve aleyküm selâm",
+    "Bismillâh",
+    "Âmin"
+   ]
+  },
+  {
+   "id": "y114",
+   "lv": 1,
+   "q": "Yemeğe başlarken ne denir?",
+   "o": [
+    "Bismillâh",
+    "Elhamdülillâh",
+    "Sübhânallâh"
+   ]
+  },
+  {
+   "id": "y115",
+   "lv": 1,
+   "q": "Kur'an-ı Kerim'in ilk suresi hangisidir?",
+   "o": [
+    "Fâtiha",
+    "Bakara",
+    "İhlâs"
+   ]
+  },
+  {
+   "id": "y201",
+   "lv": 2,
+   "q": "Kur'an-ı Kerim'de kaç sure vardır?",
+   "o": [
+    "114",
+    "100",
+    "120"
+   ]
+  },
+  {
+   "id": "y202",
+   "lv": 2,
+   "q": "Kur'an-ı Kerim kaç cüzdür?",
+   "o": [
+    "30",
+    "40",
+    "20"
+   ]
+  },
+  {
+   "id": "y203",
+   "lv": 2,
+   "q": "Peygamberimiz hangi şehirde doğdu?",
+   "o": [
+    "Mekke",
+    "Medine",
+    "Taif"
+   ]
+  },
+  {
+   "id": "y204",
+   "lv": 2,
+   "q": "Peygamberimizin kabri hangi şehirdedir?",
+   "o": [
+    "Medine",
+    "Mekke",
+    "Kudüs"
+   ]
+  },
+  {
+   "id": "y205",
+   "lv": 2,
+   "q": "Kur'an'ın en uzun suresi hangisidir?",
+   "o": [
+    "Bakara",
+    "Âl-i İmrân",
+    "Yâsîn"
+   ]
+  },
+  {
+   "id": "y206",
+   "lv": 2,
+   "q": "Kur'an'ın en kısa suresi hangisidir?",
+   "o": [
+    "Kevser",
+    "İhlâs",
+    "Fâtiha"
+   ]
+  },
+  {
+   "id": "y207",
+   "lv": 2,
+   "q": "Peygamberimizin annesinin adı nedir?",
+   "o": [
+    "Âmine",
+    "Hatice",
+    "Fâtıma"
+   ]
+  },
+  {
+   "id": "y208",
+   "lv": 2,
+   "q": "Peygamberimizin babasının adı nedir?",
+   "o": [
+    "Abdullah",
+    "Ebû Tâlib",
+    "Abdülmuttalib"
+   ]
+  },
+  {
+   "id": "y209",
+   "lv": 2,
+   "q": "Peygamberimize ilk vahiy hangi mağarada geldi?",
+   "o": [
+    "Hira",
+    "Sevr",
+    "Uhud"
+   ]
+  },
+  {
+   "id": "y210",
+   "lv": 2,
+   "q": "Vahyi peygamberimize getiren melek kimdir?",
+   "o": [
+    "Cebrâil",
+    "Mîkâil",
+    "İsrâfil"
+   ]
+  },
+  {
+   "id": "y211",
+   "lv": 2,
+   "q": "Hac hangi ayda yapılır?",
+   "o": [
+    "Zilhicce",
+    "Ramazan",
+    "Muharrem"
+   ]
+  },
+  {
+   "id": "y212",
+   "lv": 2,
+   "q": "Cuma namazının farzı kaç rekâttır?",
+   "o": [
+    "2",
+    "4",
+    "3"
+   ]
+  },
+  {
+   "id": "y213",
+   "lv": 2,
+   "q": "Yatsı namazının farzı kaç rekâttır?",
+   "o": [
+    "4",
+    "3",
+    "2"
+   ]
+  },
+  {
+   "id": "y214",
+   "lv": 2,
+   "q": "Teravih namazı hangi ayda kılınır?",
+   "o": [
+    "Ramazan",
+    "Şaban",
+    "Recep"
+   ]
+  },
+  {
+   "id": "y215",
+   "lv": 2,
+   "q": "Peygamberimizin Mekke'den Medine'ye göçüne ne denir?",
+   "o": [
+    "Hicret",
+    "Mirac",
+    "Hac"
+   ]
+  },
+  {
+   "id": "y301",
+   "lv": 3,
+   "q": "Hicrî takvim hangi olayla başlar?",
+   "o": [
+    "Hicret",
+    "Bedir Savaşı",
+    "Mekke'nin fethi"
+   ]
+  },
+  {
+   "id": "y302",
+   "lv": 3,
+   "q": "Hicrette peygamberimizle birlikte yolculuk eden sahabi kimdir?",
+   "o": [
+    "Hz. Ebû Bekir",
+    "Hz. Ömer",
+    "Hz. Ali"
+   ]
+  },
+  {
+   "id": "y303",
+   "lv": 3,
+   "q": "Hicret sırasında peygamberimizin saklandığı mağara hangisidir?",
+   "o": [
+    "Sevr",
+    "Hira",
+    "Uhud"
+   ]
+  },
+  {
+   "id": "y304",
+   "lv": 3,
+   "q": "Hicret sırasında yapılan ilk mescit hangisidir?",
+   "o": [
+    "Kuba Mescidi",
+    "Mescid-i Nebevî",
+    "Mescid-i Aksâ"
+   ]
+  },
+  {
+   "id": "y305",
+   "lv": 3,
+   "q": "Kur'an'ı kitap hâlinde ilk bir araya toplatan halife kimdir?",
+   "o": [
+    "Hz. Ebû Bekir",
+    "Hz. Osman",
+    "Hz. Ömer"
+   ]
+  },
+  {
+   "id": "y306",
+   "lv": 3,
+   "q": "Kur'an nüshalarını çoğaltıp şehirlere gönderen halife kimdir?",
+   "o": [
+    "Hz. Osman",
+    "Hz. Ali",
+    "Hz. Ebû Bekir"
+   ]
+  },
+  {
+   "id": "y307",
+   "lv": 3,
+   "q": "Hangi surenin başında besmele yoktur?",
+   "o": [
+    "Tevbe",
+    "Neml",
+    "Fâtiha"
+   ]
+  },
+  {
+   "id": "y308",
+   "lv": 3,
+   "q": "İçinde iki besmele bulunan sure hangisidir?",
+   "o": [
+    "Neml",
+    "Tevbe",
+    "Bakara"
+   ]
+  },
+  {
+   "id": "y309",
+   "lv": 3,
+   "q": "“Kur'an'ın kalbi” olarak bilinen sure hangisidir?",
+   "o": [
+    "Yâsîn",
+    "Mülk",
+    "Rahmân"
+   ]
+  },
+  {
+   "id": "y310",
+   "lv": 3,
+   "q": "Kadir Gecesi hangi surede anlatılır?",
+   "o": [
+    "Kadr",
+    "Fecr",
+    "Leyl"
+   ]
+  },
+  {
+   "id": "y311",
+   "lv": 3,
+   "q": "Peygamberimizin ilk eşi kimdir?",
+   "o": [
+    "Hz. Hatice",
+    "Hz. Âişe",
+    "Hz. Sevde"
+   ]
+  },
+  {
+   "id": "y312",
+   "lv": 3,
+   "q": "Peygamberimiz hangi yıl vefat etti?",
+   "o": [
+    "632",
+    "610",
+    "622"
+   ]
+  },
+  {
+   "id": "y313",
+   "lv": 3,
+   "q": "İlk vahiy hangi yıl geldi?",
+   "o": [
+    "610",
+    "622",
+    "571"
+   ]
+  },
+  {
+   "id": "y314",
+   "lv": 3,
+   "q": "Hendek Savaşında hendek kazılmasını öneren sahabi kimdir?",
+   "o": [
+    "Selmân-ı Fârisî",
+    "Hz. Hamza",
+    "Hz. Bilâl"
+   ]
+  },
+  {
+   "id": "y315",
+   "lv": 3,
+   "q": "Ramazan Bayramından önce verilen sadakaya ne denir?",
+   "o": [
+    "Fitre",
+    "Zekât",
+    "Kurban"
+   ]
+  },
+  {
+   "id": "y316",
+   "lv": 3,
+   "q": "Zekât için gereken en az mal miktarına ne denir?",
+   "o": [
+    "Nisap",
+    "Fitre",
+    "Öşür"
+   ]
+  }
  ]
 }

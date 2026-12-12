@@ -318,14 +318,15 @@ function kbStart() {
 function dnStart(id) {
   const g = DN.byId(id); if (!g) { ui.dn = null; render(); window.scrollTo(0, 0); return; }
   const items = DN.itemsOf(data.dini, id), seen = (S.dini && S.dini[id] && S.dini[id].seen) || {};
-  ui.dn = { id, ids: DN.round(items, seen, Math.random, DN.TUR[id]), i: 0, score: 0, ok: 0, end: false };
+  ui.dn = { id, ids: id === 'yar' ? DN.yarRound(items, seen) : DN.round(items, seen, Math.random, DN.TUR[id]), i: 0, score: 0, ok: 0, end: false };
+  if (id === 'yar') Object.assign(ui.dn, { c: 0, j50: false, jpas: false, over: null });
   if (id === 'haf') Object.assign(ui.dn, { deck: DN.deck(ui.dn.ids), open: [], got: [], moves: 0 });
   else if (id === 'esl') Object.assign(ui.dn, DN.sides(ui.dn.ids), { sel: null, got: [], miss: 0, bad: null }); else dnQ(); if (ui.cur !== 'dini') go('dini'); else { render(); window.scrollTo(0, 0); }
 }
 const dnItem = () => { const z = ui.dn; return DN.itemsOf(data.dini, z.id).find(x => x.id === z.ids[z.i]); };
 function dnQ() {
   const z = ui.dn, it = dnItem();
-  z.q = z.id === 'bilgi' ? { opts: DN.options(it.o), pick: null } : z.id === 'dy' ? { pick: null }
+  z.q = z.id === 'bilgi' || z.id === 'yar' ? { opts: DN.options(it.o), pick: null, hide: null } : z.id === 'dy' ? { pick: null }
     : z.id === 'bul' ? { t: DN.tiles(it.a), fill: [], hints: 0, res: null } : { mix: DN.mix(it.items.length), order: [], tries: 0, res: null };
 }
 /** Bir soru bitti: puan ekle, ses/titreşim geri bildirimi */
@@ -357,11 +358,19 @@ function dnPair(id) {
   z.miss++; z.bad = [z.sel, id]; FX.feedback(S, false); render();
   setTimeout(() => { if (ui.dn === z) { z.bad = null; z.sel = null; if (ui.cur === 'dini') render(); } }, 800);
 }
+/** Yarışma: şık seçildi. Doğruysa puan basamağı çıkar; yanlışsa yarışma biter, baraj puanı kalır. */
+function yarPick(k) {
+  const z = ui.dn; if (!z || z.id !== 'yar' || z.end || z.over || z.q.pick != null || z.q.hide === k) return;
+  z.q.pick = k; const ok = z.q.opts[k] === dnItem().o[0];
+  if (ok) { z.c++; z.ok++; z.score = DN.prize(z.c); if (z.c === z.ids.length) z.over = 'win'; }
+  else { z.score = DN.kept(z.c); z.over = 'lost'; }
+  FX.feedback(S, ok); render();
+}
 function dnNext() {
   const z = ui.dn; if (!z) return;
-  if (!DN.PAIRS.includes(z.id) && z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
+  if (!DN.PAIRS.includes(z.id) && !z.over && z.i + 1 < z.ids.length) { z.i++; dnQ(); render(); window.scrollTo(0, 0); return; }
   const today = dayKey(), before = C.xpOn(S, today);
-  z.end = true; z.out = DN.finish(S, z.id, z.ids, z.score, today); z.xp = DN.xpFor(z.score);
+  z.end = true; z.out = DN.finish(S, z.id, z.id === 'yar' ? z.ids.slice(0, z.i + 1) : z.ids, z.score, today); z.xp = DN.xpFor(z.score);
   if (z.xp) { C.addXp(S, z.xp, today); progress(before); }
   save(); render(); window.scrollTo(0, 0); if (z.score) FX.celebrate(S); showQueue();
 }
@@ -451,6 +460,11 @@ const actions = {
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
   dnNext() { dnNext(); },
+  yJ50() { const z = ui.dn; if (!z || z.id !== 'yar' || z.j50 || z.q.pick != null) return; z.j50 = true; z.q.hide = DN.half(z.q.opts, dnItem().o[0]); render(); },
+  yPas() { const z = ui.dn; if (!z || z.id !== 'yar' || z.jpas || z.q.pick != null) return;
+    const items = DN.itemsOf(data.dini, 'yar'), nid = DN.swap(items, z.ids, z.ids[z.i], (S.dini && S.dini.yar && S.dini.yar.seen) || {});
+    if (!nid) return toast('Bu zorlukta başka soru kalmadı.'); z.ids[z.i] = nid; z.jpas = true; dnQ(); render(); },
+  yQuit() { const z = ui.dn; if (!z || z.id !== 'yar' || z.over || z.q.pick != null && z.q.opts[z.q.pick] !== dnItem().o[0]) return; z.over = 'quit'; z.score = DN.prize(z.c); dnNext(); },
   mzPrev() { if (ui.mz.i > 0) { dkStop(); HZ.stop(); ui.mz.i--; render(); window.scrollTo(0, 0); } },
   mzNext() { dkStop(); HZ.stop(); ui.mz.i++; render(); window.scrollTo(0, 0); },
   nzPrev() { if (ui.nz.i > 0) { dkStop(); ui.nz.i--; render(); window.scrollTo(0, 0); } },
@@ -702,6 +716,7 @@ document.addEventListener('click', e => {
   else if (d.dnt != null) { const q = ui.dn && ui.dn.q, i = +d.dnt; if (!q || q.res === 'ok' || q.res === 'show' || q.fill.includes(i) || q.fill.length >= DN.letters(dnItem().a).length) return; q.fill.push(i); dnFill(); }
   else if (d.dnf != null) { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.fill.splice(+d.dnf, 1); dnFill(); }
   else if (d.dnh != null) dnFlip(+d.dnh);
+  else if (d.ynb != null) yarPick(+d.ynb);
   else if (d.dnel) { const z = ui.dn; if (z && z.id === 'esl' && !z.bad && !z.got.includes(d.dnel)) { z.sel = z.sel === d.dnel ? null : d.dnel; z.need = false; render(); } }
   else if (d.dner) dnPair(d.dner);
   else if (d.dsp != null) { const q = ui.dn && ui.dn.q; if (!q || q.res) return; if (!q.order.includes(+d.dsp)) q.order.push(+d.dsp); render(); }

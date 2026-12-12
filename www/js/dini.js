@@ -5,6 +5,7 @@
 //  - Sıralama: maddeleri doğru sıraya dokunarak dizmek.
 //  - Hafıza oyunu: kapalı kartları ikişer çevirip eşlerini bulmak.
 //  - Eşleştirme: soldakini seçip sağdaki eşine dokunmak.
+//  - Yarışma: zorlaşan 10 soru, puan basamakları, baraj, 2 joker, çekilme.
 // Sonuç: S.dini = { bilgi|dy|bul|sir: { best, n, d, seen: { id: kaç kez } } }
 
 export const GAMES = [
@@ -14,9 +15,10 @@ export const GAMES = [
   { id: 'sir', icon: '🔢', title: 'Sıralama', hint: 'Maddelere doğru sırayla dokunun.', key: 'sirala' },
   { id: 'haf', icon: '🃏', title: 'Hafıza oyunu', hint: 'Kartları ikişer çevirip eşlerini bulun.', key: 'hafiza' },
   { id: 'esl', icon: '🔗', title: 'Eşleştirme', hint: 'Soldan birini seçin, sonra sağdaki eşine dokunun.', key: 'eslesme' },
+  { id: 'yar', icon: '🎤', title: 'Yarışma', hint: 'Sorular gittikçe zorlaşır; 2 joker hakkınız var, istediğinizde çekilebilirsiniz.', key: 'yarisma' },
 ];
 export const byId = id => GAMES.find(g => g.id === id);
-export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5, haf: 6, esl: 5 };   // hafıza oyununda: çift sayısı   // bir turdaki soru / etkinlik sayısı
+export const TUR = { bilgi: 10, dy: 10, bul: 10, sir: 5, haf: 6, esl: 5, yar: 10 };   // hafıza oyununda: çift sayısı   // bir turdaki soru / etkinlik sayısı
 /** Etkinliğin soruları (dini.json içinden) */
 export const itemsOf = (D, id) => (D && D[byId(id).key]) || [];
 export const EKSTRA = 0;   // cevaba eklenen şaşırtmaca harf sayısı (basit kalsın diye yok)
@@ -75,6 +77,32 @@ export const sides = (ids, rnd = Math.random) => ({ L: shuffle(ids, rnd), R: shu
 export const eslScore = (miss, pairs = TUR.esl) => Math.max(1, pairs * 2 - miss);
 /** Çiftli oyunlar (tur tek ekranda biter) */
 export const PAIRS = ['haf', 'esl'];
+
+/* ---------- Yarışma ---------- */
+/** Puan basamakları: n. soruyu bilince kazanılan toplam puan */
+export const LADDER = [1, 2, 3, 5, 10, 15, 20, 30, 40, 50];
+/** Baraj: bu kadar soru bilinince puan güvenceye alınır (yanlışta kaybolmaz). */
+export const BARAJ = [5, 8];
+/** Kaç soru (lv 1, 2, 3) */
+export const YAR_LV = [4, 3, 3];
+/** Bilinen soru sayısına göre puan */
+export const prize = c => c > 0 ? LADDER[Math.min(c, LADDER.length) - 1] : 0;
+/** Yanlış cevapta kalan puan: geçilen son barajın puanı */
+export const kept = c => { const b = BARAJ.filter(x => x <= c).pop(); return b ? prize(b) : 0; };
+/** Tur: her zorluktan en az sorulanlar, kolaydan zora. */
+export function yarRound(items, seen = {}, rnd = Math.random) {
+  return YAR_LV.flatMap((n, k) => round(items.filter(x => x.lv === k + 1), seen, rnd, n));
+}
+/** Pas jokeri: aynı zorlukta, turda olmayan yeni soru (yoksa null). */
+export function swap(items, ids, id, seen = {}, rnd = Math.random) {
+  const lv = (items.find(x => x.id === id) || {}).lv, pool = items.filter(x => x.lv === lv && !ids.includes(x.id));
+  return pool.length ? round(pool, seen, rnd, 1)[0] : null;
+}
+/** Yarı yarıya jokeri: gizlenecek yanlış şıkkın sırası (opts karışık şıklar, right doğru cevap). */
+export function half(opts, right, rnd = Math.random) {
+  const w = opts.map((o, i) => o === right ? -1 : i).filter(i => i >= 0);
+  return w[Math.floor(rnd() * w.length)];
+}
 
 /* ---------- Sıralama ---------- */
 /** Maddeleri karıştırır (doğru sırada çıkmasın). Madde sıra numaralarını döndürür. */
