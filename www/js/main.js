@@ -443,7 +443,6 @@ const actions = {
   mzSay() { const st = data.muezzin && data.muezzin.steps[ui.mz.i]; if (st) speech.speak((st.title + '. ' + st.t).replace(/[“”]/g, ''), 1, 'tr-TR'); },
   nzPrev() { if (ui.nz.i > 0) { dkStop(); ui.nz.i--; render(); window.scrollTo(0, 0); } },
   nzNext() { dkStop(); ui.nz.i++; render(); window.scrollTo(0, 0); },
-  nzSay() { const N = data.namaz; if (!N) return; const st = NZ.steps(N, S.mezhep || 'hanefi', ui.nz.r)[ui.nz.i]; if (st) speech.speak(NZ.speakText(st), 1, 'tr-TR'); },
   dnDel() { const q = ui.dn && ui.dn.q; if (!q || !q.fill.length) return; q.fill.pop(); dnFill(); },
   dnHint() { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok') return; q.hints++; q.fill = DN.hint(q.fill, q.t, dnItem().a); dnFill(); },
   dnSkip() { const q = ui.dn && ui.dn.q; if (!q || q.res === 'ok' || q.res === 'show') return; q.res = 'show'; dnDone(false, 0); },

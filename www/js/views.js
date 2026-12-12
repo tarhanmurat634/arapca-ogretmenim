@@ -1016,8 +1016,7 @@ export function namaz(c) {
   return head + `<div class="seg sub">${N.mezhepler.map(m => `<button data-nzm="${m.id}" aria-pressed="${m.id === mz}">${esc(m.name)}</button>`).join('')}</div>
     <div class="chips">${N.namazlar.map(n => `<button data-nzr="${n.r}" aria-pressed="${n.r === z.r}">${esc(n.title)}</button>`).join('')}</div>
     <p class="muted" style="text-align:center;margin:4px 0 8px">— ${esc(mName)} mezhebine göre —</p>
-    <div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span>
-      <button class="ib ghost" id="nzSay" aria-label="Sesli oku">${I.spk}</button></div>
+    <div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span></div>
       <p style="font-size:17px;line-height:1.55">${esc(st.text)}</p>
       ${st.ar.map(([a, t]) => `<div class="nzar"><div class="ar" dir="rtl">${esc(a)}</div><div class="tl">${esc(t)}</div></div>`).join('')}
       ${st.fatiha ? '<div class="btns"><button class="btn alt" data-sure="1">📖 Fâtiha suresini aç</button></div>' : ''}

@@ -37,7 +37,7 @@ test('namaz rehberi: mezhep farkları doğru yerde', () => {
   assert.match(step('hanefi', 2, 'niyet'), /sabah namazının/); assert.match(step('hanefi', 3, 'niyet'), /akşam namazının/);
   assert.match(step('hanbeli', 2, 'sonoturus'), /Sol ayak üzerine/); assert.match(step('hanbeli', 4, 'sonoturus'), /Sol kalça/);
   assert.match(step('maliki', 2, 'selam'), /bir kez/);
-  assert.equal(NZ.speakText({ title: 'Rükû', text: '“Allâhü ekber” deyin.' }), 'Rükû. Allâhü ekber deyin.');
+  assert.doesNotMatch(readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8'), /nzSay/, 'namaz rehberinde sesli okuma düğmesi yok');
 });
 
 test('müezzinlik: ezan, kamet ve tesbihat adımları', () => {

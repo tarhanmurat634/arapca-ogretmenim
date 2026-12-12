@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.7.1 (2026-12-12)
+- **Namaz nasıl kılınır?** bölümündeki 🔊 sesli okuma düğmesi kaldırıldı (telefonun yapay sesiyle açıklama okuması istenmedi).
+
 ## 2.7.0 (2026-12-12)
 - **📢 Müezzinlik** (Rehber): 9 adımda ezan, kamet ve namaz sonrası tesbihat. Ezan ve kametin her cümlesi Arapçası, okunuşu, anlamı ve kaç kez söylendiğiyle gösterilir (sabah ezanına özel cümle ve ezan duası dahil; kametin diğer mezheplerdeki farkı notta). Ardından Allâhümme ente's-selâm, Âyete'l-Kürsî, 33'er tesbih (sayaçlı), tevhid, dua ve Fâtiha'ya geçiş gelir. 🔊 düğmesi adımın Türkçe açıklamasını okur; ezan, kamet ve dualar telefonun yapay sesiyle okunmaz, müezzin kaydı eklenince dinlenebilecek. Ayetler test sürümünde hafız sesiyle dinlenebilir. İçerik hoca kontrolü bitene kadar "kontrol aşamasındadır" notuyla gösterilir.
 

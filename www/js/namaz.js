@@ -20,4 +20,3 @@ export function steps(N, mz, r) {
 }
 
 /** Sesli okuma için adımın Türkçe metni (Arapça ve tırnak işaretleri olmadan). */
-export const speakText = st => (st.title + '. ' + st.text).replace(/[“”]/g, '');
