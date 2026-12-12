@@ -99,24 +99,3 @@ jobs:
           files: |
             arapca-ogretmenim-*-test.apk
             arapca-ogretmenim-*.aab
-
-      # YALNIZCA çocuk köşesi deneme dalında: APK'yı "cocuk-deneme" ön sürümüne koyar.
-      # GitHub'a giriş yapmadan, zip'siz indirilir. Ön sürümdür ve "son sürüm" yapılmaz:
-      # ana uygulamanın sürümlerine ve sanal telefon testindeki "son yayın"a karışmaz.
-      - name: Çocuk köşesi deneme APK'sı
-        if: github.ref == 'refs/heads/ccr-657370ef-fe7lms'
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk cocuk-kosesi-deneme.apk
-      - name: Çocuk köşesi deneme ön sürümü
-        if: github.ref == 'refs/heads/ccr-657370ef-fe7lms'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: cocuk-deneme
-          target_commitish: ${{ github.sha }}
-          name: Çocuk Köşesi (deneme)
-          prerelease: true
-          make_latest: false
-          body: |
-            Çocuk köşesi deneme uygulaması. Asıl "Arapça Öğretmenim"in yanına "Çocuk Köşesi (deneme)" adıyla ayrı kurulur; onun verisine dokunmaz.
-            Her derlemede bu dosya yenisiyle değiştirilir.
-          files: cocuk-kosesi-deneme.apk
-          overwrite_files: true
