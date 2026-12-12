@@ -328,3 +328,6 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .hzlbar{display:flex;gap:16px;justify-content:space-between;align-items:center;font-size:18px;margin:4px 0 10px;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .hzlo .btn{min-height:54px;font-size:18px}.hzlo.img .btn{font-size:40px;min-height:76px}
 .hzlo .btn:disabled{opacity:1}.hzlo .btn.bad{background:color-mix(in srgb,var(--bad,#c0392b) 14%,var(--card));border-color:var(--bad,#c0392b);color:var(--bad,#c0392b)}.hzlo .btn.alt:disabled{opacity:.55}
+.seg.hzok{grid-auto-flow:row}
+.seg.hzok button{min-height:42px;text-align:start;padding:6px 12px}
+.seg.hzok button+button{border-top:1px solid var(--line)}

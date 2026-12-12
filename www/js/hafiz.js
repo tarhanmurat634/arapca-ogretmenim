@@ -1,15 +1,39 @@
 // Hafız sesi: surelerin ayet ayet hafız kaydı. Bir kez indirilir, telefonda saklanır, sonra internetsiz dinlenir.
-// KULLANIM İZNİ ALINANA KADAR PLAY SÜRÜMÜNDE KAPALIDIR (ACIK = false). İzin gelince yalnızca ACIK true yapılır.
+// KULLANIM İZNİ ALINANA KADAR PLAY SÜRÜMÜNDE KAPALIDIR. Her okuyucunun izni ayrıdır (RECITERS izin; Mahir için ACIK).
+// İzin gelen okuyucuda yalnızca o bayrak true yapılır; Play sürümünde yalnızca izni olanlar görünür.
 // Test APK'sında açıktır: android/app/src/debug/assets/public/deneme.json yalnızca debug derlemesine girer, Play AAB'sinde yoktur.
 // Deneme için (sanal telefon testi): localStorage 'ao.hafizdeneme' = '1'.
 import { NATIVE, plugin } from './speech.js';
 import { logError } from './state.js';
 
-export const ACIK = false;
+export const ACIK = false;   // Mahir el-Muaykılî kaydı için kullanım izni (everyayah.com)
 export const HAFIZ = { name: 'Mahir el-Muaykılî', ar: 'ماهر المعيقلي', source: 'everyayah.com' };
 export const BASE = 'https://everyayah.com/data/Maher_AlMuaiqly_64kbps/';
-const DIR = 'hafiz/maher64';
 export const SIZE_MB = 26;
+
+/**
+ * Seçilebilen okuyucular. Her birinin izni ayrıdır (izin: false iken Play sürümünde görünmez, yalnızca test APK'sında görünür).
+ * dir: telefondaki klasör (Mahir'in eski klasörü korunur, daha önce inenler yeniden inmesin).
+ */
+export const RECITERS = [
+  { id: 'maher', ...HAFIZ, base: BASE, dir: 'hafiz/maher64', sizeMB: SIZE_MB, izin: ACIK },
+  { id: 'minsavi', name: 'Muhammed Sıddîk el-Minşâvî (mürettel)', ar: 'محمد صديق المنشاوي', source: 'everyayah.com',
+    base: 'https://everyayah.com/data/Minshawy_Murattal_128kbps/', dir: 'hafiz/minsavi', sizeMB: 78, short: 'Minşâvî · mürettel', izin: false },
+  { id: 'minsavi-muallim', name: 'Muhammed Sıddîk el-Minşâvî (muallim)', ar: 'محمد صديق المنشاوي', source: 'everyayah.com',
+    base: 'https://everyayah.com/data/Minshawy_Teacher_128kbps/', dir: 'hafiz/minsavi-muallim', sizeMB: 143, short: 'Minşâvî · muallim (öğretim)', izin: false,
+    note: 'Öğretim kaydı: her ayetten sonra çocuklar tekrar eder, ayeti ardından siz de okuyabilirsiniz.' },
+];
+let CUR = 'maher';
+/** Bu sürümde seçilebilen okuyucular: izni olanlar; test APK'sında hepsi. */
+export const list = () => RECITERS.filter(r => r.izin || DENEME || yerelDeneme());
+/** Seçili okuyucu (seçilen bu sürümde yoksa listedeki ilk okuyucu). */
+export const cur = () => { const l = list(); return l.find(r => r.id === CUR) || l[0] || RECITERS[0]; };
+/** Okuyucuyu değiştirir (çalan ses durdurulur). Kaydedilecek kimliği döndürür. */
+export function setReciter(id) {
+  if (!RECITERS.some(r => r.id === id) || id === CUR) return CUR;
+  stop(); CUR = id; return CUR;
+}
+const DIR_OF = id => (RECITERS.find(r => r.id === id) || cur()).dir;
 
 let DENEME = false;
 /** Test APK'sında mıyız? (deneme.json yalnızca debug derlemesinde bulunur) */
@@ -17,8 +41,10 @@ export async function init() {
   if (!NATIVE) return;
   try { const r = await fetch('deneme.json', { cache: 'no-store' }); if (r.ok) DENEME = (await r.json()).hafiz === true; } catch (e) { /* Play sürümü: dosya yok */ }
 }
-export const deneme = () => DENEME && !ACIK;
-export const acik = () => NATIVE && (ACIK || DENEME || (() => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } })());
+const yerelDeneme = () => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } };
+/** Test sürümü notu: seçili okuyucunun izni yokken gösterilir. */
+export const deneme = () => DENEME && !cur().izin;
+export const acik = () => NATIVE && (RECITERS.some(r => r.izin) || DENEME || yerelDeneme());
 
 /** Ayet dosyasının adı: 001001.mp3 (sure ve ayet üç haneli) */
 export const file = (n, a) => String(n).padStart(3, '0') + String(a).padStart(3, '0') + '.mp3';
@@ -33,30 +59,31 @@ export function playlist(n, count, rep = 1, from = 1) {
 
 const FS = () => plugin('Filesystem');
 
-/** Telefonda bulunan ses dosyaları */
-export async function have() {
+/** Telefonda bulunan ses dosyaları (verilmezse seçili okuyucunun) */
+export async function have(id) {
   if (!acik() || !FS()) return new Set();
-  try { return new Set((await FS().readdir({ path: DIR, directory: 'DATA' })).files.map(f => typeof f === 'string' ? f : f.name).filter(n => /^\d{6}\.mp3$/.test(n))); }
+  try { return new Set((await FS().readdir({ path: DIR_OF(id), directory: 'DATA' })).files.map(f => typeof f === 'string' ? f : f.name).filter(n => /^\d{6}\.mp3$/.test(n))); }
   catch (e) { return new Set(); }
 }
 
 /** Eksik dosyaları indirir. onStep(bitti, toplam, inen dosya). İnternet yoksa yarıda kalır; tekrar basınca kaldığı yerden sürer. */
 export async function download(names, onStep) {
   const fs = FS(); if (!fs) throw new Error('Dosya eklentisi yok');
+  const r = cur(), DIR = r.dir;   // indirme sürerken okuyucu değişse de aynı klasöre iner
   try { await fs.mkdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { /* zaten var */ }
-  const got = await have(), todo = names.filter(f => !got.has(f));
+  const got = await have(r.id), todo = names.filter(f => !got.has(f));
   let done = names.length - todo.length; onStep && onStep(done, names.length);
   for (const f of todo) {
-    await withRetry(() => one(fs, f), 3, CFG.wait);
+    await withRetry(() => one(fs, f, r), 3, CFG.wait);
     onStep && onStep(++done, names.length, f);
   }
   return done;
 }
 
 /** Bir dosyayı süre sınırıyla indirir. Her denemede ayrı geçici ad: asılı kalan eski indirme yenisini bozmasın. */
-async function one(fs, f) {
-  const part = DIR + '/' + f + '.' + Date.now() + '.part';
-  await timeout(fs.downloadFile({ url: BASE + f, path: part, directory: 'DATA' }), CFG.timeout, f);
+async function one(fs, f, r) {
+  const DIR = r.dir, part = DIR + '/' + f + '.' + Date.now() + '.part';
+  await timeout(fs.downloadFile({ url: r.base + f, path: part, directory: 'DATA' }), CFG.timeout, f);
   await fs.rename({ from: part, to: DIR + '/' + f, directory: 'DATA', toDirectory: 'DATA' });
 }
 /** Bir dosya için en uzun bekleme (ms); testte kısaltılabilir. */
@@ -76,9 +103,9 @@ export async function withRetry(fn, tries = 3, wait = 1500) {
 /** Bir surenin dinlenmesi için gereken dosyalar (sure başında besmele: Fâtiha'nın 1. ayeti). */
 export const surahFiles = s => [...(s.n !== 1 && s.n !== 9 ? [file(1, 1)] : []), ...s.ayahs.map((_, i) => file(s.n, i + 1))];
 
-/** Bütün hafız seslerini siler */
-export async function remove() {
-  try { await FS().rmdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { logError('Hafız sesi silinemedi: ' + e.message); }
+/** Bir okuyucunun (verilmezse seçili okuyucunun) bütün seslerini siler */
+export async function remove(id) {
+  try { await FS().rmdir({ path: DIR_OF(id), directory: 'DATA', recursive: true }); } catch (e) { logError('Hafız sesi silinemedi: ' + e.message); }
 }
 
 /* ---------- Çalma ---------- */
@@ -86,7 +113,7 @@ const P = { audio: null, list: [], i: 0, onChange: null };
 export const playing = () => P.audio && !P.audio.paused ? P.list[P.i] : null;
 
 async function src(f) {
-  const u = await FS().getUri({ path: DIR + '/' + f, directory: 'DATA' });
+  const u = await FS().getUri({ path: cur().dir + '/' + f, directory: 'DATA' });
   return window.Capacitor.convertFileSrc(u.uri);
 }
 

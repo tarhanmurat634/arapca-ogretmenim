@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.1.0 (2026-12-12)
+- **Hafız seçimi** (yalnızca test sürümünde): Sure sayfasındaki hafız sesi kutusundan okuyucu seçilir: **Mahir el-Muaykılî**, **Muhammed Sıddîk el-Minşâvî (mürettel)** ve **Minşâvî (muallim)**, yani her ayetten sonra çocukların tekrar ettiği öğretim kaydı. Her okuyucu ayrı indirilir (yaklaşık 26, 78 ve 143 MB) ve ayrı silinir; inmiş olanın yanında ✓ görünür. Seçim saklanır, dualardaki ayetler de seçili hafızla okunur. Daha önce indirilen Mahir sesi yeniden inmez. Play sürümünde her okuyucu kendi kullanım izni gelene kadar kapalıdır.
+
 ## 2.0.0 (2026-12-12)
 - **2.0.0: Google Play kapalı test için ilk paket.** 1.13.2 ile aynı içerik. Hafız sesi Play sürümünde kayıt izni gelene kadar kapalıdır; dini içerikteki "kontrol aşamasındadır" notları kontrol bitene kadar durur.
 

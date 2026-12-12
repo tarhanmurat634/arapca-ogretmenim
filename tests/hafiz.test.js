@@ -67,3 +67,24 @@ test('hafız: tekrar sayısı okurken değişebilir (her ayet sonunda o anki se�
   const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
   assert.match(m, /\(\) => ui\.hz\.rep \|\| 1/);
 });
+
+test('hafız: okuyucu seçimi (her okuyucunun izni ayrı, Play sürümünde izinsiz okuyucu görünmez)', async () => {
+  const ids = HZ.RECITERS.map(r => r.id);
+  assert.deepEqual(ids, ['maher', 'minsavi', 'minsavi-muallim']);
+  assert.equal(new Set(HZ.RECITERS.map(r => r.dir)).size, ids.length, 'her okuyucunun klasörü ayrı');
+  assert.equal(HZ.RECITERS[0].dir, 'hafiz/maher64', 'eski indirmeler korunur');
+  assert.equal(HZ.RECITERS[0].base, HZ.BASE);
+  for (const r of HZ.RECITERS) {
+    assert.equal(r.izin, false, r.id + ': izin gelmeden true yapılmaz');
+    assert.match(r.base, /^https:\/\/everyayah\.com\/data\/[\w-]+\/$/);
+    assert.ok(r.name && r.sizeMB > 0);
+  }
+  // Test ortamında (deneme yok) hiçbir okuyucu listelenmez; seçili okuyucu varsayılan Mahir'dir.
+  assert.deepEqual(HZ.list(), []);
+  assert.equal(HZ.cur().id, 'maher');
+  assert.equal(HZ.setReciter('yok'), 'maher');
+  assert.equal(HZ.setReciter('minsavi'), 'minsavi');
+  assert.equal(HZ.setReciter('maher'), 'maher');
+  const main = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
+  assert.match(main, /HZ\.setReciter\(S\.okuyucu\)/, 'seçim uygulama açılınca geri yüklenir');
+});

@@ -510,7 +510,7 @@ export function sureler(c) {
   <li><b>Yavaş yavaş gizleme:</b> Kelimeleri adım adım gizleyip aklınızdan okuyun, takıldığınız kelimeye dokunup bakın.</li>
   <li><b>Yeni, yakın, uzak tekrar:</b> Ezberlediğiniz sureyi ertesi gün, 3 gün, 1 hafta, 2 hafta, 1 ay ve 2 ay sonra tekrar edin. Uygulama günü gelince hatırlatır.</li>
   <li><b>Namazda okuyun:</b> Ezberlediğiniz sureyi namazda okumak en güzel tekrardır.</li></ul></details>
-  <p class="muted" style="font-size:13px">${esc(d.source)}</p>${hafizReady(c) ? `<p class="muted" style="font-size:13px">🎧 Hafız sesi telefonda (${esc(HZ.HAFIZ.name)}, ${esc(HZ.HAFIZ.source)}). <button class="btn alt" id="hzDel" style="padding:4px 10px">Sesi sil</button></p>` : ''}`;
+  <p class="muted" style="font-size:13px">${esc(d.source)}</p>${hafizReady(c) ? `<p class="muted" style="font-size:13px">🎧 Hafız sesi telefonda (${esc(HZ.cur().name)}, ${esc(HZ.cur().source)}). <button class="btn alt" id="hzDel" style="padding:4px 10px">Sesi sil</button></p>` : ''}`;
 }
 
 export function dualar(c) {
@@ -586,19 +586,27 @@ function surahReady(c, s) {
   const z = c.ui.hz;
   return !!(HZ.acik() && z && z.have && s && HZ.surahFiles(s).every(f => z.have.has(f)));
 }
+/** Okuyucu seçimi (bu sürümde birden çok okuyucu varsa). İnen dosyası olan okuyucunun yanında ✓ görünür. */
+function okuyucuSec(c) {
+  const L = HZ.list(), z = c.ui.hz || {}, k = HZ.cur();
+  if (L.length < 2) return '';
+  return `<p class="muted" style="margin:0 0 4px">Okuyucu:</p><div class="seg hzok">${L.map(r => `<button data-hzo="${esc(r.id)}" aria-pressed="${r.id === k.id}"${z.dl ? ' disabled' : ''}>${esc(r.short || r.name)}${z.counts && z.counts[r.id] ? ' ✓' : ''}</button>`).join('')}</div>`
+    + (k.note ? `<p class="muted" style="font-size:13px;margin:6px 0 0">${esc(k.note)}</p>` : '') + '<div style="height:10px"></div>';
+}
 function hafizBox(c, s) {
   if (!HZ.acik()) return '';
   const z = c.ui.hz || {}, total = HZ.files(c.data.sureler.surahs).length;
   if (!z.have) return '<p class="muted">🎧 Hafız sesi kontrol ediliyor…</p>';
   const dl = z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p><div class="bar"><i style="width:${z.dl[0] / z.dl[1] * 100}%"></i></div>`
     : `<button class="btn${surahReady(c, s) ? ' alt' : ''}" id="hzDl">⬇️ ${z.have.size ? `İndirmeye devam et (${Math.min(z.have.size, total)}/${total})` : 'Hafız sesini indir'}</button>`;
-  if (!surahReady(c, s)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.HAFIZ.name)}</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}
-    <p class="muted" style="margin:6px 0 10px">Bütün surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.SIZE_MB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
+  if (!surahReady(c, s)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.cur().name)}</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}
+    <div style="margin-top:8px">${okuyucuSec(c)}</div>
+    <p class="muted" style="margin:0 0 10px">Bütün surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.cur().sizeMB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
     ${dl}${z.have.size && !z.dl ? '<p class="muted" style="font-size:13px;margin:8px 0 0">İnen surelerin sesi hemen dinlenebilir. İndirme yarıda kalırsa düğmeye tekrar basın; kaldığı yerden sürer.</p>' : ''}</div>`;
   const rep = z.rep || 1;
-  return `<div class="card hzbox"><div class="btns" style="margin-top:0">${z.cur ? '<button class="btn" id="hzStop">⏹ Durdur</button>' : '<button class="btn" id="hzAll">▶ Sureyi dinle</button>'}</div>
+  return `<div class="card hzbox">${okuyucuSec(c)}<div class="btns" style="margin-top:0">${z.cur ? '<button class="btn" id="hzStop">⏹ Durdur</button>' : '<button class="btn" id="hzAll">▶ Sureyi dinle</button>'}</div>
     <p class="muted" style="margin:10px 0 4px">Her ayeti kaç kez okusun?</p><div class="seg">${[1, 3, 5].map(n => `<button data-hzr="${n}" aria-pressed="${rep === n}">${n} kez</button>`).join('')}</div>
-    <p class="muted" style="font-size:13px;margin:8px 0 0">Okuyan: ${esc(HZ.HAFIZ.name)} · Kaynak: ${esc(HZ.HAFIZ.source)}. Ayetin yanındaki 🔊 ile tek ayet dinlenir.</p>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Okuyan: ${esc(HZ.cur().name)} · Kaynak: ${esc(HZ.cur().source)}. Ayetin yanındaki 🔊 ile tek ayet dinlenir.</p>
     ${hafizReady(c) ? '' : `<div style="margin-top:10px">${dl}</div>`}</div>`;
 }
 
@@ -813,7 +821,7 @@ function duaSesKutusu(c) {
   const note = '';   // Dualar telefonun yapay sesiyle okunmaz (kullanıcı kararı); ayetler yalnızca hafız sesiyle.
   if (!HZ.acik() || !z.have || hzHas(c, files)) return note;
   const miss = files.filter(f => !z.have.has(f)).length;
-  return note + `<div class="card hzbox" style="padding:10px 12px"><b>🎧 Ayetlerin hafız sesi</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}<p class="muted" style="margin:4px 0 8px;font-size:14px">Dualardaki ayetleri ${esc(HZ.HAFIZ.name)} okuyuşuyla dinlemek için ${miss} küçük dosya bir kez indirilir.</p>`
+  return note + `<div class="card hzbox" style="padding:10px 12px"><b>🎧 Ayetlerin hafız sesi</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}<p class="muted" style="margin:4px 0 8px;font-size:14px">Dualardaki ayetleri ${esc(HZ.cur().name)} okuyuşuyla dinlemek için ${miss} küçük dosya bir kez indirilir.</p>`
     + (z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p>` : '<button class="btn" id="hzDlDua">⬇️ İndir</button>') + '</div>';
 }
 function duaSes(c, it) {

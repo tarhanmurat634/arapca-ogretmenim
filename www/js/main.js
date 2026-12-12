@@ -68,7 +68,7 @@ function render() {
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);  // kurma işlemi bitsin diye kısa bekleme
-  if (['sure', 'sureler', 'dualar'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; HZ.have().then(h => { ui.hz.have = h; ui.hz.checking = false; if (['sure', 'sureler', 'dualar'].includes(ui.cur)) render(); }); }
+  if (['sure', 'sureler', 'dualar'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar'].includes(ui.cur)) render(); }); }
   if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
@@ -114,7 +114,7 @@ async function hzDownload(list) {
   z.dl = [0, list.length]; render();
   try { await HZ.download(list, (a, t, f) => { z.dl = [a, t]; if (f && z.have && z.have.add) z.have.add(f); if (ui.cur === 'sure' || ui.cur === 'dualar') render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
   catch (e) { store.logError('Hafız sesi indirilemedi: ' + (e && e.message)); toast('İndirme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin; kaldığı yerden sürer.'); }
-  z.dl = null; z.have = await HZ.have(); render();
+  z.dl = null; z.have = null; render();   // render yeniden sayar (okuyucuların inen dosya sayıları da)
 }
 /** ai'den başlayarak çalar; tek: yalnızca o ayet. Sure başında besmele (Fâtiha ve Tevbe hariç). */
 function hzPlay(ai, tek) {
@@ -376,7 +376,7 @@ const actions = {
   dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
   hzStop() { HZ.stop(); },
-  async hzDel() { if (!confirm('Hafız sesi telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = new Set(); render(); },
+  async hzDel() { if (!confirm(HZ.cur().name + ' okuyuşu telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = null; render(); },
   cvSwap() { const v = ui.cv; keepCvText(); [v.from, v.to] = [v.to, v.from]; if (v.out) { v.text = v.out; v.out = ''; } render(); },
   cvMic() { cvListen(); },
   cvGo() { keepCvText(); cvTranslate(); },
@@ -676,6 +676,7 @@ document.addEventListener('click', e => {
   else if (d.gender) { S.gender = d.gender; save(); render(); }
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
   else if (d.hza != null) hzPlay(+d.hza, true);
+  else if (d.hzo) { if (ui.hz.dl) return toast('İndirme bitince okuyucuyu değiştirebilirsiniz.'); S.okuyucu = HZ.setReciter(d.hzo); save(); ui.hz.cur = null; ui.hz.have = null; render(); }
   else if (d.hzr) { ui.hz.rep = +d.hzr; render(); }   // çalarken de geçerli (hzPlay tekrarı her ayet sonunda okur)
   else if (actions[b.id]) actions[b.id]();
 });
@@ -818,7 +819,7 @@ async function loadData() {
 async function start() {
   window.__appStarted = true;
   $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34); $('#gear').innerHTML = V.I.cog;
-  try { await Promise.all([loadData(), HZ.init()]); }
+  try { await Promise.all([loadData(), HZ.init()]); if (S.okuyucu) HZ.setReciter(S.okuyucu); }
   catch (e) {
     store.logError('Veri yüklenemedi: ' + e.message);
     $('#view').innerHTML = '<div class="card"><p class="err">Ders içeriği yüklenemedi. İnternet bağlantınızı kontrol edip uygulamayı yeniden açın.</p><p class="muted">' + esc(e.message) + '</p></div>';
