@@ -34,6 +34,7 @@ Hepsini bir günde yapmak gerekmez; ⭐ olanlar en önemlileri.
 - [ ] Ses ve titreşim yapmıyor; geri sayım kendiliğinden ilerliyor
 - [ ] Vakit girince sıradaki vakte geçiyor (birkaç dakika gecikme olabilir, yazın)
 - [ ] Telefonu kapatıp açınca geri geliyor; Ayarlar'dan kapatınca kayboluyor
+- [ ] ⭐ Bildirimdeki “📿 +1” düğmesine basınca sayı artıyor ve kısa titriyor; uygulamayı açınca Zikirmatik'e ekleniyor
 - [ ] Pil tasarrufu açıkken de duruyor mu? (Bazı markalar kapatabilir: Xiaomi, Huawei, Samsung)
 
 ## 5. İmsakiye, sahur alarmı, oruç takvimi

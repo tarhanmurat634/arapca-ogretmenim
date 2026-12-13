@@ -50,6 +50,11 @@ export async function surekli(on) {
   if (!AW) return null;
   try { return await AW.surekli({ on: !!on }); } catch (e) { logError('Vakit bildirimi: ' + e.message); return null; }
 }
+/** Bildirimden zikir (Android): düğmeyi ve gösterilecek zikri ayarlar; bildirimde basılan, henüz eklenmemiş sayıyı döndürür. */
+export async function zikir(z) {
+  if (!AW) return 0;
+  try { return (await AW.zikir(z)).ek | 0; } catch (e) { logError('Bildirim zikri: ' + e.message); return 0; }
+}
 /** Veriyi Android'e verir (değişmediyse göndermez). */
 export async function sync(city, words, style) {
   if (!AW) return false;

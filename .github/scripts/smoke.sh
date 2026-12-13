@@ -87,7 +87,21 @@ if [ -n "$PID" ]; then
   echo "$VN" | grep -E "pkg=$PKG .*id=7200 " | grep -q "importance=3" && echo "SMOKE: VAKİT BİLDİRİMİ ÜSTTE (sessiz bölümde değil)" || echo "SMOKE: HATA vakit bildirimi sessiz bölümde"
   echo "$VN" | grep -E "pkg=$PKG .*id=7200 " | grep -q "sound=null" && echo "SMOKE: VAKİT BİLDİRİMİ SESSİZ" || echo "SMOKE: HATA vakit bildiriminde ses var"
   adb shell dumpsys alarm | grep -q "VAKIT_TICK" && echo "SMOKE: VAKİT BİLDİRİMİ YENİLEME ZAMANI KURULU" || echo "SMOKE: HATA vakit bildirimi yenileme zamanı kurulmadı"
-  adb shell cmd statusbar expand-notifications; sleep 2; adb exec-out screencap -p > vakit.png
+  # Bildirimden zikir: "📿 +1" düğmesi görünür; basınca sayı bildirimde artar ve uygulamaya eklenecek olarak bekler.
+  timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))"
+  sleep 2
+  adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah" && echo "SMOKE: ZİKİR DÜĞMESİ VAR" || echo "SMOKE: HATA zikir düğmesi yok"
+  adb shell cmd statusbar expand-notifications; sleep 2
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  ZB=$(adb shell cat /sdcard/ui.xml | grep -o '<node[^>]*>' | grep -i 'text="[^"]*+1 [^"]*"' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -o '[0-9]*' | tr '\n' ' ')
+  echo "zikir düğmesi: $ZB"
+  if [ -n "$ZB" ]; then
+    set -- $ZB; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2
+    adb shell dumpsys notification --noredact | grep -q "7/33" && echo "SMOKE: BİLDİRİMDE ZİKİR SAYILDI (5 → 7)" || echo "SMOKE: HATA bildirimde zikir sayılmadı"
+    ZK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))")
+    echo "bekleyen: $ZK"; echo "$ZK" | grep -qw "2" && echo "SMOKE: ZİKİR UYGULAMAYA AKTARILDI (2)" || echo "SMOKE: HATA zikir uygulamaya aktarılmadı"
+  else echo "SMOKE: BİLGİ zikir düğmesine ekranda ulaşılamadı (bildirim kapalı görünümde olabilir)"; fi
+  adb exec-out screencap -p > vakit.png
   echo "VAKIT-PNG-BASLA"; base64 -w 0 vakit.png; echo; echo "VAKIT-PNG-BITTI"
   adb shell cmd statusbar collapse
   timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(m=>m.surekli(false))"

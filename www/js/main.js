@@ -555,9 +555,10 @@ const actions = {
     q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
   anAgain() { anTest(); render(); },
   zrTap() { const day = dayKey(), r = ZK.tap(S, day); save(); zrPaint();
-    if (r.tamam) { FX.buzz(S, [80, 60, 80]); toast(`✓ ${ZK.cur(S).z.hedef} tamam! (${r.tur}. tur)`); } else FX.buzz(S, 15); },
-  zrUndo() { ZK.undo(S, dayKey()); save(); zrPaint(); },
-  zrReset() { if (!ZK.cur(S).n) return; confirmBox('Sayaç sıfırlansın mı? Toplamlar silinmez.', () => { ZK.reset(S); save(); render(); }); },
+    if (r.tamam) { FX.buzz(S, [80, 60, 80]); toast(`✓ ${ZK.cur(S).z.hedef} tamam! (${r.tur}. tur)`); } else FX.buzz(S, 15);
+    clearTimeout(zkT); zkT = setTimeout(zikirSync, 1500); },
+  zrUndo() { ZK.undo(S, dayKey()); save(); zrPaint(); zikirSync(); },
+  zrReset() { if (!ZK.cur(S).n) return; confirmBox('Sayaç sıfırlansın mı? Toplamlar silinmez.', () => { ZK.reset(S); save(); render(); zikirSync(); }); },
   async imShare() {
     const x = imData(); if (!x) return;
     try { toast('İmsakiye resmi hazırlanıyor…'); const ok = await sharePng(await drawImsakiye(x), `Ramazan ${x.r.hy} imsakiyesi · ${x.ct.name} · Arapça Öğretmenim`); if (!ok) toast('Paylaşılamadı. “Metni kopyala”yı deneyin.'); }
@@ -845,8 +846,9 @@ document.addEventListener('click', e => {
   else if (d.hd != null) { ui.hd = { n: +d.hd, gizle: false }; render(); window.scrollTo(0, 0); }
   else if (d.hdk) { const n = ui.hd.n; if (!n) return; const on = HD.toggle(S, d.hdk, n, dayKey()); save(); if (on) FX.feedback(S, true); render(); }
   else if (d.vbar) vakitBar(d.vbar === '1');
-  else if (d.zrz) { ZK.pick(S, d.zrz); save(); render(); }
-  else if (d.zrh != null) { ZK.setHedef(S, +d.zrh); save(); render(); }
+  else if (d.zrz) { ZK.pick(S, d.zrz); save(); render(); zikirSync(); }
+  else if (d.zrh != null) { ZK.setHedef(S, +d.zrh); save(); render(); zikirSync(); }
+  else if (d.vzk) { S.vakitZikir = d.vzk === '1'; save(); render(); zikirSync(); toast(S.vakitZikir ? 'Bildirimde 📿 +1 düğmesi açıldı.' : 'Bildirimdeki zikir düğmesi kapatıldı.'); }
   else if (d.imy) { ui.im.hy = +d.imy; render(); }
   else if (d.ima != null) { const x = imData(); if (x) { IM.setAdj(S, x.r.hy, +d.ima); save(); render(); syncAlarms(); } }
   else if (d.ias != null) imAlarmOn(d.ias === '1');
@@ -1072,13 +1074,28 @@ async function cvTurn(who) {
 /** Alarm açıldığında: izin iste, sonra kur. */
 /** Ana ekran kutucuğunun verisi (Android): sıradaki vakit ve günün kelimesi */
 /** Sürekli vakit bildirimi: açarken şehir ve bildirim izni gerekir. */
+/** Bildirimden zikir: bildirimde basılanlar Zikirmatik'e eklenir, bildirime şu anki zikir verilir. Zikirmatik'te her dokunuşta çağrılmaz (beklenir). */
+let zkBusy = false, zkAgain = false, zkT = 0;
+async function zikirSync() {
+  if (zkBusy) { zkAgain = true; return; } zkBusy = true; zkAgain = false;
+  try {
+    const n0 = ZK.cur(S).n, ek = await WG.zikir(ZK.bildirim(S, S.vakitBar && S.vakitZikir !== false, S.fx.vib));
+    if (ek > 0) {
+      const k = ZK.ekle(S, ek, dayKey()); save();
+      if (ui.cur === 'zikir') zrPaint();
+      toast(`📿 Bildirimden ${k} zikir eklendi (${ZK.cur(S).it.ad}).`);
+      if (ZK.cur(S).n !== n0 + k) store.logError('Bildirim zikri: sayı tutmadı');
+    }
+  } finally { zkBusy = false; if (zkAgain) zikirSync(); }
+}
+
 async function vakitBar(on) {
   if (on && !S.city) { toast('Önce şehrinizi seçin.'); go('vakit'); return; }
   if (on && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon ayarlarından Arapça Öğretmenim için bildirimlere izin verin.'); return; }
   widgetSync();
   const r = await WG.surekli(on);
   if (!r) { if (on) toast('Bu özellik yalnızca Android uygulamasında çalışır.'); else { S.vakitBar = false; save(); render(); } return; }
-  S.vakitBar = !!r.on; save(); render();
+  S.vakitBar = !!r.on; save(); render(); zikirSync();
   toast(on ? (r.izin ? 'Vakit bildirimi açıldı; bildirim panelinde görünür.' : 'Açıldı, ama telefon bildirimleri kapalı. Telefon ayarlarından izin verin.') : 'Vakit bildirimi kapatıldı.');
 }
 const widgetSync = () => { try { WG.sync(S.city && P.city(data.cities, S.city), openWords(), S.style); } catch (e) { store.logError('Kutucuk: ' + e.message); } };
@@ -1150,12 +1167,12 @@ async function start() {
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
-  notify.syncStudy(S); syncAlarms(); widgetSync(); WG.surekli(S.vakitBar);
+  notify.syncStudy(S); syncAlarms(); widgetSync(); WG.surekli(S.vakitBar).then(() => zikirSync());
   // Uygulamaya her dönüşte (ör. tam saat izni açıldıktan sonra) hatırlatma ve alarmlar yeniden kurulur.
   let lastSync = Date.now();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
-    lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync();
+    lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync(); zikirSync();
     if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
   });
   tbGuide(false);

@@ -58,7 +58,7 @@ RAMAZAN VE GÜNLÜK İBADET
 • Sahur alarmı (imsaktan istediğiniz kadar önce, siz susturana kadar çalar) ve iftar bildirimi
 • Oruç takvimi: tuttuğunuz ve tutamadığınız günleri işaretleyin, kaza borcunuza ekleyin
 • Zikirmatik: 33, 99, 100 ya da serbest sayım, hedefte titreşim
-• İsterseniz bildirim panelinde sürekli duran, sessiz vakit bildirimi
+• İsterseniz bildirim panelinde sürekli duran, sessiz vakit bildirimi; üzerindeki “📿 +1” düğmesiyle uygulamayı açmadan zikir
 
 KOLAY ULAŞIM
 • Ana sayfadaki arama kutusuna yazın: ders, kelime, sure, dua ya da bölüm; dokununca oraya gidin

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.27.0 (2026-12-13)
+- **📿 Bildirimden zikir** (Android): Sürekli vakit bildiriminde “📿 +1 Sübhânallah” düğmesi. Uygulamayı açmadan, bildirim panelinden zikir çekilir; sayı bildirimin üstünde görünür (ör. “📿 Sübhânallah 28/33 · 1 tur”). Her basışta kısa, hedef dolunca uzun titrer (Ayarlar'da titreşim kapalıysa titremez). Zikirmatik'te seçili zikir ve hedef kullanılır; bildirimde çekilenler uygulamayı açınca Zikirmatik'e eklenir (“Bildirimden 12 zikir eklendi”). Ayarlar > Sürekli vakit bildirimi > Bildirimden zikir ile kapatılabilir (varsayılan açık; yalnızca vakit bildirimi açıksa görünür). İnternet ve yeni izin yok. Sanal telefon testinde düğmeye gerçekten basılıp sayının arttığı ve uygulamaya aktarıldığı denetlenir.
+
 ## 2.26.1 (2026-12-13)
 - **Yaz-boz tahtası ekrana sığıyor** (Pratik > Yaz-boz tahtası): Tahta, renkler, kalınlık ve düğmeler artık kaydırmadan tek ekranda görünüyor; tahtanın altı alt menünün arkasında kalmıyor. Tahta, telefonun boyuna göre kendiliğinden uzar (büyük telefonda daha büyük). Düğmeler simgeli ve tek sırada: Silgi, Geri al, Temizle, Ezberden, Paylaş, Bitti. Büyük yazı ayarında bu ekran büyütülmez ki tahtaya yer kalsın.
 

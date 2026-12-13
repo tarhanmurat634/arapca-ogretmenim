@@ -39,5 +39,9 @@ export function pick(S, id) { const z = get(S); if (ZIKIRLER.some(x => x.id === 
 export function setHedef(S, h) { const z = get(S); if (HEDEF.includes(h)) z.hedef = h; }
 export const bugun = (S, day) => get(S).gun[day] || 0;
 export const toplam = S => Object.values(get(S).top).reduce((a, b) => a + b, 0);
+/** Bildirimde basılanları ekler (her biri bir dokunuş gibi sayılır). Eklenen sayıyı döndürür. */
+export function ekle(S, ek, day) { let k = 0; for (; k < Math.min(ek | 0, 100000); k++) tap(S, day); return k; }
+/** Bildirime gidecek bilgi. */
+export function bildirim(S, on, tit) { const { z, it, n } = cur(S); return { on: !!on, ad: it.ad, n, h: z.hedef, tit: !!tit }; }
 /** 12345 -> "12.345" */
 export const sayi = n => Number(n || 0).toLocaleString('tr-TR');

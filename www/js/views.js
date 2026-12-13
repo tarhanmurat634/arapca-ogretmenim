@@ -875,6 +875,8 @@ export function ayarlar(c) {
 
   <h2>📌 Sürekli vakit bildirimi</h2><div class="seg"><button data-vbar="1" aria-pressed="${!!S.vakitBar}">Açık</button><button data-vbar="0" aria-pressed="${!S.vakitBar}">Kapalı</button></div>
   <p class="muted">Bildirim panelinin üstünde sıradaki namaz vakti ve geri sayım sürekli durur; altında günün Arapça kelimesi. Sessizdir, internet kullanmaz, pili yormaz. ${NATIVE ? (S.city ? '' : 'Önce Rehber > Namaz vakitleri’nden şehrinizi seçin.') : 'Yalnızca Android uygulamasında çalışır.'}</p>
+  ${S.vakitBar ? `<p style="margin:10px 0 6px"><b>📿 Bildirimden zikir</b></p><div class="seg"><button data-vzk="1" aria-pressed="${S.vakitZikir !== false}">Açık</button><button data-vzk="0" aria-pressed="${S.vakitZikir === false}">Kapalı</button></div>
+  <p class="muted">Bildirimdeki “📿 +1” düğmesiyle uygulamayı açmadan zikir çekin. Zikirmatik’te seçili zikir ve hedef kullanılır; sayılar uygulamayı açınca Zikirmatik’e eklenir. Her basışta kısa, hedef dolunca uzun titrer.</p>` : ''}
 
   <h2>Cihaz testi</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn" id="testTts">Sesi test et</button><button class="btn alt" id="testMic">Mikrofonu test et</button><button class="btn alt" id="copyDiag">Tanıyı kopyala</button>${NATIVE ? '<button class="btn alt" id="installVoice">Arapça ses verisini yükle</button>' : ''}</div>
   <p id="verdict" style="font-weight:600">${esc(verdict())}</p><div id="micRes" class="res"></div><div class="diag" id="diag"></div></div>

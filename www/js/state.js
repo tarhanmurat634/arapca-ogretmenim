@@ -60,6 +60,7 @@ export const DEFAULTS = () => ({
   lastBackup: '', // son elle yedek günü (hatırlatma için)
   city: '',
   vakitBar: false, // bildirim panelinde sürekli vakit bildirimi (Android; Ayarlar'dan açılır)
+  vakitZikir: true, // sürekli vakit bildiriminde "📿 +1" zikir düğmesi
   zk: {},
   card: {},
   tur: { k: 'tavaf', n: 0 },  // tavaf / sa'y tur sayacı (biten tur sayısı)
@@ -134,7 +135,7 @@ export const PROF_KEY = 'ao.profiller';
 export const PROF_MAX = 6;
 export const ICONS = ['🧒', '👧', '👦', '👩', '👨', '🧕', '👵', '👴'];
 /** Telefonun ortak ayarları: profil değişince de aynı kalır (alarmlar, şehir, ses, görünüm). */
-export const SHARED = ['city', 'alarms', 'remind', 'voice', 'rate', 'theme', 'fs', 'fx', 'mezhep', 'vakitBar', 'imsakiye'];
+export const SHARED = ['city', 'alarms', 'remind', 'voice', 'rate', 'theme', 'fs', 'fx', 'mezhep', 'vakitBar', 'vakitZikir', 'imsakiye'];
 const pKey = id => 'ao.profil.' + id;
 
 export function profiles() {
