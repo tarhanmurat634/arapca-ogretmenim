@@ -51,7 +51,7 @@ BAŞKA YERDE BULAMAYACAKLARINIZ
 • Kök ağacı: kitap, mektup, kâtip aynı kökten! Türkçede zaten bildiğiniz Arapça kelimeleri keşfedin
 • Namazda ne kadar anlıyorsunuz? Namazda söylediklerinizin yüzde kaçını anladığınızı görün, kelime öğrendikçe oran yükselsin
 • Peygamberler soy ağacı: Kur'an'da adı geçen 25 peygamber ve aralarındaki bağlar (resim yok, yalnızca isimler)
-• Kırk Hadis (İmam Nevevî): Arapçası ve Türkçesi, okuma ve ezber takibi, günün hadisi
+• Kırk Hadis (İmam Nevevî): Arapçası ve Türkçesi, kelimeleri sıralayarak ezber, okuma ve ezber takibi, günün hadisi
 
 RAMAZAN VE GÜNLÜK İBADET
 • İmsakiye: şehrinize göre Ramazan'ın gün gün vakitleri, iftar ve sahur sayacı, resim olarak paylaşma

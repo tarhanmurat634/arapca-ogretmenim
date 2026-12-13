@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.28.0 (2026-12-13)
+- **🧩 Kırk Hadis: sıralayarak ezberle** (her hadisin sayfasında): Hadis 3-6 kelimelik parçalara bölünür; karışık kelimelere doğru sırayla (sağdan) dokunarak her parçayı dizersiniz. Doğru kelime yukarıdaki satıra eklenir, yanlışta kelime sallanır ve sayılır; önceki parçalar soluk olarak görünür. İpucu düğmesi sıradaki kelimeyi gösterir. Sonunda yanlış ve ipucu sayısı söylenir, hatasız bitirene “Maşallah!” denir; “Ezberledim” olarak işaretlenebilir. “Hadis metni” (sondaki kaynak notu olmadan) ya da “Kaynak notuyla” seçilebilir. Metin değiştirilmez: kelimeler kaynaktaki gibi, harekeli gösterilir (yalnızca tek başına duran tırnak ve nokta işaretleri düğme yapılmaz). Telefon sesi yok. Geri tuşu sıralamadan hadis sayfasına döner.
+
 ## 2.27.2 (2026-12-13)
 - **Zekât hesabında her altın cinsinin kendi fiyatı**: 24 ayar (has), 22 ayar (bilezik vb.), 18 ayar, 14 ayar, çeyrek, yarım, tam ve yeni eklenen Ata (Cumhuriyet) altını için miktar ve “1 gram / 1 adet fiyatı” ayrı ayrı yazılır; altınların değeri her cinsin kendi fiyatıyla hesaplanır. Has altın fiyatı nisap için gereklidir. Fiyatı boş bırakılan cins has altın fiyatından ayarına ve ağırlığına göre tahmin edilir; kutuda tahmini fiyat (≈) görünür ve sonuçta hangi cinslerin tahmin edildiği yazılır. Daha önce yazdığınız değerler korunur.
 - Sanal telefon testinde bildirimdeki zikir düğmesinin gönderdiği komut gerçekten çalıştırılıp sayının arttığı ve uygulamaya aktarıldığı denetleniyor.

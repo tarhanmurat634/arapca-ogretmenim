@@ -117,7 +117,8 @@ window.aoBack = () => {
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy && ui.dyUmre) { dyStop(); ui.dy = ''; ui.dyp = null; ui.dyUmre = false; ui.km = 'cumle'; go('umre', true); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'aile' && ui.af.z) { if (ui.af.z.end) actions.afSetup(); else actions.afQuit(); return true; }
-  if (ui.cur === 'hadis' && ui.hd.n) { ui.hd = { n: 0, gizle: false }; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'hadis' && ui.hd.sr) { ui.hd.sr = null; render(); window.scrollTo(0, 0); return true; }
+  if (ui.cur === 'hadis' && ui.hd.n) { ui.hd = { n: 0, gizle: false, srm: ui.hd.srm }; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'kok' && (ui.kk.t || ui.kk.id)) { if (ui.kk.t) ui.kk.t = null; else ui.kk.id = ''; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'dini' && ui.dn) { ui.dn = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
@@ -568,6 +569,10 @@ const actions = {
   imCopy() { const x = imData(); if (!x) return;
     copy(`Ramazan ${x.r.hy} imsakiyesi · ${x.ct.name}\nGün | Tarih | İmsak | Akşam (iftar)\n` + x.rows.map(o => `${o.n} | ${IM.tarih(o.d, { day: 'numeric', month: 'short', weekday: 'short' })} | ${P.hm(x.ct, o.t[0].at)} | ${P.hm(x.ct, o.t[4].at)}`).join('\n') + '\n(Arapça Öğretmenim, vakitler telefonda hesaplanmıştır)', 'İmsakiye kopyalandı.'); },
   hdHide() { ui.hd.gizle = !ui.hd.gizle; render(); },
+  hdSirala() { const it = hdItem(); if (!it) return; ui.hd.sr = HD.sirala(it, ui.hd.srm || 'soz'); render(); window.scrollTo(0, 0); },
+  hdSrKapat() { ui.hd.sr = null; render(); window.scrollTo(0, 0); },
+  hdSrBas() { const it = hdItem(); if (it && ui.hd.sr) { ui.hd.sr = HD.sirala(it, ui.hd.sr.m); render(); } },
+  hdSrIpucu() { const z = ui.hd.sr; if (!z || z.bitti) return; z.hint = HD.siradaki(z); z.ipucu++; render(); },
   hdGizle() { ui.hd.gizle = false; render(); },
   hdBig() { const it = hdItem(); if (it) bigShow(`<div class="ar hdbig" dir="rtl">${esc(it.ar)}</div>`, ''); },
   hdCopy() { const it = hdItem(); if (it) copy(`${it.n}. hadis (İmam Nevevî, Kırk Hadis)\n\n${it.ar}\n\n${it.tr}`, 'Hadis kopyalandı.'); },
@@ -853,7 +858,13 @@ document.addEventListener('click', e => {
   else if (d.kzp) { KZ.add(S, d.kzp, 1); ui.kz.last = null; save(); render(); }
   else if (d.kzk) { if (KZ.kildim(S, d.kzk, dayKey())) { ui.kz.last = d.kzk; FX.feedback(S, true); save(); } render(); }
   else if (d.kzd != null) { KZ.cycle(S, ui.kz.y, +d.kzd); save(); render(); }
-  else if (d.hd != null) { ui.hd = { n: +d.hd, gizle: false }; render(); window.scrollTo(0, 0); }
+  else if (d.hd != null) { ui.hd = { n: +d.hd, gizle: false, srm: ui.hd.srm }; render(); window.scrollTo(0, 0); }
+  else if (d.hsm) { const it = hdItem(); ui.hd.srm = d.hsm; if (it) ui.hd.sr = HD.sirala(it, d.hsm); render(); }
+  else if (d.hsw != null) { const z = ui.hd.sr; if (!z) return; const r = HD.sec(z, +d.hsw);
+    if (!r.ok) { FX.buzz(S, [40, 60, 40]); FX.chime(S, 'bad'); b.classList.add('yanlis'); setTimeout(() => b.classList.remove('yanlis'), 400); const m = $('#hdSrMiss'); if (m) m.textContent = '✗ ' + z.miss + ' yanlış'; return; }
+    z.hint = null; FX.buzz(S, 12);
+    if (r.bitti) { if (!z.miss) FX.celebrate(S); else FX.feedback(S, true); } else if (r.parca) FX.chime(S, 'ok');
+    render(); }
   else if (d.hdk) { const n = ui.hd.n; if (!n) return; const on = HD.toggle(S, d.hdk, n, dayKey()); save(); if (on) FX.feedback(S, true); render(); }
   else if (d.vbar) vakitBar(d.vbar === '1');
   else if (d.zrz) { ZK.pick(S, d.zrz); save(); render(); zikirSync(); }

@@ -401,6 +401,7 @@ export function hadis(c) {
   if (!H) return head + '<p class="err">Kırk Hadis yüklenemedi.</p>';
   const L = H.items, rec = HD.get(S), z = ui.hd, warn = `<p class="muted" style="font-size:14px">ℹ️ ${esc(H.note)} Kaynak: ${esc(H.source.name)} (${esc(H.source.license)}).</p>`;
   const it = z.n && L.find(x => x.n === z.n);
+  if (it && z.sr) return hdSirala(it, z.sr, rec) + warn;
   if (it) {
     const i = L.indexOf(it), pv = L[i - 1], nx = L[i + 1], src = HD.kaynak(it.tr), oku = !!rec.oku[it.n], ezb = !!rec.ezb[it.n];
     return `<button class="btn alt" data-hd="0">‹ Bütün hadisler</button>
@@ -410,6 +411,7 @@ export function hadis(c) {
       <div class="card hdtr"><b>Türkçesi</b><p>${esc(it.tr)}</p></div>
       <div class="btns hdbt"><button class="btn ${oku ? '' : 'alt'}" data-hdk="oku" aria-pressed="${oku}">${oku ? '✓ Okudum' : '📖 Okudum'}</button><button class="btn ${ezb ? 'gold' : 'alt'}" data-hdk="ezb" aria-pressed="${ezb}">${ezb ? '✓ Ezberledim' : '🧠 Ezberledim'}</button></div>
       <div class="btns hdbt"><button class="btn alt" id="hdHide">${z.gizle ? '👁 Arapçayı göster' : '🙈 Ezber için gizle'}</button><button class="btn alt" id="hdBig">🔍 Büyük göster</button><button class="btn alt" id="hdCopy">📋 Kopyala</button></div>
+      <button class="card hdsrgo" id="hdSirala"><b>🧩 Sıralayarak ezberle</b><small class="muted">Karışık kelimeleri doğru sıraya dizin; hadis parça parça aklınızda kalsın.</small></button>
       <div class="btns" style="justify-content:space-between">${pv ? `<button class="btn alt" data-hd="${pv.n}">‹ ${pv.n}. hadis</button>` : '<span></span>'}${nx ? `<button class="btn" data-hd="${nx.n}">${nx.n}. hadis ›</button>` : ''}</div>` + warn;
   }
   const k = HD.counts(S, L), g = HD.gunun(L, dayKey());
@@ -417,6 +419,22 @@ export function hadis(c) {
     <div class="card anga"><div class="row"><div class="grow"><b>📖 ${k.oku} / ${k.total} okundu</b><div class="muted" style="font-size:14px">🧠 ${k.ezb} hadis ezberlendi</div></div><span class="anpct">${k.ezb}</span></div>${anlaBar(Math.round(k.oku * 100 / (k.total || 1)))}</div>
     ${g ? `<button class="card hdgun" data-hd="${g.n}"><small>☀️ Günün hadisi · ${g.n}. hadis</small><span>${esc(HD.preview(g.tr, 140))}</span></button>` : ''}
     <div class="hdl">${L.map(x => `<button class="hdi${rec.ezb[x.n] ? ' ezb' : rec.oku[x.n] ? ' oku' : ''}" data-hd="${x.n}"><span class="no">${x.n}</span><span class="grow">${esc(HD.preview(x.tr))}</span><span class="st">${rec.ezb[x.n] ? '🧠' : rec.oku[x.n] ? '✓' : '›'}</span></button>`).join('')}</div>` + warn;
+}
+
+function hdSirala(it, z, rec) {
+  const P = z.parts, cur = P[z.p], ezb = !!rec.ezb[it.n];
+  const seg = `<div class="seg"><button data-hsm="soz" aria-pressed="${z.m === 'soz'}">💬 Hadis metni</button><button data-hsm="tam" aria-pressed="${z.m === 'tam'}">📜 Kaynak notuyla</button></div>`;
+  const once = P.slice(Math.max(0, z.p - 2), z.p).map(p => p.join(' ')).join(' ');
+  const head = `<button class="btn alt" id="hdSrKapat">‹ ${it.n}. hadis</button><h1 style="margin-bottom:4px">🧩 ${it.n}. hadisi sırala</h1>${seg}
+    <div class="row" style="margin:10px 0 4px"><span class="grow muted">Parça ${z.p + 1} / ${P.length}</span><span class="muted" id="hdSrMiss">${z.miss ? `✗ ${z.miss} yanlış` : ''}</span></div>${anlaBar(Math.round((z.bitti ? P.length : z.p) * 100 / P.length))}`;
+  if (z.bitti) return head + `<div class="card hdsrok"><b>🎉 Tamamladınız!</b><p>${z.miss ? `${z.miss} yanlış dokunuş, ${z.ipucu} ipucu. Bir kez daha deneyin, hatasız yapınca ezberiniz pekişir.` : z.ipucu ? `Hatasız, ${z.ipucu} ipucuyla. Bir de ipucusuz deneyin.` : 'Hatasız ve ipucusuz! Maşallah.'}</p></div>
+    <div class="card hdar" dir="rtl" lang="ar">${esc(P.map(p => p.join(' ')).join(' '))}</div>
+    <div class="btns hdbt"><button class="btn alt" id="hdSrBas">↻ Baştan</button>${ezb ? '<span class="muted">🧠 Ezberlediklerinizde</span>' : '<button class="btn gold" data-hdk="ezb">🧠 Ezberledim olarak işaretle</button>'}</div>`;
+  return head + `${once ? `<div class="hdsronce" dir="rtl" lang="ar">… ${esc(once)}</div>` : ''}
+    <div class="card hdsrbuilt" dir="rtl" lang="ar" aria-live="polite">${cur.slice(0, z.built).map(w => `<span>${esc(w)}</span>`).join(' ')}${z.built < cur.length ? '<span class="hdsrbos" aria-hidden="true">…</span>' : ''}</div>
+    <div class="hdsrpool" dir="rtl">${z.pool.map(i => `<button class="hdsrw${z.hint === i ? ' ipucu' : ''}" data-hsw="${i}" lang="ar">${esc(cur[i])}</button>`).join('')}</div>
+    <div class="btns hdbt"><button class="btn alt" id="hdSrIpucu">💡 İpucu</button><button class="btn alt" id="hdSrBas">↻ Baştan</button></div>
+    <p class="muted" style="font-size:14px">Sağdan başlayarak sıradaki kelimeye dokunun. Doğruysa yukarıya eklenir.</p>`;
 }
 
 /* ---------- Peygamberler soy ağacı (data/rehber/peygamber.json). Resim yok; yalnızca isimler. Telefon sesi yok. ---------- */

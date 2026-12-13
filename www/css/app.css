@@ -466,6 +466,16 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .hdar.gizli{display:block;width:100%;font:inherit;font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:24px;color:inherit;filter:blur(7px);cursor:pointer;user-select:none}
 .hdtr p{white-space:pre-line;margin:6px 0 0;line-height:1.6}
 .hdbt{justify-content:center}
+.hdsrgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:start;font:inherit;color:inherit;margin-top:6px}
+.hdsronce{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:19px;line-height:1.8;opacity:.55;text-align:right;margin:6px 4px 0}
+.hdsrbuilt{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:26px;line-height:1.9;min-height:64px;text-align:right}
+.hdsrbos{opacity:.35}
+.hdsrpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.hdsrw{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:24px;line-height:1.6;padding:4px 14px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit}
+.hdsrw.ipucu{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,174,85,.45)}
+.hdsrw.yanlis{border-color:#d9776b;background:rgba(217,119,107,.18);animation:hdsrsalla .35s}
+@keyframes hdsrsalla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hdsrok p{margin:6px 0 0}
 .hdgun{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-left:5px solid #D6AE55}.hdgun small{display:block;color:#b28a2e;font-weight:700;margin-bottom:4px}
 .hdl{display:flex;flex-direction:column;gap:8px;margin:12px 0}
 .hdi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;text-align:left}
