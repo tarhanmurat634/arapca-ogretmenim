@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.29.0 (2026-12-13)
+- **👵 Kolay mod** (Ayarlar > Kolay mod): Büyükler için sade ana sayfa. “Selamün aleyküm” ve tarih, büyük yeşil kartta sıradaki vakit ve kalan süre (dokununca Namaz vakitleri), altında 8 büyük düğme: Namaz vakitleri, Zikirmatik, Dualar, Sureler, Kıble, İmsakiye, Kırk Hadis, Arapça dersleri. Yazılar biraz büyür (Büyük yazı açıksa ayrıca büyütülmez). Geri tuşu kolay ana sayfaya döner. Ana sayfanın altındaki “Kolay moddan çık” düğmesi ya da Ayarlar ile kapatılır. Profil başına ayardır: dede/nine profilinde açık, çocuğun profilinde kapalı olabilir. İlerleme ve ayarlar silinmez.
+
 ## 2.28.0 (2026-12-13)
 - **🧩 Kırk Hadis: sıralayarak ezberle** (her hadisin sayfasında): Hadis 3-6 kelimelik parçalara bölünür; karışık kelimelere doğru sırayla (sağdan) dokunarak her parçayı dizersiniz. Doğru kelime yukarıdaki satıra eklenir, yanlışta kelime sallanır ve sayılır; önceki parçalar soluk olarak görünür. İpucu düğmesi sıradaki kelimeyi gösterir. Sonunda yanlış ve ipucu sayısı söylenir, hatasız bitirene “Maşallah!” denir; “Ezberledim” olarak işaretlenebilir. “Hadis metni” (sondaki kaynak notu olmadan) ya da “Kaynak notuyla” seçilebilir. Metin değiştirilmez: kelimeler kaynaktaki gibi, harekeli gösterilir (yalnızca tek başına duran tırnak ve nokta işaretleri düğme yapılmaz). Telefon sesi yok. Geri tuşu sıralamadan hadis sayfasına döner.
 

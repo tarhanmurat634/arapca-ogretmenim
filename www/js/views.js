@@ -120,6 +120,22 @@ export function tanis(c) {
   <div class="btns" style="justify-content:center"><button class="btn gold big" data-onboard>Başlayalım</button></div></div>`;
 }
 
+/* ---------- Kolay mod: büyükler için sade ana ekran (büyük yazı, az düğme) ---------- */
+export const KOLAY = [['vakit', '🕌', 'Namaz vakitleri'], ['zikir', '📿', 'Zikirmatik'], ['dualar', '🤲', 'Dualar'], ['sureler', '📖', 'Sureler'],
+  ['kible', '🧭', 'Kıble'], ['imsakiye', '🌙', 'İmsakiye'], ['hadis', '📜', 'Kırk Hadis'], ['dersler', '🔤', 'Arapça dersleri']];
+function kolayHome(c) {
+  const { S, data } = c, ct = S.city && P.city(data.cities, S.city), now = new Date();
+  const d = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+  let vk = `<button class="card kvakit" data-go="vakit"><b>🕌 Namaz vakitleri için şehrinizi seçin</b><span>Dokunun ›</span></button>`;
+  if (ct) {
+    const s = P.status(ct, now);
+    vk = `<button class="card kvakit" data-go="vakit" aria-label="Namaz vakitleri">${s.next ? `<span>Sıradaki vakit · ${esc(ct.name)}</span><b>${esc(s.next.label)} ${P.hm(ct, s.next.at)}</b><span class="kleft">${P.leftText(s.left)} kaldı</span>` : `<b>${esc(ct.name)}</b>`}</button>`;
+  }
+  return `<h1 class="khi">Selamün aleyküm${S.name ? ' ' + esc(S.name) : ''}</h1><p class="kdate">${esc(d)}</p>${vk}
+    <div class="kgrid">${KOLAY.map(([to, ic, t]) => `<button class="kbtn" data-go="${to}"><span>${ic}</span><b>${t}</b></button>`).join('')}</div>
+    <div class="btns" style="justify-content:center;margin-top:18px"><button class="btn alt" id="kolayCik">Kolay moddan çık</button></div>`;
+}
+
 export function home(c) {
   const { S, daily, byId } = c;
   const learned = Object.keys(S.learned).length, wc = c.review.length;
@@ -127,6 +143,7 @@ export function home(c) {
   const PR = profiles(), me = PR && PR.list.find(p => p.id === PR.active);
   const pchip = me ? `<button class="btn alt prch" data-go="profil">${me.icon} ${esc(me.name)} · Profili değiştir</button>` : '';
   if (!S.onboarded) return pchip + tanis(c);
+  if (S.kolay) return pchip + kolayHome(c);
   const welcome = S.placed ? '' : `<div class="card welcome"><h2 style="margin-top:0">${S.name ? 'Hoş geldiniz ' + esc(S.name) + '!' : 'Hoş geldiniz!'}</h2><p>Size uygun derslerden başlamak için seviyenizi belirleyelim. Sınav 15 soru, yaklaşık 3 dakika sürer. Bilmediğiniz soruda “Bilmiyorum” deyin.</p>
   <div class="btns"><button class="btn gold" data-place>Seviye sınavına başla</button><button class="btn alt" data-zero>Sıfırdan başlayacağım</button></div></div>`;
   const nx = c.next;
@@ -877,6 +894,7 @@ export function ayarlar(c) {
   const { S } = c, ar = arVoices(), errs = errors(), snaps = snapshots();
   return `${backBtn(parentOf('ayarlar', null, c.ui.prev))}<h1>Ayarlar</h1>
   <h2>Görünüm</h2><div class="seg">${[['', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([k, t]) => `<button data-theme="${k}" aria-pressed="${S.theme === k}">${t}</button>`).join('')}</div>
+  <p class="muted" style="margin:10px 0 6px">👵 Kolay mod <small>(büyükler için: büyük yazı, sade ana ekran)</small></p><div class="seg"><button data-kolay="1" aria-pressed="${!!S.kolay}">Açık</button><button data-kolay="0" aria-pressed="${!S.kolay}">Kapalı</button></div>
   <p class="muted" style="margin:10px 0 6px">Yazı boyutu</p><div class="seg">${[['m', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${S.fs === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Doğru cevapta ses ve titreşim</p><div class="seg"><button data-fxk="snd" data-v="${S.fx.snd ? 0 : 1}" aria-pressed="${S.fx.snd}">🔔 Ses ${S.fx.snd ? 'açık' : 'kapalı'}</button><button data-fxk="vib" data-v="${S.fx.vib ? 0 : 1}" aria-pressed="${S.fx.vib}">📳 Titreşim ${S.fx.vib ? 'açık' : 'kapalı'}</button></div>
   <h2>Konuşma tarzı</h2><div class="seg">${Object.entries(STYLES).map(([k, v]) => `<button data-style="${k}" aria-pressed="${S.style === k}">${v}</button>`).join('')}</div>

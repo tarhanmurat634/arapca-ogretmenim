@@ -62,6 +62,7 @@ Hepsini bir günde yapmak gerekmez; ⭐ olanlar en önemlileri.
 - [ ] Telefonun geri tuşu bir önceki ekrana dönüyor, ana sayfada "Çıkmak için geri tuşuna bir kez daha basın" yazıyor
 - [ ] Kıble pusulası dönerken yön değişiyor (pusulası olmayan telefonda "Pusula bulunamadı" yazıyor)
 - [ ] Büyük yazı ve koyu tema açıkken ekranlarda taşma ya da okunmayan yazı yok
+- [ ] Ayarlar > Kolay mod açılınca ana sayfa sadeleşiyor (vakit kartı + 8 büyük düğme); düğmeler doğru yere gidiyor, geri tuşu kolay ana sayfaya dönüyor; “Kolay moddan çık” ile eski ana sayfa geliyor
 - [ ] Yedekle / geri yükle: yedek dosyası oluşuyor ve geri yükleyince ilerleme geliyor
 
 ---
