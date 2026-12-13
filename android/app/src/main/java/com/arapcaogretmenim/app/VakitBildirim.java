@@ -28,7 +28,7 @@ import java.util.Locale;
  * Veri: ana ekran kutucuğuyla aynı (AoWidget.PREFS / KEY, widget.js hazırlar).
  */
 public class VakitBildirim extends BroadcastReceiver {
-    static final String ON = "surekli", CHANNEL = "ao_vakit_surekli", TICK = "com.arapcaogretmenim.app.VAKIT_TICK";
+    static final String ON = "surekli", CHANNEL = "ao_vakit_ust", OLD_CHANNEL = "ao_vakit_surekli", TICK = "com.arapcaogretmenim.app.VAKIT_TICK";
     static final int NID = 7200;
 
     @Override
@@ -72,8 +72,10 @@ public class VakitBildirim extends BroadcastReceiver {
 
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            // 2.24.0'daki düşük önemli kanal bildirimi "Sessiz" bölümüne, alta koyuyordu; yeni kanal üstte durur, yine sessizdir.
+            if (m != null && m.getNotificationChannel(OLD_CHANNEL) != null) m.deleteNotificationChannel(OLD_CHANNEL);
             if (m != null && m.getNotificationChannel(CHANNEL) == null) {
-                NotificationChannel ch = new NotificationChannel(CHANNEL, "Sürekli vakit bildirimi", NotificationManager.IMPORTANCE_LOW);
+                NotificationChannel ch = new NotificationChannel(CHANNEL, "Sürekli vakit bildirimi", NotificationManager.IMPORTANCE_DEFAULT);
                 ch.setDescription("Bildirim panelinde sıradaki namaz vakti ve geri sayım (sessiz)");
                 ch.setShowBadge(false); ch.setSound(null, null); ch.enableVibration(false);
                 m.createNotificationChannel(ch);
@@ -84,7 +86,7 @@ public class VakitBildirim extends BroadcastReceiver {
                 .setSmallIcon(R.drawable.ic_stat_ao)
                 .setContentTitle(title)
                 .setOngoing(true).setOnlyAlertOnce(true).setSilent(true).setShowWhen(nextMs > 0)
-                .setPriority(NotificationCompat.PRIORITY_LOW)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setCategory(NotificationCompat.CATEGORY_STATUS)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
         if (nextMs > 0) b.setWhen(nextMs).setUsesChronometer(true).setChronometerCountDown(true);

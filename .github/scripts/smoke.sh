@@ -69,8 +69,10 @@ if [ -n "$PID" ]; then
   VB=$(timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const W=await import('/js/widget.js'),P=await import('/js/prayer.js');const cs=await (await fetch('/data/cities.json')).json();const ws=await (await fetch('/data/words.json')).json();await W.sync(P.city(cs,cs[0][0]),ws.slice(0,20),'fasih');return await W.surekli(true)})()")
   echo "$VB"; sleep 3
   VN=$(adb shell dumpsys notification --noredact)
-  echo "$VN" | grep -B2 -A14 "ao_vakit_surekli" | grep -iE "channel|flags|android.title|android.text|chronometer|when" | head -12
+  echo "$VN" | grep -B2 -A14 "ao_vakit_ust" | grep -iE "channel|flags|android.title|android.text|chronometer|when" | head -12
   echo "$VN" | grep -qE "pkg=$PKG .*id=7200 " && echo "SMOKE: VAKİT BİLDİRİMİ GÖRÜNDÜ" || echo "SMOKE: HATA vakit bildirimi görünmedi"
+  echo "$VN" | grep -E "pkg=$PKG .*id=7200 " | grep -q "importance=3" && echo "SMOKE: VAKİT BİLDİRİMİ ÜSTTE (sessiz bölümde değil)" || echo "SMOKE: HATA vakit bildirimi sessiz bölümde"
+  echo "$VN" | grep -E "pkg=$PKG .*id=7200 " | grep -q "sound=null" && echo "SMOKE: VAKİT BİLDİRİMİ SESSİZ" || echo "SMOKE: HATA vakit bildiriminde ses var"
   adb shell dumpsys alarm | grep -q "VAKIT_TICK" && echo "SMOKE: VAKİT BİLDİRİMİ YENİLEME ZAMANI KURULU" || echo "SMOKE: HATA vakit bildirimi yenileme zamanı kurulmadı"
   adb shell cmd statusbar expand-notifications; sleep 2; adb exec-out screencap -p > vakit.png
   echo "VAKIT-PNG-BASLA"; base64 -w 0 vakit.png; echo; echo "VAKIT-PNG-BITTI"

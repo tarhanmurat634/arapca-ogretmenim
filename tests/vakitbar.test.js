@@ -10,7 +10,7 @@ test('sürekli vakit bildirimi: varsayılan kapalı, profiller arasında ortak, 
   assert.match(man, /<receiver android:name="\.VakitBildirim" android:exported="false">[\s\S]*?BOOT_COMPLETED[\s\S]*?<\/receiver>/);
   const j = r('android/app/src/main/java/com/arapcaogretmenim/app/VakitBildirim.java');
   assert.match(j, /getBoolean\(ON, false\)/, 'kapalı başlar');
-  assert.match(j, /setOngoing\(true\)/); assert.match(j, /setChronometerCountDown\(true\)/); assert.match(j, /IMPORTANCE_LOW/);
+  assert.match(j, /setOngoing\(true\)/); assert.match(j, /setChronometerCountDown\(true\)/); assert.match(j, /IMPORTANCE_DEFAULT/); assert.match(j, /setSound\(null, null\)/); assert.match(j, /enableVibration\(false\)/); assert.match(j, /setSilent\(true\)/);
   assert.doesNotMatch(j, /http|URL\(/, 'internet kullanmaz');
   assert.match(r('android/app/src/main/java/com/arapcaogretmenim/app/WidgetPlugin.java'), /public void surekli\(PluginCall call\)[\s\S]*VakitBildirim\.setEnabled/);
   assert.match(r('www/js/views.js'), /data-vbar="1"/);

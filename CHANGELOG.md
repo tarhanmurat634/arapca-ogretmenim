@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.24.1 (2026-12-13)
+- Sürekli vakit bildirimi artık bildirim panelinin üst kısmında duruyor (önceden "Sessiz" bölümünde, altta görünüyordu). Yine sessiz: ses ve titreşim yok.
+
 ## 2.24.0 (2026-12-13)
 - **📌 Sürekli vakit bildirimi** (Ayarlar > Sürekli vakit bildirimi, varsayılan kapalı; Android): Bildirim panelinin üstünde seçtiğiniz şehrin sıradaki namaz vakti ve geri sayım sürekli durur (ör. "İkindi 15:09 · Seyhan"), altında günün Arapça kelimesi; açınca günün bütün vakitleri görünür. Dokununca uygulama açılır. Sessizdir (ses ve titreşim yok), internet kullanmaz; geri sayımı telefon işletir, uygulama yalnızca vakit girince ve gece yarısı bildirimi yeniler. Telefon yeniden başlayınca ve uygulama güncellenince kendiliğinden geri gelir. Açarken şehir seçili olmalı ve bildirim izni istenir. Yeni izin eklenmedi. Sanal telefon testine vakit bildiriminin görünüp kapandığı denetimi eklendi.
 
