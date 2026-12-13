@@ -81,7 +81,7 @@ function render() {
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
   if (ui.cur === 'home') FX.countUp($('#view'));
-  if (ui.cur === 'tahta') Board.mount($('#tbCv'), $('#tbBg'));
+  if (ui.cur === 'tahta') { fitBoard(); Board.mount($('#tbCv'), $('#tbBg')); }
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
   if (ui.cur === 'kible') kbStart(); else KB.stop();  // kurma işlemi bitsin diye kısa bekleme
   if (['sure', 'sureler', 'dualar', 'muezzin'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar', 'muezzin'].includes(ui.cur)) render(); }); }
@@ -1107,6 +1107,16 @@ async function alarmsOn() {
   if (notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi; alarm çalmayacak.'); return; }
   syncAlarms();
 }
+
+/** Yaz-boz tahtası ekrana sığsın: tahta, alt menünün üstünde araçlara yer kalacak kadar uzar (en az 160 px). */
+function fitBoard() {
+  const bd = $('.board'), ft = $('.tbfoot'), nav = $('.tabs'); if (!bd || !ft) return;
+  const top = bd.getBoundingClientRect().top + window.scrollY, navH = nav ? nav.offsetHeight : 0;
+  const h = Math.round(window.innerHeight - navH - top - ft.offsetHeight - 16);
+  bd.style.height = Math.max(160, Math.min(h, 720)) + 'px';
+}
+let fitT = 0;
+window.addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => { if (ui.cur === 'tahta' && !document.querySelector('.modal')) render(); }, 200); });
 
 /* ---------- Başlangıç ---------- */
 async function loadData() {

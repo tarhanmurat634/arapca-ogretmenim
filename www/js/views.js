@@ -917,12 +917,13 @@ export function tahta(c) {
     top = w ? `<div class="row tbhead"><div class="grow"><b style="font-size:20px">${esc(w.tr)}</b> <span class="tl">${esc(say(w, S).tl)}</span></div><button class="ib ghost" data-say="${esc(say(w, S).ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" id="tbWord">Başka kelime</button></div>`
       : '<p class="muted">Ders geçtikçe öğrendiğiniz kelimeler burada çıkar. Şimdilik harflerle başlayın.</p>';
   } else top = '<p class="muted" style="margin:4px 0 8px">İstediğinizi çizin ya da yazın.</p>';
-  return `${backBtn('alistirma')}<h1>Yaz-boz tahtası</h1><div class="seg">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div>${top}
+  // Ekrana sığsın: başlık, araçlar ve düğmeler sıkı; tahtanın boyu açılınca ekrana göre ayarlanır (main.js fitBoard).
+  const tb = (id, ic, lab, extra = '') => `<button class="tbb" id="${id}"${extra}><span>${ic}</span><small>${lab}</small></button>`;
+  return `<div class="tbv"><h1 class="srh">Yaz-boz tahtası</h1><div class="row tbtop"><button class="ib ghost" data-go="alistirma" aria-label="Pratik'e dön">‹</button><div class="seg grow">${modes.map(([k, n]) => `<button data-tbm="${k}" aria-pressed="${t.mode === k}">${n}</button>`).join('')}</div></div>${top}
   <div class="board"><canvas id="tbBg" aria-hidden="true"></canvas><canvas id="tbCv" aria-label="Çizim alanı"></canvas></div>
-  <div class="tools"><div class="colors">${COLORS.map(([col, n]) => `<button data-tbc="${col}" aria-label="${n}" aria-pressed="${!b.erase && b.color === col}" style="background:${col}"></button>`).join('')}</div>
-  <div class="seg sizes">${SIZES.map(([s, n]) => `<button data-tbs="${s}" aria-pressed="${b.size === s}" aria-label="${n}"><i style="width:${s + 2}px;height:${s + 2}px"></i></button>`).join('')}<button id="tbErase" aria-pressed="${b.erase}">🧽 Silgi</button></div></div>
-  <div class="btns"><button class="btn alt" id="tbUndo">↶ Geri al</button><button class="btn alt" id="tbClear">🗑️ Temizle</button>${t.mode !== 'serbest' ? `<button class="btn alt" id="tbHide">${b.hide ? '👁️ Rehberi göster' : '🙈 Ezberden yaz'}</button>` : ''}</div>
-  <div class="btns"><button class="btn gold big" id="tbDone" style="flex:1">✓ Bitti</button><button class="btn alt" id="tbShare">Paylaş</button></div>
+  <div class="tbfoot"><div class="tools"><div class="colors">${COLORS.map(([col, n]) => `<button data-tbc="${col}" aria-label="${n}" aria-pressed="${!b.erase && b.color === col}" style="background:${col}"></button>`).join('')}</div>
+  <div class="seg sizes">${SIZES.map(([s, n]) => `<button data-tbs="${s}" aria-pressed="${b.size === s && !b.erase}" aria-label="${n}"><i style="width:${s + 2}px;height:${s + 2}px"></i></button>`).join('')}</div></div>
+  <div class="tbact">${tb('tbErase', '🧽', 'Silgi', ` aria-pressed="${b.erase}"`)}${tb('tbUndo', '↶', 'Geri al')}${tb('tbClear', '🗑️', 'Temizle')}${t.mode !== 'serbest' ? tb('tbHide', b.hide ? '👁️' : '🙈', b.hide ? 'Rehber' : 'Ezberden') : ''}${tb('tbShare', '📤', 'Paylaş')}<button class="tbb tbdone" id="tbDone"><span>✓</span><small>Bitti</small></button></div></div></div>
   <p class="muted" style="font-size:14px">İpucu: Arapça sağdan sola yazılır. Soluk harfin üzerinden geçin, sonra “Ezberden yaz” ile kendiniz deneyin. ${S.draws ? 'Bitirdiğiniz yazı: ' + S.draws : ''}</p>`;
 }
 

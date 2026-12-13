@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.26.1 (2026-12-13)
+- **Yaz-boz tahtası ekrana sığıyor** (Pratik > Yaz-boz tahtası): Tahta, renkler, kalınlık ve düğmeler artık kaydırmadan tek ekranda görünüyor; tahtanın altı alt menünün arkasında kalmıyor. Tahta, telefonun boyuna göre kendiliğinden uzar (büyük telefonda daha büyük). Düğmeler simgeli ve tek sırada: Silgi, Geri al, Temizle, Ezberden, Paylaş, Bitti. Büyük yazı ayarında bu ekran büyütülmez ki tahtaya yer kalsın.
+
 ## 2.26.0 (2026-12-13)
 - **⏰ Sahur alarmı ve iftar bildirimi** (Rehber > İmsakiye, varsayılan kapalı; Android): Tek dokunuşla Ramazan'ın her günü için imsaktan 15, 30, 45, 60 ya da 90 dakika önce sahur alarmı kurulur; siz susturana kadar (en fazla 10 dakika) çalar. İsteğe bağlı olarak akşam ezanı vaktinde iftar bildirimi gelir. Şehir, başlangıç günü ya da dakika değişince alarmlar kendiliğinden yeniden kurulur; telefon yeniden başlayınca da geri gelir. Diğer alarmlar etkilenmez. Ayar telefon geneli (profiller ortak). İnternet kullanmaz, yeni izin yok. Android tarafında alarm listesine tek seferlik (tarihli) alarm desteği eklendi.
 - **🌙 Oruç takvimim** (İmsakiye): Ramazan'ın her gününü "tuttum / tutamadım" olarak işaretleyin (henüz gelmemiş günler kapalı). Kaza takibindeki Ramazan takvimiyle aynı kayıttır; tutamadığınız günler tek dokunuşla kaza orucu borcuna eklenir (aynı gün iki kez eklenmez).
