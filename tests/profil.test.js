@@ -73,3 +73,14 @@ test('kardeş profilleri: kayıt doğrulanamazsa geçiş yapılmaz', () => {
   globalThis.localStorage.setItem = set;
   assert.equal(st.profiles().active, 'p1'); assert.deepEqual(st.load().learned, { x: '1' });
 });
+
+test('kardeş profilleri: rapor için bütün profiller okunur, hiçbir şey yazılmaz', () => {
+  mem.clear();
+  let S = st.load(); S.name = 'A'; S.xp = { '2026-12-13': 5 }; st.save(S);
+  assert.deepEqual(st.allProfiles(S).map(p => [p.id, p.name, p.me]), [['p1', 'A', true]]);
+  st.addProfile(S, 'B'); const B = st.switchProfile(S, 'p2'); B.xp = { '2026-12-13': 9 }; st.save(B);
+  const before = JSON.stringify([...mem.entries()]);
+  const L = st.allProfiles(B);
+  assert.deepEqual(L.map(p => [p.id, p.me, p.S.xp['2026-12-13']]), [['p1', false, 5], ['p2', true, 9]]);
+  assert.equal(JSON.stringify([...mem.entries()]), before, 'okuma sırasında depo değişmedi');
+});

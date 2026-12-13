@@ -11,7 +11,8 @@ import { weekReport, forecast, boxes, addDays } from './srs.js';
 import * as W from './rewards.js';
 import { lessonOf } from './course.js';
 import { dayKey } from './util.js';
-import { errors, snapshots, profiles, ICONS, PROF_MAX } from './state.js';
+import { errors, snapshots, profiles, allProfiles, ICONS, PROF_MAX } from './state.js';
+import * as HF from './haftalik.js';
 import * as N from './reminders.js';
 import * as P from './prayer.js';
 import * as Z from './zekat.js';
@@ -58,13 +59,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
 export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
+  haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
 export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -183,6 +184,7 @@ export function rapor(c) {
   const miss = Object.keys(S.wrong).map(id => byId[id]).filter(Boolean).slice(0, 8);
   const tot = bx.yeni + bx.ogreniliyor + bx.kalici;
   return `<button class="btn alt" data-go="home">‹ Ana sayfa</button><h1>Rapor, rozet ve takvim</h1>
+  <button class="mode" data-go="haftalik"><b>👨‍👩‍👧 Haftalık aile raporu</b><small>${profiles() ? 'Bütün profillerin son 7 günü yan yana; paylaşılabilir.' : 'Son 7 gününüz; paylaşılabilir. Kardeş profili eklerseniz herkes yan yana görünür.'}</small></button>
   <h2>Bu hafta</h2><div class="hero"><div><b>${w.xp}</b><span>puan</span></div><div><b>${w.active}/7</b><span>çalışılan gün</span></div><div><b>${w.goals}</b><span>hedef tutturulan gün</span></div></div>
   <div class="card"><div class="chart">${w.days.map(x => `<div><span>${x.xp || ''}</span><i class="${x.goal ? 'ok' : ''}" style="height:${Math.round(x.xp / max * 72)}%"></i><small>${esc(wd(x.d))}</small></div>`).join('')}</div>
   <p class="muted" style="margin-bottom:0">Yeşil sütun: günlük hedef (${S.goal} puan) tutturuldu. ${w.a} soru cevaplandı, doğruluk %${w.pct}. ${w.newWords} yeni kelime, ${w.l} ders geçildi.</p></div>
@@ -1094,6 +1096,22 @@ export function kible(c) {
 
 /* ---------- Müezzinlik: ezan, kamet, tesbihat ---------- */
 /* ---------- Hatim planı (hatim.js): Kur'an metni yok, yalnızca takip ---------- */
+/* ---------- Haftalık aile raporu (haftalik.js) ---------- */
+export function haftalik(c) {
+  const { S } = c, today = dayKey(), L = allProfiles(S), r = HF.report(L, today), many = L.length > 1;
+  const row = (p, i) => `<div class="card hfr${r.top.includes(p.name) ? ' star' : ''}"><div class="row"><span class="pri">${r.top.includes(p.name) ? '⭐' : p.icon}</span>
+    <div class="grow"><b>${esc(p.name)}</b>${p.id === (profiles() || { active: 'p1' }).active ? ' <span class="muted" style="font-size:13px">(açık profil)</span>' : ''}
+    <div class="muted" style="font-size:14px">${p.days}/7 gün · ${p.words} yeni kelime · ${p.lessons} ders · ${p.answers ? 'doğruluk %' + p.pct : 'soru yok'}${p.cuz ? ` · 📗 ${p.cuz} cüz` : ''}${p.streak >= 2 ? ` · 🔥 ${p.streak} gün seri` : ''}</div></div>
+    <div class="hfp"><b>${p.xp}</b><small>puan</small></div></div></div>`;
+  return `${backBtn('rapor')}<h1>📊 Haftalık aile raporu</h1><p class="muted" style="margin-top:-6px">${esc(HF.aralik(r))} · son 7 gün</p>
+    ${r.top.length ? `<div class="card q"><div style="font-size:44px">🏆</div><b style="font-size:20px">Haftanın yıldızı: ${esc(r.top.join(', '))}</b>${many ? `<p class="muted" style="margin:6px 0 0">Ailece ${r.total.xp} puan, ${r.total.words} yeni kelime${r.total.cuz ? `, ${r.total.cuz} cüz` : ''}.</p>` : ''}</div>`
+      : '<div class="card q"><b>Bu hafta henüz çalışılmadı.</b><p class="muted" style="margin:6px 0 0">Bugün birkaç dakikalık bir dersle başlayın!</p></div>'}
+    ${r.rows.map(row).join('')}
+    <div class="btns" style="justify-content:center"><button class="btn gold" id="hfShare">📤 Resim olarak paylaş</button><button class="btn alt" id="hfCopy">📋 Metni kopyala</button></div>
+    ${many ? '' : '<p class="muted" style="font-size:14px">Ailede başkaları da aynı telefonu kullanıyorsa Ayarlar > Kardeş profilleri ile profil ekleyin; rapor herkesi yan yana gösterir.</p>'}
+    <p class="muted" style="font-size:14px">Rapor yalnızca bu telefondaki profillerden hazırlanır; siz paylaşmadıkça hiçbir yere gönderilmez.</p>`;
+}
+
 /* ---------- Kardeş profilleri (state.js) ---------- */
 export function profil(c) {
   const { S, ui } = c, P = profiles(), f = ui.pr;
@@ -1103,6 +1121,7 @@ export function profil(c) {
   return `${backBtn('ayarlar')}<h1>👨‍👩‍👧 Kardeş profilleri</h1>
     <p class="muted" style="margin-top:-6px">Aynı telefonu birden çok kişi kullanıyorsa her biri kendi profilinde çalışsın. Dersler, kelimeler, puanlar, seri, rozetler ve oyun rekorları her profilde ayrı tutulur.</p>
     ${list.map(row).join('')}
+    <div class="btns"><button class="btn alt" data-go="haftalik">📊 Haftalık aile raporu</button></div>
     ${list.length < PROF_MAX ? `<div class="card"><b>＋ Yeni profil</b>
       <input id="prName" class="prin" maxlength="20" placeholder="Adı (ör. Zeynep)" value="${esc(f.name)}" style="width:100%;margin-top:8px">
       <div class="prics">${ICONS.map(i => `<button data-pri="${i}" aria-pressed="${f.icon === i}" aria-label="Simge ${i}">${i}</button>`).join('')}</div>

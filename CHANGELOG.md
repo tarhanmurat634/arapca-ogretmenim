@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.20.0 (2026-12-13)
+- **📊 Haftalık aile raporu** (Rapor sayfasının üstünden ve Kardeş profilleri sayfasından): Telefondaki her profilin son 7 günü yan yana: kaç gün çalıştığı, puanı, yeni kelimeleri, bitirdiği dersler, doğruluk oranı, serisi ve hatimde okunan cüzler. En çok puanı toplayan "haftanın yıldızı" olur; ailece toplam da gösterilir. Rapor resim olarak paylaşılabilir ya da metni kopyalanıp (ör. WhatsApp'a) yapıştırılabilir. Veriler yalnızca telefonda okunur, siz paylaşmadıkça hiçbir yere gönderilmez; rapor hiçbir profilin kaydını değiştirmez. Tek profil varsa yalnızca sizin haftanız görünür.
+
 ## 2.19.1 (2026-12-13)
 - Umre ve Hac > Adım adım ve Hac bölümlerindeki dualardan telefonun yapay sesiyle okuyan 🔊 düğmesi kaldırıldı (dualar yalnızca insan sesi kaydıyla dinlenir). Dualar yazılı olarak ve "Göster" ile büyük yazıyla görünmeye devam ediyor. Günlük konuşma cümlelerindeki dinleme düğmeleri değişmedi.
 

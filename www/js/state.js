@@ -194,6 +194,20 @@ export function removeProfile(id) {
   try { localStorage.removeItem(pKey(id)); } catch (e) { }
 }
 
+/**
+ * Bütün profiller ve verileri (yalnızca okumak için): açık profil S'den, diğerleri kendi anahtarlarından.
+ * Profil yoksa tek kişi. Okunamayan profil boş veriyle gelir; hiçbir şey yazılmaz.
+ */
+export function allProfiles(S) {
+  const P = profiles();
+  if (!P) return [{ id: 'p1', name: (S.name || '').trim() || 'Ben', icon: ICONS[3], S, me: true }];
+  return P.list.map(p => {
+    if (p.id === P.active) return { ...p, S, me: true };
+    let d = null; try { d = JSON.parse(ls.get(pKey(p.id)) || 'null'); d = d ? migrate(d) : null; } catch (e) { d = null; }
+    return { ...p, S: d || DEFAULTS(), me: false };
+  });
+}
+
 /** Profilin adını ve simgesini değiştirir. */
 export function editProfile(id, name, icon) {
   const P = profiles(), p = P && P.list.find(x => x.id === id); if (!p) return false;

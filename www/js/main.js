@@ -19,7 +19,8 @@ import * as C from './course.js';
 import * as R from './srs.js';
 import * as W from './rewards.js';
 import * as FX from './fx.js';
-import { shareCard, sharePng } from './share.js';
+import { shareCard, sharePng, drawReport } from './share.js';
+import * as HF from './haftalik.js';
 import * as Board from './board.js';
 import * as E from './ezber.js';
 import * as TUR from './tur.js';
@@ -486,6 +487,12 @@ const actions = {
   hkAll() { hkPlayAll(); },
   hkSlow() { hkPlayAll(0.6); },
   dnNext() { dnNext(); },
+  hfCopy() { copy(HF.text(HF.report(store.allProfiles(S), dayKey())), 'Rapor kopyalandı. WhatsApp\'a yapıştırabilirsiniz.'); },
+  async hfShare() {
+    const r = HF.report(store.allProfiles(S), dayKey());
+    try { toast('Rapor resmi hazırlanıyor…'); const ok = await sharePng(await drawReport(r, HF.aralik(r)), HF.text(r)); if (!ok) toast('Paylaşılamadı. “Metni kopyala”yı deneyin.'); }
+    catch (e) { if (!/cancel|abort/i.test(e && e.message || '')) { store.logError('Haftalık rapor paylaşımı: ' + (e && e.message)); toast('Paylaşılamadı. “Metni kopyala”yı deneyin.'); } }
+  },
   prAdd() {
     try { const p = store.addProfile(S, ui.pr.name, ui.pr.icon); ui.pr.name = ''; render(); toast(p.icon + ' ' + p.name + ' eklendi. Geçmek için “Geç”e dokunun.'); }
     catch (e) { toast(e.message); }
