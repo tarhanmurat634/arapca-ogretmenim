@@ -45,6 +45,11 @@ export function pick(snap, now = Date.now(), today) {
 
 const AW = NATIVE ? plugin('AoWidget') : null;
 let last = '';
+/** Sürekli vakit bildirimini açar/kapatır (Android). { on, izin } ya da web'de null. */
+export async function surekli(on) {
+  if (!AW) return null;
+  try { return await AW.surekli({ on: !!on }); } catch (e) { logError('Vakit bildirimi: ' + e.message); return null; }
+}
 /** Veriyi Android'e verir (değişmediyse göndermez). */
 export async function sync(city, words, style) {
   if (!AW) return false;

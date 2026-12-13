@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.24.0 (2026-12-13)
+- **📌 Sürekli vakit bildirimi** (Ayarlar > Sürekli vakit bildirimi, varsayılan kapalı; Android): Bildirim panelinin üstünde seçtiğiniz şehrin sıradaki namaz vakti ve geri sayım sürekli durur (ör. "İkindi 15:09 · Seyhan"), altında günün Arapça kelimesi; açınca günün bütün vakitleri görünür. Dokununca uygulama açılır. Sessizdir (ses ve titreşim yok), internet kullanmaz; geri sayımı telefon işletir, uygulama yalnızca vakit girince ve gece yarısı bildirimi yeniler. Telefon yeniden başlayınca ve uygulama güncellenince kendiliğinden geri gelir. Açarken şehir seçili olmalı ve bildirim izni istenir. Yeni izin eklenmedi. Sanal telefon testine vakit bildiriminin görünüp kapandığı denetimi eklendi.
+
 ## 2.23.0 (2026-12-13)
 - **📜 Kırk Hadis** (Rehber > Kırk Hadis): İmam Nevevî'nin Kırk Hadis'i (42 hadis), harekeli Arapça metni ve Türkçe çevirisiyle. Metinler açık bir kaynaktan (hadith-api, kamu malı) birebir alındı; `scripts/hadis.mjs` ile yeniden üretilebilir. Her hadiste kaynak (Buhârî, Müslim…), "Okudum" ve "Ezberledim" işaretleri, ezber için Arapçayı gizleme (dokununca açılır), büyük gösterim ve kopyalama. Listede ilerleme ve "Günün hadisi". Telefon sesi yok, yalnızca yazılı. Çeviri hoca kontrolü aşamasındadır; Lisanslar sayfasına kaynak eklendi.
 

@@ -813,6 +813,9 @@ export function ayarlar(c) {
   <label for="rate" class="muted" style="display:block;margin-top:12px">Okuma hızı: <b id="rateV">${S.rate.toFixed(2)}</b></label>
   <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}">
 
+  <h2>📌 Sürekli vakit bildirimi</h2><div class="seg"><button data-vbar="1" aria-pressed="${!!S.vakitBar}">Açık</button><button data-vbar="0" aria-pressed="${!S.vakitBar}">Kapalı</button></div>
+  <p class="muted">Bildirim panelinin üstünde sıradaki namaz vakti ve geri sayım sürekli durur; altında günün Arapça kelimesi. Sessizdir, internet kullanmaz, pili yormaz. ${NATIVE ? (S.city ? '' : 'Önce Rehber > Namaz vakitleri’nden şehrinizi seçin.') : 'Yalnızca Android uygulamasında çalışır.'}</p>
+
   <h2>Cihaz testi</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn" id="testTts">Sesi test et</button><button class="btn alt" id="testMic">Mikrofonu test et</button><button class="btn alt" id="copyDiag">Tanıyı kopyala</button>${NATIVE ? '<button class="btn alt" id="installVoice">Arapça ses verisini yükle</button>' : ''}</div>
   <p id="verdict" style="font-weight:600">${esc(verdict())}</p><div id="micRes" class="res"></div><div class="diag" id="diag"></div></div>
 

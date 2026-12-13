@@ -65,6 +65,19 @@ if [ -n "$PID" ]; then
   timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:0})"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
+  # Sürekli vakit bildirimi: şehirle veri verilir, açılır; panelde sessiz ve sürekli durmalı, kapatınca kalkmalı.
+  VB=$(timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const W=await import('/js/widget.js'),P=await import('/js/prayer.js');const cs=await (await fetch('/data/cities.json')).json();const ws=await (await fetch('/data/words.json')).json();await W.sync(P.city(cs,cs[0][0]),ws.slice(0,20),'fasih');return await W.surekli(true)})()")
+  echo "$VB"; sleep 3
+  VN=$(adb shell dumpsys notification --noredact)
+  echo "$VN" | grep -B2 -A14 "ao_vakit_surekli" | grep -iE "channel|flags|android.title|android.text|chronometer|when" | head -12
+  echo "$VN" | grep -qE "pkg=$PKG .*id=7200 " && echo "SMOKE: VAKİT BİLDİRİMİ GÖRÜNDÜ" || echo "SMOKE: HATA vakit bildirimi görünmedi"
+  adb shell dumpsys alarm | grep -q "VAKIT_TICK" && echo "SMOKE: VAKİT BİLDİRİMİ YENİLEME ZAMANI KURULU" || echo "SMOKE: HATA vakit bildirimi yenileme zamanı kurulmadı"
+  adb shell cmd statusbar expand-notifications; sleep 2; adb exec-out screencap -p > vakit.png
+  echo "VAKIT-PNG-BASLA"; base64 -w 0 vakit.png; echo; echo "VAKIT-PNG-BITTI"
+  adb shell cmd statusbar collapse
+  timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(m=>m.surekli(false))"
+  sleep 2
+  adb shell dumpsys notification --noredact | grep -qE "pkg=$PKG .*id=7200 " && echo "SMOKE: HATA vakit bildirimi kapanmadı" || echo "SMOKE: VAKİT BİLDİRİMİ KAPANDI"
   # Konuşarak çeviri: Türkçe ve Arapça paketleri indirilir (ilk kullanımdaki gibi), sonra gerçekten çevrilir.
   CV=$(CDP_WAIT=300 timeout 320 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/ceviri.js');await m.download('tr');await m.download('ar');return {paketler:await m.models(),ceviri:await m.translate('Merhaba, nasılsın?','tr','ar'),ingilizce:await m.translate('Merhaba, nasılsın?','tr','en')}})()")
   echo "$CV"

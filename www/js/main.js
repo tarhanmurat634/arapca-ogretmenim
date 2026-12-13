@@ -818,6 +818,7 @@ document.addEventListener('click', e => {
   else if (d.kzd != null) { KZ.cycle(S, ui.kz.y, +d.kzd); save(); render(); }
   else if (d.hd != null) { ui.hd = { n: +d.hd, gizle: false }; render(); window.scrollTo(0, 0); }
   else if (d.hdk) { const n = ui.hd.n; if (!n) return; const on = HD.toggle(S, d.hdk, n, dayKey()); save(); if (on) FX.feedback(S, true); render(); }
+  else if (d.vbar) vakitBar(d.vbar === '1');
   else if (d.pg) { const x = data.peygamber && data.peygamber.items.find(p => p.id === d.pg); if (!x) return;
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = V.pgDetail(x);
     m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-n]') || e.target === m) m.remove(); }); document.body.appendChild(m); m.querySelector('[data-n]').focus(); }
@@ -1036,6 +1037,16 @@ async function cvTurn(who) {
 
 /** Alarm açıldığında: izin iste, sonra kur. */
 /** Ana ekran kutucuğunun verisi (Android): sıradaki vakit ve günün kelimesi */
+/** Sürekli vakit bildirimi: açarken şehir ve bildirim izni gerekir. */
+async function vakitBar(on) {
+  if (on && !S.city) { toast('Önce şehrinizi seçin.'); go('vakit'); return; }
+  if (on && !(await notify.ask())) { toast('Bildirim izni verilmedi. Telefon ayarlarından Arapça Öğretmenim için bildirimlere izin verin.'); return; }
+  widgetSync();
+  const r = await WG.surekli(on);
+  if (!r) { if (on) toast('Bu özellik yalnızca Android uygulamasında çalışır.'); else { S.vakitBar = false; save(); render(); } return; }
+  S.vakitBar = !!r.on; save(); render();
+  toast(on ? (r.izin ? 'Vakit bildirimi açıldı; bildirim panelinde görünür.' : 'Açıldı, ama telefon bildirimleri kapalı. Telefon ayarlarından izin verin.') : 'Vakit bildirimi kapatıldı.');
+}
 const widgetSync = () => { try { WG.sync(S.city && P.city(data.cities, S.city), openWords(), S.style); } catch (e) { store.logError('Kutucuk: ' + e.message); } };
 
 async function alarmsOn() {
@@ -1075,7 +1086,7 @@ async function start() {
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
-  notify.syncStudy(S); notify.syncAlarms(S); widgetSync();
+  notify.syncStudy(S); notify.syncAlarms(S); widgetSync(); WG.surekli(S.vakitBar);
   // Uygulamaya her dönüşte (ör. tam saat izni açıldıktan sonra) hatırlatma ve alarmlar yeniden kurulur.
   let lastSync = Date.now();
   document.addEventListener('visibilitychange', () => {
