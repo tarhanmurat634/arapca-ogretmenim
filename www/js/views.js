@@ -39,6 +39,8 @@ import * as AF from './aile.js';
 import * as KR from './kayit.js';
 import * as KK from './kok.js';
 import * as HD from './hadis.js';
+import * as ZK from './zikir.js';
+import * as IM from './imsakiye.js';
 import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
@@ -61,13 +63,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['zikir', 'imsakiye', 'hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber', 'hadis'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber', 'hadis', 'zikir', 'imsakiye'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', peygamber: 'dini', hadis: 'rehber', lisans: 'ayarlar' };
+  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', peygamber: 'dini', hadis: 'rehber', zikir: 'rehber', imsakiye: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -337,6 +339,43 @@ export function kok(c) {
     <div class="kkl">${K.items.map(x => `<button class="kki${seen[x.id] ? ' ok' : ''}" data-kki="${x.id}"><span class="ar" dir="rtl">${esc(x.harf.join(' '))}</span><b>${esc(x.anlam)}</b><small>${esc(x.tr.slice(0, 3).map(w => w.w).join(', '))}…</small>${seen[x.id] ? '<span class="kkok">✓</span>' : ''}</button>`).join('')}</div>` + warn;
 }
 
+/* ---------- Zikirmatik (zikir.js). Telefon sesi yok. ---------- */
+export function zikirTur(h, n) { return h ? (n >= h ? `${Math.floor(n / h)} tur tamam · bu turda ${n % h}` : `${h - n} kaldı`) : 'Serbest sayım'; }
+export function zikir(c) {
+  const { S } = c, { z, it, n } = ZK.cur(S), h = z.hedef, p = h ? Math.round((n % h || (n ? h : 0)) * 100 / h) : 0, day = dayKey();
+  return `${backBtn('rehber')}<h1>📿 Zikirmatik</h1>
+    <div class="chips">${ZK.ZIKIRLER.map(x => `<button data-zrz="${x.id}" aria-pressed="${x.id === z.id}">${esc(x.ad)}</button>`).join('')}</div>
+    <div class="seg zrseg">${ZK.HEDEF.map(x => `<button data-zrh="${x}" aria-pressed="${x === h}">${x || '∞'}</button>`).join('')}</div>
+    <div class="zrwrap"><button class="zrbtn${h && n && n % h === 0 ? ' tamam' : ''}" id="zrTap" style="--p:${p}" aria-label="${esc(it.ad)}: say"><span class="zrin"><b id="zrN">${ZK.sayi(n)}</b><span id="zrH">${h ? '/ ' + h : ''}</span><small id="zrT">${zikirTur(h, n)}</small></span></button></div>
+    <p class="zrad"><b>${esc(it.ad)}</b><br><span class="muted">${esc(it.tr)}</span></p>
+    <div class="btns" style="justify-content:center"><button class="btn alt" id="zrUndo">↩ Geri al</button><button class="btn alt" id="zrReset">Sıfırla</button></div>
+    <div class="card zrst"><div><b id="zrBugun">${ZK.sayi(ZK.bugun(S, day))}</b><span>bugün</span></div><div><b id="zrTop">${ZK.sayi(z.top[z.id] || 0)}</b><span>bu zikir toplam</span></div><div><b id="zrHep">${ZK.sayi(ZK.toplam(S))}</b><span>hepsi</span></div></div>
+    <p class="muted" style="font-size:14px">Ortadaki daireye her dokunuşta bir sayılır. Hedef dolunca telefon uzun titrer. Sayılar telefonda kalır, uygulamayı kapatsanız da kaybolmaz. Titreşim Ayarlar > Efektler'den kapatılabilir.</p>`;
+}
+
+/* ---------- İmsakiye (imsakiye.js) ---------- */
+export function imsakiye(c) {
+  const { S, ui, data } = c, ct = S.city && P.city(data.cities, S.city), head = `${backBtn('rehber')}<h1>🌙 İmsakiye</h1>`;
+  if (!ct) return head + `<p class="muted">Ramazan imsakiyesi için şehrinizi seçin.</p><label for="citySel" class="muted">Şehir</label><select id="citySel"><option value="">Şehir seçin</option>${data.cities.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('')}</select>`;
+  const [y, m, d] = P.cityDay(ct), today = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const def = IM.current(S, today), hy = ui.im.hy || (def && def.hy), r = hy && IM.ramazan(S, hy);
+  if (!r) return head + '<p class="muted">Çizelge şimdilik 2034 Ramazan’ına kadar hazır.</p>';
+  const ys = Object.keys(IM.RAMAZAN).map(Number), i = ys.indexOf(hy), nowNo = IM.dayNo(r, today);
+  const cd = hy === (def && def.hy) ? IM.countdown(ct, r, new Date(), today) : null;
+  const top = !cd ? '' : cd.kind === 'gun' ? `<div class="card imcd"><span>Ramazan’a</span><b>${cd.days} gün</b><span>kaldı</span></div>`
+    : cd.kind === 'bayram' ? '<div class="card imcd"><b>🎉 Ramazan Bayramınız mübarek olsun!</b></div>'
+    : `<div class="card imcd"><span>${cd.n}. gün · ${cd.kind === 'iftar' ? 'İftara' : 'Sahurun bitmesine (imsak)'}</span><b>${P.leftText(cd.left)}</b><span>${cd.kind === 'iftar' ? 'Akşam ezanı' : 'İmsak'} ${P.hm(ct, cd.at)}</span></div>`;
+  const rows = IM.rows(ct, r), short = k => `${esc(IM.tarih(k, { day: 'numeric', month: 'short' }))}<small>${esc(IM.tarih(k, { weekday: 'short' }))}</small>`;
+  return head + `<div class="row"><button class="ib ghost" data-imy="${ys[i - 1] || ''}"${ys[i - 1] ? '' : ' disabled'} aria-label="Önceki Ramazan">‹</button><div class="grow" style="text-align:center"><b>Ramazan ${r.hy} · ${esc(ct.name)}</b><div class="muted" style="font-size:14px">${esc(IM.tarih(r.start, { day: 'numeric', month: 'long', year: 'numeric' }))} – Bayram ${esc(IM.tarih(r.bayram, { day: 'numeric', month: 'long' }))}</div></div><button class="ib ghost" data-imy="${ys[i + 1] || ''}"${ys[i + 1] ? '' : ' disabled'} aria-label="Sonraki Ramazan">›</button></div>
+    ${top}
+    <div class="imwrap"><table class="imt"><thead><tr><th>Gün</th><th>Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam<br><small>iftar</small></th><th>Yatsı</th></tr></thead>
+    <tbody>${rows.map(x => `<tr${x.n === nowNo ? ' class="bugun"' : ''}><td>${x.n}</td><td class="imd">${short(x.d)}</td>${x.t.map((v, k) => `<td${k === 0 || k === 4 ? ' class="imk"' : ''}>${P.hm(ct, v.at)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="btns" style="justify-content:center"><button class="btn gold" id="imShare">📤 Resim olarak paylaş</button><button class="btn alt" id="imCopy">📋 Metni kopyala</button></div>
+    <div class="card"><b>Ramazan’ın 1. günü</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Başlangıç günü hicri takvim hesabıdır (Umm al-Qura). Diyanet’in ilan ettiği günle karşılaştırın; farklıysa bir gün kaydırın.</p>
+      <div class="seg"><button data-ima="-1" aria-pressed="${r.adj === -1}">Bir gün önce</button><button data-ima="0" aria-pressed="${r.adj === 0}">Hesaplanan</button><button data-ima="1" aria-pressed="${r.adj === 1}">Bir gün sonra</button></div></div>
+    <p class="muted" style="font-size:14px">Vakitler internetsiz, Diyanet yöntemiyle telefonda hesaplanır; resmî imsakiyeden 1-2 dakika farklı olabilir. İmsak vaktinde sahur biter, akşam ezanıyla iftar edilir.</p>`;
+}
+
 /* ---------- Kırk Hadis (hadis.js; data/rehber/hadis.json). Yalnızca yazılı; telefon sesi yok. ---------- */
 export function hadis(c) {
   const { S, ui, data } = c, H = data.hadis, head = `${backBtn('rehber')}<h1>📜 Kırk Hadis</h1>`;
@@ -526,6 +565,8 @@ export function rehber(c) {
   <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
   <button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Fener, Kâbe maketi, tesbih, iyilik kavanozu… Adım adım, her birinde bir Arapça kelime.</small></button>
   <button class="mode" data-go="esma"><b>✨ Esmâ-ül Hüsnâ</b><small>Allah'ın 99 güzel ismi: Arapçası, okunuşu ve anlamı.</small></button>
+  <button class="mode" data-go="zikir"><b>📿 Zikirmatik</b><small>${(() => { const n = ZK.bugun(S, dayKey()); return n ? `Bugün ${ZK.sayi(n)} zikir.` : 'Dijital tesbih: 33, 99, 100 ya da serbest; sayılar kaybolmaz.'; })()}</small></button>
+  <button class="mode" data-go="imsakiye"><b>🌙 İmsakiye</b><small>Ramazan’ın gün gün vakit çizelgesi, iftar ve sahur sayacı.</small></button>
   <button class="mode" data-go="hadis"><b>📜 Kırk Hadis</b><small>${(() => { const k = c.data.hadis && HD.counts(S, c.data.hadis.items); return k && k.oku ? `${k.oku} / ${k.total} okundu, ${k.ezb} ezberlendi.` : 'İmam Nevevî’nin Kırk Hadis’i: Arapçası ve Türkçesi, ezber takibi.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button>
   <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;

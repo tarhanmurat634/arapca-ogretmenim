@@ -45,6 +45,8 @@ export const DEFAULTS = () => ({
   etkinlik: {}, // El işi ve etkinlik: id -> yapıldığı gün
   anlam: {},    // Namazda ne diyorum?: söz id -> { best, n }
   anlamK: {},   // Namazda ne kadar anlıyorum: doğru bilinen kelime anahtarı -> 1
+  zikir: {},    // Zikirmatik (zikir.js): { id, hedef, n: {zikir: sayı}, top: {zikir: toplam}, gun: {gün: toplam} }
+  imsakiye: {}, // İmsakiye (imsakiye.js): { adj: {hicri yıl: -1|1} } Ramazan başlangıcını bir gün kaydırma
   hadis: {},    // Kırk Hadis (hadis.js): { oku: {no: gün}, ezb: {no: gün} }
   kok: {},      // Kök ağacı (kok.js): { seen: {kök id: 1}, best, n }
   aile: {},     // Aile yarışması (aile.js): { names, n, seen }

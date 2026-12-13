@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.25.0 (2026-12-13)
+- **📿 Zikirmatik** (Rehber > Zikirmatik): Dijital tesbih. Büyük daireye her dokunuşta bir sayılır; hedef 33, 99, 100, 500, 1000 ya da serbest (∞). Daire hedefe doğru dolar, hedef dolunca telefon uzun titrer ve tur sayılır. Sübhânallah, Elhamdülillah, Allâhu ekber, Lâ ilâhe illallah, Estağfirullah, Salavât ve serbest sayım; her zikrin sayısı ayrı tutulur. Geri al, sıfırla (toplamlar silinmez), bugünkü ve toplam sayılar. Sayılar telefonda kalır, uygulama kapansa da kaybolmaz; her profilde ayrı. Telefon sesi yok.
+- **🌙 İmsakiye** (Rehber > İmsakiye): Seçili şehir için Ramazan'ın gün gün çizelgesi: imsak, güneş, öğle, ikindi, akşam (iftar), yatsı; bugünün satırı işaretli. Üstte Ramazan'a kalan gün, Ramazan'da iftara ya da sahura (imsak) kalan süre. Önceki/sonraki Ramazan (2034'e kadar). Resim olarak paylaş ve metni kopyala. Ramazan'ın 1. günü hicri takvim hesabıdır (Umm al-Qura); Diyanet'in ilan ettiği gün farklıysa bir gün öne ya da sonraya kaydırılabilir. Vakitler internetsiz, Diyanet yöntemiyle hesaplanır.
+
 ## 2.24.1 (2026-12-13)
 - Sürekli vakit bildirimi artık bildirim panelinin üst kısmında duruyor (önceden "Sessiz" bölümünde, altta görünüyordu). Yine sessiz: ses ve titreşim yok.
 

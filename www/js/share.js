@@ -68,6 +68,39 @@ export async function drawReport(r, range) {
   return c.toDataURL('image/png');
 }
 
+/** İmsakiye görseli: x = { ct, r, rows } (imsakiye.js). 1080 genişlik, gün sayısına göre uzar. */
+export async function drawImsakiye(x) {
+  try { await document.fonts.ready; } catch (e) { }
+  const W = 1080, rowH = 52, top = 330, H = top + 70 + x.rows.length * rowH + 280, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g2 = c.getContext('2d'), hm = d => d.toLocaleTimeString('tr-TR', { timeZone: x.ct.tz, hour: '2-digit', minute: '2-digit', hour12: false });
+  const gr = g2.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#0a6b53'); gr.addColorStop(1, '#043a2d');
+  g2.fillStyle = gr; g2.fillRect(0, 0, W, H);
+  g2.strokeStyle = '#D6AE55'; g2.lineWidth = 10; g2.strokeRect(40, 40, W - 80, H - 80);
+  g2.textAlign = 'center'; g2.fillStyle = '#D6AE55'; g2.font = '800 66px Figtree, sans-serif'; g2.fillText('🌙 Ramazan İmsakiyesi', W / 2, 160);
+  g2.fillStyle = '#fff'; g2.font = '700 46px Figtree, sans-serif'; g2.fillText(x.ct.name + ' · ' + x.r.hy, W / 2, 230);
+  const tr = (k, o) => new Date(Date.parse(k + 'T12:00:00Z')).toLocaleDateString('tr-TR', { ...o, timeZone: 'UTC' });
+  g2.fillStyle = 'rgba(255,255,255,.8)'; g2.font = '400 32px Figtree, sans-serif';
+  g2.fillText(tr(x.r.start, { day: 'numeric', month: 'long', year: 'numeric' }) + ' – Bayram ' + tr(x.r.bayram, { day: 'numeric', month: 'long' }), W / 2, 285);
+  const cols = [['Gün', 112], ['Tarih', 250], ['İmsak', 405], ['Güneş', 515], ['Öğle', 620], ['İkindi', 725], ['İftar', 835], ['Yatsı', 948]];
+  g2.fillStyle = '#D6AE55'; g2.font = '700 30px Figtree, sans-serif';
+  cols.forEach(([t, cx]) => g2.fillText(t, cx, top + 40));
+  x.rows.forEach((o, i) => {
+    const y = top + 70 + i * rowH;
+    if (i % 2 === 0) { g2.fillStyle = 'rgba(255,255,255,.07)'; g2.fillRect(70, y, W - 140, rowH); }
+    g2.font = '400 30px Figtree, sans-serif'; g2.fillStyle = '#fff';
+    g2.fillText(String(o.n), cols[0][1], y + 36);
+    g2.fillText(tr(o.d, { day: 'numeric', month: 'short', weekday: 'short' }), cols[1][1], y + 36);
+    o.t.forEach((v, k) => { g2.font = (k === 0 || k === 4 ? '800 ' : '400 ') + '30px Figtree, sans-serif'; g2.fillStyle = k === 0 || k === 4 ? '#F3D58B' : '#fff'; g2.fillText(hm(v.at), cols[k + 2][1], y + 36); });
+  });
+  g2.fillStyle = 'rgba(255,255,255,.7)'; g2.font = '400 26px Figtree, sans-serif';
+  g2.fillText('Vakitler telefonda Diyanet yöntemiyle hesaplanmıştır;', W / 2, H - 232);
+  g2.fillText('resmî imsakiyeden 1-2 dakika farklı olabilir.', W / 2, H - 200);
+  try { const logo = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(LOGO(120).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))); g2.drawImage(logo, W / 2 - 290, H - 190, 96, 96); } catch (e) { }
+  g2.textAlign = 'left'; g2.fillStyle = '#fff'; g2.font = '800 44px Figtree, sans-serif'; g2.fillText('Arapça Öğretmenim', W / 2 - 176, H - 145);
+  g2.fillStyle = '#D6AE55'; g2.font = '400 34px Figtree, sans-serif'; g2.fillText('Konuşarak Arapça öğren.', W / 2 - 176, H - 100);
+  return c.toDataURL('image/png');
+}
+
 /** Kartı paylaşır. Başarısız olursa false döner (çağıran ekrana mesaj yazar). */
 export async function shareCard(o) {
   return sharePng(await drawCard(o), (o.name ? o.name + ', ' : '') + o.title + ' · Arapça Öğretmenim ile Arapça öğreniyorum.');

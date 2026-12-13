@@ -19,7 +19,7 @@ import * as C from './course.js';
 import * as R from './srs.js';
 import * as W from './rewards.js';
 import * as FX from './fx.js';
-import { shareCard, sharePng, drawReport } from './share.js';
+import { shareCard, sharePng, drawReport, drawImsakiye } from './share.js';
 import * as HF from './haftalik.js';
 import * as Board from './board.js';
 import * as E from './ezber.js';
@@ -37,6 +37,8 @@ import * as DN from './dini.js';
 import * as NZ from './namaz.js';
 import * as KK from './kok.js';
 import * as HD from './hadis.js';
+import * as ZK from './zikir.js';
+import * as IM from './imsakiye.js';
 import * as KB from './kible.js';
 import * as P from './prayer.js';
 
@@ -51,7 +53,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, kk: { id: '', q: '', t: null }, hd: { n: 0, gizle: false }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, kk: { id: '', q: '', t: null }, hd: { n: 0, gizle: false }, im: { hy: 0 }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -383,6 +385,18 @@ function yarPick(k) {
 /* ---------- Namazda ne diyorum? ---------- */
 const anWords = () => { const A = data.anlam; return ((A && (A.items.find(x => x.id === ui.an.id) || A.items[0])) || { words: [] }).words; };
 function anQ() { const q = ui.an.q, A = data.anlam; q.pick = null; q.opts = AN.options(anWords(), q.ks[q.i], A.items.flatMap(x => x.words.map(w => w.tr))); }
+/** Zikirmatik: her dokunuşta sayfayı baştan çizmeden yalnızca sayıları günceller (hızlı dokunuşta takılmasın). */
+function zrPaint() {
+  const { z, n } = ZK.cur(S), h = z.hedef, b = $('#zrTap'); if (!b) return render();
+  $('#zrN').textContent = ZK.sayi(n); $('#zrT').textContent = V.zikirTur(h, n);
+  b.style.setProperty('--p', h ? Math.round((n % h || (n ? h : 0)) * 100 / h) : 0); b.classList.toggle('tamam', !!(h && n && n % h === 0));
+  $('#zrBugun').textContent = ZK.sayi(ZK.bugun(S, dayKey())); $('#zrTop').textContent = ZK.sayi(z.top[z.id] || 0); $('#zrHep').textContent = ZK.sayi(ZK.toplam(S));
+}
+function imData() {
+  const ct = S.city && P.city(data.cities, S.city); if (!ct) return null;
+  const [y, m, d] = P.cityDay(ct), today = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, def = IM.current(S, today), r = IM.ramazan(S, ui.im.hy || (def && def.hy));
+  return r && { ct, r, rows: IM.rows(ct, r) };
+}
 const hdItem = () => data.hadis && data.hadis.items.find(x => x.n === ui.hd.n);
 function kkQ(fresh) {
   const K = data.kok && data.kok.items; if (!K) return;
@@ -539,6 +553,17 @@ const actions = {
   anNext() { const q = ui.an.q; if (!q) return; if (q.i + 1 < q.ks.length) { q.i++; anQ(); render(); return; }
     q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
   anAgain() { anTest(); render(); },
+  zrTap() { const day = dayKey(), r = ZK.tap(S, day); save(); zrPaint();
+    if (r.tamam) { FX.buzz(S, [80, 60, 80]); toast(`✓ ${ZK.cur(S).z.hedef} tamam! (${r.tur}. tur)`); } else FX.buzz(S, 15); },
+  zrUndo() { ZK.undo(S, dayKey()); save(); zrPaint(); },
+  zrReset() { if (!ZK.cur(S).n) return; confirmBox('Sayaç sıfırlansın mı? Toplamlar silinmez.', () => { ZK.reset(S); save(); render(); }); },
+  async imShare() {
+    const x = imData(); if (!x) return;
+    try { toast('İmsakiye resmi hazırlanıyor…'); const ok = await sharePng(await drawImsakiye(x), `Ramazan ${x.r.hy} imsakiyesi · ${x.ct.name} · Arapça Öğretmenim`); if (!ok) toast('Paylaşılamadı. “Metni kopyala”yı deneyin.'); }
+    catch (e) { if (!/cancel|abort/i.test(e && e.message || '')) { store.logError('İmsakiye paylaşımı: ' + (e && e.message)); toast('Paylaşılamadı. “Metni kopyala”yı deneyin.'); } }
+  },
+  imCopy() { const x = imData(); if (!x) return;
+    copy(`Ramazan ${x.r.hy} imsakiyesi · ${x.ct.name}\nGün | Tarih | İmsak | Akşam (iftar)\n` + x.rows.map(o => `${o.n} | ${IM.tarih(o.d, { day: 'numeric', month: 'short', weekday: 'short' })} | ${P.hm(x.ct, o.t[0].at)} | ${P.hm(x.ct, o.t[4].at)}`).join('\n') + '\n(Arapça Öğretmenim, vakitler telefonda hesaplanmıştır)', 'İmsakiye kopyalandı.'); },
   hdHide() { ui.hd.gizle = !ui.hd.gizle; render(); },
   hdGizle() { ui.hd.gizle = false; render(); },
   hdBig() { const it = hdItem(); if (it) bigShow(`<div class="ar hdbig" dir="rtl">${esc(it.ar)}</div>`, ''); },
@@ -819,6 +844,10 @@ document.addEventListener('click', e => {
   else if (d.hd != null) { ui.hd = { n: +d.hd, gizle: false }; render(); window.scrollTo(0, 0); }
   else if (d.hdk) { const n = ui.hd.n; if (!n) return; const on = HD.toggle(S, d.hdk, n, dayKey()); save(); if (on) FX.feedback(S, true); render(); }
   else if (d.vbar) vakitBar(d.vbar === '1');
+  else if (d.zrz) { ZK.pick(S, d.zrz); save(); render(); }
+  else if (d.zrh != null) { ZK.setHedef(S, +d.zrh); save(); render(); }
+  else if (d.imy) { ui.im.hy = +d.imy; render(); }
+  else if (d.ima != null) { const x = imData(); if (x) { IM.setAdj(S, x.r.hy, +d.ima); save(); render(); } }
   else if (d.pg) { const x = data.peygamber && data.peygamber.items.find(p => p.id === d.pg); if (!x) return;
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = V.pgDetail(x);
     m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-n]') || e.target === m) m.remove(); }); document.body.appendChild(m); m.querySelector('[data-n]').focus(); }
@@ -1098,7 +1127,7 @@ async function start() {
   // Namaz vakitleri ekranı açıkken kalan süre her 30 sn yenilenir (şehir listesi açıkken beklenir).
   setInterval(() => {
     const busy = document.activeElement && document.activeElement.tagName === 'SELECT';
-    if (ui.cur === 'vakit' && !busy && !document.querySelector('.modal')) render();
+    if ((ui.cur === 'vakit' || ui.cur === 'imsakiye') && !busy && !document.querySelector('.modal')) render();
   }, 30000);
   try { const m = sessionStorage.getItem('ao.prmsg'); if (m) { sessionStorage.removeItem('ao.prmsg'); toast(m); } } catch (e) { }
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');

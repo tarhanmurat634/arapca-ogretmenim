@@ -55,6 +55,7 @@ KOLAY ULAŞIM
 • Reklam yok, üyelik yok, hesap açmak gerekmez
 • İlerlemeniz yalnızca telefonunuzda saklanır; istediğiniz zaman yedekleyebilirsiniz
 • Büyük yazı ve koyu tema seçenekleri
+• Zikirmatik ve Ramazan imsakiyesi (iftar ve sahur sayacı)
 • Kırk Hadis: Arapçası ve Türkçesi, okuma ve ezber takibi
 • Kök ağacı: kitap, mektup, kâtip aynı kökten! Türkçede zaten bildiğiniz Arapça kelimeleri keşfedin
 • Namazda ne kadar anlıyorsunuz? Namazda söylediklerinizin yüzde kaçını anladığınızı görün
