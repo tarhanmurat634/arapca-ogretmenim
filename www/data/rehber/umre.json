@@ -103,7 +103,8 @@
        "tr": "Allahım, umre tavafını yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle. (Tavafa niyet)"
       }
      ],
-     "link": "dualar"
+     "link": "dualar",
+     "sayac": "tavaf"
     },
     {
      "t": "5. Tavaf namazı, zemzem, Mültezem",
@@ -142,7 +143,8 @@
        "tl": "Allâhümme innî ürîdü's-sa'ye beyne's-Safâ ve'l-Merveti fe yessirhü lî ve tekabbelhü minnî.",
        "tr": "Allahım, Safa ile Merve arasında sa'y yapmak istiyorum; onu bana kolaylaştır ve benden kabul eyle. (Sa'ye niyet)"
       }
-     ]
+     ],
+     "sayac": "say"
     },
     {
      "t": "7. Tıraş ve ihramdan çıkış",
@@ -335,7 +337,8 @@
        "tl": "Bismillâhi, Allâhu ekber.",
        "tr": "Allah'ın adıyla, Allah en büyüktür. (Her taşı atarken)"
       }
-     ]
+     ],
+     "sayac": "tas:1"
     },
     {
      "t": "5. Ziyaret tavafı ve sa'y",
@@ -363,7 +366,8 @@
        "tl": "Bismillâhi, Allâhu ekber.",
        "tr": "Allah'ın adıyla, Allah en büyüktür. (Her taşı atarken)"
       }
-     ]
+     ],
+     "sayac": "tas:2"
     },
     {
      "t": "7. Veda tavafı ve dönüş",

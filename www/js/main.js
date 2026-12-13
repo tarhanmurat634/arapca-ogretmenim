@@ -636,7 +636,7 @@ const actions = {
   },
   turDone() { S.tur = TUR.step(S.tur, 1); save(); render(); if (TUR.info(S.tur).done) FX.celebrate(S); else FX.buzz(S, 60); },
   turBack() { S.tur = TUR.step(S.tur, -1); save(); render(); },
-  turReset() { const go = () => { S.tur = { k: S.tur.k, n: 0 }; save(); render(); }; if (TUR.info(S.tur).done) go(); else confirmBox('Sayaç sıfırlansın mı?', go); },
+  turReset() { const go = () => { S.tur = TUR.step({ ...S.tur, n: 0 }, 0); save(); render(); }; if (TUR.info(S.tur).done) go(); else confirmBox('Sayaç sıfırlansın mı?', go); },
   cardShow() { if (!Object.values(S.card).some(Boolean)) { toast('Önce en az adınızı ve otelinizi yazın.'); return; } bigShow(V.cardHtml(S), '', 'kart'); },
   uchkClear() { confirmBox('Hazırlık listesindeki işaretler silinsin mi?', () => { S.uchk = {}; save(); render(); }); },
   zkClear() { confirmBox('Zekât hesaplayıcısındaki bütün değerler silinsin mi?', () => { S.zk = {}; save(); render(); }); },
@@ -896,7 +896,11 @@ document.addEventListener('click', e => {
   else if (d.reason || d.week) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); if (d.reason) W.toggleReason(S, d.reason); else S.weekDays = +d.week; save(); render(); }
   else if (d.zk) { ui.zk = d.zk; render(); }
   else if (d.us) { ui.us = d.us; ui.ust = null; render(); }
-  else if (d.turk) { if (S.tur.k !== d.turk) { S.tur = { k: d.turk, n: 0 }; save(); } ui.us = 'sayac'; render(); }
+  else if (d.turk) {
+    const [k, dd] = d.turk.split(':'), g = dd ? +dd : TUR.day(S.tur), show = () => { ui.us = 'sayac'; if (ui.cur === 'umre') render(); else go('umre'); };
+    const same = S.tur.k === k && (k !== 'tas' || TUR.day(S.tur) === g), set = () => { S.tur = k === 'tas' ? { k, d: g, n: 0 } : { k, n: 0 }; save(); show(); };
+    if (same) show(); else if (S.tur.n && !TUR.info(S.tur).done) confirmBox('Yarım kalan sayım silinsin mi?', set); else set();
+  }
   else if (d.dc) { ui.dc = d.dc; render(); }
   else if (d.km) { dyStop(); ui.km = d.km; render(); }
   else if (d.hky != null) { dyStop(); ui.hky = d.hky; ui.hkq = null; ui.hkp = null; render(); window.scrollTo(0, 0); }

@@ -674,7 +674,7 @@ export function umre(c) {
   const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Umre ve Hac</h1>`;
   if (!d) return head + '<p class="err">Bilgiler yüklenemedi.</p>';
   const chip = (id, t) => `<button data-us="${id}" aria-pressed="${cur === id}">${t}</button>`;
-  const chips = `<div class="chips">${d.sections.map(s => chip(s.id, s.icon + ' ' + esc(s.title)) + (s.id === 'hac' ? chip('sayac', '🔢 Tur sayacı') : '')).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
+  const chips = `<div class="chips">${d.sections.map(s => chip(s.id, s.icon + ' ' + esc(s.title)) + (s.id === 'hac' ? chip('sayac', '🔢 Tur ve taş sayacı') : '')).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
   const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
   if (cur === 'sayac') return head + chips + turSayac(S);
   if (cur === 'kart') return head + chips + `<p class="muted">Kaybolursanız ya da yardım gerekirse bu kartı göstereceksiniz. Bilgiler yalnızca bu telefonda saklanır.</p>
@@ -701,19 +701,24 @@ function umreSteps(s, ui) {
       + (st.dua || []).map((x, j) => `<div class="udua"><div class="ar">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div>`
         + `<div class="btns"><button class="btn alt" data-show="${s.id}:${i}:${j}">Göster</button></div></div>`).join('')
       + (st.link ? `<div class="btns"><button class="btn alt" data-go="${esc(st.link)}">🤲 Dualar bölümüne git</button></div>` : '')
+      + (st.sayac ? `<div class="btns"><button class="btn alt" data-turk="${esc(st.sayac)}">🔢 Sayacı aç</button></div>` : '')
       + (i < s.items.length - 1 ? `<div class="btns"><button class="btn" data-ustn="${i + 1}">Sonraki: ${esc(s.items[i + 1].t)} ›</button></div>` : '') + '</details>').join('');
 }
-/** Tavaf ve sa'y tur sayacı: büyük düğme, telefon kapanıp açılsa da sayı kalır. */
+/** Tavaf, sa'y ve şeytan taşlama sayacı: büyük düğme, telefon kapanıp açılsa da sayı kalır. */
 function turSayac(S) {
-  const t = S.tur, f = TUR.info(t);
-  return `<div class="seg">${Object.entries(TUR.KINDS).map(([k, n]) => `<button data-turk="${k}" aria-pressed="${t.k === k}">${n}</button>`).join('')}</div>
-  <div class="card tur${f.done ? ' bitti' : ''}"><div class="turn" aria-live="polite"><b>${t.n}</b><span>/ ${TUR.TOTAL}</span></div>
-  <div class="dots">${Array.from({ length: TUR.TOTAL }, (_, i) => `<i class="${i < t.n ? 'on' : ''}"></i>`).join('')}</div>
+  const t = S.tur, f = TUR.info(t), tas = t.k === 'tas', g = TUR.day(t);
+  const big = tas ? f.inC : t.n, dotsOn = tas ? f.inC : t.n;
+  const unit = tas ? 'taş' : 'tur';
+  return `<div class="seg">${Object.entries(TUR.KINDS).map(([k, n]) => `<button data-turk="${k}" aria-pressed="${t.k === k}">${n}</button>`).join('')}</div>`
+  + (tas ? `<div class="seg wrap4">${Object.entries(TUR.DAYS).map(([d, n]) => `<button data-turk="tas:${d}" aria-pressed="${g === +d}">${n}</button>`).join('')}</div>` : '')
+  + `<div class="card tur${f.done ? ' bitti' : ''}">${tas ? `<div class="muted">${esc(f.done ? TUR.DAYS[g] : f.cemre)}</div>` : ''}<div class="turn" aria-live="polite"><b>${big}</b><span>/ ${TUR.TOTAL}</span></div>
+  <div class="dots">${Array.from({ length: TUR.TOTAL }, (_, i) => `<i class="${i < dotsOn ? 'on' : ''}"></i>`).join('')}</div>
+  ${tas && g > 1 ? `<div class="cemres">${f.per.map(c => `<span class="${c.n >= TUR.TOTAL ? 'on' : ''}">${c.n >= TUR.TOTAL ? '✓ ' : ''}${esc(c.name.replace(' (Akabe)', ''))} ${c.n}/${TUR.TOTAL}</span>`).join('')}</div><div class="muted" style="font-size:14px">Bugün: ${f.n} / ${f.all} taş</div>` : ''}
   <div class="turl">${esc(f.line)}</div><p class="muted" style="margin:6px 0 0">${esc(f.hint)}</p></div>
   ${f.done ? `<div class="btns"><button class="btn gold big" id="turReset">Yeni sayım</button>${t.k === 'tavaf' ? `<button class="btn big" data-turk="say">Sa'y sayacına geç ›</button>` : ''}</div>`
-    : `<button class="btn big turgo" id="turDone">✓ ${f.cur}. turu bitirdim</button>`}
-  <div class="btns">${t.n ? '<button class="btn alt" id="turBack">↶ Bir tur geri</button>' : ''}${t.n && !f.done ? '<button class="btn alt" id="turReset">Sıfırla</button>' : ''}</div>
-  <p class="muted" style="font-size:14px">${t.k === 'say' ? "Sa'y Safa'dan başlar, Merve'de biter: Safa'dan Merve'ye bir tur, Merve'den Safa'ya ikinci tur." : 'Her tur Hacerülesved hizasında (yeşil ışık) biter. Düğmeye o hizaya varınca basın.'} Sayı telefonda saklanır; uygulama kapansa da kaldığınız yerden devam eder. Şüpheye düşerseniz az olanı esas alın.</p>`;
+    : `<button class="btn big turgo" id="turDone">✓ ${f.cur}. ${tas ? 'taşı attım' : 'turu bitirdim'}</button>`}
+  <div class="btns">${t.n ? `<button class="btn alt" id="turBack">↶ Bir ${unit} geri</button>` : ''}${t.n && !f.done ? '<button class="btn alt" id="turReset">Sıfırla</button>' : ''}</div>
+  <p class="muted" style="font-size:14px">${tas ? "Bayramın 1. günü yalnızca büyük (Akabe) cemreye 7 taş atılır. 2., 3. ve 4. günlerde öğleden (zeval) sonra sırasıyla küçük, orta ve büyük cemreye yedişer taş atılır. Başkası adına vekil olarak atıyorsanız önce kendi taşlarınızı sayın, sonra sayacı sıfırlayıp vekâlet edenin taşlarını sayın." : t.k === 'say' ? "Sa'y Safa'dan başlar, Merve'de biter: Safa'dan Merve'ye bir tur, Merve'den Safa'ya ikinci tur." : 'Her tur Hacerülesved hizasında (yeşil ışık) biter. Düğmeye o hizaya varınca basın.'} Sayı telefonda saklanır; uygulama kapansa da kaldığınız yerden devam eder. Şüpheye düşerseniz az olanı esas alın.</p>`;
 }
 
 /** Umre: hazırlık listesi (işaretler S.uchk içinde, yalnızca telefonda). */

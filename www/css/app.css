@@ -501,3 +501,5 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .imt th,.imt td{padding:5px 2px;text-align:center;white-space:nowrap}.imt td.imd{line-height:1.15}.imt td.imd small{display:block;font-size:10.5px;color:var(--mut)}.imt th{position:sticky;top:0;background:var(--g);color:#fff;font-size:12px;line-height:1.2}.imt th small{font-weight:400;opacity:.85}
 .imt tbody tr:nth-child(even){background:rgba(7,91,70,.05)}.imt td.imk{font-weight:800;color:var(--g)}
 .imt tr.bugun{background:rgba(214,174,85,.3)!important;outline:2px solid #D6AE55}
+.cemres{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 6px}.cemres span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px}.cemres span.on{background:var(--g);color:#fff;border-color:var(--g)}
+.wrap4 button{padding:8px 2px;font-size:14px}

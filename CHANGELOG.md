@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- Şeytan taşlama sayacı (Umre ve Hac > Tur ve taş sayacı): bayramın 1. günü Akabe'ye 7 taş; 2., 3. ve 4. günler küçük, orta, büyük cemreye yedişer taş (21). Hangi cemrede ve kaçıncı taşta olduğunuz, cemreler arasında dua hatırlatması, gün sonunda sıradaki iş (kurban ve tıraş, Mina'dan ayrılma vakti). Hac ve Umre rehberindeki ilgili adımlarda “Sayacı aç” düğmesi. Yarım kalan sayımı silmeden önce sorar.
 
 ## 2.28.0 (2026-12-13)
 - **🧩 Kırk Hadis: sıralayarak ezberle** (her hadisin sayfasında): Hadis 3-6 kelimelik parçalara bölünür; karışık kelimelere doğru sırayla (sağdan) dokunarak her parçayı dizersiniz. Doğru kelime yukarıdaki satıra eklenir, yanlışta kelime sallanır ve sayılır; önceki parçalar soluk olarak görünür. İpucu düğmesi sıradaki kelimeyi gösterir. Sonunda yanlış ve ipucu sayısı söylenir, hatasız bitirene “Maşallah!” denir; “Ezberledim” olarak işaretlenebilir. “Hadis metni” (sondaki kaynak notu olmadan) ya da “Kaynak notuyla” seçilebilir. Metin değiştirilmez: kelimeler kaynaktaki gibi, harekeli gösterilir (yalnızca tek başına duran tırnak ve nokta işaretleri düğme yapılmaz). Telefon sesi yok. Geri tuşu sıralamadan hadis sayfasına döner.
