@@ -41,3 +41,11 @@ test('umre konuşmaları: her zaman açık, umre sayfasından bağlı, satırlar
   }
   assert.equal(DY.isOpen(D.dialogs[0], T, new Set()), false, 'diğer diyaloglar eskisi gibi kilitli');
 });
+
+test('umre adım adım: dualar telefonun yapay sesiyle okunmaz', () => {
+  const src = readFileSync(new URL('../www/js/views.js', import.meta.url), 'utf8');
+  const f = src.slice(src.indexOf('function umreSteps('), src.indexOf('function turSayac('));
+  assert.ok(f.length > 100);
+  assert.ok(!f.includes('data-say') && !f.includes('data-slow'), 'umre dualarında dinle düğmesi yok');
+  assert.ok(f.includes('data-show'), 'Göster düğmesi duruyor');
+});

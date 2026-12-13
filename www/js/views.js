@@ -486,13 +486,13 @@ export function umre(c) {
   return head + chips + warn + (s.note ? `<p class="muted">${esc(s.note)}</p>` : '') + (s.kind === 'phrases' ? '<p class="muted" style="font-size:14px">“Göster”e basınca cümle büyük yazıyla ekranı kaplar; karşınızdakine telefonu gösterin.</p>' : '') + body;
 }
 
-/** Umre ve Hac: adım adım rehber (açılır kartlar; dualar dinlenir ve "Göster"le büyütülür). */
+/** Umre ve Hac: adım adım rehber (açılır kartlar; dualar "Göster"le büyütülür). Dualar telefonun yapay sesiyle okunmaz. */
 function umreSteps(s, ui) {
   const open = ui.ust == null ? 0 : ui.ust;
   return (s.flow ? `<div class="uflow">${s.flow.map(([i, t]) => `<span><b>${esc(i)}</b>${esc(t)}</span>`).join('<i>›</i>')}</div>` : '')
     + s.items.map((st, i) => `<details class="card info ustep"${i === open ? ' open' : ''} data-ust="${i}"><summary><b>${esc(st.t)}</b></summary><ul>${st.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
       + (st.dua || []).map((x, j) => `<div class="udua"><div class="ar">${esc(x.ar)}</div><div class="tl">${esc(x.tl)}</div><div class="tr">${esc(x.tr)}</div>`
-        + `<div class="btns"><button class="ib ghost" data-say="${esc(x.ar)}" aria-label="Dinle">${I.spk}</button><button class="btn alt" data-show="${s.id}:${i}:${j}">Göster</button></div></div>`).join('')
+        + `<div class="btns"><button class="btn alt" data-show="${s.id}:${i}:${j}">Göster</button></div></div>`).join('')
       + (st.link ? `<div class="btns"><button class="btn alt" data-go="${esc(st.link)}">🤲 Dualar bölümüne git</button></div>` : '')
       + (i < s.items.length - 1 ? `<div class="btns"><button class="btn" data-ustn="${i + 1}">Sonraki: ${esc(s.items[i + 1].t)} ›</button></div>` : '') + '</details>').join('');
 }

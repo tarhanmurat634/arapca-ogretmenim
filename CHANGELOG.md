@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.19.1 (2026-12-13)
+- Umre ve Hac > Adım adım ve Hac bölümlerindeki dualardan telefonun yapay sesiyle okuyan 🔊 düğmesi kaldırıldı (dualar yalnızca insan sesi kaydıyla dinlenir). Dualar yazılı olarak ve "Göster" ile büyük yazıyla görünmeye devam ediyor. Günlük konuşma cümlelerindeki dinleme düğmeleri değişmedi.
+
 ## 2.19.0 (2026-12-12)
 - **👨‍👩‍👧 Kardeş profilleri** (Ayarlar > Kardeş profilleri): Aynı telefonu kullanan en fazla 6 kişi için ayrı profil: ad ve simge seçilir. Dersler, kelimeler, puanlar, seri, rozetler, oyun rekorları, hatim ve kaza takibi her profilde ayrıdır; şehir, alarmlar, hatırlatmalar, ses ve görünüm ayarları ortaktır. Ana sayfanın üstündeki düğmeyle profil değiştirilir. Mevcut ilerlemeniz ilk profil olarak aynen kalır. Geçişten önce açık profilin kaydı yazılıp doğrulanır; doğrulanamazsa geçiş yapılmaz. Geçiş yarıda kalırsa (ör. telefon kapanırsa) uygulama açılışta düzeltir. Otomatik yedekler profil başına ayrı tutulur. Silinen profilin verisi telefonda yedek olarak kalır; ilk profil ve açık profil silinemez. Elle yedek alırken yalnızca açık profil yedeklenir.
 
