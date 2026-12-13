@@ -5,6 +5,8 @@ Hazır olanlar: imzalı AAB paketi (her sürümün GitHub sayfasında `arapca-og
 
 ## 1. Geliştirici hesabı (sizin kararınız, 25 ABD doları, tek sefer)
 
+**Durum (13 Aralık 2026):** Kişisel geliştirici hesabı açıldı ve ücret ödendi. Geliştirici adı "Arapça Öğretmenim", herkese açık e-posta destek adresi, satıcı değil (tacir beyanı), para kazanma yok. Android cihaz doğrulaması tamam. Kimlik doğrulaması Google'da inceleniyor; onaydan sonra telefon numarası doğrulanacak. Uygulama oluşturma, doğrulamalar bitince açılıyor. Hesap sahibinin kendi Gmail'iyle açıldı (aşağıdaki 1. madde destek hesabını öneriyordu).
+
 1. play.google.com/console adresine destek hesabıyla (arapcaogretmenim.destek@gmail.com) girin.
 2. Hesap türü: **Kişisel**. Geliştirici adı (mağazada görünür): **Arapça Öğretmenim**.
 3. Kimlik doğrulama (nüfus cüzdanı), telefon doğrulaması ve ödeme.
