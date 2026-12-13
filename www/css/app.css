@@ -416,3 +416,32 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .ktn .ar{font-size:28px;line-height:1.5}.ktn i{display:block;font-size:14px}.ktn small{display:block;font-size:14px;color:var(--muted,#6b6b6b)}
 .ktleaf .ktn{background:rgba(46,155,99,.09);border-color:rgba(46,155,99,.35);display:block}.ktleaf .ktn b{font-size:18px}
 .kh{color:#c8901e;font-weight:700}
+/* Peygamberler soy ağacı */
+.pgleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:0 0 6px}.pgleg span{display:flex;align-items:center;gap:6px}
+.pgleg i{display:inline-block;width:22px;height:0;border-top:3px solid #c8a24a}.pgleg i.d{border-top-style:dashed}.pgleg i.h{border-top:3px dotted #2e9b63}
+.pgt{position:relative;display:flex;flex-direction:column;align-items:center;padding:18px 8px 22px;margin:8px 0 14px;border-radius:22px;
+  background:radial-gradient(circle at 50% 0,rgba(214,174,85,.18),transparent 60%),linear-gradient(180deg,rgba(7,91,70,.06),rgba(7,91,70,.02));border:1px solid rgba(214,174,85,.45)}
+.pgn{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;min-width:104px;max-width:100%;padding:6px 14px 8px;border-radius:18px;border:2px solid #D6AE55;
+  background:linear-gradient(180deg,var(--card),rgba(214,174,85,.12));color:inherit;font:inherit;box-shadow:0 3px 10px rgba(7,91,70,.12);cursor:pointer;transition:transform .15s}
+.pgn:active{transform:scale(.96)}.pgn .ar{font-size:24px;line-height:1.55;color:var(--g)}.pgn b{font-size:15px}
+.pgn.pgbig{min-width:136px;padding:8px 20px 10px}.pgn.pgbig .ar{font-size:30px}.pgn.pgbig b{font-size:17px}
+.pgn.son{min-width:180px;padding:12px 24px 12px;border-width:3px;background:linear-gradient(160deg,#0b6b52,#075B46);color:#fff;box-shadow:0 0 0 6px rgba(214,174,85,.25),0 6px 20px rgba(7,91,70,.35)}
+.pgn.son .ar{font-size:38px;color:#F3D58B}.pgn.son b{font-size:19px}.pgn.son small{color:#F3D58B;font-size:13px}
+.pgl{position:relative;width:0;height:30px;border-left:3px solid #c8a24a}.pgl.d{border-left-style:dashed;height:40px}.pgl.e{border-left:3px dotted #2e9b63}.pgl.e span{color:#2e9b63}
+.pgl span{position:absolute;left:10px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;color:var(--mut);background:var(--bg);padding:0 4px;border-radius:6px}
+.pgbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 10px 12px;border:2px dashed rgba(200,162,74,.6);border-radius:18px;background:rgba(214,174,85,.06)}
+.pgbox>small{font-size:13px;font-weight:700;color:#b28a2e}
+.pgrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pgpair{display:flex;align-items:center;gap:4px}.pgpair .pgn:not(.pgbig){min-width:84px;padding:4px 10px 6px}.pgpair .pgn:not(.pgbig) .ar{font-size:20px}
+.pgh{font-size:12px;color:#2e9b63;border-top:3px dotted #2e9b63;padding-top:2px;min-width:44px;text-align:center}
+.pgbox .pgh{border-top:0;border-left:3px dotted #2e9b63;padding:4px 0 4px 8px;min-width:0}
+.pgsplit{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px;width:100%;padding-top:0}
+.pgsplit::before{content:'';position:absolute;top:0;left:22%;right:26%;border-top:3px solid #c8a24a}
+.pgc{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pgleft .pgl.grow{flex:1;min-height:60px}.pgleft .pgl.grow span{white-space:normal;width:78px;left:8px;top:18px;transform:none;text-align:left;line-height:1.3}
+.pgisr{width:100%}.pgisr .pgn{min-width:0;width:100%}
+.pgjoin{width:55%;margin-right:auto;margin-left:22%;height:26px;border-left:3px dashed #c8a24a;border-bottom:3px dashed #c8a24a;border-bottom-left-radius:16px;box-sizing:border-box;transform:translateX(-1.5px)}
+.pgother{margin-top:0}.pgother .pgn{min-width:96px}
+.pgd{text-align:center}.pgd .ar{font-size:44px;line-height:1.6;color:var(--g)}.pgd h2{margin:0 0 8px}.pgd p{text-align:left;margin:6px 0}
+.pgsrc{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:4px;vertical-align:middle;background:rgba(200,162,74,.18);color:#8a6a1f}
+.pgsrc.k{background:rgba(46,155,99,.15);color:#1f7a4c}.pgsrc.b{background:rgba(120,120,120,.15);color:var(--mut)}

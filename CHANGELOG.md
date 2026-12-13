@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.22.0 (2026-12-13)
+- **🌴 Peygamberler soy ağacı** (Rehber > Dini eğitim): Kur'an'da adı geçen 25 peygamber, aralarındaki bağlarla birlikte bir ağaçta: Âdem'den Nûh'a, İbrâhim'e; İsmâil kolundan Hz. Muhammed'e ﷺ, İshâk ve Ya'kûb kolundan İsrâiloğulları peygamberlerine. Düz çizgi baba-oğul, kesik çizgi aradan nesiller geçtiğini, noktalı çizgi kardeş, yeğen ya da aynı dönemi gösterir. Bir isme dokununca kısaca kim olduğu, soyu (Kur'an'da geçer / rivayetlere göre / kesin bilgi yok etiketiyle), gönderildiği yer ve verilen kitap görünür. Soy bağı kesin bilinmeyen 6 peygamber ayrı kutuda. Resim yok, yalnızca isimler; telefon sesi yok. Bilgiler hoca kontrolü aşamasındadır.
+
 ## 2.21.0 (2026-12-13)
 - **🌳 Kök ağacı** (Sözlük sayfasının üstünden): Türkçede bildiğimiz Arapça kökenli kelimeler ve kökleri. 30 kök, Türkçede 123 kelime (ör. k-t-b "yazmak": kitap, kâtip, mektup, mektep, kütüphane). Her kökte Arapça kelimeler kök harfleri altın renkle işaretli olarak, Türkçedeki kelimeler de kısa açıklamalarıyla ağaç biçiminde görünür. Türkçe bir kelime yazınca kökü bulunur. "Kendini dene: hangi kökten?" ile 8 soruluk tur. Açılan kökler ve "zaten bildiğiniz" kelime sayısı tutulur. Bilgiler kontrol aşamasındadır notu var.
 - **🕌 Namazda ne kadar anlıyorsunuz?** (ana sayfa ve Namazda ne diyorum? sayfası): Namazda söylenen sözlerin (tekbir, Sübhâneke, rükû ve secde tesbihleri, Ettehiyyâtü, salli-bârik, selam) yüzde kaçını anladığınızı gösteren gösterge. "Kendini dene"de doğru bildiğiniz kelimeler yeşil olur ve oran yükselir; yanlış bildiğiniz kelime düşer. Her kelime namazda kaç kez geçiyorsa o kadar sayılır. Her sözün yanında da yüzdesi görünür. Sureler (ayet olduğu için) hesaba katılmaz; yeni dini metin eklenmedi.

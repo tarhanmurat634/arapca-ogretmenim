@@ -809,6 +809,9 @@ document.addEventListener('click', e => {
   else if (d.kzp) { KZ.add(S, d.kzp, 1); ui.kz.last = null; save(); render(); }
   else if (d.kzk) { if (KZ.kildim(S, d.kzk, dayKey())) { ui.kz.last = d.kzk; FX.feedback(S, true); save(); } render(); }
   else if (d.kzd != null) { KZ.cycle(S, ui.kz.y, +d.kzd); save(); render(); }
+  else if (d.pg) { const x = data.peygamber && data.peygamber.items.find(p => p.id === d.pg); if (!x) return;
+    const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = V.pgDetail(x);
+    m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-n]') || e.target === m) m.remove(); }); document.body.appendChild(m); m.querySelector('[data-n]').focus(); }
   else if (d.kki != null) { ui.kk.id = d.kki; ui.kk.t = null; if (d.kki) { KK.see(S, d.kki); save(); } render(); window.scrollTo(0, 0); }
   else if (d.kkt) { const t = ui.kk.t; if (!t || t.pick) return; t.pick = d.kkt; const ok = d.kkt === t.q.right; if (ok) t.ok++; FX.feedback(S, ok); render(); }
   else if (d.anx) { ui.an = { id: d.anx, m: ui.an.m, open: [], q: null }; if (ui.an.m === 'test') anTest(); render(); }
@@ -1040,7 +1043,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

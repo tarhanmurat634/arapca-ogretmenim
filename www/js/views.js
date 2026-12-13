@@ -60,13 +60,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
+  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', peygamber: 'dini', lisans: 'ayarlar' };
 export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -334,6 +334,40 @@ export function kok(c) {
     <input type="search" id="kkq" placeholder="🔍 Türkçe kelime yazın: kitap, misafir…" value="${esc(z.q)}" aria-label="Türkçe kelime ara" autocomplete="off"><div id="kkRes">${kokRes(K, z.q)}</div>
     <div class="btns"><button class="btn gold" id="kkTest">🎯 Kendini dene: hangi kökten?</button></div>${KK.get(S).best ? `<p class="muted" style="margin:-4px 0 8px;font-size:14px">En iyi sonucunuz: ${KK.get(S).best} / 8</p>` : ''}
     <div class="kkl">${K.items.map(x => `<button class="kki${seen[x.id] ? ' ok' : ''}" data-kki="${x.id}"><span class="ar" dir="rtl">${esc(x.harf.join(' '))}</span><b>${esc(x.anlam)}</b><small>${esc(x.tr.slice(0, 3).map(w => w.w).join(', '))}…</small>${seen[x.id] ? '<span class="kkok">✓</span>' : ''}</button>`).join('')}</div>` + warn;
+}
+
+/* ---------- Peygamberler soy ağacı (data/rehber/peygamber.json). Resim yok; yalnızca isimler. Telefon sesi yok. ---------- */
+const PG_HON = id => id === 'muhammed' ? ' ﷺ' : ' (a.s.)';
+export function peygamber(c) {
+  const P = c.data.peygamber, head = `${backBtn('dini')}<h1>🌴 Peygamberler soy ağacı</h1>`;
+  if (!P) return head + '<p class="err">Soy ağacı yüklenemedi.</p>';
+  const by = Object.fromEntries(P.items.map(x => [x.id, x]));
+  const n = (id, cls = '') => { const x = by[id]; return `<button class="pgn${cls ? ' ' + cls : ''}" data-pg="${id}" aria-label="${esc(x.tr)}${PG_HON(id)}: ayrıntı"><span class="ar" dir="rtl">${esc(x.ar)}</span><b>${esc(x.tr)}</b>${id === 'muhammed' ? '<small>Son peygamber ﷺ</small>' : ''}</button>`; };
+  const l = (t, lab = '') => `<div class="pgl ${t}">${lab ? `<span>${esc(lab)}</span>` : ''}</div>`;
+  return head + `<p class="muted" style="margin-top:-6px">Kur'an'da adı geçen 25 peygamber ve aralarındaki bağlar. Bir isme dokunun.</p>
+  <div class="pgleg"><span><i class="s"></i>baba, oğul</span><span><i class="d"></i>aradan nesiller geçti</span><span><i class="h"></i>kardeş, yeğen, aynı dönem</span></div>
+  <div class="pgt">
+    ${n('adem', 'pgbig')}${l('d', 'nesiller')}${n('idris')}${l('d', 'nesiller')}${n('nuh', 'pgbig')}${l('d')}
+    <div class="pgbox"><small>Nûh'tan sonra, İbrâhim'den önce</small><div class="pgrow">${n('hud')}${n('salih')}</div></div>${l('d', 'nesiller')}
+    <div class="pgpair">${n('ibrahim', 'pgbig')}<span class="pgh">yeğeni</span>${n('lut')}</div>
+    <div class="pgsplit">
+      <div class="pgc pgleft">${l('s', 'oğlu')}${n('ismail')}${l('d grow', 'İsmâil’in soyundan birçok nesil')}</div>
+      <div class="pgc">${l('s', 'oğlu')}${n('ishak')}${l('s', 'oğlu')}${n('yakub')}${l('s', 'oğlu')}${n('yusuf')}${l('d', 'soyu')}
+        <div class="pgbox pgisr"><small>İsrâiloğulları</small>${n('musa')}<span class="pgh">kardeşi</span>${n('harun')}${l('d', 'nesiller')}${n('davud')}${l('s', 'oğlu')}${n('suleyman')}${l('d', 'nesiller')}${n('zekeriya')}${l('s', 'oğlu')}${n('yahya')}${l('e', 'aynı dönem')}${n('isa')}</div>
+      </div>
+    </div>
+    <div class="pgjoin"></div>${n('muhammed', 'son')}
+  </div>
+  <div class="card pgbox pgother"><b>Kur'an'da adı geçen diğer peygamberler</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Aralarındaki soy bağı kesin olarak bilinmiyor.</p><div class="pgrow">${['eyyub', 'suayb', 'zulkifl', 'ilyas', 'elyesa', 'yunus'].map(id => n(id)).join('')}</div></div>
+  <p class="muted" style="font-size:14px">🌙 Peygamberlerin resmi yapılmaz; ağaçta yalnızca isimleri yazılıdır.</p>
+  <p class="muted" style="font-size:14px">ℹ️ ${esc(P.note)}</p>`;
+}
+export function pgDetail(x) {
+  return `<div class="card pgd" role="dialog" aria-modal="true"><div class="ar" dir="rtl">${esc(x.ar)}</div><h2>${esc(x.tr)}${PG_HON(x.id)}</h2>
+    <p>${esc(x.kisa)}</p>
+    ${x.rel ? `<p><b>Soyu:</b> ${esc(x.rel)} <span class="pgsrc ${x.rs || 'b'}">${x.rs === 'k' ? "Kur'an'da geçer" : x.rs === 'r' ? 'rivayetlere göre' : 'kesin bilgi yok'}</span></p>` : ''}
+    ${x.kavim ? `<p><b>Gönderildiği yer:</b> ${esc(x.kavim)}</p>` : ''}${x.kitap ? `<p><b>Verilen kitap:</b> ${esc(x.kitap)}</p>` : ''}
+    <div class="btns" style="justify-content:center"><button class="btn" data-n>Kapat</button></div></div>`;
 }
 
 export function kelimeler(c) {
@@ -1047,7 +1081,7 @@ export function dini(c) {
   if (!D) return `${backBtn('rehber')}<p class="err">Dini eğitim içeriği yüklenemedi.</p>`;
   const warn = D.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(D.note)}</p>`;
   if (!z) return `${backBtn('rehber')}<h1>🌙 Dini eğitim</h1><p class="muted" style="margin-top:-6px">Kısa etkinliklerle temel dini bilgiler. Her tur birkaç dakika sürer.</p>
-    <div class="modes"><button class="mode" data-go="aile"><b>👨‍👩‍👧 Aile yarışması</b><small>Aynı telefonda 2-6 kişi sırayla soru cevaplar; en çok bilen kazanır.${S.aile && S.aile.n ? ` · ${S.aile.n} oyun oynandı` : ''}</small></button><button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Evde yapılacak dini el işleri ve etkinlikler, adım adım.</small></button>${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : DN.PAIRS.includes(g.id) ? 'çift' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
+    <div class="modes"><button class="mode" data-go="peygamber"><b>🌴 Peygamberler soy ağacı</b><small>Kur'an'da adı geçen 25 peygamber: kim kimin oğlu, kardeşi, soyundan? Dokunun, kısaca tanıyın.</small></button><button class="mode" data-go="aile"><b>👨‍👩‍👧 Aile yarışması</b><small>Aynı telefonda 2-6 kişi sırayla soru cevaplar; en çok bilen kazanır.${S.aile && S.aile.n ? ` · ${S.aile.n} oyun oynandı` : ''}</small></button><button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Evde yapılacak dini el işleri ve etkinlikler, adım adım.</small></button>${DN.GAMES.map(g => { const r = S.dini && S.dini[g.id]; return `<button class="mode" data-dng="${g.id}"><b>${g.icon} ${esc(g.title)}</b><small>${esc(g.hint)} ${DN.TUR[g.id]} ${g.id === 'sir' ? 'etkinlik' : DN.PAIRS.includes(g.id) ? 'çift' : 'soru'}.${r ? ` · Rekor: ${r.best} puan` : ''}</small></button>`; }).join('')}</div>${warn}`;
   const g = DN.byId(z.id), n = z.ids.length, head = `<button class="btn alt" data-dng="">‹ Dini eğitim</button><h1 style="margin-bottom:0">${g.icon} ${esc(g.title)}</h1>`;
   if (z.end) return head + `<div class="card q"><div style="font-size:52px">${z.out.rec ? '🏆' : z.score ? '🎉' : '💪'}</div>
     <h2 style="margin:4px 0">${z.score} puan</h2><p>${z.id === 'yar' ? (z.over === 'win' ? `${n} sorunun hepsini bildiniz!` : z.over === 'quit' ? `${z.ok} soruyu bildiniz ve kazancınızla çekildiniz.` : `${z.ok} soruyu bildiniz. Yanlış cevapla yarışma bitti${z.score ? ', baraj puanınız kaldı' : ''}.`) : z.id === 'haf' ? `${n} çifti ${z.moves} hamlede buldunuz` : z.id === 'esl' ? `${n} çifti ${z.miss ? z.miss + ' yanlışla' : 'hiç yanlış yapmadan'} eşleştirdiniz` : `${z.ok} / ${n} doğru`}${z.out.rec ? '<br><b>Yeni rekor!</b>' : `<br><span class="muted">Rekorunuz: ${z.out.best}</span>`}${z.xp ? `<br>+${z.xp} günlük puan` : ''}</p>

@@ -1,0 +1,219 @@
+{
+ "reviewed": false,
+ "note": "Peygamberler arasındaki bağların bir kısmı Kur'an'da açıkça geçer, bir kısmı tarih ve siyer kaynaklarındaki rivayetlere dayanır. Bilgiler hoca kontrolü aşamasındadır.",
+ "items": [
+  {
+   "id": "adem",
+   "ar": "آدَم",
+   "tr": "Âdem",
+   "kisa": "İlk insan ve ilk peygamber. Allah onu topraktan yarattı; bütün insanlar onun soyundandır."
+  },
+  {
+   "id": "idris",
+   "ar": "إِدْرِيس",
+   "tr": "İdrîs",
+   "kisa": "Kur'an'da sabırlı, doğru ve yüce bir makama yükseltilen bir peygamber olarak anılır.",
+   "rel": "Âdem'in soyundan; Nûh'tan önce yaşadığı bildirilir.",
+   "rs": "r"
+  },
+  {
+   "id": "nuh",
+   "ar": "نُوح",
+   "tr": "Nûh",
+   "kisa": "Kavmini çok uzun yıllar tek Allah'a inanmaya çağırdı. Allah'ın emriyle gemiyi yaptı; tufandan inananlarla birlikte kurtuldu.",
+   "rel": "Âdem'in soyundan, İdrîs'ten sonra.",
+   "rs": "r"
+  },
+  {
+   "id": "hud",
+   "ar": "هُود",
+   "tr": "Hûd",
+   "kisa": "Âd kavmine gönderildi; onları putlara tapmayı bırakmaya çağırdı.",
+   "rel": "Nûh'tan sonra, İbrâhim'den önce (Kur'an'daki anlatım sırasına göre).",
+   "rs": "r",
+   "kavim": "Âd kavmi"
+  },
+  {
+   "id": "salih",
+   "ar": "صَالِح",
+   "tr": "Sâlih",
+   "kisa": "Semûd kavmine gönderildi. Kavmine mucize olarak bir dişi deve verildi.",
+   "rel": "Hûd'dan sonra, İbrâhim'den önce (Kur'an'daki anlatım sırasına göre).",
+   "rs": "r",
+   "kavim": "Semûd kavmi"
+  },
+  {
+   "id": "ibrahim",
+   "ar": "إِبْرَاهِيم",
+   "tr": "İbrâhim",
+   "kisa": "Halîlullah (Allah'ın dostu). Putlara karşı tevhidi savundu, ateşe atıldı ve Allah onu korudu. Oğlu İsmâil ile Kâbe'nin temellerini yükseltti.",
+   "rel": "Nûh'un soyundan.",
+   "rs": "r",
+   "kavim": "Bâbil (Irak) ve Ken'ân (Filistin)"
+  },
+  {
+   "id": "lut",
+   "ar": "لُوط",
+   "tr": "Lût",
+   "kisa": "İbrâhim'e iman edip onunla birlikte hicret etti. Kötülükte ileri giden kavmini uyardı.",
+   "rel": "İbrâhim'in yeğeni.",
+   "rs": "r",
+   "kavim": "Lût kavmi"
+  },
+  {
+   "id": "ismail",
+   "ar": "إِسْمَاعِيل",
+   "tr": "İsmâil",
+   "kisa": "İbrâhim'in oğlu. Babasıyla birlikte Kâbe'yi inşa etti; sözüne sadık bir peygamberdi.",
+   "rel": "İbrâhim'in oğlu.",
+   "rs": "k",
+   "kavim": "Mekke"
+  },
+  {
+   "id": "ishak",
+   "ar": "إِسْحَاق",
+   "tr": "İshâk",
+   "kisa": "İbrâhim'in oğlu. Doğumu meleklerle İbrâhim'e ve eşine müjdelendi.",
+   "rel": "İbrâhim'in oğlu.",
+   "rs": "k",
+   "kavim": "Ken'ân (Filistin)"
+  },
+  {
+   "id": "yakub",
+   "ar": "يَعْقُوب",
+   "tr": "Ya'kûb",
+   "kisa": "İshâk'ın oğlu. Diğer adı İsrâil'dir; on iki oğlunun soyundan İsrâiloğulları çoğaldı.",
+   "rel": "İshâk'ın oğlu, İbrâhim'in torunu.",
+   "rs": "k",
+   "kavim": "Ken'ân (Filistin)"
+  },
+  {
+   "id": "yusuf",
+   "ar": "يُوسُف",
+   "tr": "Yûsuf",
+   "kisa": "Ya'kûb'un oğlu. Kardeşleri onu kuyuya attı; Mısır'da zindandan çıkıp ülkenin hazinelerinin başına geçti. Kıssası Kur'an'da bir surenin tamamında anlatılır.",
+   "rel": "Ya'kûb'un oğlu.",
+   "rs": "k",
+   "kavim": "Mısır"
+  },
+  {
+   "id": "eyyub",
+   "ar": "أَيُّوب",
+   "tr": "Eyyûb",
+   "kisa": "Ağır hastalık ve kayıplar karşısında gösterdiği sabırla örnek oldu.",
+   "rel": "Soy bağı kesin bilinmiyor."
+  },
+  {
+   "id": "suayb",
+   "ar": "شُعَيْب",
+   "tr": "Şuayb",
+   "kisa": "Medyen halkına gönderildi; onları ölçü ve tartıda hile yapmamaya çağırdı.",
+   "rel": "Soy bağı kesin bilinmiyor.",
+   "kavim": "Medyen halkı"
+  },
+  {
+   "id": "musa",
+   "ar": "مُوسَى",
+   "tr": "Mûsâ",
+   "kisa": "Firavun'a karşı mücadele etti ve İsrâiloğullarını Mısır'dan çıkardı. Kendisine Tevrat verildi; Allah onunla konuştu.",
+   "rel": "İsrâiloğullarından.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları, Mısır",
+   "kitap": "Tevrat"
+  },
+  {
+   "id": "harun",
+   "ar": "هَارُون",
+   "tr": "Hârûn",
+   "kisa": "Mûsâ'nın kardeşi ve yardımcısı; Mûsâ'nın duasıyla peygamber oldu.",
+   "rel": "Mûsâ'nın kardeşi.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları"
+  },
+  {
+   "id": "zulkifl",
+   "ar": "ذُو الْكِفْل",
+   "tr": "Zülkifl",
+   "kisa": "Kur'an'da sabredenlerden ve iyilerden olarak anılır.",
+   "rel": "Soy bağı kesin bilinmiyor."
+  },
+  {
+   "id": "davud",
+   "ar": "دَاوُود",
+   "tr": "Dâvûd",
+   "kisa": "İsrâiloğullarının hükümdarı ve peygamberi. Câlût'u yendi; kendisine Zebûr verildi.",
+   "rel": "İsrâiloğullarından.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları",
+   "kitap": "Zebûr"
+  },
+  {
+   "id": "suleyman",
+   "ar": "سُلَيْمَان",
+   "tr": "Süleymân",
+   "kisa": "Dâvûd'un oğlu. Hükümdar ve peygamberdi; kendisine kuşların dili öğretildi.",
+   "rel": "Dâvûd'un oğlu.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları"
+  },
+  {
+   "id": "ilyas",
+   "ar": "إِلْيَاس",
+   "tr": "İlyâs",
+   "kisa": "Kavmini Ba'l adlı puta tapmayı bırakmaya çağırdı.",
+   "rel": "Soy bağı kesin bilinmiyor."
+  },
+  {
+   "id": "elyesa",
+   "ar": "الْيَسَع",
+   "tr": "Elyesa'",
+   "kisa": "Kur'an'da hayırlı kişilerden olarak anılır.",
+   "rel": "Soy bağı kesin bilinmiyor."
+  },
+  {
+   "id": "yunus",
+   "ar": "يُونُس",
+   "tr": "Yûnus",
+   "kisa": "Kavminden ayrılınca bir balığın karnında kaldı; orada Allah'a dua etti ve kurtuldu.",
+   "rel": "Soy bağı kesin bilinmiyor."
+  },
+  {
+   "id": "zekeriya",
+   "ar": "زَكَرِيَّا",
+   "tr": "Zekeriyyâ",
+   "kisa": "Meryem'i himayesine aldı. Yaşlılığında oğlu Yahyâ ile müjdelendi.",
+   "rel": "İsrâiloğullarından.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları"
+  },
+  {
+   "id": "yahya",
+   "ar": "يَحْيَى",
+   "tr": "Yahyâ",
+   "kisa": "Zekeriyyâ'nın oğlu. Allah'tan gelen bir kelimeyi (Îsâ'yı) tasdik eden olarak müjdelendi.",
+   "rel": "Zekeriyyâ'nın oğlu.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları"
+  },
+  {
+   "id": "isa",
+   "ar": "عِيسَى",
+   "tr": "Îsâ",
+   "kisa": "Meryem'in oğlu; Allah'ın izniyle babasız dünyaya geldi. Kendisine İncil verildi.",
+   "rel": "Meryem'in oğlu; İsrâiloğullarına gönderildi.",
+   "rs": "k",
+   "kavim": "İsrâiloğulları",
+   "kitap": "İncil"
+  },
+  {
+   "id": "muhammed",
+   "ar": "مُحَمَّد",
+   "tr": "Muhammed",
+   "kisa": "Son peygamber. Mekke'de doğdu, kendisine Kur'an indirildi; bütün insanlara gönderildi.",
+   "rel": "İsmâil'in soyundan.",
+   "rs": "r",
+   "kavim": "Mekke ve Medine",
+   "kitap": "Kur'an"
+  }
+ ]
+}
