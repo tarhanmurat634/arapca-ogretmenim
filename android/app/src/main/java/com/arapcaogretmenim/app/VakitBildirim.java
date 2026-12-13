@@ -134,9 +134,9 @@ public class VakitBildirim extends BroadcastReceiver {
         if (zp.getBoolean(ZK_ON, false)) {
             int top = zp.getInt(ZK_N, 0) + zp.getInt(ZK_EK, 0);
             String ad = zp.getString(ZK_AD, "Zikir");
-            b.setSubText("📿 " + ad + " " + zikirYazi(top, zp.getInt(ZK_H, 0)));
+            // Sayı düğmenin üstünde (başlık satırı dar telefonda kesiliyordu)
             Intent zi = new Intent(c, VakitBildirim.class).setAction(ZIKIR);
-            b.addAction(0, "📿 +1 " + ad, PendingIntent.getBroadcast(c, 7203, zi, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+            b.addAction(0, "📿 +1 " + ad + " · " + zikirYazi(top, zp.getInt(ZK_H, 0)), PendingIntent.getBroadcast(c, 7203, zi, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         }
         try { nm.notify(NID, b.build()); } catch (SecurityException e) { android.util.Log.w("AoVakit", "Bildirim izni yok"); }
 

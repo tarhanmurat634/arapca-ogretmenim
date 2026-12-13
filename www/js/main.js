@@ -607,12 +607,21 @@ const actions = {
   tbClear() { Board.clear(); },
   tbHide() { Board.B.hide = !Board.B.hide; render(); },
   tbShare() { if (Board.empty()) { toast('Önce tahtaya bir şey yazın.'); return; } sharePng(Board.snapshot(S.name), (S.name ? S.name + ' yazdı · ' : '') + 'Arapça Öğretmenim ile Arapça yazmayı öğreniyorum.').catch(e => { if (!/cancel|abort/i.test(String(e && e.message))) toast('Paylaşılamadı.'); }); },
-  tbDone() {
+  async tbDone() {
     if (Board.empty()) { toast('Önce tahtaya yazın.'); return; }
+    // Rehberli yazıda yazı örnekle karşılaştırılır: ufak sapmalar övülür, ters ya da bambaşka yazı sayılmaz.
+    let r = null; try { r = await Board.check(); } catch (e) { store.logError('Tahta denetimi: ' + e.message); }
+    if (r && !r.ok) {
+      FX.feedback(S, false); ui.tb.miss = (ui.tb.miss || 0) + 1;
+      toast(ui.tb.miss > 2 ? (Board.B.hide ? 'Olmadı. “Rehberi göster” ile bir kez üzerinden geçin, sonra yeniden ezberden deneyin.' : 'Olmadı. Temizleyin, sonra soluk harfin tam üzerinden, sağdan başlayarak yavaşça geçin.') : r.cover < 0.5 ? 'Olmadı, harfin çoğu eksik kaldı. Tekrar deneyin.' : 'Olmadı, şekil örnekten farklı (ters ya da başka bir harf). Tekrar deneyin.');
+      return;
+    }
+    ui.tb.miss = 0;
     S.draws = (S.draws || 0) + 1;
     W.evaluate(S, data.course, dayKey()).forEach(b => queue.push({ icon: b.icon, title: W.cheer(S) + ' Yeni rozet: ' + b.title, text: b.hint + '.', share: { icon: b.icon, title: '“' + b.title + '” rozetini kazandım!', sub: b.hint + '.' } }));
-    save(); FX.celebrate(S);
-    toast(['Aferin', 'Harika', 'Çok güzel', 'Maşallah'][S.draws % 4] + (S.name ? ' ' + S.name : '') + '! ✍️');
+    save(); const ad = S.name ? ' ' + S.name : '';
+    if (!r || r.seviye === 2) { FX.celebrate(S); toast(['Maşallah', 'Aferin', 'Harika', 'Çok güzel'][S.draws % 4] + ad + '! ✍️'); }
+    else { FX.feedback(S, true); toast(['Aferin', 'Güzel', 'Maşallah'][S.draws % 3] + ad + '! Biraz daha özenle daha iyisini de yapabilirsin. ✍️'); }
     setTimeout(() => {
       if (ui.cur !== 'tahta') return;
       if (ui.tb.mode === 'harf') { ui.tb.i = (ui.tb.i + 1) % data.letters.length; ui.tb.f = 0; } else if (ui.tb.mode === 'kelime') nextWord();
@@ -983,7 +992,7 @@ document.addEventListener('change', e => {
 function tbGuide(clear) {
   const t = ui.tb;
   Board.B.guide = t.mode === 'harf' ? V.letterForms(data.letters[t.i].ch)[t.f][1] : t.mode === 'kelime' && byId[t.w] ? V.say(byId[t.w], S).ar : '';
-  if (clear) Board.clear();
+  if (clear) { Board.clear(); t.miss = 0; }
 }
 function nextWord() { const ws = openWords().filter(w => w.id !== ui.tb.w); ui.tb.w = ws.length ? ws[Math.floor(Math.random() * ws.length)].id : ''; }
 

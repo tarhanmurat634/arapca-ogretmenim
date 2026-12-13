@@ -22,7 +22,7 @@ test('bildirimden zikir: varsayılan açık (vakit bildirimi açıksa), profille
 
 test('bildirimden zikir: Android tarafı (düğme, bekleyen sayı, titreşim) ve uygulama bağlantısı', () => {
   const j = src('android/app/src/main/java/com/arapcaogretmenim/app/VakitBildirim.java');
-  assert.match(j, /b\.addAction\(0, "📿 \+1 " \+ ad,/);
+  assert.match(j, /b\.addAction\(0, "📿 \+1 " \+ ad \+ " · " \+ zikirYazi\(top, zp\.getInt\(ZK_H, 0\)\),/);
   assert.match(j, /static synchronized int zikirArti/); assert.match(j, /static synchronized int zikirAl/);
   assert.match(j, /putInt\(ZK_N, n \+ ek\)/, 'uygulamaya verilen sayı bildirimdeki toplamla aynı kalır');
   assert.match(j, /titret\(c, h > 0 && top % h == 0 \? 350 : 25\)/);

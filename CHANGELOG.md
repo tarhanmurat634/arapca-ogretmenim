@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.27.1 (2026-12-13)
+- Bildirimden zikir: sayı artık düğmenin üstünde yazıyor (“📿 +1 Sübhânallah · 28/33”); dar telefonlarda başlık satırında kesiliyordu. Sanal telefon testinde düğmeye ekranda gerçekten basılıyor.
+- **Yaz-boz tahtası yazıyı denetliyor** (Harf ve Kelime): “Bitti”ye basınca yazınız soluk örnekle karşılaştırılır. Ufak kaymalar, eğrilik, büyük ya da küçük yazmak sorun değildir: güzel yazıya “Maşallah! / Aferin!” denir; biraz özensizse yine sayılır ve “Aferin! Biraz daha özenle daha iyisini de yapabilirsin” denir. Ters, bambaşka bir harf, karalama ya da yarım bırakılmış yazı sayılmaz: “Olmadı, tekrar deneyin” denir, sonraki harfe geçilmez; üç denemeden sonra nasıl yazılacağı söylenir. “Ezberden yaz”da pay biraz daha geniştir. Serbest çizimde denetim yoktur. Denetim telefonda yapılır, internet kullanmaz. 28 harf ve örnek kelimelerle denendi: iz sürülen, kaydırılan, titrek ve küçük yazılar geçti; karalama ve tek çizgi hiç geçmedi; ters ya da baş aşağı yazılar çoğunlukla reddedildi (elif gibi iki yanı aynı harfler hariç).
+
 ## 2.27.0 (2026-12-13)
 - **📿 Bildirimden zikir** (Android): Sürekli vakit bildiriminde “📿 +1 Sübhânallah” düğmesi. Uygulamayı açmadan, bildirim panelinden zikir çekilir; sayı bildirimin üstünde görünür (ör. “📿 Sübhânallah 28/33 · 1 tur”). Her basışta kısa, hedef dolunca uzun titrer (Ayarlar'da titreşim kapalıysa titremez). Zikirmatik'te seçili zikir ve hedef kullanılır; bildirimde çekilenler uygulamayı açınca Zikirmatik'e eklenir (“Bildirimden 12 zikir eklendi”). Ayarlar > Sürekli vakit bildirimi > Bildirimden zikir ile kapatılabilir (varsayılan açık; yalnızca vakit bildirimi açıksa görünür). İnternet ve yeni izin yok. Sanal telefon testinde düğmeye gerçekten basılıp sayının arttığı ve uygulamaya aktarıldığı denetlenir.
 

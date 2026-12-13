@@ -90,14 +90,14 @@ if [ -n "$PID" ]; then
   # Bildirimden zikir: "📿 +1" düğmesi görünür; basınca sayı bildirimde artar ve uygulamaya eklenecek olarak bekler.
   timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))"
   sleep 2
-  adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah" && echo "SMOKE: ZİKİR DÜĞMESİ VAR" || echo "SMOKE: HATA zikir düğmesi yok"
+  adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah · 5/33" && echo "SMOKE: ZİKİR DÜĞMESİ VAR (5/33)" || echo "SMOKE: HATA zikir düğmesi yok"
   adb shell cmd statusbar expand-notifications; sleep 2
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  ZB=$(adb shell cat /sdcard/ui.xml | grep -o '<node[^>]*>' | grep -i 'text="[^"]*+1 [^"]*"' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -o '[0-9]*' | tr '\n' ' ')
+  adb shell uiautomator dump /data/local/tmp/ui.xml || true
+  ZB=$(adb shell cat /data/local/tmp/ui.xml | grep -o '<node[^>]*>' | grep -i 'text="[^"]*+1 [^"]*"' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -o '[0-9]*' | tr '\n' ' ')
   echo "zikir düğmesi: $ZB"
   if [ -n "$ZB" ]; then
     set -- $ZB; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2
-    adb shell dumpsys notification --noredact | grep -q "7/33" && echo "SMOKE: BİLDİRİMDE ZİKİR SAYILDI (5 → 7)" || echo "SMOKE: HATA bildirimde zikir sayılmadı"
+    adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah · 7/33" && echo "SMOKE: BİLDİRİMDE ZİKİR SAYILDI (5 → 7)" || echo "SMOKE: HATA bildirimde zikir sayılmadı"
     ZK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))")
     echo "bekleyen: $ZK"; echo "$ZK" | grep -qw "2" && echo "SMOKE: ZİKİR UYGULAMAYA AKTARILDI (2)" || echo "SMOKE: HATA zikir uygulamaya aktarılmadı"
   else echo "SMOKE: BİLGİ zikir düğmesine ekranda ulaşılamadı (bildirim kapalı görünümde olabilir)"; fi
