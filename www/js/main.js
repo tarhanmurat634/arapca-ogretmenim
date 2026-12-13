@@ -36,6 +36,7 @@ import * as HZL from './hizli.js';
 import * as DN from './dini.js';
 import * as NZ from './namaz.js';
 import * as KK from './kok.js';
+import * as HD from './hadis.js';
 import * as KB from './kible.js';
 import * as P from './prayer.js';
 
@@ -50,7 +51,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, kk: { id: '', q: '', t: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, kk: { id: '', q: '', t: null }, hd: { n: 0, gizle: false }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -113,6 +114,7 @@ window.aoBack = () => {
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy && ui.dyUmre) { dyStop(); ui.dy = ''; ui.dyp = null; ui.dyUmre = false; ui.km = 'cumle'; go('umre', true); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'aile' && ui.af.z) { if (ui.af.z.end) actions.afSetup(); else actions.afQuit(); return true; }
+  if (ui.cur === 'hadis' && ui.hd.n) { ui.hd = { n: 0, gizle: false }; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'kok' && (ui.kk.t || ui.kk.id)) { if (ui.kk.t) ui.kk.t = null; else ui.kk.id = ''; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'dini' && ui.dn) { ui.dn = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
@@ -381,6 +383,7 @@ function yarPick(k) {
 /* ---------- Namazda ne diyorum? ---------- */
 const anWords = () => { const A = data.anlam; return ((A && (A.items.find(x => x.id === ui.an.id) || A.items[0])) || { words: [] }).words; };
 function anQ() { const q = ui.an.q, A = data.anlam; q.pick = null; q.opts = AN.options(anWords(), q.ks[q.i], A.items.flatMap(x => x.words.map(w => w.tr))); }
+const hdItem = () => data.hadis && data.hadis.items.find(x => x.n === ui.hd.n);
 function kkQ(fresh) {
   const K = data.kok && data.kok.items; if (!K) return;
   if (fresh) ui.kk.t = { i: 0, n: 8, ok: 0, done: false, asked: [] };
@@ -536,6 +539,10 @@ const actions = {
   anNext() { const q = ui.an.q; if (!q) return; if (q.i + 1 < q.ks.length) { q.i++; anQ(); render(); return; }
     q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
   anAgain() { anTest(); render(); },
+  hdHide() { ui.hd.gizle = !ui.hd.gizle; render(); },
+  hdGizle() { ui.hd.gizle = false; render(); },
+  hdBig() { const it = hdItem(); if (it) bigShow(`<div class="ar hdbig" dir="rtl">${esc(it.ar)}</div>`, ''); },
+  hdCopy() { const it = hdItem(); if (it) copy(`${it.n}. hadis (İmam Nevevî, Kırk Hadis)\n\n${it.ar}\n\n${it.tr}`, 'Hadis kopyalandı.'); },
   kkTest() { kkQ(true); render(); },
   kkNext() { const t = ui.kk.t; if (!t) return; if (t.i + 1 < t.n) { t.i++; kkQ(); render(); return; }
     t.done = true; t.rec = KK.finish(S, t.ok, t.n); save(); if (t.ok === t.n) FX.celebrate(S); render(); },
@@ -809,6 +816,8 @@ document.addEventListener('click', e => {
   else if (d.kzp) { KZ.add(S, d.kzp, 1); ui.kz.last = null; save(); render(); }
   else if (d.kzk) { if (KZ.kildim(S, d.kzk, dayKey())) { ui.kz.last = d.kzk; FX.feedback(S, true); save(); } render(); }
   else if (d.kzd != null) { KZ.cycle(S, ui.kz.y, +d.kzd); save(); render(); }
+  else if (d.hd != null) { ui.hd = { n: +d.hd, gizle: false }; render(); window.scrollTo(0, 0); }
+  else if (d.hdk) { const n = ui.hd.n; if (!n) return; const on = HD.toggle(S, d.hdk, n, dayKey()); save(); if (on) FX.feedback(S, true); render(); }
   else if (d.pg) { const x = data.peygamber && data.peygamber.items.find(p => p.id === d.pg); if (!x) return;
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = V.pgDetail(x);
     m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-n]') || e.target === m) m.remove(); }); document.body.appendChild(m); m.querySelector('[data-n]').focus(); }
@@ -1043,7 +1052,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

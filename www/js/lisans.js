@@ -29,6 +29,7 @@ export const FONTS = [
 /** İçerik kaynakları */
 export const CONTENT = [
   { t: "Kur'an metni", d: "Kral Fahd Kur'an Basım Kompleksi, Osmanlı hattı. quran-json paketinden (Risan Bagja Pradana; metin The Noble Qur'an Encyclopedia, quranenc.com) birebir alınmıştır.", l: 'CC BY 4.0', u: 'https://github.com/risan/quran-json', pkg: 'quran-json' },
+  { t: "Kırk Hadis (İmam Nevevî): Arapça metin ve Türkçe çeviri", d: 'hadith-api (fawazahmed0) veri setinden birebir alınmıştır. Türkçe çeviri hoca kontrolü aşamasındadır.', l: 'Unlicense (kamu malı)', u: 'https://github.com/fawazahmed0/hadith-api' },
   { t: 'Namaz vakti hesabı', d: 'adhan kütüphanesiyle, Diyanet yöntemine göre telefonda hesaplanır.', l: 'MIT' },
   { t: 'Okunuşlar, kelime anlamları, dersler, diyaloglar ve hikâyeler', d: 'Arapça Öğretmenim tarafından hazırlanmıştır. Sure ve dualardaki kelime anlamları meal değildir.', l: 'Tüm hakları saklıdır' },
   { t: 'Kelime resimleri', d: 'Telefonun kendi emoji yazı tipiyle gösterilir.', l: '' },

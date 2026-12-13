@@ -445,3 +445,14 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .pgd{text-align:center}.pgd .ar{font-size:44px;line-height:1.6;color:var(--g)}.pgd h2{margin:0 0 8px}.pgd p{text-align:left;margin:6px 0}
 .pgsrc{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:4px;vertical-align:middle;background:rgba(200,162,74,.18);color:#8a6a1f}
 .pgsrc.k{background:rgba(46,155,99,.15);color:#1f7a4c}.pgsrc.b{background:rgba(120,120,120,.15);color:var(--mut)}
+/* Kırk Hadis */
+.hdar{font-family:'Amiri Quran','Noto Naskh Arabic',serif;font-size:24px;line-height:2;white-space:pre-line;text-align:right}
+.hdar.gizli{display:block;width:100%;font:inherit;font-family:"Amiri Quran","Noto Naskh Arabic",serif;font-size:24px;color:inherit;filter:blur(7px);cursor:pointer;user-select:none}
+.hdtr p{white-space:pre-line;margin:6px 0 0;line-height:1.6}
+.hdbt{justify-content:center}
+.hdgun{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-left:5px solid #D6AE55}.hdgun small{display:block;color:#b28a2e;font-weight:700;margin-bottom:4px}
+.hdl{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.hdi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;text-align:left}
+.hdi .no{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid #D6AE55;font-weight:800;color:var(--g)}
+.hdi.oku{border-color:rgba(46,155,99,.5)}.hdi.ezb{border-color:#D6AE55;background:rgba(214,174,85,.1)}.hdi .st{flex:none}
+.bigshow .hdbig{font-size:30px;line-height:2.1;white-space:pre-line;text-align:right}

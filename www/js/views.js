@@ -38,6 +38,7 @@ import * as TUR from './tur.js';
 import * as AF from './aile.js';
 import * as KR from './kayit.js';
 import * as KK from './kok.js';
+import * as HD from './hadis.js';
 import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
@@ -60,13 +61,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber', 'hadis'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', peygamber: 'dini', lisans: 'ayarlar' };
+  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', peygamber: 'dini', hadis: 'rehber', lisans: 'ayarlar' };
 export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -336,6 +337,30 @@ export function kok(c) {
     <div class="kkl">${K.items.map(x => `<button class="kki${seen[x.id] ? ' ok' : ''}" data-kki="${x.id}"><span class="ar" dir="rtl">${esc(x.harf.join(' '))}</span><b>${esc(x.anlam)}</b><small>${esc(x.tr.slice(0, 3).map(w => w.w).join(', '))}…</small>${seen[x.id] ? '<span class="kkok">✓</span>' : ''}</button>`).join('')}</div>` + warn;
 }
 
+/* ---------- Kırk Hadis (hadis.js; data/rehber/hadis.json). Yalnızca yazılı; telefon sesi yok. ---------- */
+export function hadis(c) {
+  const { S, ui, data } = c, H = data.hadis, head = `${backBtn('rehber')}<h1>📜 Kırk Hadis</h1>`;
+  if (!H) return head + '<p class="err">Kırk Hadis yüklenemedi.</p>';
+  const L = H.items, rec = HD.get(S), z = ui.hd, warn = `<p class="muted" style="font-size:14px">ℹ️ ${esc(H.note)} Kaynak: ${esc(H.source.name)} (${esc(H.source.license)}).</p>`;
+  const it = z.n && L.find(x => x.n === z.n);
+  if (it) {
+    const i = L.indexOf(it), pv = L[i - 1], nx = L[i + 1], src = HD.kaynak(it.tr), oku = !!rec.oku[it.n], ezb = !!rec.ezb[it.n];
+    return `<button class="btn alt" data-hd="0">‹ Bütün hadisler</button>
+      <h1 style="margin-bottom:2px">${it.n}. hadis</h1>${src ? `<p class="muted" style="margin-top:0">📚 ${esc(src)}</p>` : ''}
+      ${z.gizle ? `<button class="card hdar gizli" id="hdGizle" dir="rtl" lang="ar" aria-label="Gizli metni göster">${esc(it.ar)}</button>` : `<div class="card hdar" dir="rtl" lang="ar">${esc(it.ar)}</div>`}
+      ${z.gizle ? '<p class="muted" style="text-align:center;margin:-4px 0 8px;font-size:14px">Ezberinizi okuyun, sonra görmek için metne dokunun.</p>' : ''}
+      <div class="card hdtr"><b>Türkçesi</b><p>${esc(it.tr)}</p></div>
+      <div class="btns hdbt"><button class="btn ${oku ? '' : 'alt'}" data-hdk="oku" aria-pressed="${oku}">${oku ? '✓ Okudum' : '📖 Okudum'}</button><button class="btn ${ezb ? 'gold' : 'alt'}" data-hdk="ezb" aria-pressed="${ezb}">${ezb ? '✓ Ezberledim' : '🧠 Ezberledim'}</button></div>
+      <div class="btns hdbt"><button class="btn alt" id="hdHide">${z.gizle ? '👁 Arapçayı göster' : '🙈 Ezber için gizle'}</button><button class="btn alt" id="hdBig">🔍 Büyük göster</button><button class="btn alt" id="hdCopy">📋 Kopyala</button></div>
+      <div class="btns" style="justify-content:space-between">${pv ? `<button class="btn alt" data-hd="${pv.n}">‹ ${pv.n}. hadis</button>` : '<span></span>'}${nx ? `<button class="btn" data-hd="${nx.n}">${nx.n}. hadis ›</button>` : ''}</div>` + warn;
+  }
+  const k = HD.counts(S, L), g = HD.gunun(L, dayKey());
+  return head + `<p class="muted" style="margin-top:-6px">İmam Nevevî'nin derlediği hadisler: Arapça metni ve Türkçesi. Okuduklarınızı ve ezberlediklerinizi işaretleyin.</p>
+    <div class="card anga"><div class="row"><div class="grow"><b>📖 ${k.oku} / ${k.total} okundu</b><div class="muted" style="font-size:14px">🧠 ${k.ezb} hadis ezberlendi</div></div><span class="anpct">${k.ezb}</span></div>${anlaBar(Math.round(k.oku * 100 / (k.total || 1)))}</div>
+    ${g ? `<button class="card hdgun" data-hd="${g.n}"><small>☀️ Günün hadisi · ${g.n}. hadis</small><span>${esc(HD.preview(g.tr, 140))}</span></button>` : ''}
+    <div class="hdl">${L.map(x => `<button class="hdi${rec.ezb[x.n] ? ' ezb' : rec.oku[x.n] ? ' oku' : ''}" data-hd="${x.n}"><span class="no">${x.n}</span><span class="grow">${esc(HD.preview(x.tr))}</span><span class="st">${rec.ezb[x.n] ? '🧠' : rec.oku[x.n] ? '✓' : '›'}</span></button>`).join('')}</div>` + warn;
+}
+
 /* ---------- Peygamberler soy ağacı (data/rehber/peygamber.json). Resim yok; yalnızca isimler. Telefon sesi yok. ---------- */
 const PG_HON = id => id === 'muhammed' ? ' ﷺ' : ' (a.s.)';
 export function peygamber(c) {
@@ -501,6 +526,7 @@ export function rehber(c) {
   <button class="mode" data-go="muezzin"><b>📢 Müezzinlik</b><small>Ezan, kamet ve namazdan sonra tesbihat, adım adım.</small></button>
   <button class="mode" data-go="etkinlik"><b>🎨 El işi ve etkinlik</b><small>Fener, Kâbe maketi, tesbih, iyilik kavanozu… Adım adım, her birinde bir Arapça kelime.</small></button>
   <button class="mode" data-go="esma"><b>✨ Esmâ-ül Hüsnâ</b><small>Allah'ın 99 güzel ismi: Arapçası, okunuşu ve anlamı.</small></button>
+  <button class="mode" data-go="hadis"><b>📜 Kırk Hadis</b><small>${(() => { const k = c.data.hadis && HD.counts(S, c.data.hadis.items); return k && k.oku ? `${k.oku} / ${k.total} okundu, ${k.ezb} ezberlendi.` : 'İmam Nevevî’nin Kırk Hadis’i: Arapçası ve Türkçesi, ezber takibi.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button>
   <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;
 }

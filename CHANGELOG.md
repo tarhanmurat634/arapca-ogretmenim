@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.23.0 (2026-12-13)
+- **📜 Kırk Hadis** (Rehber > Kırk Hadis): İmam Nevevî'nin Kırk Hadis'i (42 hadis), harekeli Arapça metni ve Türkçe çevirisiyle. Metinler açık bir kaynaktan (hadith-api, kamu malı) birebir alındı; `scripts/hadis.mjs` ile yeniden üretilebilir. Her hadiste kaynak (Buhârî, Müslim…), "Okudum" ve "Ezberledim" işaretleri, ezber için Arapçayı gizleme (dokununca açılır), büyük gösterim ve kopyalama. Listede ilerleme ve "Günün hadisi". Telefon sesi yok, yalnızca yazılı. Çeviri hoca kontrolü aşamasındadır; Lisanslar sayfasına kaynak eklendi.
+
 ## 2.22.0 (2026-12-13)
 - **🌴 Peygamberler soy ağacı** (Rehber > Dini eğitim): Kur'an'da adı geçen 25 peygamber, aralarındaki bağlarla birlikte bir ağaçta: Âdem'den Nûh'a, İbrâhim'e; İsmâil kolundan Hz. Muhammed'e ﷺ, İshâk ve Ya'kûb kolundan İsrâiloğulları peygamberlerine. Düz çizgi baba-oğul, kesik çizgi aradan nesiller geçtiğini, noktalı çizgi kardeş, yeğen ya da aynı dönemi gösterir. Bir isme dokununca kısaca kim olduğu, soyu (Kur'an'da geçer / rivayetlere göre / kesin bilgi yok etiketiyle), gönderildiği yer ve verilen kitap görünür. Soy bağı kesin bilinmeyen 6 peygamber ayrı kutuda. Resim yok, yalnızca isimler; telefon sesi yok. Bilgiler hoca kontrolü aşamasındadır.
 
