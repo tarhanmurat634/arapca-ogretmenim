@@ -29,7 +29,7 @@ Beklenen sonuç: Herkes / 3+.
 Karar: **13 yaş ve üzeri** (13–15, 16–17, 18+). Uygulama sahibi onayladı.
 
 - 13 yaş altını seçmek Google Play'in Aileler politikasını devreye sokar (ek şartlar, ek inceleme). Uygulama çocuklara da zarar vermez; ama yayın sürecini sadeleştirmek için önce 13+ ile başlamak önerilir.
-- "Uygulama çocukların ilgisini çekebilir mi?" sorusu çıkarsa: **Hayır** (yetişkin ve gençlere yönelik dil öğrenme ve dini rehber).
+- "Uygulama çocukların ilgisini çekebilir mi?" sorusu çıkarsa: önceden **Hayır** önerilmişti. 2.11–2.19'da eklenen el işi, aile yarışması ve kardeş profilleri (çocuk simgeleriyle) yüzünden bu cevap artık tartışmalı; **karar uygulama sahibinin**. "Evet" denirse Google uygulamayı Aileler politikasına göre de inceleyebilir.
 
 
 ## 6. Veri güvenliği (Data safety)
@@ -53,6 +53,8 @@ Uygulamanın kendi kodu veri toplamaz ve göndermez: sunucu, analitik, reklam ve
 Notlar:
 
 - **Konuşma tanıma:** Telefonun kendi konuşma tanıma hizmeti (Google uygulaması) tarafından yapılır. Ses bu hizmete gider; uygulama sesi almaz, saklamaz, göndermez. Bu nedenle "Ses kayıtları" işaretlenmez.
+- **Kendi sesini kaydet (2.17.0):** Kayıt yalnızca uygulama açıkken telefonun belleğinde durur; dosyaya yazılmaz, telefondan çıkmaz. Google'ın tanımına göre telefondan çıkmayan veri "toplanmış" sayılmaz; "Ses kayıtları" yine **Hayır**.
+- **Ana ekran kutucuğu ve kardeş profilleri:** Veriler yalnızca telefonda; beyan değişmez.
 - **Android yedeği:** `allowBackup="true"`. Bu, kullanıcının kendi Google yedeğidir; beyan gerektirmez.
 - **Hafız sesi eklenirse:** ses dosyaları everyayah.com'dan indirilir; kullanıcıdan veri gönderilmez, beyan değişmez. Gizlilik politikasına bir satır eklenir.
 
@@ -62,7 +64,7 @@ Uygulama reklam kimliği kullanıyor mu? **Hayır.** (1.13.1 paketinin izin list
 
 ## 7. İzin beyanları
 
-Paketteki izinler (1.13.1 APK'sından okundu, 12 Aralık 2026): INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, VIBRATE, WAKE_LOCK. Hassas izinlerden yalnızca aşağıdakiler beyan ister.
+Paketteki izinler (1.13.1 APK'sından okundu, 12 Aralık 2026; 2.17.0'da MODIFY_AUDIO_SETTINGS eklendi): INTERNET, ACCESS_NETWORK_STATE, RECORD_AUDIO, MODIFY_AUDIO_SETTINGS, POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, VIBRATE, WAKE_LOCK. Hassas izinlerden yalnızca aşağıdakiler beyan ister.
 
 ### Tam saatli alarm (SCHEDULE_EXACT_ALARM)
 
@@ -81,7 +83,7 @@ Play Console > Uygulama içeriği > Ön plan servisi izinleri bölümünde:
 
 ### Mikrofon (RECORD_AUDIO)
 
-Ayrı beyan istenmez. Gizlilik politikasında açıklandı.
+Ayrı beyan istenmez. Gizlilik politikasında açıklandı (konuşma tanıma ve "Kendi sesini kaydet"). MODIFY_AUDIO_SETTINGS sıradan bir izindir, kullanıcıya sorulmaz.
 
 ### Bildirim (POST_NOTIFICATIONS), açılışta başlatma (RECEIVE_BOOT_COMPLETED)
 

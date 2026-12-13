@@ -22,6 +22,7 @@ KONUŞARAK ÖĞRENİN
 • Kısa dilbilgisi dersleri: zamirler, eril ve dişil, isim cümlesi, çoğul, geçmiş ve şimdiki zaman, emir
 • Fasih Arapçanın yanında Mısır ve Şam ağzıyla günlük konuşma tarzı
 • Arapça harfler, harekeler, hece tablosu, kelime okuma ve yaz-boz tahtasında yazma
+• Kendi sesinizi kaydedip örnekle karşılaştırın (kayıt hiçbir yere gönderilmez)
 
 KONUŞARAK ÇEVİRİ
 • Türkçe, Arapça ve İngilizce arasında konuşarak ya da yazarak çeviri
@@ -40,7 +41,10 @@ REHBER
 • Sureler (Fâtiha, Yâsîn, Mülk, Amme cüzü): Arapça metin, Türkçe okunuş, kelime anlamları ve ezber modları
 • Dualar: namaz duaları ve kunut, namaz tesbihatı (sayaçlı), günlük dualar, umre ve hac duaları, hatim duası
 • Umre ve hac rehberi: adım adım yapılışı, hazırlık listesi, yolculukta lazım olacak Arapça cümleler, tur sayacı ve "Benim kartım"
-• Namaz vakitleri
+• Namaz nasıl kılınır (mezheplere göre), "Namazda ne diyorum?" ile namaz sözlerinin kelime kelime anlamı, müezzinlik
+• Esmâ-ül Hüsnâ, hatim planı, kaza namazı ve oruç takibi, kıble yönü
+• Dini eğitim: bilgi yarışması, bulmaca, hafıza oyunu, aile yarışması, evde yapılacak el işleri
+• Namaz vakitleri ve ana ekran kutucuğu (sıradaki vakit ve günün kelimesi)
 • Zekât ve fitre bilgisi, zekât hesaplama
 
 KOLAY ULAŞIM
@@ -51,6 +55,7 @@ KOLAY ULAŞIM
 • Reklam yok, üyelik yok, hesap açmak gerekmez
 • İlerlemeniz yalnızca telefonunuzda saklanır; istediğiniz zaman yedekleyebilirsiniz
 • Büyük yazı ve koyu tema seçenekleri
+• Aynı telefonu kullanan kardeşler için ayrı profiller
 
 Dini bilgiler genel bilgilendirme içindir. Bir şüpheniz olursa bir din görevlisine danışın.
 

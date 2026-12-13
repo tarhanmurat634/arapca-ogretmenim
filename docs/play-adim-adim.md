@@ -26,9 +26,9 @@ Play Console > **Uygulama oluştur**:
 2. Uygulama erişimi: Tüm işlevler kısıtlama olmadan kullanılabilir.
 3. Reklamlar: Hayır.
 4. İçerik derecelendirmesi: anket (Eğitim kategorisi, her şeye Hayır). E-posta: destek adresi.
-5. Hedef kitle: 13–15, 16–17, 18 ve üzeri. Çocukların ilgisini çeker mi: Hayır.
+5. Hedef kitle: 13–15, 16–17, 18 ve üzeri. "Çocukların ilgisini çeker mi?" sorusu: sizin kararınız (bkz. `play-beyanlar.md` 5. madde).
 6. Haber uygulaması: Hayır. Devlet uygulaması: Hayır. Finans ve sağlık özellikleri: Yok.
-7. Veri güvenliği: 6. maddedeki cevaplar (ML Kit teşhis verisi ve cihaz kimlikleri, analiz amaçlı, şifreli, paylaşılmıyor).
+7. Veri güvenliği: 6. maddedeki cevaplar (ML Kit teşhis verisi ve cihaz kimlikleri, analiz amaçlı, şifreli, paylaşılmıyor). Ses kayıtları: Hayır (kendi sesini kaydetme özelliğinde ses telefondan çıkmaz).
 8. Reklam kimliği: Hayır.
 9. Ön plan servisi: Medya oynatma, 7. maddedeki açıklama. Video istenirse: Rehber > Hatırlatmalar ve alarmlar > "⏰ Alarmı dene" ile alarmı çalıp "Sustur" ile durdurmayı telefonun ekran kaydıyla çekin, YouTube'a "liste dışı" yükleyip bağlantıyı yapıştırın.
 10. Tam saatli alarm izni sorulursa: "Kullanıcının kurduğu alarm ve hatırlatmalar".
