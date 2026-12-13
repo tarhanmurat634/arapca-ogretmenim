@@ -20,12 +20,25 @@ test('nisap altı: zekât düşmez', () => {
   assert.equal(r.amount, 0);
 });
 
-test('nisap üstü: kırkta bir, borç düşülür, ayar çevrilir', () => {
+test('nisap üstü: kırkta bir, borç düşülür; fiyatı yazılmayan cins has altından tahmin edilir', () => {
   const r = Z.calc({ price: '3000', cash: '300000', g22: '100', debt: '50000' });
   assert.ok(Math.abs(r.goldGr - 91.6) < 1e-9);
-  assert.ok(Math.abs(r.net - (300000 + 91.6 * 3000 - 50000)) < 1e-6);
+  const g22 = 100 * 3000 * 0.916 / 0.995;
+  assert.ok(Math.abs(r.goldTl - g22) < 1e-6); assert.deepEqual(r.tahmini, ['22 ayar altın (bilezik vb.)']);
+  assert.ok(Math.abs(r.net - (300000 + g22 - 50000)) < 1e-6);
   assert.equal(r.due, true);
   assert.ok(Math.abs(r.amount - r.net * 0.025) < 1e-9);
+});
+
+test('her altın cinsi kendi fiyatıyla hesaplanır', () => {
+  const r = Z.calc({ price: '3.000', g24: '10', g22: '20', p22: '2.950', q: '4', pq: '4.900', a: '1', pa: '20.500,50' });
+  assert.ok(Math.abs(r.goldTl - (10 * 3000 + 20 * 2950 + 4 * 4900 + 20500.5)) < 1e-6);
+  assert.deepEqual(r.tahmini, [], '24 ayar has fiyatla, diğerleri kendi fiyatıyla');
+  assert.ok(Math.abs(r.goldGr - (10 * 0.995 + 20 * 0.916 + 4 * 1.754 * 0.916 + 7.216 * 0.916)) < 1e-9);
+  assert.equal(r.nisap, 80.18 * 3000, 'nisap has altın fiyatıyla');
+  // fiyatsız cins varsa söylenir
+  assert.deepEqual(Z.calc({ price: '3000', y: '2', t: '1', pt: '19000' }).tahmini, ['Yarım altın']);
+  assert.equal(new Set(Z.TURLER.map(t => t.k)).size, Z.TURLER.length); assert.equal(new Set(Z.TURLER.map(t => t.pk)).size, Z.TURLER.length);
 });
 
 test('çeyrek altın adedi gram altına çevrilir', () => {

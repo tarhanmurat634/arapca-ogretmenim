@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.27.2 (2026-12-13)
+- **Zekât hesabında her altın cinsinin kendi fiyatı**: 24 ayar (has), 22 ayar (bilezik vb.), 18 ayar, 14 ayar, çeyrek, yarım, tam ve yeni eklenen Ata (Cumhuriyet) altını için miktar ve “1 gram / 1 adet fiyatı” ayrı ayrı yazılır; altınların değeri her cinsin kendi fiyatıyla hesaplanır. Has altın fiyatı nisap için gereklidir. Fiyatı boş bırakılan cins has altın fiyatından ayarına ve ağırlığına göre tahmin edilir; kutuda tahmini fiyat (≈) görünür ve sonuçta hangi cinslerin tahmin edildiği yazılır. Daha önce yazdığınız değerler korunur.
+- Sanal telefon testinde bildirimdeki zikir düğmesinin gönderdiği komut gerçekten çalıştırılıp sayının arttığı ve uygulamaya aktarıldığı denetleniyor.
+
 ## 2.27.1 (2026-12-13)
 - Bildirimden zikir: sayı artık düğmenin üstünde yazıyor (“📿 +1 Sübhânallah · 28/33”); dar telefonlarda başlık satırında kesiliyordu. Sanal telefon testinde düğmeye ekranda gerçekten basılıyor.
 - **Yaz-boz tahtası yazıyı denetliyor** (Harf ve Kelime): “Bitti”ye basınca yazınız soluk örnekle karşılaştırılır. Ufak kaymalar, eğrilik, büyük ya da küçük yazmak sorun değildir: güzel yazıya “Maşallah! / Aferin!” denir; biraz özensizse yine sayılır ve “Aferin! Biraz daha özenle daha iyisini de yapabilirsin” denir. Ters, bambaşka bir harf, karalama ya da yarım bırakılmış yazı sayılmaz: “Olmadı, tekrar deneyin” denir, sonraki harfe geçilmez; üç denemeden sonra nasıl yazılacağı söylenir. “Ezberden yaz”da pay biraz daha geniştir. Serbest çizimde denetim yoktur. Denetim telefonda yapılır, internet kullanmaz. 28 harf ve örnek kelimelerle denendi: iz sürülen, kaydırılan, titrek ve küçük yazılar geçti; karalama ve tek çizgi hiç geçmedi; ters ya da baş aşağı yazılar çoğunlukla reddedildi (elif gibi iki yanı aynı harfler hariç).

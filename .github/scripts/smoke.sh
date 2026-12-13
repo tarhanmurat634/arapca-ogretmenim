@@ -91,16 +91,14 @@ if [ -n "$PID" ]; then
   timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))"
   sleep 2
   adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah · 5/33" && echo "SMOKE: ZİKİR DÜĞMESİ VAR (5/33)" || echo "SMOKE: HATA zikir düğmesi yok"
+  # Düğmeye basmak: bildirimdeki düğmenin gönderdiği aynı komut iki kez gönderilir (geri sayım ekranı hiç durmadığı için
+  # ekran okuyucu düğmeyi bulamıyor). Sayı bildirimde 5 → 7 olmalı, uygulamaya 2 aktarılmalı.
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const A=window.capacitorExports.registerPlugin('AoWidget');await A.zikirDene();await new Promise(r=>setTimeout(r,1500));await A.zikirDene();return 'basıldı'})()"
+  sleep 3
+  adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah · 7/33" && echo "SMOKE: BİLDİRİMDE ZİKİR SAYILDI (5 → 7)" || echo "SMOKE: HATA bildirimde zikir sayılmadı"
+  ZK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))")
+  echo "bekleyen: $ZK"; echo "$ZK" | grep -qw "2" && echo "SMOKE: ZİKİR UYGULAMAYA AKTARILDI (2)" || echo "SMOKE: HATA zikir uygulamaya aktarılmadı"
   adb shell cmd statusbar expand-notifications; sleep 2
-  adb shell uiautomator dump /data/local/tmp/ui.xml || true
-  ZB=$(adb shell cat /data/local/tmp/ui.xml | grep -o '<node[^>]*>' | grep -i 'text="[^"]*+1 [^"]*"' | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -o '[0-9]*' | tr '\n' ' ')
-  echo "zikir düğmesi: $ZB"
-  if [ -n "$ZB" ]; then
-    set -- $ZB; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2; adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 2
-    adb shell dumpsys notification --noredact | grep -q "+1 Sübhânallah · 7/33" && echo "SMOKE: BİLDİRİMDE ZİKİR SAYILDI (5 → 7)" || echo "SMOKE: HATA bildirimde zikir sayılmadı"
-    ZK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "import('/js/widget.js').then(W=>W.zikir({on:true,ad:'Sübhânallah',n:5,h:33,tit:true}))")
-    echo "bekleyen: $ZK"; echo "$ZK" | grep -qw "2" && echo "SMOKE: ZİKİR UYGULAMAYA AKTARILDI (2)" || echo "SMOKE: HATA zikir uygulamaya aktarılmadı"
-  else echo "SMOKE: BİLGİ zikir düğmesine ekranda ulaşılamadı (bildirim kapalı görünümde olabilir)"; fi
   adb exec-out screencap -p > vakit.png
   echo "VAKIT-PNG-BASLA"; base64 -w 0 vakit.png; echo; echo "VAKIT-PNG-BITTI"
   adb shell cmd statusbar collapse

@@ -36,6 +36,12 @@ public class WidgetPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** Deneme: bildirimdeki "+1" düğmesine basılmış gibi aynı PendingIntent'i gönderir (sanal telefon testi). */
+    @PluginMethod
+    public void zikirDene(PluginCall call) {
+        try { VakitBildirim.zikirPi(getContext()).send(); call.resolve(); } catch (Exception e) { call.reject(e.getMessage()); }
+    }
+
     /** Sürekli vakit bildirimi: surekli({ on }) açar/kapatır; { on, izin } döner (izin: telefon bildirim gösterebiliyor mu). */
     @PluginMethod
     public void surekli(PluginCall call) {

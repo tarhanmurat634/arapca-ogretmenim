@@ -63,6 +63,11 @@ public class VakitBildirim extends BroadcastReceiver {
             if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE)); else v.vibrate(ms);
         } catch (Exception e) { }
     }
+    /** Bildirimdeki "+1" düğmesinin gönderdiği (sanal telefon testi de aynısını gönderir). */
+    static PendingIntent zikirPi(Context c) {
+        Intent zi = new Intent(c, VakitBildirim.class).setAction(ZIKIR);
+        return PendingIntent.getBroadcast(c, 7203, zi, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
     /** "28/33 · 1 tur" gibi (uygulamadaki Zikirmatik'le aynı sayım). */
     static String zikirYazi(int top, int h) {
         if (h <= 0) return String.valueOf(top);
@@ -135,8 +140,7 @@ public class VakitBildirim extends BroadcastReceiver {
             int top = zp.getInt(ZK_N, 0) + zp.getInt(ZK_EK, 0);
             String ad = zp.getString(ZK_AD, "Zikir");
             // Sayı düğmenin üstünde (başlık satırı dar telefonda kesiliyordu)
-            Intent zi = new Intent(c, VakitBildirim.class).setAction(ZIKIR);
-            b.addAction(0, "📿 +1 " + ad + " · " + zikirYazi(top, zp.getInt(ZK_H, 0)), PendingIntent.getBroadcast(c, 7203, zi, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
+            b.addAction(0, "📿 +1 " + ad + " · " + zikirYazi(top, zp.getInt(ZK_H, 0)), zikirPi(c));
         }
         try { nm.notify(NID, b.build()); } catch (SecurityException e) { android.util.Log.w("AoVakit", "Bildirim izni yok"); }
 

@@ -9,6 +9,7 @@ import * as H from './harf.js';
 import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
+import * as ZKT from './zekat.js';
 import * as HT from './hatim.js';
 import * as AF from './aile.js';
 import * as KR from './kayit.js';
@@ -970,7 +971,8 @@ document.addEventListener('input', e => {
   else if (e.target.id === 'prName') ui.pr.name = e.target.value;
   else if (e.target.id === 'kkq') { ui.kk.q = e.target.value; const r = $('#kkRes'); if (r) r.innerHTML = V.kokRes(data.kok, ui.kk.q); }
   else if (e.target.dataset.afn) { const f = ui.af; if (f.names) f.names[+e.target.dataset.afn] = e.target.value; }
-  else if (e.target.dataset.zf) { S.zk[e.target.dataset.zf] = e.target.value; save(); const r = $('#zkRes'); if (r) r.innerHTML = V.zekatRes(S); }
+  else if (e.target.dataset.zf) { S.zk[e.target.dataset.zf] = e.target.value; save(); const r = $('#zkRes'); if (r) r.innerHTML = V.zekatRes(S);
+    if (e.target.dataset.zf === 'price') { const pr = ZKT.num(e.target.value); document.querySelectorAll('[data-zest]').forEach(x => { const t = ZKT.TURLER.find(y => y.k === x.dataset.zest); if (t) x.placeholder = pr ? '≈ ' + Math.round(ZKT.tahmin(t, pr)).toLocaleString('tr-TR') : 'Fiyat'; }); } }
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
 });
 document.addEventListener('keydown', e => {

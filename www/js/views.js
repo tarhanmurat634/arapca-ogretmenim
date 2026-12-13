@@ -615,8 +615,10 @@ export function vakit(c) {
 /** Zekât hesap sonucu (yazarken yalnızca bu kısım yenilenir). */
 export function zekatRes(S) {
   const r = Z.calc(S.zk || {});
-  if (!r.price) return '<p class="muted">Hesap için önce gram altın fiyatını yazın.</p>';
-  return `<div class="row"><span class="grow">Toplam varlık</span><b>${Z.tl(r.total)}</b></div>
+  if (!r.price) return '<p class="muted">Hesap için önce has (24 ayar) gram altın fiyatını yazın; nisap onunla hesaplanır.</p>';
+  return `${r.goldTl ? `<div class="row"><span class="grow">Altınlarınızın değeri</span><b>${Z.tl(r.goldTl)}</b></div>` : ''}
+  ${r.tahmini.length ? `<p class="muted" style="font-size:13px;margin:2px 0 6px">⚠️ Fiyatını yazmadığınız cinsler has altın fiyatından tahmin edildi: ${esc(r.tahmini.join(', '))}. Kuyumcunun söylediği fiyatı yazarsanız hesap daha doğru olur.</p>` : ''}
+  <div class="row"><span class="grow">Toplam varlık</span><b>${Z.tl(r.total)}</b></div>
   <div class="row"><span class="grow">Borçlar düşülünce</span><b>${Z.tl(r.net)}</b></div>
   <div class="row"><span class="grow">Nisap (${Z.NISAP_GR.toLocaleString("tr-TR")} gr altın)</span><b>${Z.tl(r.nisap)}</b></div>
   <div class="zres ${r.due ? 'ok' : ''}">${r.due ? `Verilecek zekât<br><b>${Z.tl(r.amount)}</b><small>Net varlığınızın kırkta biri</small>` : 'Varlığınız nisap miktarının altında; zekât düşmüyor.'}</div>`;
@@ -630,8 +632,11 @@ export function zekat(c) {
   const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
   if (tab === 'bilgi') return head + warn + d.sections.map((s, i) => `<details class="card info"${i === 0 ? ' open' : ''}><summary><b>${esc(s.icon)} ${esc(s.title)}</b></summary><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
   const f = (k, label, hint = '') => `<label class="zf"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input inputmode="decimal" data-zf="${k}" value="${esc(v[k] || '')}" placeholder="0"></label>`;
-  return head + warn + `<div class="card">${f('price', 'Gram altın fiyatı (TL)', 'Güncel fiyatı kuyumcudan ya da bankadan öğrenin')}</div>
-  <h2>Altın</h2><div class="card">${Z.AYAR.map(([a]) => f('g' + a, a + ' ayar altın (gram)')).join('')}${Z.COINS.map(([k, n]) => f(k, n + ' (adet)')).join('')}</div>
+  const pr = Z.num(v.price), est = t => pr ? '≈ ' + Math.round(Z.tahmin(t, pr)).toLocaleString('tr-TR') : 'Fiyat';
+  const gold = t => `<div class="zg"><b>${esc(t.ad)}</b><label><small>Kaç ${t.birim}?</small><input inputmode="decimal" data-zf="${t.k}" value="${esc(v[t.k] || '')}" placeholder="0" aria-label="${esc(t.ad)}: kaç ${t.birim}"></label>
+    <label><small>1 ${t.birim} fiyatı (TL)</small><input inputmode="decimal" data-zf="${t.pk}" value="${esc(v[t.pk] || '')}" placeholder="${t.pk === 'price' ? '0' : est(t)}" data-zest="${t.pk === 'price' ? '' : t.k}" aria-label="${esc(t.ad)}: 1 ${t.birim} fiyatı"></label></div>`;
+  return head + warn + `<h2>Altın</h2><p class="muted" style="font-size:14px;margin-top:-6px">Her cinsin fiyatı farklıdır (ayar, işçilik). Güncel alış fiyatlarını kuyumcudan ya da bankadan öğrenip her birine ayrı yazın. Has altın fiyatı nisap için gereklidir; boş bıraktığınız fiyatlar ondan tahmin edilir.</p>
+  <div class="card">${Z.TURLER.map(gold).join('')}</div>
   <h2>Para ve diğer varlıklar</h2><div class="card">${f('cash', 'Nakit ve bankadaki para (TL)')}${f('fx', 'Döviz (TL karşılığı)')}${f('trade', 'Ticaret malları (TL)', 'Satmak için alınmış mallar')}${f('recv', 'Alacaklar (TL)', 'Geri alınması beklenen')}</div>
   <h2>Borçlar</h2><div class="card">${f('debt', 'Ödenmesi gereken borçlar (TL)')}</div>
   <h2>Sonuç</h2><div class="card" id="zkRes">${zekatRes(S)}</div>
