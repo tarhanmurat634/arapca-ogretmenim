@@ -371,9 +371,28 @@ export function imsakiye(c) {
     <div class="imwrap"><table class="imt"><thead><tr><th>Gün</th><th>Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam<br><small>iftar</small></th><th>Yatsı</th></tr></thead>
     <tbody>${rows.map(x => `<tr${x.n === nowNo ? ' class="bugun"' : ''}><td>${x.n}</td><td class="imd">${short(x.d)}</td>${x.t.map((v, k) => `<td${k === 0 || k === 4 ? ' class="imk"' : ''}>${P.hm(ct, v.at)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <div class="btns" style="justify-content:center"><button class="btn gold" id="imShare">📤 Resim olarak paylaş</button><button class="btn alt" id="imCopy">📋 Metni kopyala</button></div>
+    ${hy === (def && def.hy) ? imAlarm(S) : ''}${imOruc(S, r, today)}
     <div class="card"><b>Ramazan’ın 1. günü</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Başlangıç günü hicri takvim hesabıdır (Umm al-Qura). Diyanet’in ilan ettiği günle karşılaştırın; farklıysa bir gün kaydırın.</p>
       <div class="seg"><button data-ima="-1" aria-pressed="${r.adj === -1}">Bir gün önce</button><button data-ima="0" aria-pressed="${r.adj === 0}">Hesaplanan</button><button data-ima="1" aria-pressed="${r.adj === 1}">Bir gün sonra</button></div></div>
     <p class="muted" style="font-size:14px">Vakitler internetsiz, Diyanet yöntemiyle telefonda hesaplanır; resmî imsakiyeden 1-2 dakika farklı olabilir. İmsak vaktinde sahur biter, akşam ezanıyla iftar edilir.</p>`;
+}
+
+function imAlarm(S) {
+  const a = IM.al(S);
+  return `<div class="card imal"><b>⏰ Sahur alarmı ve iftar bildirimi</b>
+    <p class="muted" style="margin:4px 0 8px;font-size:14px">Ramazan boyunca her gün imsaktan önce, siz susturana kadar çalar. Şehir ya da başlangıç günü değişirse kendiliğinden yeniden kurulur.</p>
+    <div class="seg"><button data-ias="1" aria-pressed="${a.on}">Açık</button><button data-ias="0" aria-pressed="${!a.on}">Kapalı</button></div>
+    ${a.on ? `<p style="margin:8px 0 4px">İmsaktan kaç dakika önce çalsın?</p><div class="seg">${IM.DK.map(k => `<button data-iad="${k}" aria-pressed="${a.dk === k}">${k} dk</button>`).join('')}</div>
+    <label class="row" style="gap:8px;margin-top:8px"><input type="checkbox" id="imIftar"${a.iftar ? ' checked' : ''}> Akşam ezanı vaktinde iftar bildirimi de gelsin</label>` : ''}</div>`;
+}
+function imOruc(S, r, today) {
+  const y = IM.kazaYil(r), R = KZ.ram(S, y), n = KZ.ramSay(S, y), yeni = n.kaza - ((KZ.get(S).ramEk || {})[y] || 0);
+  return `<div class="card"><b>🌙 Oruç takvimim</b>
+    <p class="muted" style="margin:4px 0 8px;font-size:14px">Güne dokunun: bir kez ✓ tuttum, iki kez ✗ tutamadım, üç kez boş. Kaza takibindeki “Ramazan ${y}” takvimiyle aynıdır.</p>
+    <div class="kzg">${Array.from({ length: r.days }, (_, d) => { const v = R[d], k = IM.addDays(r.start, d), ileri = k > today;
+      return `<button class="kzd${v === 1 ? ' ok' : v === 2 ? ' bad' : ''}" data-imo="${d}"${ileri ? ' disabled' : ''} aria-label="${d + 1}. gün${v === 1 ? ', tuttum' : v === 2 ? ', tutamadım' : ''}">${d + 1}<span>${v === 1 ? '✓' : v === 2 ? '✗' : ''}</span></button>`; }).join('')}</div>
+    <p style="margin:8px 0 0">✓ ${n.tuttu} gün tuttunuz${n.kaza ? ` · ✗ ${n.kaza} gün tutamadınız` : ''}</p>
+    ${yeni > 0 ? `<div class="btns"><button class="btn gold" id="imRamEkle">Tutamadığım ${yeni} günü kaza borcuma ekle</button></div>` : ''}</div>`;
 }
 
 /* ---------- Kırk Hadis (hadis.js; data/rehber/hadis.json). Yalnızca yazılı; telefon sesi yok. ---------- */

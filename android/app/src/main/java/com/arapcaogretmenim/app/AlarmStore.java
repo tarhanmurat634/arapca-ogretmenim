@@ -56,6 +56,8 @@ public final class AlarmStore {
 
     /** Bir sonraki çalma zamanı (ms). days: 0 = Pazar ... 6 = Cumartesi. Yoksa -1. */
     static long next(JSONObject a, long now) {
+        // Tek seferlik alarm (ör. sahur): "at" = çalma anı (ms). Geçtiyse kurulmaz.
+        if (a.has("at")) { long at = a.optLong("at", -1); return at > now ? at : -1; }
         JSONArray days = a.optJSONArray("days");
         if (days == null || days.length() == 0) return -1;
         for (int off = 0; off <= 7; off++) {

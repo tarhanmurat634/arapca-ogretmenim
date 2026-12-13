@@ -86,17 +86,26 @@ export async function syncStudy(S) {
 }
 
 /** Alarmları yeniden kurar. Tam saatte çalması için telefon "Alarmlar ve hatırlatıcılar" iznini sorabilir. */
-export async function syncAlarms(S, removed = []) {
+// oruc: imsakiye.js plan() sonucu { sahur: [{id,n,at,title,body}], iftar: [...] }; oIds: iptal edilecek eski bildirimler.
+export async function syncAlarms(S, removed = [], oruc = { sahur: [], iftar: [] }, oIds = []) {
   if (!LN) return;
   try {
-    await cancel(N.alarmIds(S.alarms.concat(removed)));
+    await cancel(N.alarmIds(S.alarms.concat(removed)).concat(oIds));
+    const once = n => ({ id: n.id, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true } });
+    let sahurLN = [];
     // Önce susturana kadar çalan alarm; telefon tarafı yoksa ya da hata verirse eski yöntem (tek bildirim).
-    if (RA) try { await RA.set({ alarms: N.ringList(S.alarms) }); return; } catch (e) { logError('Çalan alarm kurulamadı: ' + e.message); }
-    const list = N.alarmNotifs(S.alarms);
-    if (!list.length) return;
+    let rang = false;
+    if (RA) try {
+      const sahur = oruc.sahur.map(n => ({ id: n.id, at: n.at.getTime(), title: n.title, body: n.body + ' · Susturmak için dokunun' }));
+      await RA.set({ alarms: N.ringList(S.alarms).concat(sahur) }); rang = true;
+    } catch (e) { logError('Çalan alarm kurulamadı: ' + e.message); }
+    if (!rang) sahurLN = oruc.sahur.map(n => once({ ...n, id: n.ln }));
+    const list = rang ? [] : N.alarmNotifs(S.alarms), extra = sahurLN.concat(oruc.iftar.map(once));
+    if (!list.length && !extra.length) return;
     if ((await LN.checkPermissions()).display !== 'granted') return;
     // Tam saat izni yoksa eklenti her seferinde ayar ekranını açmasın: izin varsa tam, yoksa esnek kurulur.
     const exact = await exactOk();
-    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { on: { weekday: n.weekday, hour: n.hour, minute: n.minute }, allowWhileIdle: true }, isExactNotification: exact })) });
+    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { on: { weekday: n.weekday, hour: n.hour, minute: n.minute }, allowWhileIdle: true }, isExactNotification: exact }))
+      .concat(extra.map(n => ({ ...n, isExactNotification: exact }))) });
   } catch (e) { logError('Alarm kurulamadı: ' + e.message); }
 }

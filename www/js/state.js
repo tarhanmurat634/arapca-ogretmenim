@@ -46,7 +46,7 @@ export const DEFAULTS = () => ({
   anlam: {},    // Namazda ne diyorum?: söz id -> { best, n }
   anlamK: {},   // Namazda ne kadar anlıyorum: doğru bilinen kelime anahtarı -> 1
   zikir: {},    // Zikirmatik (zikir.js): { id, hedef, n: {zikir: sayı}, top: {zikir: toplam}, gun: {gün: toplam} }
-  imsakiye: {}, // İmsakiye (imsakiye.js): { adj: {hicri yıl: -1|1} } Ramazan başlangıcını bir gün kaydırma
+  imsakiye: {}, // İmsakiye (imsakiye.js, profiller ortak): { adj: {hicri yıl: -1|1} başlangıç kaydırma, al: { on, dk, iftar } sahur alarmı }
   hadis: {},    // Kırk Hadis (hadis.js): { oku: {no: gün}, ezb: {no: gün} }
   kok: {},      // Kök ağacı (kok.js): { seen: {kök id: 1}, best, n }
   aile: {},     // Aile yarışması (aile.js): { names, n, seen }
@@ -134,7 +134,7 @@ export const PROF_KEY = 'ao.profiller';
 export const PROF_MAX = 6;
 export const ICONS = ['🧒', '👧', '👦', '👩', '👨', '🧕', '👵', '👴'];
 /** Telefonun ortak ayarları: profil değişince de aynı kalır (alarmlar, şehir, ses, görünüm). */
-export const SHARED = ['city', 'alarms', 'remind', 'voice', 'rate', 'theme', 'fs', 'fx', 'mezhep', 'vakitBar'];
+export const SHARED = ['city', 'alarms', 'remind', 'voice', 'rate', 'theme', 'fs', 'fx', 'mezhep', 'vakitBar', 'imsakiye'];
 const pKey = id => 'ao.profil.' + id;
 
 export function profiles() {

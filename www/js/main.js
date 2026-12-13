@@ -395,7 +395,7 @@ function zrPaint() {
 function imData() {
   const ct = S.city && P.city(data.cities, S.city); if (!ct) return null;
   const [y, m, d] = P.cityDay(ct), today = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, def = IM.current(S, today), r = IM.ramazan(S, ui.im.hy || (def && def.hy));
-  return r && { ct, r, rows: IM.rows(ct, r) };
+  return r && { ct, r, today, rows: IM.rows(ct, r) };
 }
 const hdItem = () => data.hadis && data.hadis.items.find(x => x.n === ui.hd.n);
 function kkQ(fresh) {
@@ -549,6 +549,7 @@ const actions = {
   kzOrucArti() { KZ.oruc(S, 1); save(); render(); },
   kzYPrev() { ui.kz.y--; render(); },
   kzYNext() { ui.kz.y++; render(); },
+  imRamEkle() { const x = imData(); if (!x) return; const n = KZ.ramEkle(S, IM.kazaYil(x.r)); save(); if (n) toast(n + ' gün kaza orucu borcunuza eklendi.'); render(); },
   kzRamEkle() { const n = KZ.ramEkle(S, ui.kz.y); save(); if (n) toast(n + ' gün kaza orucu borcunuza eklendi.'); render(); },
   anNext() { const q = ui.an.q; if (!q) return; if (q.i + 1 < q.ks.length) { q.i++; anQ(); render(); return; }
     q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
@@ -847,7 +848,10 @@ document.addEventListener('click', e => {
   else if (d.zrz) { ZK.pick(S, d.zrz); save(); render(); }
   else if (d.zrh != null) { ZK.setHedef(S, +d.zrh); save(); render(); }
   else if (d.imy) { ui.im.hy = +d.imy; render(); }
-  else if (d.ima != null) { const x = imData(); if (x) { IM.setAdj(S, x.r.hy, +d.ima); save(); render(); } }
+  else if (d.ima != null) { const x = imData(); if (x) { IM.setAdj(S, x.r.hy, +d.ima); save(); render(); syncAlarms(); } }
+  else if (d.ias != null) imAlarmOn(d.ias === '1');
+  else if (d.iad) { IM.al(S).dk = +d.iad; save(); render(); syncAlarms(); toast('Sahur alarmı imsaktan ' + d.iad + ' dakika önce çalacak.'); }
+  else if (d.imo != null) { const x = imData(); if (x) { const y = IM.kazaYil(x.r), v = KZ.cycle(S, y, +d.imo); if (v === 1) FX.feedback(S, true); save(); render(); } }
   else if (d.pg) { const x = data.peygamber && data.peygamber.items.find(p => p.id === d.pg); if (!x) return;
     const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = V.pgDetail(x);
     m.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-n]') || e.target === m) m.remove(); }); document.body.appendChild(m); m.querySelector('[data-n]').focus(); }
@@ -909,8 +913,8 @@ document.addEventListener('click', e => {
   else if (d.ustn != null) { ui.ust = +d.ustn; render(); const el = document.querySelector(`[data-ust="${ui.ust}"]`); if (el) el.scrollIntoView({ block: 'start' }); }
   else if (d.show) { const [sid, i, j] = d.show.split(':'), sec = data.umre && data.umre.sections.find(x => x.id === sid), it0 = sec && sec.items[+i], it = j != null ? it0 && it0.dua && it0.dua[+j] : it0; if (it) bigShow(`<div class="ar">${esc(it.ar)}</div>${it.tl ? `<div class="tl">${esc(it.tl)}</div>` : ''}<p>${esc(it.tr)}</p>`, it.ar); }
   else if (d.alday != null) { const i = +d.alday, a = ui.alDays; ui.alDays = a.includes(i) ? a.filter(x => x !== i) : a.concat(i); render(); }
-  else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else notify.syncAlarms(S); } }
-  else if (d.aldel) { const a = S.alarms.find(x => x.id === +d.aldel); if (a) confirmBox('“' + (a.label || 'Alarm') + ' ' + a.time + '” silinsin mi?', () => { S.alarms = S.alarms.filter(x => x !== a); save(); render(); notify.syncAlarms(S, [a]); }); }
+  else if (d.alon) { const a = S.alarms.find(x => x.id === +d.alon); if (a) { a.on = !a.on; save(); render(); if (a.on) alarmsOn(); else syncAlarms(); } }
+  else if (d.aldel) { const a = S.alarms.find(x => x.id === +d.aldel); if (a) confirmBox('“' + (a.label || 'Alarm') + ' ' + a.time + '” silinsin mi?', () => { S.alarms = S.alarms.filter(x => x !== a); save(); render(); syncAlarms([a]); }); }
   else if (d.onboard != null) { const n = $('#nm'); S.name = W.cleanName(n ? n.value : S.name); S.onboarded = true; save(); render(); window.scrollTo(0, 0); if (S.name) toast('Memnun olduk ' + S.name + '!'); }
   else if (d.peek) { const today = dayKey(); if (W.usePeek(S, d.peek, today, C.xpOn(S, today) >= S.goal)) { save(); render(); } else toast('Bugünkü bakma hakkınız bitti.'); }
   else if (d.share) { const R0 = T && T.result; if (d.share === 'level' && R0) doShare({ icon: '🎓', title: R0.levelUp + ' seviyesine geçtim!', sub: 'Arapça yolculuğumda yeni bir kapı açıldı.' }); else if (d.share === 'streak') doShare({ icon: '🔥', title: streak() + ' gündür her gün Arapça çalışıyorum!', sub: 'Serimi bozmuyorum.' }); else if (d.share === 'badges') doShare({ icon: '🏅', title: Object.keys(S.badges).length + ' rozet kazandım!', sub: 'Arapça öğrenirken hedeflerimi tutturuyorum.' }); }
@@ -964,7 +968,8 @@ document.addEventListener('keydown', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); const PR = store.profiles(); if (PR && S.name) store.editProfile(PR.active, S.name); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
-  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); }
+  else if (e.target.id === 'imIftar') { IM.al(S).iftar = e.target.checked; save(); syncAlarms(); toast(e.target.checked ? 'İftar bildirimi açıldı.' : 'İftar bildirimi kapatıldı.'); }
+  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); syncAlarms(); }
   else if (e.target.dataset.uchk) { if (e.target.checked) S.uchk[e.target.dataset.uchk] = 1; else delete S.uchk[e.target.dataset.uchk]; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
@@ -1078,9 +1083,29 @@ async function vakitBar(on) {
 }
 const widgetSync = () => { try { WG.sync(S.city && P.city(data.cities, S.city), openWords(), S.style); } catch (e) { store.logError('Kutucuk: ' + e.message); } };
 
+/** Alarmlar + İmsakiye'nin sahur alarmı ve iftar bildirimi birlikte kurulur (çalan alarm listesi tektir). */
+function syncAlarms(removed = []) {
+  let o = { sahur: [], iftar: [] };
+  try {
+    const ct = S.city && P.city(data.cities, S.city);
+    if (ct) { const [y, m, d] = P.cityDay(ct); o = IM.plan(S, ct, new Date(), `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`); }
+  } catch (e) { store.logError('Sahur alarmı: ' + e.message); }
+  return notify.syncAlarms(S, removed, o, IM.planIds());
+}
+
+async function imAlarmOn(on) {
+  const a = IM.al(S);
+  if (!on) { a.on = false; save(); render(); syncAlarms(); return toast('Sahur alarmı kapatıldı.'); }
+  if (!notify.available()) return toast('Sahur alarmı yalnızca Android uygulamasında çalar.');
+  if (!(await notify.ask())) return toast('Bildirim izni verilmedi; alarm çalmayacak.');
+  a.on = true; save(); render(); await syncAlarms();
+  const n = imData(), p = n && IM.plan(S, n.ct, new Date(), n.today);
+  toast(p && p.sahur.length ? `Sahur alarmı kuruldu: ${p.sahur.length} gün, imsaktan ${a.dk} dakika önce.` : 'Sahur alarmı açıldı.');
+}
+
 async function alarmsOn() {
   if (notify.available() && !(await notify.ask())) { toast('Bildirim izni verilmedi; alarm çalmayacak.'); return; }
-  notify.syncAlarms(S);
+  syncAlarms();
 }
 
 /* ---------- Başlangıç ---------- */
@@ -1115,12 +1140,12 @@ async function start() {
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);
   go(ok ? h : 'home');
   setTimeout(() => $('#splash').classList.add('hide'), 900);
-  notify.syncStudy(S); notify.syncAlarms(S); widgetSync(); WG.surekli(S.vakitBar);
+  notify.syncStudy(S); syncAlarms(); widgetSync(); WG.surekli(S.vakitBar);
   // Uygulamaya her dönüşte (ör. tam saat izni açıldıktan sonra) hatırlatma ve alarmlar yeniden kurulur.
   let lastSync = Date.now();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
-    lastSync = Date.now(); notify.syncStudy(S); notify.syncAlarms(S); widgetSync();
+    lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync();
     if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
   });
   tbGuide(false);

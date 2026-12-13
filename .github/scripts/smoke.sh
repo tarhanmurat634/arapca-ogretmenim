@@ -64,6 +64,19 @@ if [ -n "$PID" ]; then
   adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: ALARMI DENE ÇALIYOR" || echo "SMOKE: HATA Alarmı dene çalmadı"
   timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:0})"
   echo "$NOTI" | grep -q "CI, " && echo "SMOKE: HATIRLATMA GELDİ" || echo "SMOKE: HATA hatırlatma gelmedi"
+  # İmsakiye: tek seferlik (tarihli) sahur alarmı ve iftar bildirimi
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const at=new Date(Date.now()+40000);const m=await import('/js/notify.js');await m.syncAlarms({alarms:[]},[],{sahur:[{id:301,ln:2101,n:1,at,title:'🌙 CI sahur',body:'CI sahur alarmı'}],iftar:[{id:2001,n:1,at,title:'🌅 CI iftar',body:'CI iftar bildirimi'}]},[]);return at.toISOString()})()"
+  sleep 3
+  adb shell dumpsys alarm | grep -q "$PKG" && echo "SMOKE: SAHUR ALARMI KURULDU" || echo "SMOKE: HATA sahur alarmı kurulmadı"
+  sleep 60
+  NOTI=$(adb shell dumpsys notification --noredact)
+  echo "$NOTI" | grep -q "CI sahur" && echo "SMOKE: SAHUR ALARMI GELDİ" || echo "SMOKE: HATA sahur alarmı gelmedi"
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: SAHUR ALARMI ÇALIYOR" || echo "SMOKE: HATA sahur alarmı çalmıyor"
+  echo "$NOTI" | grep -q "CI iftar" && echo "SMOKE: İFTAR BİLDİRİMİ GELDİ" || echo "SMOKE: HATA iftar bildirimi gelmedi"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoAlarm').stop({id:301})"
+  sleep 2
+  adb shell dumpsys activity services $PKG | grep -q "AlarmService" && echo "SMOKE: HATA sahur alarmı durmadı" || echo "SMOKE: SAHUR ALARMI SUSTURULDU"
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const m=await import('/js/notify.js');await m.syncAlarms({alarms:[]},[],{sahur:[],iftar:[]},[2001,2101]);return 'temiz'})()"
   echo "$NOTI" | grep -A3 "pkg=$PKG" | head -20
   # Sürekli vakit bildirimi: şehirle veri verilir, açılır; panelde sessiz ve sürekli durmalı, kapatınca kalkmalı.
   VB=$(timeout 45 node .github/scripts/cdp.mjs 9222 "(async()=>{const W=await import('/js/widget.js'),P=await import('/js/prayer.js');const cs=await (await fetch('/data/cities.json')).json();const ws=await (await fetch('/data/words.json')).json();await W.sync(P.city(cs,cs[0][0]),ws.slice(0,20),'fasih');return await W.surekli(true)})()")

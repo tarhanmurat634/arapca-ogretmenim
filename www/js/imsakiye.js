@@ -55,3 +55,32 @@ export function countdown(c, r, now = new Date(), today) {
 }
 /** Tarih yazısı: "8 Şubat Pzt" */
 export const tarih = (k, opt = { day: 'numeric', month: 'long', weekday: 'short' }) => new Date(ms(k)).toLocaleDateString('tr-TR', { ...opt, timeZone: 'UTC' });
+
+/* ---------- Sahur alarmı ve iftar bildirimi (S.imsakiye.al) ---------- */
+export const DK = [15, 30, 45, 60, 90];
+export const SAHUR_ID = 300;   // çalan alarm kimliği: 300 + gün (AlarmStore bildirimi 7000 + id)
+export const IFTAR_LN = 2000;  // iftar bildirimi: 2000 + gün
+export const SAHUR_LN = 2100;  // çalan alarm yoksa sahur bildirimi: 2100 + gün
+export function al(S) {
+  if (!S.imsakiye || typeof S.imsakiye !== 'object') S.imsakiye = {};
+  const a = S.imsakiye.al && typeof S.imsakiye.al === 'object' ? S.imsakiye.al : (S.imsakiye.al = {});
+  a.on = !!a.on; a.iftar = a.iftar !== false; if (!DK.includes(a.dk)) a.dk = 45;
+  return a;
+}
+/** Kurulacak sahur alarmları ve iftar bildirimleri: yalnızca gelecekteki anlar. */
+export function plan(S, c, now = new Date(), today) {
+  const a = al(S), out = { sahur: [], iftar: [] };
+  if (!a.on || !c) return out;
+  const r = current(S, today); if (!r) return out;
+  for (let i = 0; i < r.days; i++) {
+    const d = addDays(r.start, i), n = i + 1, t = times(c, d), imsak = t[0].at, iftar = t[4].at;
+    const sa = new Date(imsak.getTime() - a.dk * 60000);
+    if (sa > now) out.sahur.push({ id: SAHUR_ID + n, ln: SAHUR_LN + n, n, at: sa, title: `🌙 Sahur vakti · ${n}. gün`, body: `İmsak ${P.hm(c, imsak)} (${c.name}). Sahurun bitmesine ${a.dk} dakika var.` });
+    if (a.iftar && iftar > now) out.iftar.push({ id: IFTAR_LN + n, n, at: iftar, title: `🌅 İftar vakti · ${n}. gün`, body: `Akşam ezanı ${P.hm(c, iftar)} (${c.name}). Allah kabul etsin.` });
+  }
+  return out;
+}
+export const planIds = () => Array.from({ length: 30 }, (_, i) => [IFTAR_LN + i + 1, SAHUR_LN + i + 1]).flat();
+
+/* ---------- Oruç işaretleme: Kaza takibindeki Ramazan takvimiyle aynı kayıt (kaza.js, miladi yıl) ---------- */
+export const kazaYil = r => +r.start.slice(0, 4);

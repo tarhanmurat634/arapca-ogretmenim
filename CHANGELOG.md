@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.26.0 (2026-12-13)
+- **⏰ Sahur alarmı ve iftar bildirimi** (Rehber > İmsakiye, varsayılan kapalı; Android): Tek dokunuşla Ramazan'ın her günü için imsaktan 15, 30, 45, 60 ya da 90 dakika önce sahur alarmı kurulur; siz susturana kadar (en fazla 10 dakika) çalar. İsteğe bağlı olarak akşam ezanı vaktinde iftar bildirimi gelir. Şehir, başlangıç günü ya da dakika değişince alarmlar kendiliğinden yeniden kurulur; telefon yeniden başlayınca da geri gelir. Diğer alarmlar etkilenmez. Ayar telefon geneli (profiller ortak). İnternet kullanmaz, yeni izin yok. Android tarafında alarm listesine tek seferlik (tarihli) alarm desteği eklendi.
+- **🌙 Oruç takvimim** (İmsakiye): Ramazan'ın her gününü "tuttum / tutamadım" olarak işaretleyin (henüz gelmemiş günler kapalı). Kaza takibindeki Ramazan takvimiyle aynı kayıttır; tutamadığınız günler tek dokunuşla kaza orucu borcuna eklenir (aynı gün iki kez eklenmez).
+- Sanal telefon testine sahur alarmının çalıp susturulduğu ve iftar bildiriminin geldiği denetimi eklendi.
+
 ## 2.25.0 (2026-12-13)
 - **📿 Zikirmatik** (Rehber > Zikirmatik): Dijital tesbih. Büyük daireye her dokunuşta bir sayılır; hedef 33, 99, 100, 500, 1000 ya da serbest (∞). Daire hedefe doğru dolar, hedef dolunca telefon uzun titrer ve tur sayılır. Sübhânallah, Elhamdülillah, Allâhu ekber, Lâ ilâhe illallah, Estağfirullah, Salavât ve serbest sayım; her zikrin sayısı ayrı tutulur. Geri al, sıfırla (toplamlar silinmez), bugünkü ve toplam sayılar. Sayılar telefonda kalır, uygulama kapansa da kaybolmaz; her profilde ayrı. Telefon sesi yok.
 - **🌙 İmsakiye** (Rehber > İmsakiye): Seçili şehir için Ramazan'ın gün gün çizelgesi: imsak, güneş, öğle, ikindi, akşam (iftar), yatsı; bugünün satırı işaretli. Üstte Ramazan'a kalan gün, Ramazan'da iftara ya da sahura (imsak) kalan süre. Önceki/sonraki Ramazan (2034'e kadar). Resim olarak paylaş ve metni kopyala. Ramazan'ın 1. günü hicri takvim hesabıdır (Umm al-Qura); Diyanet'in ilan ettiği gün farklıysa bir gün öne ya da sonraya kaydırılabilir. Vakitler internetsiz, Diyanet yöntemiyle hesaplanır.
