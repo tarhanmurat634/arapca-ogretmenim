@@ -47,6 +47,19 @@ REHBER
 • Namaz vakitleri ve ana ekran kutucuğu (sıradaki vakit ve günün kelimesi)
 • Zekât ve fitre bilgisi, zekât hesaplama
 
+BAŞKA YERDE BULAMAYACAKLARINIZ
+• Kök ağacı: kitap, mektup, kâtip aynı kökten! Türkçede zaten bildiğiniz Arapça kelimeleri keşfedin
+• Namazda ne kadar anlıyorsunuz? Namazda söylediklerinizin yüzde kaçını anladığınızı görün, kelime öğrendikçe oran yükselsin
+• Peygamberler soy ağacı: Kur'an'da adı geçen 25 peygamber ve aralarındaki bağlar (resim yok, yalnızca isimler)
+• Kırk Hadis (İmam Nevevî): Arapçası ve Türkçesi, okuma ve ezber takibi, günün hadisi
+
+RAMAZAN VE GÜNLÜK İBADET
+• İmsakiye: şehrinize göre Ramazan'ın gün gün vakitleri, iftar ve sahur sayacı, resim olarak paylaşma
+• Sahur alarmı (imsaktan istediğiniz kadar önce, siz susturana kadar çalar) ve iftar bildirimi
+• Oruç takvimi: tuttuğunuz ve tutamadığınız günleri işaretleyin, kaza borcunuza ekleyin
+• Zikirmatik: 33, 99, 100 ya da serbest sayım, hedefte titreşim
+• İsterseniz bildirim panelinde sürekli duran, sessiz vakit bildirimi
+
 KOLAY ULAŞIM
 • Ana sayfadaki arama kutusuna yazın: ders, kelime, sure, dua ya da bölüm; dokununca oraya gidin
 
@@ -55,11 +68,7 @@ KOLAY ULAŞIM
 • Reklam yok, üyelik yok, hesap açmak gerekmez
 • İlerlemeniz yalnızca telefonunuzda saklanır; istediğiniz zaman yedekleyebilirsiniz
 • Büyük yazı ve koyu tema seçenekleri
-• Zikirmatik ve Ramazan imsakiyesi (iftar ve sahur sayacı, sahur alarmı, oruç takvimi)
-• Kırk Hadis: Arapçası ve Türkçesi, okuma ve ezber takibi
-• Kök ağacı: kitap, mektup, kâtip aynı kökten! Türkçede zaten bildiğiniz Arapça kelimeleri keşfedin
-• Namazda ne kadar anlıyorsunuz? Namazda söylediklerinizin yüzde kaçını anladığınızı görün
-• Aynı telefonu kullanan kardeşler için ayrı profiller
+• Aynı telefonu kullanan kardeşler için ayrı profiller ve haftalık aile raporu
 
 Dini bilgiler genel bilgilendirme içindir. Bir şüpheniz olursa bir din görevlisine danışın.
 
@@ -80,15 +89,17 @@ Dil öğrenme, Eğitim
 
 - Uygulama simgesi 512×512: `magaza/simge-512.png`
 - Öne çıkan görsel 1024×500: `magaza/one-cikan-1024x500.png`
-- Telefon ekran görüntüleri 1080×1920. Play en çok 8 telefon görüntüsü alır; önerilen sıra:
+- Telefon ekran görüntüleri 1080×1920. Play en çok 8 telefon görüntüsü alır; önerilen sıra (önce dil öğrenme, sonra başka uygulamada olmayanlar):
   1. `ekran-1-home.png`: Ana sayfa, günlük hedef
   2. `ekran-2-ders.png`: Ders sorusu (resimli)
   3. `ekran-9-diyalog.png`: Diyalogda rol yapma, telaffuz puanı
-  4. `ekran-5-konus.png`: Karşılıklı konuşma çevirisi
-  5. `ekran-10-hikaye.png`: Kısa hikâye, okunuş ve Türkçesiyle
-  6. `ekran-3-oku.png`: Kelime okuma alıştırması
-  7. `ekran-7-umre.png`: Umre ve Hac rehberi
-  8. `ekran-8-sure.png`: Fâtiha suresi, okunuşlu
-- Yedek görüntüler (istenirse yukarıdakilerle değiştirilir): `ekran-4-hece.png` (hece tablosu), `ekran-6-rehber.png` (Rehber), `ekran-11-oyun.png` (Hızlı tur oyunu)
+  4. `ekran-12-kok.png`: Kök ağacı (k-t-b: kitap, kâtip, mektep…)
+  5. `ekran-13-namaz-anlam.png`: Namazda ne kadar anlıyorsunuz? (%58)
+  6. `ekran-5-konus.png`: Karşılıklı konuşma çevirisi
+  7. `ekran-17-imsakiye.png`: Ramazan imsakiyesi ve sayaç
+  8. `ekran-7-umre.png`: Umre ve Hac rehberi
+- Yedek görüntüler (istenirse yukarıdakilerle değiştirilir): `ekran-14-peygamber.png` (Peygamberler soy ağacı), `ekran-15-hadis.png` (Kırk Hadis), `ekran-16-zikir.png` (Zikirmatik), `ekran-10-hikaye.png` (kısa hikâye), `ekran-3-oku.png` (kelime okuma), `ekran-8-sure.png` (Fâtiha), `ekran-4-hece.png` (hece tablosu), `ekran-6-rehber.png` (Rehber), `ekran-11-oyun.png` (Hızlı tur oyunu)
+- Görüntüler uygulamanın gerçek ekranlarıdır (tarayıcıda, telefon boyutunda çekildi). Hafız sesi Play sürümünde kapalı olduğu için hiçbir görüntüde yer almaz.
+- Sürekli vakit bildirimi için mağaza görüntüsü yok: sanal telefondaki görüntü düşük çözünürlüklü ve İngilizce. İsterseniz kendi telefonunuzda bildirim panelini açıp ekran görüntüsü alın; gönderirseniz listeye eklerim.
 
 Ekran görüntüleri uygulamanın tarayıcıdaki hâlinden alınmıştır; telefon sesleri ve çeviri, görüntü için taklit edilmiştir (sanal telefon testinde gerçek çeviri: "Merhaba, nasılsın?" → "مرحبا كيف حالك"; görüntüdeki yalnızca noktalamada farklı). Örnek ad: Ayşe.

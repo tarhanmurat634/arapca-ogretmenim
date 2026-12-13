@@ -32,7 +32,7 @@ Depoya gönderilince **Actions** sekmesinde derleme kendiliğinden çalışır. 
 Paket adı: `com.arapcaogretmenim.app` (Google Play'e ilk yüklemeden sonra değiştirilemez).
 
 ## Yol haritası
-1. Gerçek telefonda ses ve mikrofon testi
+1. Gerçek telefonda ses ve mikrofon testi (liste: [docs/telefon-deneme.md](docs/telefon-deneme.md))
 2. İçeriği büyütmek (10 konu, daha çok kelime ve cümle), seviye sınavı, dersler
 3. Ücretsiz web yayını
 4. Hesap ve bulut ilerleme kaydı
