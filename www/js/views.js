@@ -37,6 +37,7 @@ import * as E from './ezber.js';
 import * as TUR from './tur.js';
 import * as AF from './aile.js';
 import * as KR from './kayit.js';
+import * as KK from './kok.js';
 import * as CV from './ceviri.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
@@ -59,13 +60,13 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
-  haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
+  kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', lisans: 'ayarlar' };
 export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
@@ -136,6 +137,7 @@ export function home(c) {
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
   <div class="row muted" style="font-size:14px;margin-top:-4px"><span class="grow">Bu hafta: <b>${wk.done}/${wk.goal}</b> gün${wk.done >= wk.goal ? ' ✓' : ''}</span><span>${'❄️'.repeat(S.freeze) || ''} ${S.freeze ? S.freeze + ' seri koruma' : ''}</span></div>
+  ${anlaCard(c)}
   <div class="btns">${nx ? `<button class="btn big" data-lesson="${esc(nx.id)}">Sıradaki ders: ${esc(nx.title)}<small>${esc(levelName(c, nx.level))} · ${nx.words ? nx.words.length + ' kelime' : nx.sentences.length + ' cümle'}</small></button>` : ''}
   <button class="btn gold big" data-go="test" data-mode="daily">Günlük test<small>10 soru: anlam, dinleme ve yazılış</small></button>
   <button class="btn alt big" data-go="test" data-mode="wrong" ${wc ? '' : 'disabled'}>Bugünün tekrarı<small>${wc ? wc + ' kelimenin tekrar vakti geldi' : 'Bugün tekrar edilecek kelime yok'}</small></button></div>
@@ -274,6 +276,66 @@ function harfKart(c) {
   <div class="letters" dir="rtl">${c.data.letters.map((l, i) => `<button class="ar" data-letter="${i}" aria-pressed="${i === c.ui.letter}" aria-label="${esc(l.tr)}">${esc(l.ch)}</button>`).join('')}</div>`;
 }
 
+/* ---------- Namazda ne kadar anlıyorum? (anlam.js) ---------- */
+const anlaBar = pct => `<div class="anbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
+function anlaGauge(S, A) {
+  const c = AN.cover(S, AN.namazItems(A));
+  return `<div class="card anga"><div class="row"><div class="grow"><b>🕌 Namazda anladığınız</b><div class="muted" style="font-size:14px">${c.ok} / ${c.n} kelime</div></div><span class="anpct">%${c.pct}</span></div>${anlaBar(c.pct)}
+    <p class="muted" style="font-size:14px;margin:8px 0 0">“🎯 Kendini dene”de doğru bildiğiniz kelimeler <b class="anok">yeşil</b> olur, oran yükselir. Sureler bu hesaba katılmaz.</p></div>`;
+}
+function anlaCard(c) {
+  const A = c.data.anlam; if (!A) return '';
+  const k = AN.cover(c.S, AN.namazItems(A));
+  return `<button class="card anga anhome" data-go="anlam"><div class="row"><div class="grow"><b>🕌 Namazda ne kadar anlıyorsunuz?</b><div class="muted" style="font-size:14px">${k.ok ? `Namazda söylediklerinizin <b>%${k.pct}</b>'ini anlıyorsunuz. Artırmak için dokunun.` : 'Namazda söylediğiniz kelimelerin anlamını öğrenin, oranınızı görün.'}</div></div><span class="anpct">%${k.pct}</span></div>${anlaBar(k.pct)}</button>`;
+}
+
+/* ---------- Kök ağacı (kok.js) ---------- */
+function kokLink(c) {
+  const K = c.data.kok; if (!K) return '';
+  const st = KK.stats(c.S, K.items);
+  return `<button class="card kklink" data-go="kok"><span class="kkic">🌳</span><span class="grow"><b>Kök ağacı: Zaten biliyorsunuz!</b><small class="muted">${st.roots ? `${st.roots} kök açtınız, Türkçede ${st.words} kelimeyi zaten biliyormuşsunuz.` : 'Kitap, mektup, kâtip aynı kökten. Türkçedeki Arapça kelimeleri keşfedin.'}</small></span><span>›</span></button>`;
+}
+const kokAr = (ar, harf) => KK.marks(ar, harf).map(x => x.k ? `<span class="kh">${esc(x.t)}</span>` : esc(x.t)).join('');
+export function kokRes(K, q) {
+  if (!K || !String(q || '').trim()) return '';
+  const f = KK.find(K.items, q);
+  if (!f.length) return '<p class="muted" style="margin:6px 0 0">Bu kelime listemizde yok. Başka bir kelime deneyin: kitap, misafir, hayat…</p>';
+  return f.map(x => `<button class="kkr" data-kki="${x.k.id}"><b>${esc(x.w.w)}</b><span class="muted"> · ${esc(x.w.a)}</span><span class="grow"></span><span class="ar" dir="rtl">${esc(x.k.harf.join(' '))}</span><small>${esc(x.k.anlam)} ›</small></button>`).join('');
+}
+export function kok(c) {
+  const { S, ui, data } = c, K = data.kok, z = ui.kk, head = `${backBtn('kelimeler')}<h1>🌳 Kök ağacı</h1>`;
+  if (!K) return head + '<p class="err">Kök ağacı yüklenemedi.</p>';
+  const warn = K.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(K.note)}</p>`, by = id => K.items.find(k => k.id === id);
+  if (z.t) {
+    const t = z.t;
+    if (t.done) return head + `<div class="card q"><div style="font-size:48px">${t.ok === t.n ? '🏆' : '🌱'}</div><h2 style="margin:4px 0">${t.ok} / ${t.n}</h2><p>${t.ok === t.n ? 'Hepsini bildiniz!' : 'Kökleri açıp kelimelere bakarak tekrar deneyin.'}${t.rec ? '<br><b>Yeni rekor!</b>' : ''}</p>
+      <div class="btns" style="justify-content:center"><button class="btn" id="kkTest">Yeniden dene</button><button class="btn alt" id="kkQuit">Köklere dön</button></div></div>`;
+    const q = t.q, picked = !!t.pick, rk = by(q.right);
+    return head + `<p class="muted" style="margin:2px 0 8px">Soru ${t.i + 1} / ${t.n} · ${t.ok} doğru</p>
+      <div class="card" style="text-align:center"><div style="font-size:34px;font-weight:800">${esc(q.w.w)}</div><p class="muted" style="margin:6px 0 0">Bu Türkçe kelime hangi Arapça kökten geliyor?</p></div>
+      <div class="gopts hzlo" style="grid-template-columns:1fr">${q.opts.map(id => { const k = by(id); return `<button class="btn kko${picked ? (id === q.right ? '' : id === t.pick ? ' bad' : ' alt') : ' alt'}" data-kkt="${id}"${picked ? ' disabled' : ''}><span class="ar" dir="rtl">${esc(k.harf.join(' '))}</span> ${esc(k.anlam)}</button>`; }).join('')}</div>
+      ${picked ? `<div class="card"><b>${esc(q.w.w)}</b>: ${esc(q.w.a)}. Kökü <b>${esc(rk.tl)}</b> (${esc(rk.anlam)}). Aynı kökten: ${esc(rk.tr.filter(w => w.w !== q.w.w).map(w => w.w).join(', '))}.</div>
+      <div class="btns" style="justify-content:center"><button class="btn gold" id="kkNext">${t.i + 1 < t.n ? 'Sonraki ›' : 'Sonucu gör'}</button></div>` : ''}
+      <div class="btns" style="justify-content:center"><button class="btn alt" id="kkQuit">Bitir</button></div>`;
+  }
+  const k = z.id && by(z.id);
+  if (k) {
+    const i = K.items.indexOf(k), nx = K.items[(i + 1) % K.items.length];
+    return `<button class="btn alt" data-kki="">‹ Bütün kökler</button>
+      <div class="kt"><div class="ktroot"><div class="ar" dir="rtl">${esc(k.harf.join(' '))}</div><b>${esc(k.tl)}</b><span>${esc(k.anlam)}</span></div>
+      <div class="ktsec"><h3>🌿 Arapçada</h3><div class="ktbr">${k.ar.map(a => `<div class="ktn"><span class="ar" dir="rtl">${kokAr(a.ar, k.harf)}</span><span class="grow"><i>${esc(a.tl)}</i><small>${esc(a.tr)}</small></span><button class="ib ghost" data-say="${esc(a.ar)}" aria-label="Dinle">${I.spk}</button></div>`).join('')}</div></div>
+      <div class="ktsec"><h3>🍃 Türkçede zaten bildikleriniz</h3><div class="ktbr ktleaf">${k.tr.map(w => `<div class="ktn"><b>${esc(w.w)}</b><small>${esc(w.a)}</small></div>`).join('')}</div></div></div>
+      <p class="muted" style="font-size:14px">Altın renkli harfler kökün harfleridir. Arapçada kelimeler çoğunlukla üç harfli bir kökten türer; kökü tanıyınca yeni kelimenin anlamını tahmin edebilirsiniz.</p>
+      <div class="btns" style="justify-content:center"><button class="btn" data-kki="${nx.id}">Sonraki kök: ${esc(nx.anlam)} ›</button></div>` + warn;
+  }
+  const st = KK.stats(S, K.items), seen = KK.get(S).seen;
+  return head + `<p class="muted" style="margin-top:-6px">Türkçede her gün kullandığınız yüzlerce kelime Arapça köklerden gelir. Bir kök seçin ya da bildiğiniz bir kelimeyi yazın.</p>
+    <div class="card anga"><div class="row"><div class="grow"><b>🍃 Keşfettikleriniz</b><div class="muted" style="font-size:14px">${st.roots} / ${st.total} kök · Türkçede ${st.words} kelimeyi zaten biliyorsunuz</div></div><span class="anpct">${st.words}</span></div>${anlaBar(Math.round(st.roots * 100 / st.total))}</div>
+    <input type="search" id="kkq" placeholder="🔍 Türkçe kelime yazın: kitap, misafir…" value="${esc(z.q)}" aria-label="Türkçe kelime ara" autocomplete="off"><div id="kkRes">${kokRes(K, z.q)}</div>
+    <div class="btns"><button class="btn gold" id="kkTest">🎯 Kendini dene: hangi kökten?</button></div>${KK.get(S).best ? `<p class="muted" style="margin:-4px 0 8px;font-size:14px">En iyi sonucunuz: ${KK.get(S).best} / 8</p>` : ''}
+    <div class="kkl">${K.items.map(x => `<button class="kki${seen[x.id] ? ' ok' : ''}" data-kki="${x.id}"><span class="ar" dir="rtl">${esc(x.harf.join(' '))}</span><b>${esc(x.anlam)}</b><small>${esc(x.tr.slice(0, 3).map(w => w.w).join(', '))}…</small>${seen[x.id] ? '<span class="kkok">✓</span>' : ''}</button>`).join('')}</div>` + warn;
+}
+
 export function kelimeler(c) {
   const { S, ui } = c, words = c.data.words.filter(w => c.open.words.has(w.id)), locked = c.data.words.length - words.length;
   const cats = ['Tümü', ...new Set(words.map(w => w.cat))];
@@ -282,7 +344,7 @@ export function kelimeler(c) {
     || w.tr.toLocaleLowerCase('tr').includes(ql)
     || (nq && normAr(w.fasih.ar + ' ' + w.eg.ar + ' ' + w.lev.ar).join(' ').includes(nq))
     || [w.fasih.tl, w.eg.tl, w.lev.tl].some(t => t.toLowerCase().includes(ql))));
-  return `${subnav('kelimeler')}<h1>Sözlük</h1><input type="search" id="q" placeholder="Türkçe ya da Arapça ara" value="${esc(ui.q)}" aria-label="Ara">
+  return `${subnav('kelimeler')}<h1>Sözlük</h1>${kokLink(c)}<input type="search" id="q" placeholder="Türkçe ya da Arapça ara" value="${esc(ui.q)}" aria-label="Ara">
   <div class="chips" style="margin-top:10px">${cats.map(x => `<button data-cat="${esc(x)}" aria-pressed="${x === ui.cat}">${esc(x)}</button>`).join('')}</div>
   ${list.length ? list.map(w => wordRow(w, S)).join('') : `<p class="muted">${ui.q ? 'Açılmış kelimeler arasında bulunamadı. Tüm kelimelerde aramak için Çevir bölümünü kullanın.' : 'Sonuç bulunamadı.'}</p>`}
   ${locked ? `<div class="card level future" style="text-align:center"><b>🔒 ${locked} kelime daha</b><p class="muted" style="margin-bottom:0">Yeni dersler açıldıkça sözlüğünüz büyür.</p></div>` : ''}`;
@@ -1210,9 +1272,9 @@ export function anlam(c) {
   if (!A) return head + '<p class="err">Bu bölüm yüklenemedi.</p>';
   const z = ui.an, t = A.items.find(x => x.id === z.id) || A.items[0], W = t.words, rec = S.anlam || {};
   const src = t.src && data.dualar ? data.dualar.cats.flatMap(x => x.items).find(x => x.id === t.src) : null, full = t.tr || (src && src.tr) || '';
-  const chips = `<div class="chips">${A.items.map(x => { const r = rec[x.id]; return `<button data-anx="${x.id}" aria-pressed="${x.id === t.id}">${esc(x.title)}${r && r.best >= r.n ? ' ✓' : ''}</button>`; }).join('')}</div>`;
+  const chips = `<div class="chips">${A.items.map(x => { const p = AN.cover(S, [x]).pct; return `<button data-anx="${x.id}" aria-pressed="${x.id === t.id}">${esc(x.title)}${p ? ` · %${p}` : ''}${p === 100 ? ' ✓' : ''}</button>`; }).join('')}</div>`;
   const seg = `<div class="seg"><button data-anm="oku" aria-pressed="${z.m === 'oku'}">📖 Anlamıyla</button><button data-anm="gizli" aria-pressed="${z.m === 'gizli'}">🙈 Gizli</button><button data-anm="test" aria-pressed="${z.m === 'test'}">🎯 Kendini dene</button></div>`;
-  const top = head + `<p class="muted" style="margin-top:-6px">Her gün söylediğimiz sözlerin her kelimesi ne demek? Bir söz seçin.</p>${chips}
+  const top = head + `<p class="muted" style="margin-top:-6px">Her gün söylediğimiz sözlerin her kelimesi ne demek? Bir söz seçin.</p>${anlaGauge(S, A)}${chips}
     <div class="card" style="padding:10px 14px"><b style="font-size:19px">${esc(t.title)}</b><div class="muted" style="font-size:14px">🕐 ${esc(t.when)}</div></div>${seg}`;
   const warn = A.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(A.note)}</p>`;
   if (z.m === 'test') {
@@ -1227,7 +1289,7 @@ export function anlam(c) {
   }
   const hide = z.m === 'gizli';
   return top + `${hide ? '<p class="muted" style="margin:0 0 8px">Anlamını tahmin edin, sonra kelimeye dokunup bakın.</p>' : ''}
-    <div class="anl" dir="rtl">${W.map((w, k) => { const show = !hide || z.open.includes(k); return `<button class="anw${show ? '' : ' kapali'}" data-anw="${k}" dir="ltr"><span class="ar" dir="rtl">${esc(w.ar)}</span><i>${esc(w.tl)}</i><b>${show ? esc(w.tr) : '?'}</b></button>`; }).join('')}</div>
+    <div class="anl" dir="rtl">${W.map((w, k) => { const show = !hide || z.open.includes(k); return `<button class="anw${show ? '' : ' kapali'}${AN.knows(S, w) ? ' bil' : ''}" data-anw="${k}" dir="ltr"><span class="ar" dir="rtl">${esc(w.ar)}</span><i>${esc(w.tl)}</i><b>${show ? esc(w.tr) : '?'}</b></button>`; }).join('')}</div>
     ${full ? `<div class="card"><b>Tamamının anlamı</b><p style="margin:6px 0 0">${hide && z.open.length < W.length ? '<span class="muted">Bütün kelimeleri açınca görünür.</span>' : esc(full)}</p></div>` : ''}` + warn;
 }
 

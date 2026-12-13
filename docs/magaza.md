@@ -55,6 +55,8 @@ KOLAY ULAŞIM
 • Reklam yok, üyelik yok, hesap açmak gerekmez
 • İlerlemeniz yalnızca telefonunuzda saklanır; istediğiniz zaman yedekleyebilirsiniz
 • Büyük yazı ve koyu tema seçenekleri
+• Kök ağacı: kitap, mektup, kâtip aynı kökten! Türkçede zaten bildiğiniz Arapça kelimeleri keşfedin
+• Namazda ne kadar anlıyorsunuz? Namazda söylediklerinizin yüzde kaçını anladığınızı görün
 • Aynı telefonu kullanan kardeşler için ayrı profiller
 
 Dini bilgiler genel bilgilendirme içindir. Bir şüpheniz olursa bir din görevlisine danışın.

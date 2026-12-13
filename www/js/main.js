@@ -35,6 +35,7 @@ import * as HK from './hikaye.js';
 import * as HZL from './hizli.js';
 import * as DN from './dini.js';
 import * as NZ from './namaz.js';
+import * as KK from './kok.js';
 import * as KB from './kible.js';
 import * as P from './prayer.js';
 
@@ -49,7 +50,7 @@ const frozeToday = W.applyFreeze(S, dayKey()); save();
 
 const data = { words: [], letters: [], topics: [], course: { levels: [], lessons: [] }, cities: [] };
 let byId = {}, sById = {}, sentences = [];
-const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
+const ui = { pr: { name: '', icon: '🧒' }, af: { names: null, tur: 5, z: null }, ht: { plan: false }, kz: { m: 'namaz', y: new Date().getFullYear(), birim: 'yil', vitir: true, miktar: '', conf: null, last: null }, an: { id: 'tekbir', m: 'oku', open: [], q: null }, kk: { id: '', q: '', t: null }, et: { id: '', steps: [] }, es: { m: 'liste', i: 0 }, mz: { i: 0 }, nz: { r: 2, i: 0 }, hz: { have: null, checking: false, dl: null, cur: null, rep: 1 }, cur: 'home', learn: 'dersler', lesson: '', letter: 0, cat: 'Tümü', q: '', topic: '', xcat: 'Tümü', tq: '', tb: { mode: 'harf', i: 0, f: 0, w: '' }, alDays: [0, 1, 2, 3, 4, 5, 6], alLabel: '', alTime: '08:00',
   cv: { mode: 'tek', from: 'tr', to: 'ar', mine: 'tr', theirs: 'ar', text: '', out: '', have: null, checking: false, dl: '', conv: [], busy: false } };
 let T = null, G = null, Z = null;
 const queue = [];   // Sırada bekleyen tebrikler (rozet, hedef...)
@@ -112,6 +113,7 @@ window.aoBack = () => {
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy && ui.dyUmre) { dyStop(); ui.dy = ''; ui.dyp = null; ui.dyUmre = false; ui.km = 'cumle'; go('umre', true); return true; }
   if (ui.cur === 'cumleler' && ui.km === 'diyalog' && ui.dy) { dyStop(); ui.dy = ''; ui.dyp = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'aile' && ui.af.z) { if (ui.af.z.end) actions.afSetup(); else actions.afQuit(); return true; }
+  if (ui.cur === 'kok' && (ui.kk.t || ui.kk.id)) { if (ui.kk.t) ui.kk.t = null; else ui.kk.id = ''; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'dini' && ui.dn) { ui.dn = null; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'harfler' && ui.hm && ui.hm !== 'harf') { ui.hm = 'harf'; render(); window.scrollTo(0, 0); return true; }
   if (ui.cur === 'home') {   // ana sayfada yanlışlıkla çıkılmasın: iki kez basınca çıkılır
@@ -379,6 +381,11 @@ function yarPick(k) {
 /* ---------- Namazda ne diyorum? ---------- */
 const anWords = () => { const A = data.anlam; return ((A && (A.items.find(x => x.id === ui.an.id) || A.items[0])) || { words: [] }).words; };
 function anQ() { const q = ui.an.q, A = data.anlam; q.pick = null; q.opts = AN.options(anWords(), q.ks[q.i], A.items.flatMap(x => x.words.map(w => w.tr))); }
+function kkQ(fresh) {
+  const K = data.kok && data.kok.items; if (!K) return;
+  if (fresh) ui.kk.t = { i: 0, n: 8, ok: 0, done: false, asked: [] };
+  const t = ui.kk.t, q = KK.question(K, Math.random, t.asked); t.asked.push(q.w.w); t.q = q; t.pick = null;
+}
 function anTest() { if (!data.anlam) return; ui.an.q = { ks: AN.order(anWords()), i: 0, ok: 0, done: false }; anQ(); }
 function dnNext() {
   const z = ui.dn; if (!z) return;
@@ -529,6 +536,10 @@ const actions = {
   anNext() { const q = ui.an.q; if (!q) return; if (q.i + 1 < q.ks.length) { q.i++; anQ(); render(); return; }
     q.done = true; q.rec = AN.finish(S, ui.an.id, q.ok, q.ks.length); save(); if (q.ok === q.ks.length) FX.celebrate(S); render(); },
   anAgain() { anTest(); render(); },
+  kkTest() { kkQ(true); render(); },
+  kkNext() { const t = ui.kk.t; if (!t) return; if (t.i + 1 < t.n) { t.i++; kkQ(); render(); return; }
+    t.done = true; t.rec = KK.finish(S, t.ok, t.n); save(); if (t.ok === t.n) FX.celebrate(S); render(); },
+  kkQuit() { ui.kk.t = null; render(); },
   etDone() { if (!ui.et.id) return; const first = !(S.etkinlik && S.etkinlik[ui.et.id]); S.etkinlik = Object.assign({}, S.etkinlik, { [ui.et.id]: dayKey() }); save(); FX.celebrate(S); toast(first ? 'Tebrikler! Etkinlik tamamlandı.' : 'Tebrikler, bir kez daha yaptınız!'); render(); },
   esPrev() { dkStop(); ui.es.i--; render(); window.scrollTo(0, 0); },
   esNext() { dkStop(); ui.es.i++; render(); window.scrollTo(0, 0); },
@@ -798,10 +809,12 @@ document.addEventListener('click', e => {
   else if (d.kzp) { KZ.add(S, d.kzp, 1); ui.kz.last = null; save(); render(); }
   else if (d.kzk) { if (KZ.kildim(S, d.kzk, dayKey())) { ui.kz.last = d.kzk; FX.feedback(S, true); save(); } render(); }
   else if (d.kzd != null) { KZ.cycle(S, ui.kz.y, +d.kzd); save(); render(); }
+  else if (d.kki != null) { ui.kk.id = d.kki; ui.kk.t = null; if (d.kki) { KK.see(S, d.kki); save(); } render(); window.scrollTo(0, 0); }
+  else if (d.kkt) { const t = ui.kk.t; if (!t || t.pick) return; t.pick = d.kkt; const ok = d.kkt === t.q.right; if (ok) t.ok++; FX.feedback(S, ok); render(); }
   else if (d.anx) { ui.an = { id: d.anx, m: ui.an.m, open: [], q: null }; if (ui.an.m === 'test') anTest(); render(); }
   else if (d.anm) { ui.an.m = d.anm; ui.an.open = []; if (d.anm === 'test') anTest(); render(); }
   else if (d.anw != null) { const k = +d.anw, o = ui.an.open; if (ui.an.m === 'gizli') { ui.an.open = o.includes(k) ? o.filter(x => x !== k) : [...o, k]; render(); } }
-  else if (d.ant != null) { const q = ui.an.q; if (!q || q.pick != null) return; q.pick = +d.ant; const ok = q.opts[q.pick] === anWords()[q.ks[q.i]].tr; if (ok) q.ok++; FX.feedback(S, ok); render(); }
+  else if (d.ant != null) { const q = ui.an.q; if (!q || q.pick != null) return; q.pick = +d.ant; const ok = q.opts[q.pick] === anWords()[q.ks[q.i]].tr; if (ok) q.ok++; AN.mark(S, anWords(), q.ks[q.i], ok); save(); FX.feedback(S, ok); render(); }
   else if (d.eti != null) { ui.et = { id: d.eti, steps: [] }; render(); window.scrollTo(0, 0); }
   else if (d.ets != null) { const k = +d.ets, s = ui.et.steps; ui.et.steps = s.includes(k) ? s.filter(x => x !== k) : [...s, k]; render(); }
   else if (d.esm) { dkStop(); ui.es.m = d.esm; render(); }
@@ -898,6 +911,7 @@ document.addEventListener('input', e => {
   else if (e.target.id === 'alLabel' || e.target.id === 'alTime') ui[e.target.id] = e.target.value;
   else if (e.target.dataset.cf) { S.card[e.target.dataset.cf] = e.target.value.slice(0, 60); save(); }
   else if (e.target.id === 'prName') ui.pr.name = e.target.value;
+  else if (e.target.id === 'kkq') { ui.kk.q = e.target.value; const r = $('#kkRes'); if (r) r.innerHTML = V.kokRes(data.kok, ui.kk.q); }
   else if (e.target.dataset.afn) { const f = ui.af; if (f.names) f.names[+e.target.dataset.afn] = e.target.value; }
   else if (e.target.dataset.zf) { S.zk[e.target.dataset.zf] = e.target.value; save(); const r = $('#zkRes'); if (r) r.innerHTML = V.zekatRes(S); }
   else if (e.target.id === 'rate') { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2); save(); }
@@ -1026,7 +1040,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

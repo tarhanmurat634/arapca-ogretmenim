@@ -1,0 +1,1438 @@
+{
+ "reviewed": false,
+ "note": "Kök ve köken bilgileri kontrol aşamasındadır. Hatalı gördüğünüz bir bilgiyi bize yazın.",
+ "items": [
+  {
+   "id": "ktb",
+   "harf": [
+    "ك",
+    "ت",
+    "ب"
+   ],
+   "tl": "k-t-b",
+   "anlam": "yazmak",
+   "ar": [
+    {
+     "ar": "كَتَبَ",
+     "tl": "ketebe",
+     "tr": "yazdı"
+    },
+    {
+     "ar": "كِتَاب",
+     "tl": "kitâb",
+     "tr": "kitap"
+    },
+    {
+     "ar": "كَاتِب",
+     "tl": "kâtib",
+     "tr": "yazan"
+    },
+    {
+     "ar": "مَكْتَب",
+     "tl": "mekteb",
+     "tr": "yazı yeri, büro"
+    },
+    {
+     "ar": "مَكْتُوب",
+     "tl": "mektûb",
+     "tr": "yazılmış"
+    }
+   ],
+   "tr": [
+    {
+     "w": "kitap",
+     "a": "yazılmış şey"
+    },
+    {
+     "w": "kâtip",
+     "a": "yazan, yazıcı"
+    },
+    {
+     "w": "mektup",
+     "a": "yazılmış (şey)"
+    },
+    {
+     "w": "mektep",
+     "a": "yazı öğrenilen yer, okul"
+    },
+    {
+     "w": "kütüphane",
+     "a": "kütüb (kitaplar) + hâne (ev)"
+    }
+   ]
+  },
+  {
+   "id": "elm",
+   "harf": [
+    "ع",
+    "ل",
+    "م"
+   ],
+   "tl": "ʿ-l-m",
+   "anlam": "bilmek",
+   "ar": [
+    {
+     "ar": "عَلِمَ",
+     "tl": "alime",
+     "tr": "bildi"
+    },
+    {
+     "ar": "عِلْم",
+     "tl": "ilm",
+     "tr": "bilgi"
+    },
+    {
+     "ar": "عَالِم",
+     "tl": "âlim",
+     "tr": "bilen, bilgin"
+    },
+    {
+     "ar": "مُعَلِّم",
+     "tl": "muallim",
+     "tr": "öğreten, öğretmen"
+    }
+   ],
+   "tr": [
+    {
+     "w": "ilim",
+     "a": "bilgi, bilim"
+    },
+    {
+     "w": "âlim",
+     "a": "bilgin"
+    },
+    {
+     "w": "muallim",
+     "a": "öğretmen"
+    },
+    {
+     "w": "malum",
+     "a": "bilinen"
+    },
+    {
+     "w": "talim",
+     "a": "öğretme, alıştırma"
+    },
+    {
+     "w": "ulema",
+     "a": "âlimler"
+    }
+   ]
+  },
+  {
+   "id": "drs",
+   "harf": [
+    "د",
+    "ر",
+    "س"
+   ],
+   "tl": "d-r-s",
+   "anlam": "ders okumak",
+   "ar": [
+    {
+     "ar": "دَرَسَ",
+     "tl": "derese",
+     "tr": "ders çalıştı"
+    },
+    {
+     "ar": "دَرْس",
+     "tl": "ders",
+     "tr": "ders"
+    },
+    {
+     "ar": "مَدْرَسَة",
+     "tl": "medrese",
+     "tr": "ders okunan yer, okul"
+    },
+    {
+     "ar": "مُدَرِّس",
+     "tl": "müderris",
+     "tr": "ders veren"
+    }
+   ],
+   "tr": [
+    {
+     "w": "ders",
+     "a": "okunan konu"
+    },
+    {
+     "w": "medrese",
+     "a": "ders okunan yer"
+    },
+    {
+     "w": "müderris",
+     "a": "ders veren hoca"
+    }
+   ]
+  },
+  {
+   "id": "slm",
+   "harf": [
+    "س",
+    "ل",
+    "م"
+   ],
+   "tl": "s-l-m",
+   "anlam": "esenlik, barış",
+   "ar": [
+    {
+     "ar": "سَلَام",
+     "tl": "selâm",
+     "tr": "esenlik, barış"
+    },
+    {
+     "ar": "إِسْلَام",
+     "tl": "islâm",
+     "tr": "teslim olma"
+    },
+    {
+     "ar": "مُسْلِم",
+     "tl": "müslim",
+     "tr": "teslim olan, Müslüman"
+    },
+    {
+     "ar": "سَلِيم",
+     "tl": "selîm",
+     "tr": "sağlam, kusursuz"
+    }
+   ],
+   "tr": [
+    {
+     "w": "selam",
+     "a": "esenlik dileği"
+    },
+    {
+     "w": "İslam",
+     "a": "teslim olma"
+    },
+    {
+     "w": "Müslüman",
+     "a": "teslim olan"
+    },
+    {
+     "w": "teslim",
+     "a": "bırakma, verme"
+    },
+    {
+     "w": "selamet",
+     "a": "esenlik, kurtuluş"
+    },
+    {
+     "w": "Selim",
+     "a": "sağlam (isim)"
+    }
+   ]
+  },
+  {
+   "id": "hmd",
+   "harf": [
+    "ح",
+    "م",
+    "د"
+   ],
+   "tl": "ḥ-m-d",
+   "anlam": "övmek",
+   "ar": [
+    {
+     "ar": "حَمِدَ",
+     "tl": "hamide",
+     "tr": "övdü"
+    },
+    {
+     "ar": "حَمْد",
+     "tl": "hamd",
+     "tr": "övgü"
+    },
+    {
+     "ar": "مُحَمَّد",
+     "tl": "Muhammed",
+     "tr": "çok övülmüş"
+    },
+    {
+     "ar": "أَحْمَد",
+     "tl": "Ahmed",
+     "tr": "en çok öven"
+    },
+    {
+     "ar": "مَحْمُود",
+     "tl": "Mahmûd",
+     "tr": "övülmüş"
+    }
+   ],
+   "tr": [
+    {
+     "w": "hamt",
+     "a": "övgü (hamdolsun)"
+    },
+    {
+     "w": "Muhammed",
+     "a": "çok övülmüş"
+    },
+    {
+     "w": "Ahmet",
+     "a": "en çok öven"
+    },
+    {
+     "w": "Mahmut",
+     "a": "övülmüş"
+    },
+    {
+     "w": "Hamdi",
+     "a": "övgüye değer (isim)"
+    }
+   ]
+  },
+  {
+   "id": "skr",
+   "harf": [
+    "ش",
+    "ك",
+    "ر"
+   ],
+   "tl": "ş-k-r",
+   "anlam": "teşekkür etmek",
+   "ar": [
+    {
+     "ar": "شَكَرَ",
+     "tl": "şekere",
+     "tr": "teşekkür etti"
+    },
+    {
+     "ar": "شُكْر",
+     "tl": "şükr",
+     "tr": "şükür"
+    },
+    {
+     "ar": "شَاكِر",
+     "tl": "şâkir",
+     "tr": "şükreden"
+    }
+   ],
+   "tr": [
+    {
+     "w": "şükür",
+     "a": "Allah'a teşekkür"
+    },
+    {
+     "w": "teşekkür",
+     "a": "sağ ol deme"
+    },
+    {
+     "w": "şükran",
+     "a": "minnet"
+    },
+    {
+     "w": "Şakir",
+     "a": "şükreden (isim)"
+    }
+   ]
+  },
+  {
+   "id": "sbr",
+   "harf": [
+    "ص",
+    "ب",
+    "ر"
+   ],
+   "tl": "ṣ-b-r",
+   "anlam": "sabretmek",
+   "ar": [
+    {
+     "ar": "صَبَرَ",
+     "tl": "sabera",
+     "tr": "sabretti"
+    },
+    {
+     "ar": "صَبْر",
+     "tl": "sabr",
+     "tr": "sabır"
+    },
+    {
+     "ar": "صَابِر",
+     "tl": "sâbir",
+     "tr": "sabreden"
+    }
+   ],
+   "tr": [
+    {
+     "w": "sabır",
+     "a": "dayanma, katlanma"
+    },
+    {
+     "w": "sabretmek",
+     "a": "dayanmak"
+    },
+    {
+     "w": "Sabri",
+     "a": "sabırlı (isim)"
+    }
+   ]
+  },
+  {
+   "id": "kbr",
+   "harf": [
+    "ك",
+    "ب",
+    "ر"
+   ],
+   "tl": "k-b-r",
+   "anlam": "büyük olmak",
+   "ar": [
+    {
+     "ar": "كَبِير",
+     "tl": "kebîr",
+     "tr": "büyük"
+    },
+    {
+     "ar": "أَكْبَر",
+     "tl": "ekber",
+     "tr": "daha büyük, en büyük"
+    },
+    {
+     "ar": "تَكْبِير",
+     "tl": "tekbîr",
+     "tr": "büyük tanıma"
+    },
+    {
+     "ar": "كِبْر",
+     "tl": "kibr",
+     "tr": "büyüklenme"
+    }
+   ],
+   "tr": [
+    {
+     "w": "tekbir",
+     "a": "Allahu ekber demek"
+    },
+    {
+     "w": "ekber",
+     "a": "en büyük"
+    },
+    {
+     "w": "kibir",
+     "a": "büyüklenme"
+    },
+    {
+     "w": "kibar",
+     "a": "kibâr: büyükler → ince, nazik"
+    }
+   ]
+  },
+  {
+   "id": "adl",
+   "harf": [
+    "ع",
+    "د",
+    "ل"
+   ],
+   "tl": "ʿ-d-l",
+   "anlam": "denk tutmak, adil olmak",
+   "ar": [
+    {
+     "ar": "عَدْل",
+     "tl": "adl",
+     "tr": "adalet"
+    },
+    {
+     "ar": "عَادِل",
+     "tl": "âdil",
+     "tr": "adil"
+    }
+   ],
+   "tr": [
+    {
+     "w": "adalet",
+     "a": "hakkı gözetme"
+    },
+    {
+     "w": "adil",
+     "a": "adaletli"
+    },
+    {
+     "w": "adliye",
+     "a": "adalet işleri"
+    },
+    {
+     "w": "itidal",
+     "a": "ölçülülük"
+    },
+    {
+     "w": "muadil",
+     "a": "denk, eş değer"
+    }
+   ]
+  },
+  {
+   "id": "hkm",
+   "harf": [
+    "ح",
+    "ك",
+    "م"
+   ],
+   "tl": "ḥ-k-m",
+   "anlam": "hükmetmek, karar vermek",
+   "ar": [
+    {
+     "ar": "حُكْم",
+     "tl": "hukm",
+     "tr": "hüküm, karar"
+    },
+    {
+     "ar": "حَاكِم",
+     "tl": "hâkim",
+     "tr": "karar veren"
+    },
+    {
+     "ar": "حَكِيم",
+     "tl": "hakîm",
+     "tr": "bilge; hekim"
+    },
+    {
+     "ar": "مَحْكَمَة",
+     "tl": "mahkeme",
+     "tr": "karar yeri"
+    }
+   ],
+   "tr": [
+    {
+     "w": "hüküm",
+     "a": "karar"
+    },
+    {
+     "w": "hâkim",
+     "a": "karar veren"
+    },
+    {
+     "w": "hekim",
+     "a": "bilge → doktor"
+    },
+    {
+     "w": "hikmet",
+     "a": "derin bilgi"
+    },
+    {
+     "w": "mahkeme",
+     "a": "karar yeri"
+    },
+    {
+     "w": "hükümet",
+     "a": "yönetim"
+    }
+   ]
+  },
+  {
+   "id": "srb",
+   "harf": [
+    "ش",
+    "ر",
+    "ب"
+   ],
+   "tl": "ş-r-b",
+   "anlam": "içmek",
+   "ar": [
+    {
+     "ar": "شَرِبَ",
+     "tl": "şeribe",
+     "tr": "içti"
+    },
+    {
+     "ar": "شَرَاب",
+     "tl": "şerâb",
+     "tr": "içecek"
+    },
+    {
+     "ar": "مَشْرُوب",
+     "tl": "meşrûb",
+     "tr": "içilen"
+    }
+   ],
+   "tr": [
+    {
+     "w": "şerbet",
+     "a": "tatlı içecek"
+    },
+    {
+     "w": "şurup",
+     "a": "içilen ilaç"
+    },
+    {
+     "w": "meşrubat",
+     "a": "içecekler"
+    }
+   ]
+  },
+  {
+   "id": "sfr",
+   "harf": [
+    "س",
+    "ف",
+    "ر"
+   ],
+   "tl": "s-f-r",
+   "anlam": "yolculuk etmek",
+   "ar": [
+    {
+     "ar": "سَافَرَ",
+     "tl": "sâfera",
+     "tr": "yolculuk etti"
+    },
+    {
+     "ar": "سَفَر",
+     "tl": "sefer",
+     "tr": "yolculuk"
+    },
+    {
+     "ar": "مُسَافِر",
+     "tl": "müsâfir",
+     "tr": "yolcu"
+    }
+   ],
+   "tr": [
+    {
+     "w": "sefer",
+     "a": "yolculuk, gidiş"
+    },
+    {
+     "w": "misafir",
+     "a": "yolcu → konuk"
+    },
+    {
+     "w": "seferber",
+     "a": "yola hazır"
+    }
+   ]
+  },
+  {
+   "id": "qlb",
+   "harf": [
+    "ق",
+    "ل",
+    "ب"
+   ],
+   "tl": "q-l-b",
+   "anlam": "çevirmek",
+   "ar": [
+    {
+     "ar": "قَلَبَ",
+     "tl": "kalebe",
+     "tr": "çevirdi"
+    },
+    {
+     "ar": "قَلْب",
+     "tl": "kalb",
+     "tr": "kalp; çevirme"
+    },
+    {
+     "ar": "قَالِب",
+     "tl": "kâlib",
+     "tr": "kalıp"
+    }
+   ],
+   "tr": [
+    {
+     "w": "kalp",
+     "a": "yürek (sürekli dönen)"
+    },
+    {
+     "w": "inkılap",
+     "a": "dönüşüm, devrim"
+    },
+    {
+     "w": "kalıp",
+     "a": "biçim veren araç"
+    }
+   ]
+  },
+  {
+   "id": "nzr",
+   "harf": [
+    "ن",
+    "ظ",
+    "ر"
+   ],
+   "tl": "n-ẓ-r",
+   "anlam": "bakmak",
+   "ar": [
+    {
+     "ar": "نَظَرَ",
+     "tl": "nazara",
+     "tr": "baktı"
+    },
+    {
+     "ar": "نَظَر",
+     "tl": "nazar",
+     "tr": "bakış"
+    },
+    {
+     "ar": "مَنْظَر",
+     "tl": "manzar",
+     "tr": "görünüş"
+    },
+    {
+     "ar": "نَاظِر",
+     "tl": "nâzır",
+     "tr": "bakan"
+    }
+   ],
+   "tr": [
+    {
+     "w": "nazar",
+     "a": "bakış; göz değmesi"
+    },
+    {
+     "w": "manzara",
+     "a": "görünüş"
+    },
+    {
+     "w": "nazır",
+     "a": "bakan (bakanlık)"
+    },
+    {
+     "w": "nazariye",
+     "a": "kuram"
+    },
+    {
+     "w": "intizar",
+     "a": "bekleyiş"
+    }
+   ]
+  },
+  {
+   "id": "hsb",
+   "harf": [
+    "ح",
+    "س",
+    "ب"
+   ],
+   "tl": "ḥ-s-b",
+   "anlam": "saymak, hesaplamak",
+   "ar": [
+    {
+     "ar": "حَسَبَ",
+     "tl": "hasebe",
+     "tr": "saydı"
+    },
+    {
+     "ar": "حِسَاب",
+     "tl": "hisâb",
+     "tr": "hesap"
+    },
+    {
+     "ar": "مُحَاسَبَة",
+     "tl": "muhâsebe",
+     "tr": "hesaplaşma"
+    }
+   ],
+   "tr": [
+    {
+     "w": "hesap",
+     "a": "sayma"
+    },
+    {
+     "w": "muhasebe",
+     "a": "hesap işleri"
+    },
+    {
+     "w": "muhasip",
+     "a": "hesap tutan"
+    }
+   ]
+  },
+  {
+   "id": "xbr",
+   "harf": [
+    "خ",
+    "ب",
+    "ر"
+   ],
+   "tl": "ḫ-b-r",
+   "anlam": "haber vermek",
+   "ar": [
+    {
+     "ar": "خَبَر",
+     "tl": "haber",
+     "tr": "haber"
+    },
+    {
+     "ar": "أَخْبَرَ",
+     "tl": "ahbera",
+     "tr": "haber verdi"
+    },
+    {
+     "ar": "مُخْبِر",
+     "tl": "muhbir",
+     "tr": "haber veren"
+    }
+   ],
+   "tr": [
+    {
+     "w": "haber",
+     "a": "bilgi, olay"
+    },
+    {
+     "w": "muhabir",
+     "a": "haber toplayan"
+    },
+    {
+     "w": "ihbar",
+     "a": "haber verme"
+    },
+    {
+     "w": "muhabere",
+     "a": "haberleşme"
+    }
+   ]
+  },
+  {
+   "id": "shd",
+   "harf": [
+    "ش",
+    "ه",
+    "د"
+   ],
+   "tl": "ş-h-d",
+   "anlam": "görmek, tanık olmak",
+   "ar": [
+    {
+     "ar": "شَهِدَ",
+     "tl": "şehide",
+     "tr": "tanık oldu"
+    },
+    {
+     "ar": "شَاهِد",
+     "tl": "şâhid",
+     "tr": "tanık"
+    },
+    {
+     "ar": "شَهِيد",
+     "tl": "şehîd",
+     "tr": "şehit"
+    },
+    {
+     "ar": "شَهَادَة",
+     "tl": "şehâde",
+     "tr": "tanıklık"
+    }
+   ],
+   "tr": [
+    {
+     "w": "şahit",
+     "a": "tanık"
+    },
+    {
+     "w": "şehit",
+     "a": "Allah yolunda ölen"
+    },
+    {
+     "w": "şahadet",
+     "a": "tanıklık"
+    },
+    {
+     "w": "müşahede",
+     "a": "gözlem"
+    }
+   ]
+  },
+  {
+   "id": "dew",
+   "harf": [
+    "د",
+    "ع",
+    "و"
+   ],
+   "tl": "d-ʿ-w",
+   "anlam": "çağırmak",
+   "ar": [
+    {
+     "ar": "دَعَا",
+     "tl": "deâ",
+     "tr": "çağırdı, dua etti"
+    },
+    {
+     "ar": "دُعَاء",
+     "tl": "duâ",
+     "tr": "dua"
+    },
+    {
+     "ar": "دَعْوَة",
+     "tl": "da'va",
+     "tr": "çağrı"
+    }
+   ],
+   "tr": [
+    {
+     "w": "dua",
+     "a": "Allah'a yakarış"
+    },
+    {
+     "w": "davet",
+     "a": "çağrı"
+    },
+    {
+     "w": "davetiye",
+     "a": "çağrı kartı"
+    },
+    {
+     "w": "dava",
+     "a": "iddia, mahkeme işi"
+    },
+    {
+     "w": "iddia",
+     "a": "ileri sürme"
+    }
+   ]
+  },
+  {
+   "id": "rhm",
+   "harf": [
+    "ر",
+    "ح",
+    "م"
+   ],
+   "tl": "r-ḥ-m",
+   "anlam": "merhamet etmek",
+   "ar": [
+    {
+     "ar": "رَحِمَ",
+     "tl": "rahime",
+     "tr": "merhamet etti"
+    },
+    {
+     "ar": "رَحْمَة",
+     "tl": "rahme",
+     "tr": "rahmet"
+    },
+    {
+     "ar": "رَحْمٰن",
+     "tl": "Rahmân",
+     "tr": "çok merhametli"
+    },
+    {
+     "ar": "رَحِيم",
+     "tl": "Rahîm",
+     "tr": "çok esirgeyen"
+    }
+   ],
+   "tr": [
+    {
+     "w": "rahmet",
+     "a": "acıma, bağış"
+    },
+    {
+     "w": "merhamet",
+     "a": "acıma"
+    },
+    {
+     "w": "merhum",
+     "a": "rahmete kavuşmuş"
+    },
+    {
+     "w": "Rahman",
+     "a": "çok merhametli"
+    },
+    {
+     "w": "Rahim",
+     "a": "çok esirgeyen"
+    }
+   ]
+  },
+  {
+   "id": "fth",
+   "harf": [
+    "ف",
+    "ت",
+    "ح"
+   ],
+   "tl": "f-t-ḥ",
+   "anlam": "açmak",
+   "ar": [
+    {
+     "ar": "فَتَحَ",
+     "tl": "fetaha",
+     "tr": "açtı"
+    },
+    {
+     "ar": "فَتْح",
+     "tl": "feth",
+     "tr": "açma, fetih"
+    },
+    {
+     "ar": "فَاتِح",
+     "tl": "fâtih",
+     "tr": "açan"
+    },
+    {
+     "ar": "مِفْتَاح",
+     "tl": "miftâh",
+     "tr": "anahtar"
+    }
+   ],
+   "tr": [
+    {
+     "w": "fetih",
+     "a": "açma, alma"
+    },
+    {
+     "w": "Fatih",
+     "a": "açan, fetheden"
+    },
+    {
+     "w": "Fatiha",
+     "a": "açan (ilk sure)"
+    },
+    {
+     "w": "iftitah",
+     "a": "açılış (iftitah tekbiri)"
+    }
+   ]
+  },
+  {
+   "id": "qra",
+   "harf": [
+    "ق",
+    "ر",
+    "ء"
+   ],
+   "tl": "q-r-ʾ",
+   "anlam": "okumak",
+   "ar": [
+    {
+     "ar": "قَرَأَ",
+     "tl": "kara'e",
+     "tr": "okudu"
+    },
+    {
+     "ar": "قُرْآن",
+     "tl": "Kur'ân",
+     "tr": "okunan"
+    },
+    {
+     "ar": "قَارِئ",
+     "tl": "kâri'",
+     "tr": "okuyan"
+    }
+   ],
+   "tr": [
+    {
+     "w": "Kur'an",
+     "a": "okunan (kitap)"
+    },
+    {
+     "w": "kıraat",
+     "a": "okuma"
+    },
+    {
+     "w": "kari",
+     "a": "okuyucu, okur"
+    }
+   ]
+  },
+  {
+   "id": "sjd",
+   "harf": [
+    "س",
+    "ج",
+    "د"
+   ],
+   "tl": "s-c-d",
+   "anlam": "secde etmek",
+   "ar": [
+    {
+     "ar": "سَجَدَ",
+     "tl": "secede",
+     "tr": "secde etti"
+    },
+    {
+     "ar": "سَجْدَة",
+     "tl": "secde",
+     "tr": "secde"
+    },
+    {
+     "ar": "مَسْجِد",
+     "tl": "mescid",
+     "tr": "secde yeri"
+    },
+    {
+     "ar": "سَجَّادَة",
+     "tl": "seccâde",
+     "tr": "seccade"
+    }
+   ],
+   "tr": [
+    {
+     "w": "secde",
+     "a": "alnı yere koyma"
+    },
+    {
+     "w": "mescit",
+     "a": "secde yeri, küçük cami"
+    },
+    {
+     "w": "seccade",
+     "a": "namaz halısı"
+    }
+   ]
+  },
+  {
+   "id": "slw",
+   "harf": [
+    "ص",
+    "ل",
+    "و"
+   ],
+   "tl": "ṣ-l-w",
+   "anlam": "namaz kılmak, dua etmek",
+   "ar": [
+    {
+     "ar": "صَلَاة",
+     "tl": "salât",
+     "tr": "namaz"
+    },
+    {
+     "ar": "مُصَلِّي",
+     "tl": "musallî",
+     "tr": "namaz kılan"
+    },
+    {
+     "ar": "مُصَلَّى",
+     "tl": "musallâ",
+     "tr": "namaz kılınan yer"
+    }
+   ],
+   "tr": [
+    {
+     "w": "salat",
+     "a": "namaz"
+    },
+    {
+     "w": "salavat",
+     "a": "salâtlar (Peygamberimize)"
+    },
+    {
+     "w": "musalla",
+     "a": "namaz kılınan yer"
+    }
+   ]
+  },
+  {
+   "id": "wqt",
+   "harf": [
+    "و",
+    "ق",
+    "ت"
+   ],
+   "tl": "w-q-t",
+   "anlam": "vakit belirlemek",
+   "ar": [
+    {
+     "ar": "وَقْت",
+     "tl": "vakt",
+     "tr": "vakit"
+    },
+    {
+     "ar": "مِيقَات",
+     "tl": "mîkât",
+     "tr": "belirlenmiş vakit ya da yer"
+    },
+    {
+     "ar": "مُؤَقَّت",
+     "tl": "muvakkat",
+     "tr": "süreli, geçici"
+    }
+   ],
+   "tr": [
+    {
+     "w": "vakit",
+     "a": "zaman"
+    },
+    {
+     "w": "mikat",
+     "a": "ihrama girilen yer"
+    },
+    {
+     "w": "muvakkat",
+     "a": "geçici"
+    },
+    {
+     "w": "muvakkit",
+     "a": "vakit belirleyen"
+    }
+   ]
+  },
+  {
+   "id": "tlb",
+   "harf": [
+    "ط",
+    "ل",
+    "ب"
+   ],
+   "tl": "ṭ-l-b",
+   "anlam": "istemek",
+   "ar": [
+    {
+     "ar": "طَلَبَ",
+     "tl": "talebe",
+     "tr": "istedi"
+    },
+    {
+     "ar": "طَلَب",
+     "tl": "taleb",
+     "tr": "istek"
+    },
+    {
+     "ar": "طَالِب",
+     "tl": "tâlib",
+     "tr": "isteyen; öğrenci"
+    }
+   ],
+   "tr": [
+    {
+     "w": "talep",
+     "a": "istek"
+    },
+    {
+     "w": "talip",
+     "a": "isteyen"
+    },
+    {
+     "w": "talebe",
+     "a": "öğrenciler → öğrenci"
+    }
+   ]
+  },
+  {
+   "id": "eml",
+   "harf": [
+    "ع",
+    "م",
+    "ل"
+   ],
+   "tl": "ʿ-m-l",
+   "anlam": "iş yapmak",
+   "ar": [
+    {
+     "ar": "عَمِلَ",
+     "tl": "amile",
+     "tr": "yaptı"
+    },
+    {
+     "ar": "عَمَل",
+     "tl": "amel",
+     "tr": "iş"
+    },
+    {
+     "ar": "عَامِل",
+     "tl": "âmil",
+     "tr": "işçi"
+    }
+   ],
+   "tr": [
+    {
+     "w": "amel",
+     "a": "iş, davranış"
+    },
+    {
+     "w": "amele",
+     "a": "işçiler"
+    },
+    {
+     "w": "muamele",
+     "a": "davranma"
+    },
+    {
+     "w": "ameliyat",
+     "a": "işlemler → operasyon"
+    },
+    {
+     "w": "imalat",
+     "a": "üretim"
+    }
+   ]
+  },
+  {
+   "id": "hyy",
+   "harf": [
+    "ح",
+    "ي",
+    "ي"
+   ],
+   "tl": "ḥ-y-y",
+   "anlam": "yaşamak",
+   "ar": [
+    {
+     "ar": "حَيّ",
+     "tl": "hayy",
+     "tr": "diri"
+    },
+    {
+     "ar": "حَيَاة",
+     "tl": "hayât",
+     "tr": "hayat"
+    },
+    {
+     "ar": "حَيَوَان",
+     "tl": "hayevân",
+     "tr": "canlı"
+    }
+   ],
+   "tr": [
+    {
+     "w": "hayat",
+     "a": "yaşam"
+    },
+    {
+     "w": "hayvan",
+     "a": "canlı"
+    },
+    {
+     "w": "ihya",
+     "a": "diriltme, canlandırma"
+    }
+   ]
+  },
+  {
+   "id": "nwr",
+   "harf": [
+    "ن",
+    "و",
+    "ر"
+   ],
+   "tl": "n-w-r",
+   "anlam": "ışık saçmak",
+   "ar": [
+    {
+     "ar": "نُور",
+     "tl": "nûr",
+     "tr": "ışık"
+    },
+    {
+     "ar": "مُنِير",
+     "tl": "münîr",
+     "tr": "aydınlatan"
+    },
+    {
+     "ar": "مُنَوَّر",
+     "tl": "münevver",
+     "tr": "aydınlatılmış"
+    }
+   ],
+   "tr": [
+    {
+     "w": "nur",
+     "a": "ışık"
+    },
+    {
+     "w": "münevver",
+     "a": "aydın"
+    },
+    {
+     "w": "tenvir",
+     "a": "aydınlatma"
+    },
+    {
+     "w": "Nuri",
+     "a": "nurlu (isim)"
+    }
+   ]
+  },
+  {
+   "id": "erf",
+   "harf": [
+    "ع",
+    "ر",
+    "ف"
+   ],
+   "tl": "ʿ-r-f",
+   "anlam": "tanımak, bilmek",
+   "ar": [
+    {
+     "ar": "عَرَفَ",
+     "tl": "arefe",
+     "tr": "tanıdı"
+    },
+    {
+     "ar": "مَعْرِفَة",
+     "tl": "ma'rife",
+     "tr": "bilgi"
+    },
+    {
+     "ar": "عَارِف",
+     "tl": "ârif",
+     "tr": "bilen"
+    }
+   ],
+   "tr": [
+    {
+     "w": "marifet",
+     "a": "hüner, bilgi"
+    },
+    {
+     "w": "arif",
+     "a": "anlayışlı"
+    },
+    {
+     "w": "irfan",
+     "a": "bilgelik"
+    },
+    {
+     "w": "tarif",
+     "a": "tanıtma"
+    },
+    {
+     "w": "örf",
+     "a": "bilinen gelenek"
+    }
+   ]
+  },
+  {
+   "id": "xlq",
+   "harf": [
+    "خ",
+    "ل",
+    "ق"
+   ],
+   "tl": "ḫ-l-q",
+   "anlam": "yaratmak",
+   "ar": [
+    {
+     "ar": "خَلَقَ",
+     "tl": "halaka",
+     "tr": "yarattı"
+    },
+    {
+     "ar": "خَلْق",
+     "tl": "halk",
+     "tr": "yaratma, yaratılmışlar"
+    },
+    {
+     "ar": "خَالِق",
+     "tl": "Hâlık",
+     "tr": "yaratan"
+    },
+    {
+     "ar": "أَخْلَاق",
+     "tl": "ahlâk",
+     "tr": "huylar"
+    }
+   ],
+   "tr": [
+    {
+     "w": "halk",
+     "a": "yaratılmışlar → insanlar"
+    },
+    {
+     "w": "ahlak",
+     "a": "huylar"
+    },
+    {
+     "w": "mahluk",
+     "a": "yaratık"
+    },
+    {
+     "w": "Halik",
+     "a": "yaratan (Allah)"
+    }
+   ]
+  }
+ ]
+}

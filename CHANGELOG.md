@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.21.0 (2026-12-13)
+- **🌳 Kök ağacı** (Sözlük sayfasının üstünden): Türkçede bildiğimiz Arapça kökenli kelimeler ve kökleri. 30 kök, Türkçede 123 kelime (ör. k-t-b "yazmak": kitap, kâtip, mektup, mektep, kütüphane). Her kökte Arapça kelimeler kök harfleri altın renkle işaretli olarak, Türkçedeki kelimeler de kısa açıklamalarıyla ağaç biçiminde görünür. Türkçe bir kelime yazınca kökü bulunur. "Kendini dene: hangi kökten?" ile 8 soruluk tur. Açılan kökler ve "zaten bildiğiniz" kelime sayısı tutulur. Bilgiler kontrol aşamasındadır notu var.
+- **🕌 Namazda ne kadar anlıyorsunuz?** (ana sayfa ve Namazda ne diyorum? sayfası): Namazda söylenen sözlerin (tekbir, Sübhâneke, rükû ve secde tesbihleri, Ettehiyyâtü, salli-bârik, selam) yüzde kaçını anladığınızı gösteren gösterge. "Kendini dene"de doğru bildiğiniz kelimeler yeşil olur ve oran yükselir; yanlış bildiğiniz kelime düşer. Her kelime namazda kaç kez geçiyorsa o kadar sayılır. Her sözün yanında da yüzdesi görünür. Sureler (ayet olduğu için) hesaba katılmaz; yeni dini metin eklenmedi.
+
 ## 2.20.0 (2026-12-13)
 - **📊 Haftalık aile raporu** (Rapor sayfasının üstünden ve Kardeş profilleri sayfasından): Telefondaki her profilin son 7 günü yan yana: kaç gün çalıştığı, puanı, yeni kelimeleri, bitirdiği dersler, doğruluk oranı, serisi ve hatimde okunan cüzler. En çok puanı toplayan "haftanın yıldızı" olur; ailece toplam da gösterilir. Rapor resim olarak paylaşılabilir ya da metni kopyalanıp (ör. WhatsApp'a) yapıştırılabilir. Veriler yalnızca telefonda okunur, siz paylaşmadıkça hiçbir yere gönderilmez; rapor hiçbir profilin kaydını değiştirmez. Tek profil varsa yalnızca sizin haftanız görünür.
 

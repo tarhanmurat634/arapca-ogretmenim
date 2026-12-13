@@ -393,3 +393,26 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .prr{align-items:center;gap:10px;margin:8px 0}.pri{font-size:30px}.prk{font-weight:700;color:#0b7a4b;padding:4px 10px;border-radius:999px;background:#d7f0e0}.prics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.prics button{font-size:24px;width:46px;height:46px;border-radius:12px;border:2px solid var(--line,#d9cfb5);background:var(--card)}.prics button[aria-pressed=true]{border-color:#c8901e;background:#fbecc9}.prch{margin:0 0 6px;font-size:15px}
 .prin{font:inherit;padding:10px 12px;border:2px solid var(--line,#d9cfb5);border-radius:12px;background:var(--bg);color:inherit;box-sizing:border-box}
 .hfr{margin:8px 0}.hfr .row{align-items:center;gap:10px}.hfr.star{border:2px solid #c8901e}.hfp{text-align:center;min-width:56px}.hfp b{display:block;font-size:24px;color:#a06d0b}.hfp small{font-size:12px;opacity:.8}
+/* Namazda ne kadar anlıyorum */
+.anga .anpct{font-size:30px;font-weight:800;color:var(--g)}
+.anbar{height:12px;border-radius:8px;background:var(--line,#e7dfc9);overflow:hidden;margin-top:8px}.anbar i{display:block;height:100%;background:linear-gradient(90deg,#2e9b63,#D6AE55);border-radius:8px}
+.anhome{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.anw.bil{border-color:#2e9b63;background:rgba(46,155,99,.12)}.anok{color:#2e9b63}
+/* Kök ağacı */
+.kklink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.kklink small{display:block;font-size:14px}.kkic{font-size:32px}
+.kkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.kki{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border:2px solid var(--line,#d9cfb5);border-radius:14px;background:var(--card);color:inherit;font:inherit;text-align:center}
+.kki .ar{font-size:28px;line-height:1.5;color:var(--g)}.kki small{font-size:13px;color:var(--muted,#6b6b6b)}.kki.ok{border-color:#2e9b63}.kkok{position:absolute;top:6px;right:8px;color:#2e9b63;font-weight:800}
+.kkr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--line,#d9cfb5);border-radius:12px;background:var(--card);color:inherit;font:inherit;text-align:left}.kkr .ar{font-size:22px;color:var(--g)}.kkr small{color:var(--muted,#6b6b6b)}
+.kko .ar{font-size:22px;margin-left:6px}
+.kt{margin:12px 0}
+.ktroot{margin:0 auto;width:max-content;max-width:100%;text-align:center;padding:14px 26px;border-radius:999px;background:var(--g);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.ktroot .ar{font-size:40px;line-height:1.4;color:#D6AE55}.ktroot b{display:block}.ktroot span{font-size:15px;opacity:.9}
+.ktsec{position:relative;margin:0 0 0 22px;padding:14px 0 0 18px;border-left:3px solid #8bbf8f}
+.ktsec h3{margin:0 0 8px;font-size:17px}
+.ktbr{display:flex;flex-direction:column;gap:8px}
+.ktn{position:relative;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line,#d9cfb5);border-radius:12px;background:var(--card)}
+.ktn::before{content:'';position:absolute;left:-19px;top:50%;width:18px;border-top:3px solid #8bbf8f}
+.ktn .ar{font-size:28px;line-height:1.5}.ktn i{display:block;font-size:14px}.ktn small{display:block;font-size:14px;color:var(--muted,#6b6b6b)}
+.ktleaf .ktn{background:rgba(46,155,99,.09);border-color:rgba(46,155,99,.35);display:block}.ktleaf .ktn b{font-size:18px}
+.kh{color:#c8901e;font-weight:700}
