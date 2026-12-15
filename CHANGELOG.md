@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 2.30.0 (2026-12-15)
 - Şeytan taşlama sayacı (Umre ve Hac > Tur ve taş sayacı): bayramın 1. günü Akabe'ye 7 taş; 2., 3. ve 4. günler küçük, orta, büyük cemreye yedişer taş (21). Hangi cemrede ve kaçıncı taşta olduğunuz, cemreler arasında dua hatırlatması, gün sonunda sıradaki iş (kurban ve tıraş, Mina'dan ayrılma vakti). Hac ve Umre rehberindeki ilgili adımlarda “Sayacı aç” düğmesi. Yarım kalan sayımı silmeden önce sorar.
 
 ## 2.29.0 (2026-12-13)
