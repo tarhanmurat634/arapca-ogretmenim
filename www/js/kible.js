@@ -1,6 +1,8 @@
 // Kıble yönü: seçilen şehrin koordinatından Kâbe'ye yön ve uzaklık (internet ve konum izni gerekmez).
 // Pusula, telefonun yön algılayıcısıyla (deviceorientationabsolute) çalışır. Hesaplar DOM'suz ve testli.
 
+import { isIOS } from './ios.js';
+
 export const KABE = { lat: 21.4225, lon: 39.8262 };
 const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
 export const norm = a => ((a % 360) + 360) % 360;
@@ -29,6 +31,21 @@ export function headingOf(e, screenAngle = 0) {
 }
 /** Titremeyi azaltmak için açılar arasında yumuşak geçiş (0..1). */
 export const smooth = (prev, next, k = 0.25) => prev == null ? next : norm(prev + turn(prev, next) * k);
+
+/* ---------- iPhone/iPad: pusula izni ---------- */
+// iOS 13 ve sonrası Safari'de yön algılayıcısı, kullanıcı bir düğmeye bastığında
+// DeviceOrientationEvent.requestPermission() ile izin istenmeden hiç olay göndermez.
+// Yeni Chrome sürümlerinde (Android dahil) de bu işlev var, ama orada izin gerekmeden çalışır;
+// Android'deki davranış değişmesin diye izin yalnızca iPhone/iPad'de istenir.
+const DOE = () => typeof DeviceOrientationEvent !== 'undefined' ? DeviceOrientationEvent : null;
+const onIOS = () => typeof navigator !== 'undefined' && isIOS(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
+/** Pusula için önce izin istenmeli mi? (yalnızca iPhone/iPad; doe ve ios testte verilebilir) */
+export const needsPermission = (doe = DOE(), ios = onIOS()) => !!ios && !!doe && typeof doe.requestPermission === 'function';
+/** İzni ister (düğmeye basınca çağrılmalı). Dönüş: 'granted' | 'denied' | 'error' */
+export async function askPermission(doe = DOE(), ios = onIOS()) {
+  if (!needsPermission(doe, ios)) return 'granted';
+  try { return (await doe.requestPermission()) === 'granted' ? 'granted' : 'denied'; } catch (e) { return 'error'; }
+}
 
 /* ---------- Pusulayı dinleme ---------- */
 let stopFn = null;

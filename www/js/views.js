@@ -40,6 +40,7 @@ import * as KR from './kayit.js';
 import * as KK from './kok.js';
 import * as HD from './hadis.js';
 import * as ZK from './zikir.js';
+import * as IOS from './ios.js';
 import * as IM from './imsakiye.js';
 import * as CV from './ceviri.js';
 
@@ -150,6 +151,7 @@ export function home(c) {
   const wk = W.weekProgress(S, dayKey());
   const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
   const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
+    + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   return `${notes}${pchip}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
   ${bulBox(c)}
@@ -1317,13 +1319,17 @@ export function kible(c) {
   const q = Math.round(KB.bearing(ct.lat, ct.lon)), km = Math.round(KB.distance(ct.lat, ct.lon));
   if (km < 25) return head + sel + `<div class="card"><b>🕋 ${esc(ct.name)}</b><p style="margin:6px 0 0">Kâbe'ye çok yakınsınız. Burada pusula yerine Kâbe'yi ya da Mescid-i Haram'ın yönünü görerek yönelin; şehir içindeki her noktada kıble yönü farklıdır.</p></div>`;
   const ticks = [['K', 0], ['D', 90], ['G', 180], ['B', 270]].map(([t, a]) => `<text x="${100 + 78 * Math.sin(a * Math.PI / 180)}" y="${100 - 78 * Math.cos(a * Math.PI / 180) + 6}" text-anchor="middle" class="kbt${t === 'K' ? ' n' : ''}">${t}</text>`).join('');
-  return head + sel + `<div class="kbbox"><div class="kbwrap">
+  // iPhone/iPad: pusula izni düğmesi, kaydırmadan görünsün diye pusulanın üstünde.
+  const perm = KB.needsPermission() && c.ui.kbPerm !== 'granted';
+  const permBox = perm ? `<div class="card welcome" style="text-align:center"><button class="btn" id="kbPerm">🧭 Pusulayı başlat</button>
+    <p class="muted" id="kbHint" style="margin:8px 0 0">${c.ui.kbPerm ? 'Pusula izni verilmedi. Uygulamayı (Safari sekmesini) kapatıp yeniden açın, “Pusulayı başlat”a basın ve çıkan soruda <b>İzin ver</b>’i seçin. İzin olmadan da aşağıdaki açıyı kullanabilirsiniz.' : 'iPhone ve iPad’de pusula için izin gerekir. Düğmeye basın ve çıkan soruda <b>İzin ver</b>’i seçin.'}</p></div>` : '';
+  return head + sel + permBox + `<div class="kbbox"><div class="kbwrap">
     <svg id="kbDial" viewBox="0 0 200 200" class="kbdial"><circle cx="100" cy="100" r="94" class="kbring"/>${ticks}
       <g transform="rotate(${q} 100 100)"><line x1="100" y1="100" x2="100" y2="22" class="kbq"/><text x="100" y="20" text-anchor="middle" font-size="22">🕋</text></g></svg>
     <svg viewBox="0 0 200 200" class="kbneedle"><polygon points="100,30 106,100 94,100" /><circle cx="100" cy="100" r="6"/></svg></div>
     <p class="kbdeg"><b id="kbHead">–</b><br><small class="muted">Telefonun yönü</small></p>
-    <h2 id="kbMsg" class="kbmsg">Pusula bekleniyor…</h2>
-    <p class="muted" id="kbHint" style="text-align:center;margin-top:0">Telefonu düz tutun ve yavaşça kendi çevrenizde dönün.</p></div>
+    ${perm ? '</div>' : `<h2 id="kbMsg" class="kbmsg">Pusula bekleniyor…</h2>
+    <p class="muted" id="kbHint" style="text-align:center;margin-top:0">Telefonu düz tutun ve yavaşça kendi çevrenizde dönün.</p></div>`}
     <div class="card"><b>🕋 ${esc(ct.name)} için kıble: ${q}°</b><p class="muted" style="margin:4px 0 0">Kuzeyden saat yönünde ${q} derece · Kâbe'ye kuş uçuşu ${km.toLocaleString('tr-TR')} km</p></div>
     <p class="muted" style="font-size:14px">Yön, seçtiğiniz il merkezinin koordinatına göre hesaplanır; aynı il içinde fark çok küçüktür. Pusula metal eşyalardan, mıknatıslardan ve elektronik cihazlardan etkilenir. Yön tutarsız görünürse telefonu havada birkaç kez 8 çizerek hareket ettirin. Kesin yön için caminin kıblesini esas alın.</p>`;
 }

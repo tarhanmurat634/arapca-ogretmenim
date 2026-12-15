@@ -321,6 +321,7 @@ function hzlEnd() {
 /* ---------- Kıble pusulası (kible.js): ekranın tamamı yenilenmez, yalnızca ibre ve yazı ---------- */
 function kbStart() {
   const ct = S.city && P.city(data.cities, S.city); if (!ct) return KB.stop();
+  if (KB.needsPermission() && ui.kbPerm !== 'granted') return KB.stop();   // iPhone: önce “Pusulayı başlat”
   const q = KB.bearing(ct.lat, ct.lon);
   KB.start(h => {
     const dial = $('#kbDial'); if (!dial) return;
@@ -569,6 +570,8 @@ const actions = {
   },
   imCopy() { const x = imData(); if (!x) return;
     copy(`Ramazan ${x.r.hy} imsakiyesi · ${x.ct.name}\nGün | Tarih | İmsak | Akşam (iftar)\n` + x.rows.map(o => `${o.n} | ${IM.tarih(o.d, { day: 'numeric', month: 'short', weekday: 'short' })} | ${P.hm(x.ct, o.t[0].at)} | ${P.hm(x.ct, o.t[4].at)}`).join('\n') + '\n(Arapça Öğretmenim, vakitler telefonda hesaplanmıştır)', 'İmsakiye kopyalandı.'); },
+  // iPhone/iPad: izin, düğmeye basma anında istenmeli (Safari başka türlü sormaz).
+  async kbPerm() { ui.kbPerm = await KB.askPermission(); render(); },
   kolayCik() { confirmBox('Kolay moddan çıkılsın mı? Ana sayfada bütün bölümler görünür.', () => { S.kolay = false; save(); render(); }); },
   hdHide() { ui.hd.gizle = !ui.hd.gizle; render(); },
   hdSirala() { const it = hdItem(); if (!it) return; ui.hd.sr = HD.sirala(it, ui.hd.srm || 'soz'); render(); window.scrollTo(0, 0); },
@@ -951,6 +954,7 @@ document.addEventListener('click', e => {
   else if (d.fxk) { S.fx[d.fxk] = d.v === '1'; save(); render(); if (d.fxk === 'snd' && S.fx.snd) FX.chime(S, 'ok'); if (d.fxk === 'vib') FX.buzz(S, 30); }
   else if (d.fs) { S.fs = d.fs; save(); render(); }
   else if (d.theme != null) { S.theme = d.theme; save(); render(); }
+  else if (d.iosok != null) { S.iosNote = dayKey(); save(); render(); }
   else if (d.bklater != null) { S.lastBackup = dayKey(); save(); render(); }
   else if (d.openlv) { ui.openLv = d.openlv; render(); }
   else if (d.goal) { const n = $('#nm'); if (n) S.name = W.cleanName(n.value); S.goal = +d.goal; save(); render(); }

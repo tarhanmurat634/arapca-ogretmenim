@@ -58,6 +58,7 @@ export const DEFAULTS = () => ({
   fs: 'm',       // yazı boyutu: m, l, xl
   theme: '',     // '' otomatik, light, dark
   lastBackup: '', // son elle yedek günü (hatırlatma için)
+  iosNote: '', // iPhone web: "ana ekrana ekle" kartının kapatıldığı gün
   city: '',
   vakitBar: false, // bildirim panelinde sürekli vakit bildirimi (Android; Ayarlar'dan açılır)
   kolay: false,     // Kolay mod: büyük yazılı, sade ana ekran (profil başına; büyükler için)

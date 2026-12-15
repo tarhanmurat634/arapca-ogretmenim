@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.30.1 (2026-12-15)
+- **iPhone/iPad (web sürümü) kıble pusulası**: iPhone'da pusula, izin istenmeden hiç çalışmıyordu. Kıble ekranında şehrin altında “🧭 Pusulayı başlat” düğmesi çıkar; basınca iPhone izin sorar, “İzin ver” denince pusula döner. İzin verilmezse ne yapılacağı yazılır; kıble açısı her durumda görünür. Android'de değişiklik yok: düğme çıkmaz, pusula eskisi gibi kendiliğinden başlar (yeni Chrome'da da bulunan izin işlevi Android'de kullanılmaz).
+- **iPhone/iPad (web sürümü) “ilerlemeniz silinmesin” kartı**: Safari sekmesinde açıldığında ana sayfada, Paylaş > Ana Ekrana Ekle adımları ve ara ara yedek alma hatırlatması. iPhone, ana ekrana eklenmemiş sitelerin kayıtlarını bir süre açılmazsa silebilir. “Anladım” deyince 30 gün görünmez. Ana ekrandaki simgeden açıldığında ve Android'de hiç görünmez.
+
 ## 2.30.0 (2026-12-15)
 - Şeytan taşlama sayacı (Umre ve Hac > Tur ve taş sayacı): bayramın 1. günü Akabe'ye 7 taş; 2., 3. ve 4. günler küçük, orta, büyük cemreye yedişer taş (21). Hangi cemrede ve kaçıncı taşta olduğunuz, cemreler arasında dua hatırlatması, gün sonunda sıradaki iş (kurban ve tıraş, Mina'dan ayrılma vakti). Hac ve Umre rehberindeki ilgili adımlarda “Sayacı aç” düğmesi. Yarım kalan sayımı silmeden önce sorar.
 
