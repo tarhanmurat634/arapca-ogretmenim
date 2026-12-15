@@ -68,6 +68,7 @@ KOLAY ULAŞIM
 • Reklam yok, üyelik yok, hesap açmak gerekmez
 • İlerlemeniz yalnızca telefonunuzda saklanır; istediğiniz zaman yedekleyebilirsiniz
 • Büyük yazı ve koyu tema seçenekleri
+• Kolay mod: büyükler için sade ana sayfa; sıradaki vakit ve 8 büyük düğme
 • Aynı telefonu kullanan kardeşler için ayrı profiller ve haftalık aile raporu
 
 Dini bilgiler genel bilgilendirme içindir. Bir şüpheniz olursa bir din görevlisine danışın.

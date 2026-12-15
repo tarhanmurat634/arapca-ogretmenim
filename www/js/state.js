@@ -60,6 +60,7 @@ export const DEFAULTS = () => ({
   lastBackup: '', // son elle yedek günü (hatırlatma için)
   city: '',
   vakitBar: false, // bildirim panelinde sürekli vakit bildirimi (Android; Ayarlar'dan açılır)
+  kolay: false,     // Kolay mod: büyük yazılı, sade ana ekran (profil başına; büyükler için)
   vakitZikir: true, // sürekli vakit bildiriminde "📿 +1" zikir düğmesi
   zk: {},
   card: {},

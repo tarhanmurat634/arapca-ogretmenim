@@ -81,6 +81,7 @@ function render() {
   const root = document.documentElement;
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
+  if (S.kolay) root.dataset.kolay = '1'; else delete root.dataset.kolay;
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') { fitBoard(); Board.mount($('#tbCv'), $('#tbBg')); }
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
@@ -568,6 +569,7 @@ const actions = {
   },
   imCopy() { const x = imData(); if (!x) return;
     copy(`Ramazan ${x.r.hy} imsakiyesi · ${x.ct.name}\nGün | Tarih | İmsak | Akşam (iftar)\n` + x.rows.map(o => `${o.n} | ${IM.tarih(o.d, { day: 'numeric', month: 'short', weekday: 'short' })} | ${P.hm(x.ct, o.t[0].at)} | ${P.hm(x.ct, o.t[4].at)}`).join('\n') + '\n(Arapça Öğretmenim, vakitler telefonda hesaplanmıştır)', 'İmsakiye kopyalandı.'); },
+  kolayCik() { confirmBox('Kolay moddan çıkılsın mı? Ana sayfada bütün bölümler görünür.', () => { S.kolay = false; save(); render(); }); },
   hdHide() { ui.hd.gizle = !ui.hd.gizle; render(); },
   hdSirala() { const it = hdItem(); if (!it) return; ui.hd.sr = HD.sirala(it, ui.hd.srm || 'soz'); render(); window.scrollTo(0, 0); },
   hdSrKapat() { ui.hd.sr = null; render(); window.scrollTo(0, 0); },
@@ -869,6 +871,7 @@ document.addEventListener('click', e => {
   else if (d.vbar) vakitBar(d.vbar === '1');
   else if (d.zrz) { ZK.pick(S, d.zrz); save(); render(); zikirSync(); }
   else if (d.zrh != null) { ZK.setHedef(S, +d.zrh); save(); render(); zikirSync(); }
+  else if (d.kolay) { S.kolay = d.kolay === '1'; save(); if (S.kolay) { go('home'); toast('Kolay mod açıldı. Ayarlar’dan ya da ana sayfanın altından kapatabilirsiniz.'); } else { render(); toast('Kolay mod kapatıldı.'); } }
   else if (d.vzk) { S.vakitZikir = d.vzk === '1'; save(); render(); zikirSync(); toast(S.vakitZikir ? 'Bildirimde 📿 +1 düğmesi açıldı.' : 'Bildirimdeki zikir düğmesi kapatıldı.'); }
   else if (d.imy) { ui.im.hy = +d.imy; render(); }
   else if (d.ima != null) { const x = imData(); if (x) { IM.setAdj(S, x.r.hy, +d.ima); save(); render(); syncAlarms(); } }
@@ -1205,7 +1208,7 @@ async function start() {
   // Namaz vakitleri ekranı açıkken kalan süre her 30 sn yenilenir (şehir listesi açıkken beklenir).
   setInterval(() => {
     const busy = document.activeElement && document.activeElement.tagName === 'SELECT';
-    if ((ui.cur === 'vakit' || ui.cur === 'imsakiye') && !busy && !document.querySelector('.modal')) render();
+    if ((ui.cur === 'vakit' || ui.cur === 'imsakiye' || (ui.cur === 'home' && S.kolay)) && !busy && !document.querySelector('.modal')) render();
   }, 30000);
   try { const m = sessionStorage.getItem('ao.prmsg'); if (m) { sessionStorage.removeItem('ao.prmsg'); toast(m); } } catch (e) { }
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
