@@ -41,6 +41,7 @@ import * as KK from './kok.js';
 import * as HD from './hadis.js';
 import * as ZK from './zikir.js';
 import * as IOS from './ios.js';
+import * as OK from './okuma.js';
 import * as IM from './imsakiye.js';
 import * as CV from './ceviri.js';
 
@@ -64,14 +65,14 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['zikir', 'imsakiye', 'hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans'];
+export const EXTRA = ['zikir', 'imsakiye', 'hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans', 'kuranoku', 'kurankonu'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber', 'hadis', 'zikir', 'imsakiye'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
+export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'kuranoku', 'kurankonu', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber', 'hadis', 'zikir', 'imsakiye'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
-const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', ders: 'dersler', rapor: 'home',
+const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', kuranoku: 'sureler', kurankonu: 'kuranoku', ders: 'dersler', rapor: 'home',
   kok: 'kelimeler', haftalik: 'rapor', profil: 'ayarlar', hatirlat: 'rehber', vakit: 'rehber', zekat: 'rehber', umre: 'rehber', sureler: 'rehber', dualar: 'rehber', dini: 'rehber', namaz: 'rehber', kible: 'rehber', muezzin: 'rehber', esma: 'rehber', etkinlik: 'rehber', anlam: 'rehber', kaza: 'rehber', hatim: 'rehber', aile: 'dini', peygamber: 'dini', hadis: 'rehber', zikir: 'rehber', imsakiye: 'rehber', lisans: 'ayarlar' };
-export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
+export const BACK_NAME = { dini: 'Dini eğitim', ayarlar: 'Ayarlar', home: 'Ana sayfa', dersler: 'Dersler', alistirma: 'Pratik', cevir: 'Çevir', rehber: 'Rehber', sureler: 'Sureler', kuranoku: 'Okuma yolu', ders: 'Ders', kelimeler: 'Sözlük', harfler: 'Harfler', cumleler: 'Konuşma', dilbilgisi: 'Dilbilgisi' };
 export function parentOf(v, T, prev) {
   if (v === 'home') return null;
   if (v === 'test') return T && T.lesson ? 'ders' : (T && T.from === 'ogren' ? 'dersler' : (T && T.from) || 'home');
@@ -751,12 +752,63 @@ function umreCheck(s, S) {
 const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const qWords = (a, ai, f) => a.ar.split(' ').map((w, i) => f(w, i)).join(' ');
 
+/* ---------- Kur'an okuma yolu (okuma.js): harf öğretimi yok, Kur'an metni sureler.json'dan birebir ---------- */
+function okumaKart(c) {
+  const { S, data } = c, d = data.okuma; if (!d) return '';
+  const o = OK.get(S);
+  if (!o.sev) return `<div class="card welcome" id="okKart"><h2 style="margin-top:0">📖 Kur'an okumaya başlıyorum</h2><p>Kur'an okumayı yeni öğreniyorsanız size adım adım bir yol hazırladık. Önce bir soru:</p><p><b>Kur'an okuyabiliyor musunuz?</b></p>
+    <div class="btns okcol">${OK.SEVIYE.map(([k, t], i) => `<button class="btn${i ? ' alt' : ''}" data-oksev="${k}">${esc(t)}</button>`).join('')}</div></div>`;
+  const p = OK.progress(S, d);
+  return `<div class="btns" style="margin-top:0"><button class="btn alt" data-go="kuranoku" id="okYol">📖 Kur'an okuma yolu · İşaretler ${p.done}/${p.all} ›</button></div>`;
+}
+const okStep = (no, on, title, body) => `<div class="card"><div class="okstep"><div class="okno${on ? '' : ' off'}">${no}</div><div class="grow"><b>${title}</b>${body}</div></div></div>`;
+export function kuranoku(c) {
+  const { S, data } = c, d = data.okuma, su = data.sureler;
+  const head = `${backBtn('sureler')}<h1>📖 Kur'an okuma yolu</h1>`;
+  if (!d || !su) return head + '<p class="err">Okuma yolu yüklenemedi.</p>';
+  const o = OK.get(S), p = OK.progress(S, d), name = n => (su.surahs.find(x => x.n === n) || {}).tr || n;
+  const bar = (a, b) => `<div class="okbar"><i style="width:${b ? Math.round(100 * a / b) : 0}%"></i></div>`;
+  return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün açıklama ve okunuşları kontrol aşamasındadır.</p>')
+    + okStep(1, true, 'Harfler ve harekeler', `<p class="muted" style="margin:4px 0">Harfler ve harekeler, uygulamanın Harfler bölümünde öğrenilir.</p>
+      <div class="btns" style="margin-top:6px"><button class="btn alt" data-go="harfler">Harfler bölümüne git</button><button class="btn${o.harf ? '' : ' alt'}" data-okharf aria-pressed="${o.harf}">${o.harf ? '✓ Harfleri biliyorum' : 'Harfleri biliyorum'}</button></div>`)
+    + okStep(2, o.harf, "Mushaf'taki işaretler", `<p class="muted" style="margin:4px 0">Kur'an yazısına özgü işaretler</p>${bar(p.done, p.all)}<small class="muted">Anladım: ${p.done} / ${p.all} konu</small>
+      <div class="oklist">${d.isaretler.map(t => `<button class="btn alt" data-okk="${esc(t.id)}"><span class="okis" dir="rtl">${esc(OK.lone(t.isaret))}</span> ${esc(t.ad)}${o.done[t.id] ? ' ✓' : ''}</button>`).join('')}</div>`)
+    + okStep(3, false, 'Temel tecvid', '<p class="muted" style="margin:4px 0">Med, şedde, tenvin ve sakin nun, kalkale, Allah lafzı, ra harfi. Hoca kontrolünden sonra eklenecek.</p>')
+    + okStep(4, false, 'Kelime kelime okuma', '<p class="muted" style="margin:4px 0">Fâtiha ve kısa surelerde heceleyerek okuma. Hoca kontrolünden sonra eklenecek.</p>')
+    + okStep(5, o.harf, 'Sure sırası', `<p class="muted" style="margin:4px 0">Bu sırayla okuyun ve ezberleyin. Her surede okunuş, kelime anlamları ve ezber yardımı var.</p>
+      <div class="oklist">${d.sira.map((n, i) => { const h = E.st(S, n); return `<button class="btn alt" data-sure="${n}">${i + 1}. ${esc(name(n))}${h && h.s === 'done' ? ' ✓' : ''}</button>`; }).join('')}</div>`)
+    + `<div class="btns"><button class="btn alt" data-oksev="">Giriş sorusunu yeniden sor</button></div>`
+    + '<p class="muted" style="font-size:13px">Örnekler, uygulamadaki Kur\'an metninden (Kral Fahd Kur\'an Basım Kompleksi metni) birebir alınır; renk yalnızca gösterim içindir. Telefonun yapay sesi Kur\'an\'da kullanılmaz.</p>';
+}
+function okOrnek(c, o) {
+  const ex = OK.example(c.data.sureler, o);
+  if (!ex) return '<p class="err">Örnek bulunamadı.</p>';
+  const ar = ex.words.map((w, i) => i === ex.k ? `${esc(ex.parts[0])}<span class="okv">${esc(ex.parts[1])}</span>${esc(ex.parts[2])}` : esc(w)).join(' ');
+  return `<p class="muted" style="margin:10px 0 0">${esc(ex.sure.tr)} suresi, ${o.a}. ayet:</p><div class="qtext" dir="rtl">${ar}</div><div class="tl">${esc(ex.ayah.tl)}</div>
+    ${o.okunus ? `<p style="margin:6px 0 0">Okunuşu: <b>${esc(o.okunus)}</b></p>` : ''}${o.not ? `<p style="margin:6px 0 0">${esc(o.not)}</p>` : ''}`;
+}
+export function kurankonu(c) {
+  const { S, ui, data } = c, d = data.okuma, o0 = OK.get(S);
+  // Konu seçilmeden açılırsa (ör. uygulama yeniden açıldığında) ilk bitmemiş konu gösterilir.
+  const t = OK.byId(d, ui.okk) || (d && d.isaretler && (d.isaretler.find(x => !o0.done[x.id]) || d.isaretler[0]));
+  if (!t) return `${backBtn('kuranoku')}<p class="err">Konu bulunamadı.</p>`;
+  ui.okk = t.id;
+  const o = o0, nx = OK.next(d, t.id), f = OK.sesOf(d, t.id), dk = 'ok:' + t.id;
+  return `${backBtn('kuranoku')}<h1>${esc(t.ad)}</h1>` + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün açıklama ve okunuşları kontrol aşamasındadır.</p>')
+    + `<div class="card"><div class="okbig" dir="rtl">${esc(OK.lone(t.isaret))}</div>${t.aciklama.map(x => `<p>${esc(x)}</p>`).join('')}
+    ${t.liste ? `<div class="oktab">${t.liste.map(([a, b]) => `<div><span class="okis" dir="rtl">${esc(OK.lone(a))}</span><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+    ${t.ornekler.map(x => okOrnek(c, x)).join('')}
+    ${f ? `<div class="btns"><button class="btn" data-dk="${esc(dk)}">${ui.dk === dk ? '⏹ Durdur' : '▶ Hocadan dinle'}</button></div>` : '<div class="okrec">🎧 <b>Hoca kaydı bekleniyor.</b> Hoca bu konuyu kaydedince buradan dinleyebileceksiniz.</div>'}
+    <div class="btns"><button class="btn${o.done[t.id] ? ' alt' : ''}" data-okdone="${esc(t.id)}">${o.done[t.id] ? '✓ Anladım (geri al)' : '✓ Anladım'}</button>${nx ? `<button class="btn alt" data-okk="${esc(nx.id)}">Sonraki: ${esc(nx.ad)} ›</button>` : `<button class="btn alt" data-go="kuranoku">Okuma yoluna dön</button>`}</div></div>`;
+}
+
 export function sureler(c) {
   const { S, data } = c, d = data.sureler, today = dayKey();
   const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Sureler</h1>`;
   if (!d) return head + '<p class="err">Sureler yüklenemedi.</p>';
   const due = E.due(S, today), name = n => (d.surahs.find(s => s.n === n) || {}).tr;
   return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Okunuş ve kelime anlamları kontrol aşamasındadır.</p>')
+    + okumaKart(c)
     + (due.length ? `<div class="card welcome"><b>🔁 Bugün tekrar edilecek</b><div class="btns">${due.map(n => `<button class="btn" data-sure="${n}">${esc(name(n))}</button>`).join('')}</div></div>` : '')
     + (() => { const kisa = x => x.n === 1 || x.n >= 93, g = c.ui.sg === 'diger' ? 'diger' : 'kisa';
       return `<div class="chips"><button data-sg="kisa" aria-pressed="${g === 'kisa'}">Kısa sureler (${d.surahs.filter(kisa).length})</button><button data-sg="diger" aria-pressed="${g === 'diger'}">Diğer sureler (${d.surahs.length - d.surahs.filter(kisa).length})</button></div>`; })()

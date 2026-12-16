@@ -41,6 +41,7 @@ import * as HD from './hadis.js';
 import * as ZK from './zikir.js';
 import * as IM from './imsakiye.js';
 import * as KB from './kible.js';
+import * as OK from './okuma.js';
 import * as P from './prayer.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
@@ -737,16 +738,21 @@ async function dyRec() {
 
 /* ---------- Dua ses kayıtları (insan sesi, uygulamanın içinde; internetsiz) ---------- */
 let dkAudio = null;
+/** İnsan sesi kaydının yolu: dua kayıtları (ses/dua) ya da okuma yolu hoca kayıtları (ses/okuma, kimlik 'ok:konu'). */
+function kayitYolu(id) {
+  if (String(id).startsWith('ok:')) { const f = OK.sesOf(data.okuma, id.slice(3)); return f ? 'ses/okuma/' + f : null; }
+  const f = data.duaKayit && data.duaKayit.files[id]; return f ? 'ses/dua/' + f : null;
+}
 function dkStop() { if (dkAudio) { dkAudio.pause(); dkAudio.removeAttribute('src'); } ui.dk = null; }
 function dkPlay(id) {
-  const f = data.duaKayit && data.duaKayit.files[id]; if (!f) return;
+  const f = kayitYolu(id); if (!f) return;
   dkStop(); HZ.stop();
   if (!dkAudio) {
     dkAudio = new Audio();
-    dkAudio.addEventListener('ended', () => { ui.dk = null; if (['dualar', 'namaz', 'muezzin', 'esma'].includes(ui.cur)) render(); });
-    dkAudio.addEventListener('error', () => { if (!ui.dk) return; store.logError('Dua kaydı çalınamadı: ' + ui.dk); ui.dk = null; if (['dualar', 'namaz', 'muezzin', 'esma'].includes(ui.cur)) render(); });
+    dkAudio.addEventListener('ended', () => { ui.dk = null; if (['dualar', 'namaz', 'muezzin', 'esma', 'kurankonu'].includes(ui.cur)) render(); });
+    dkAudio.addEventListener('error', () => { if (!ui.dk) return; store.logError('Dua kaydı çalınamadı: ' + ui.dk); ui.dk = null; if (['dualar', 'namaz', 'muezzin', 'esma', 'kurankonu'].includes(ui.cur)) render(); });
   }
-  ui.dk = id; dkAudio.src = 'ses/dua/' + f;
+  ui.dk = id; dkAudio.src = f;
   dkAudio.play().catch(e => { store.logError('Dua kaydı: ' + e.message); ui.dk = null; render(); });
 }
 
@@ -929,6 +935,10 @@ document.addEventListener('click', e => {
   else if (d.ddone) { E.memorized(S, 'd:' + d.ddone, dayKey()); progress(C.xpOn(S, dayKey())); save(); render(); FX.celebrate(S); toast(W.cheer(S) + ' Yarın ilk tekrarınız var.'); showQueue(); }
   else if (d.drev) { const [id, ok] = d.drev.split(':'); E.review(S, 'd:' + id, ok === '1', dayKey()); save(); render(); toast(ok === '1' ? W.cheer(S) : 'Sorun değil, yarın tekrar soracağım.'); }
   else if (d.sure) openSure(+d.sure);
+  else if (d.oksev != null) { if (d.oksev) OK.setSev(S, d.oksev); else OK.st(S).sev = ''; save(); if (d.oksev === 'bas' || d.oksev === 'harf') go('kuranoku'); else if (!d.oksev) go('sureler'); else render(); }
+  else if (d.okharf != null) { const o = OK.st(S); o.harf = !o.harf; save(); render(); }
+  else if (d.okk) { ui.okk = d.okk; if (ui.cur === 'kurankonu') { dkStop(); render(); window.scrollTo(0, 0); } else go('kurankonu'); }
+  else if (d.okdone) { const was = !!OK.get(S).done[d.okdone]; OK.toggleDone(S, d.okdone, dayKey()); save(); render(); if (!was) toast('✓ Anladım olarak işaretlendi'); }
   else if (d.bul != null) bulGo(+d.bul);
   else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }
   else if (d.wm) { const [a, i] = d.wm.split(':').map(Number), s = data.sureler.surahs.find(x => x.n === ui.sure); toast(s.ayahs[a].w[i]); }
@@ -1177,7 +1187,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis, data.okuma] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis', 'rehber/okuma'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {

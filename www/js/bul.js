@@ -24,6 +24,7 @@ export const PAGES = [
   ['Umre ve Hac', '🕋', 'Adım adım rehber', 'umre', 'umre hac tavaf say ihram mekke medine kabe'],
   ['Zekât ve fitre', '💰', 'Zekât hesaplama', 'zekat', 'zekat fitre sadaka hesap nisap'],
   ['Sureler', '📖', 'Kelime kelime anlam ve ezber', 'sureler', 'sure kuran ezber hafiz ayet'],
+  ['Kur\'an okuma yolu', '📖', 'Kur\'an okumaya başlangıç: Mushaf işaretleri, sure sırası', 'kuranoku', 'kuran kur an okuma ogren baslangic mushaf isaret med vasil elif durak secde kucuk elif tecvid'],
   ['Dualar', '🤲', 'Namaz ve günlük dualar', 'dualar', 'dua namaz yemek yolculuk abdest kunut vitir tesbihat tesbih zikir hatim'],
   ['Hatırlatmalar ve alarmlar', '⏰', 'Çalışma hatırlatması, alarm', 'hatirlat', 'hatirlatma alarm bildirim saat uyari'],
   ['Rapor ve rozetler', '📅', 'Haftalık rapor, takvim, rozetler', 'rapor', 'rapor rozet takvim istatistik basari seri'],

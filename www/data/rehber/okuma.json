@@ -1,0 +1,169 @@
+{
+  "reviewed": false,
+  "note": "Kur'an okuma yolu. Örnekler Kur'an metninin kopyası değildir: yalnızca yer (sure, ayet, kelime sırası) ve renklendirilecek parça yazılır; kelime, uygulamadaki Kur'an metninden (sureler.json) birebir alınır. Açıklamalar hoca kontrolünden geçene kadar reviewed:false kalır. Sesler yalnızca hoca kaydıdır (www/ses/okuma); telefon sesi kullanılmaz.",
+  "isaretler": [
+    {
+      "id": "kucuk-elif",
+      "ad": "Küçük elif",
+      "isaret": "ـٰ",
+      "aciklama": [
+        "Bazı harflerin üstünde küçük, dik bir elif bulunur. Bu, o harfin uzatılarak okunacağını gösterir.",
+        "Yazıda büyük elif görünmese de ses uzar: “ma” değil “mâ” okunur."
+      ],
+      "ornekler": [
+        {
+          "s": 1,
+          "a": 1,
+          "k": 2,
+          "vurgu": "مَٰ",
+          "okunus": "Rahmân",
+          "not": "Kırmızı yerdeki küçük elif yüzünden “Rahman” değil “Rahmân” diye uzatılır."
+        }
+      ]
+    },
+    {
+      "id": "med",
+      "ad": "Med işareti",
+      "isaret": "ـٓ",
+      "aciklama": [
+        "Harfin üstündeki dalgalı çizgi, sesin normal uzatmadan daha uzun çekileceğini gösterir.",
+        "Ne kadar uzatılacağını hocanızın okuyuşunu dinleyerek öğrenin."
+      ],
+      "ornekler": [
+        {
+          "s": 1,
+          "a": 7,
+          "k": -1,
+          "vurgu": "آ",
+          "okunus": "ve leddâllîn",
+          "not": "Kırmızı yerdeki med işareti, sesin uzun çekileceğini gösterir."
+        }
+      ]
+    },
+    {
+      "id": "kucuk-vav",
+      "ad": "Küçük vav ve küçük ye",
+      "isaret": "ـۥ ـۦ",
+      "aciklama": [
+        "“O” anlamındaki ه (he) harfinden sonra gelen küçük vav, sesin “hû” diye uzatılacağını gösterir.",
+        "Küçük ye de aynı şekilde sesin “hî” diye uzatılacağını gösterir."
+      ],
+      "ornekler": [
+        {
+          "s": 112,
+          "a": 4,
+          "k": 2,
+          "vurgu": "هُۥ",
+          "okunus": "lehû",
+          "not": "Küçük vav: “lehu” değil “lehû” diye uzatılır."
+        },
+        {
+          "s": 100,
+          "a": 4,
+          "k": 1,
+          "vurgu": "هِۦ",
+          "okunus": "bihî",
+          "not": "Küçük ye: “bihi” değil “bihî” diye uzatılır."
+        }
+      ]
+    },
+    {
+      "id": "vasil-elif",
+      "ad": "Vasıl elifi",
+      "isaret": "ٱ",
+      "aciklama": [
+        "Üstünde küçük bir baş işareti olan elif, kendinden önce bir kelime okunuyorsa okunmaz; ses önceki kelimeye bağlanır.",
+        "Okumaya doğrudan bu kelimeyle başlanırsa okunur."
+      ],
+      "ornekler": [
+        {
+          "s": 1,
+          "a": 1,
+          "k": 1,
+          "vurgu": "ٱ",
+          "okunus": "Bismillâh",
+          "not": "“Bismi Allah” diye ayrı okunmaz; vasıl elifi okunmadan “Bismillâh” diye bağlanır."
+        }
+      ]
+    },
+    {
+      "id": "durak",
+      "ad": "Durak işaretleri",
+      "isaret": "ۖ ۗ ۚ ۘ",
+      "aciklama": [
+        "Ayetin içindeki küçük harfler, okurken nerede durulabileceğini gösterir.",
+        "Bu uygulamadaki Kur'an metni Medine Mushafı'ndandır. Türkiye'de basılan Mushaflarda durak işaretleri farklı görünebilir."
+      ],
+      "liste": [
+        [
+          "ۘ",
+          "Durmak gerekir."
+        ],
+        [
+          "ۗ",
+          "Durulabilir; durmak daha iyidir."
+        ],
+        [
+          "ۚ",
+          "Durmak da geçmek de olur."
+        ],
+        [
+          "ۖ",
+          "Durulabilir; geçmek daha iyidir."
+        ],
+        [
+          "لا",
+          "Burada durulmaz."
+        ],
+        [
+          "ۛ",
+          "Art arda iki tane gelir; ikisinden birinde durulur."
+        ]
+      ],
+      "ornekler": [
+        {
+          "s": 104,
+          "a": 4,
+          "k": 0,
+          "vurgu": "اۖ",
+          "okunus": "Kellâ",
+          "not": "Kırmızı yerdeki işaret: burada durulabilir, ama okumaya devam etmek daha iyidir."
+        }
+      ]
+    },
+    {
+      "id": "secde",
+      "ad": "Secde işareti",
+      "isaret": "۩",
+      "aciklama": [
+        "Bu işaretin bulunduğu ayet okunduğunda ya da dinlendiğinde tilâvet secdesi yapılır.",
+        "Tilâvet secdesinin nasıl yapılacağını hocanıza sorun."
+      ],
+      "ornekler": [
+        {
+          "s": 96,
+          "a": 19,
+          "k": -1,
+          "vurgu": "۩",
+          "okunus": "",
+          "not": "Alak suresinin son ayeti bir secde ayetidir."
+        }
+      ]
+    }
+  ],
+  "sira": [
+    1,
+    112,
+    113,
+    114,
+    108,
+    103,
+    109,
+    110,
+    111,
+    106,
+    105,
+    107
+  ],
+  "ses": {}
+}

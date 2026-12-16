@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.31.0 (2026-12-16)
+- **Kur'an okuma yolu** (Rehber > Sureler'in başında): Kur'an okumayı bilmeyenler için başlangıç zemini. Önce “Kur'an okumayı ne kadar biliyorsunuz?” sorusu (Hiç okuyamıyorum / Harfleri biliyorum, zorlanıyorum / Okuyorum, ezber yapacağım). Yol 5 adımdır: 1) Harfler ve harekeler (uygulamanın Harfler bölümüne yönlendirir, ayrıca harf öğretmez), 2) Mushaf'taki işaretler: küçük elif, med, küçük vav ve küçük ye, vasıl elifi, durak işaretleri, secde işareti. Her konuda açıklama ve Kur'an metninden birebir alınmış örnek ayet vardır; işaretin olduğu yer kırmızıyla gösterilir. 3) Temel tecvid ve 4) Kelime kelime okuma: hoca kontrolünden sonra eklenecek. 5) Sure sırası: Fâtiha'dan başlayarak 12 kısa sure. Telefonun yapay sesi Kur'an'da kullanılmaz; konuların sesi hoca kaydıyla gelecek (şimdilik “Hoca kaydı bekleniyor” yazar). Açıklamalar kontrol aşamasındadır. İlerleme yalnızca bu telefonda saklanır. Hoca için kayıt listesi: `docs/hoca-kayit-listesi.md`.
+
 ## 2.30.2 (2026-12-16)
 - **Kadın / erkek ses seçimi düzeltildi** (Ayarlar > Ses): listeden belirli bir ses seçilmişse Kadın/Erkek düğmeleri hiçbir şey değiştirmiyordu. Artık düğmeye basınca belirli ses seçimi kalkar, o cinsiyetteki ses kullanılır ve örnek cümle hemen okunur. “Belirli bir ses seç” listesinde sesler “Kadın · …” ya da “Erkek · …” diye işaretlenir; listeden ses seçince Kadın/Erkek düğmesi de ona göre değişir ve ses hemen dinletilir.
 
