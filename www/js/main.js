@@ -1224,6 +1224,13 @@ async function start() {
     const busy = document.activeElement && document.activeElement.tagName === 'SELECT';
     if ((ui.cur === 'vakit' || ui.cur === 'imsakiye' || (ui.cur === 'home' && S.kolay)) && !busy && !document.querySelector('.modal')) render();
   }, 30000);
+  // Ana sayfadaki vakit sayacı her saniye yalnızca kendi yazısını yeniler; vakit girince sayfa yenilenir.
+  setInterval(() => {
+    const el = document.querySelector('[data-hvc]'); if (!el || document.hidden) return;
+    const left = +el.dataset.hvc - Date.now();
+    if (left <= 0) { if (ui.cur === 'home' && !document.querySelector('.modal')) render(); return; }
+    const [hm, ss] = P.countdown(left); el.innerHTML = hm + '<small>:' + ss + '</small>';
+  }, 1000);
   try { const m = sessionStorage.getItem('ao.prmsg'); if (m) { sessionStorage.removeItem('ao.prmsg'); toast(m); } } catch (e) { }
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));

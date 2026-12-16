@@ -523,3 +523,17 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .okv{color:var(--bad)}
 .oktab{display:grid;gap:6px;margin:6px 0 4px}.oktab div{display:flex;gap:12px;align-items:center}.oktab .okis{min-width:44px;text-align:center}
 .okrec{border:1px dashed var(--gold-mid);border-radius:12px;padding:10px;color:var(--mut);font-size:15px;margin-top:12px}
+
+/* Ana sayfa vakit kartı */
+.card.hv{display:flex;flex-direction:column;gap:6px;width:100%;font:inherit;text-align:left;color:#fff;background:linear-gradient(135deg,#075B46,#0b6f55);border:0;padding:14px 14px 12px;cursor:pointer}
+.hvt{display:flex;justify-content:space-between;gap:8px;font-size:15px;opacity:.92}.hvc-city{white-space:nowrap}
+.hvc{font-size:46px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.5px}.hvc small{font-size:22px;opacity:.8}
+.hvbar{height:5px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.hvbar i{display:block;height:100%;background:var(--gold)}
+.hvrow{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:4px;text-align:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.hvrow>span{display:flex;flex-direction:column;padding:5px 0;border-radius:9px}.hvrow small{font-size:11.5px;font-weight:500;opacity:.85}
+.hvrow .on{background:var(--gold);color:#1d2a24}.hvrow .on small{opacity:1}
+.card.hvsec{width:100%;font:inherit;text-align:left;color:var(--g);font-weight:700;border:1px dashed var(--line);cursor:pointer}
+.hv{container-type:inline-size}
+/* Dar ekranda ya da büyük yazıda vakitler 3+3 dizilir */
+@container (max-width:310px){.hvrow{grid-template-columns:repeat(3,1fr);row-gap:4px}}
+:root[data-fs=xl] .hvrow{grid-template-columns:repeat(3,1fr);row-gap:4px}

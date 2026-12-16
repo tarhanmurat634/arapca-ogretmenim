@@ -34,3 +34,18 @@ export function status(c, now = new Date()) {
 
 /** 75 -> "1 sa 15 dk" */
 export const leftText = n => (n >= 60 ? Math.floor(n / 60) + ' sa ' : '') + (n % 60) + ' dk';
+
+/** Geri sayım: ms -> ["01:55", "08"] (saat:dakika, saniye). Negatifse sıfır. */
+export function countdown(ms) {
+  const t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60, z = n => String(n).padStart(2, '0');
+  return [z(h) + ':' + z(m), z(s)];
+}
+
+/** Ana sayfa vakit kartı için: sıradaki vakit, kalan süre ve önceki vakitten bu yana geçen oran (0-1). */
+export function homeInfo(c, now = new Date()) {
+  const s = status(c, now);
+  if (!s.next) return null;
+  const prev = s.cur ? s.cur.at : day(c, now, -1)[5].at;
+  const span = s.next.at - prev, frac = span > 0 ? Math.min(1, Math.max(0, (now - prev) / span)) : 0;
+  return { today: s.today, next: s.next, frac, title: s.next.k === 'sunrise' ? 'Güneşin doğmasına kalan' : s.next.label + ' vaktine kalan' };
+}

@@ -138,6 +138,21 @@ function kolayHome(c) {
     <div class="btns" style="justify-content:center;margin-top:18px"><button class="btn alt" id="kolayCik">Kolay moddan çık</button></div>`;
 }
 
+/** Ana sayfa: sıradaki ezan vaktine geri sayım ve günün 6 vakti. Dokununca Namaz vakitleri açılır. */
+export function vakitHome(c, now = new Date()) {
+  const { S, data } = c, ct = S.city && data.cities && P.city(data.cities, S.city);
+  if (!ct) return `<button class="card hvsec" data-go="vakit">🕌 Ezan vakitlerini burada görmek için şehrinizi seçin <span aria-hidden="true">›</span></button>`;
+  const h = P.homeInfo(ct, now);
+  if (!h) return '';
+  const [hm, ss] = P.countdown(h.next.at - now);
+  return `<button class="card hv" data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">
+  <span class="hvt"><span>⏳ ${esc(h.title)}</span><span class="hvc-city">📍 ${esc(ct.name)}</span></span>
+  <b class="hvc" data-hvc="${+h.next.at}">${hm}<small>:${ss}</small></b>
+  <span class="hvbar"><i style="width:${Math.round(h.frac * 100)}%"></i></span>
+  <span class="hvrow">${h.today.map(v => `<span class="${v.k === h.next.k ? 'on' : ''}"><small>${esc(v.label)}</small>${P.hm(ct, v.at)}</span>`).join('')}</span>
+</button>`;
+}
+
 export function home(c) {
   const { S, daily, byId } = c;
   const learned = Object.keys(S.learned).length, wc = c.review.length;
@@ -155,7 +170,7 @@ export function home(c) {
     + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   return `${notes}${pchip}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
-  ${bulBox(c)}
+  ${vakitHome(c)}${bulBox(c)}
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}

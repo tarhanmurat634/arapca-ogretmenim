@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.32.0 (2026-12-16)
+- **Ana sayfada ezan vakti**: şehir seçiliyse ana sayfanın en üstünde sıradaki vakte geri sayım (saat:dakika:saniye, her saniye ilerler), önceki vakitten bu yana geçen süre çubuğu ve günün 6 vakti; sıradaki vakit altın renkle işaretlenir. Karta dokununca Namaz vakitleri açılır. Şehir seçilmemişse “şehrinizi seçin” düğmesi çıkar. Dar ekranda ve büyük yazıda vakitler 3+3 dizilir. İnternet gerekmez (vakitler telefonda hesaplanır). Kolay mod ana sayfası değişmedi.
+
 ## 2.31.0 (2026-12-16)
 - **Kur'an okuma yolu** (Rehber > Sureler'in başında): Kur'an okumayı bilmeyenler için başlangıç zemini. Önce “Kur'an okumayı ne kadar biliyorsunuz?” sorusu (Hiç okuyamıyorum / Harfleri biliyorum, zorlanıyorum / Okuyorum, ezber yapacağım). Yol 5 adımdır: 1) Harfler ve harekeler (uygulamanın Harfler bölümüne yönlendirir, ayrıca harf öğretmez), 2) Mushaf'taki işaretler: küçük elif, med, küçük vav ve küçük ye, vasıl elifi, durak işaretleri, secde işareti. Her konuda açıklama ve Kur'an metninden birebir alınmış örnek ayet vardır; işaretin olduğu yer kırmızıyla gösterilir. 3) Temel tecvid ve 4) Kelime kelime okuma: hoca kontrolünden sonra eklenecek. 5) Sure sırası: Fâtiha'dan başlayarak 12 kısa sure. Telefonun yapay sesi Kur'an'da kullanılmaz; konuların sesi hoca kaydıyla gelecek (şimdilik “Hoca kaydı bekleniyor” yazar). Açıklamalar kontrol aşamasındadır. İlerleme yalnızca bu telefonda saklanır. Hoca için kayıt listesi: `docs/hoca-kayit-listesi.md`.
 
