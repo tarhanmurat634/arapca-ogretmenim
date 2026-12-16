@@ -3,6 +3,7 @@
 set -x
 APK=android/app/build/outputs/apk/debug/app-debug.apk
 PKG=com.arapcaogretmenim.app.deneme   # deneme APK'sının paketi (Play'deki uygulama: com.arapcaogretmenim.app)
+# Etkinlik sınıfı Java paketinde durur (paket adı .deneme ile bitse de); bu yüzden kısa ".MainActivity" yazılmaz.
 # Güncelleme testi: önce GitHub'daki son yayın kurulur, telefona bir işaret dosyası yazılır,
 # sonra yeni sürüm eskisinin ÜSTÜNE kurulur. İşaret duruyorsa kullanıcının ilerlemesi de korunur.
 if gh release download --repo "$GITHUB_REPOSITORY" --pattern '*-test.apk' --output prev.apk --clobber; then
@@ -16,7 +17,7 @@ if [ -f prev.apk ] && ! adb shell pm list packages | tr -d '\r' | grep -qx "pack
     && echo "SMOKE: DENEME UYGULAMASI AYRI KURULDU (eski uygulama yerinde duruyor)" \
     || { echo "SMOKE: HATA deneme uygulaması ayrı kurulamadı"; exit 1; }
 elif [ -f prev.apk ]; then
-  adb shell am start -W -n $PKG/.MainActivity; sleep 15
+  adb shell am start -W -n $PKG/com.arapcaogretmenim.app.MainActivity; sleep 15
   # Komutun tamamı tek tırnak içinde telefona gider (yoksa && ve > telefonda değil, run-as dışında çalışır).
   adb shell "run-as $PKG sh -c 'mkdir -p files && echo korunuyor > files/guncelleme-isareti'"
   adb shell "run-as $PKG cat files/guncelleme-isareti" | grep -q korunuyor || { echo "SMOKE: HATA işaret dosyası yazılamadı (test sorunu)"; exit 1; }
@@ -30,14 +31,14 @@ else
   adb install -r "$APK" || { echo "SMOKE: KURULUM BAŞARISIZ"; exit 1; }
 fi
 adb logcat -c
-adb shell am start -W -n $PKG/.MainActivity
+adb shell am start -W -n $PKG/com.arapcaogretmenim.app.MainActivity
 sleep 30
 PID=$(adb shell pidof $PKG | tr -d '\r')
 # Sanal telefonda Google Play Hizmetleri yeniden başlarken ona bağlı uygulamaları da kapatabilir (bizim hatamız değil).
 # Bu durumda uygulama bir kez daha açılır; ikinci seferde de kapanırsa test başarısız sayılır.
 if [ -z "$PID" ] && adb logcat -d | grep -q "Killing .*$PKG.*dying proc com.google.android.gms"; then
   echo "SMOKE: Google Play Hizmetleri yeniden başladı, uygulama tekrar açılıyor"
-  adb shell am start -W -n $PKG/.MainActivity; sleep 30
+  adb shell am start -W -n $PKG/com.arapcaogretmenim.app.MainActivity; sleep 30
   PID=$(adb shell pidof $PKG | tr -d '\r')
 fi
 echo "SMOKE: PID=[$PID]"
@@ -125,7 +126,7 @@ if [ -n "$PID" ]; then
   echo "$HZ" | grep -q '001002.mp3' && echo "SMOKE: HAFIZ SESİ İNDİ" || echo "SMOKE: HATA hafız sesi inmedi"
   echo "$HZ" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const m=s.match(/calinan_saniye\":([0-9.]+)/);process.exit(m&&+m[1]>0.5?0:1)})" && echo "SMOKE: HAFIZ SESİ ÇALIYOR" || echo "SMOKE: HATA hafız sesi çalmadı"
   # Telefonun geri tuşu: Pratik sayfasından geri basınca ana sayfaya dönmeli, uygulama kapanmamalı.
-  adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1 || true
+  adb shell am start -n $PKG/com.arapcaogretmenim.app.MainActivity >/dev/null 2>&1 || true
   sleep 3
   timeout 45 node .github/scripts/cdp.mjs 9222 "(()=>{document.querySelectorAll('.modal').forEach(m=>m.remove());document.querySelector('#tabs button:nth-child(3)').click();return location.hash})()"
   adb shell input keyevent 4

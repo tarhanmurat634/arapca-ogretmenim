@@ -12,4 +12,5 @@ test('deneme APK ayrı uygulama olarak kurulur, Play paketi değişmez', () => {
   assert.match(oku('android/app/src/debug/res/values/strings.xml'), /<string name="app_name">Arapça Ö\. Deneme<\/string>/);
   assert.match(oku('android/app/src/main/res/values/strings.xml'), /<string name="app_name">Arapça Öğretmenim<\/string>/);
   assert.match(oku('.github/scripts/smoke.sh'), /PKG=com\.arapcaogretmenim\.app\.deneme/);
+  assert.doesNotMatch(oku('.github/scripts/smoke.sh'), /\$PKG\/\.MainActivity/, 'kısa etkinlik adı .deneme paketinde bulunamaz');
 });
