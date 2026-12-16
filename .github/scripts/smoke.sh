@@ -2,11 +2,20 @@
 # Sanal Android telefonda uygulamayı kurar, açar ve sonucu derleme kaydına yazar.
 set -x
 APK=android/app/build/outputs/apk/debug/app-debug.apk
-PKG=com.arapcaogretmenim.app
+PKG=com.arapcaogretmenim.app.deneme   # deneme APK'sının paketi (Play'deki uygulama: com.arapcaogretmenim.app)
 # Güncelleme testi: önce GitHub'daki son yayın kurulur, telefona bir işaret dosyası yazılır,
 # sonra yeni sürüm eskisinin ÜSTÜNE kurulur. İşaret duruyorsa kullanıcının ilerlemesi de korunur.
 if gh release download --repo "$GITHUB_REPOSITORY" --pattern '*-test.apk' --output prev.apk --clobber; then
   adb install prev.apk || { echo "SMOKE: HATA önceki sürüm kurulamadı"; exit 1; }
+fi
+# 2.32.0 ve öncesinin deneme APK'sı Play'deki paket adıyla kuruluyordu. O sürümden geçişte güncelleme testi yapılamaz
+# (iki ayrı uygulamadır); bunun yerine ikisinin yan yana kurulabildiği denenir.
+if [ -f prev.apk ] && ! adb shell pm list packages | tr -d '\r' | grep -qx "package:$PKG"; then
+  adb install -r "$APK" || { echo "SMOKE: KURULUM BAŞARISIZ"; exit 1; }
+  adb shell pm list packages | tr -d '\r' | grep -qx "package:com.arapcaogretmenim.app" && adb shell pm list packages | tr -d '\r' | grep -qx "package:$PKG" \
+    && echo "SMOKE: DENEME UYGULAMASI AYRI KURULDU (eski uygulama yerinde duruyor)" \
+    || { echo "SMOKE: HATA deneme uygulaması ayrı kurulamadı"; exit 1; }
+elif [ -f prev.apk ]; then
   adb shell am start -W -n $PKG/.MainActivity; sleep 15
   # Komutun tamamı tek tırnak içinde telefona gider (yoksa && ve > telefonda değil, run-as dışında çalışır).
   adb shell "run-as $PKG sh -c 'mkdir -p files && echo korunuyor > files/guncelleme-isareti'"

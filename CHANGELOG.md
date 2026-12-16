@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.32.1 (2026-12-16)
+- **Deneme uygulaması ayrı kurulur**: GitHub'daki deneme APK'sı artık telefonda “Arapça Ö. Deneme” adıyla ikinci bir uygulama olarak kurulur. Play Store'dan kurulan uygulamayla çakışmaz (“paket çakışıyor” uyarısı çıkmaz), ona dokunmaz. Kayıtları ayrıdır: deneme uygulamasındaki ilerleme Play'deki uygulamaya geçmez (istenirse Ayarlar > Yedekleme ile dosya aktarılabilir). Play'e giden paket (AAB) değişmedi. Not: daha önce GitHub'dan deneme APK'sı kuranlarda eski deneme uygulaması yerinde kalır; yeni deneme ayrıca kurulur.
+
 ## 2.32.0 (2026-12-16)
 - **Ana sayfada ezan vakti**: şehir seçiliyse ana sayfanın en üstünde sıradaki vakte geri sayım (saat:dakika:saniye, her saniye ilerler), önceki vakitten bu yana geçen süre çubuğu ve günün 6 vakti; sıradaki vakit altın renkle işaretlenir. Karta dokununca Namaz vakitleri açılır. Şehir seçilmemişse “şehrinizi seçin” düğmesi çıkar. Dar ekranda ve büyük yazıda vakitler 3+3 dizilir. İnternet gerekmez (vakitler telefonda hesaplanır). Kolay mod ana sayfası değişmedi.
 

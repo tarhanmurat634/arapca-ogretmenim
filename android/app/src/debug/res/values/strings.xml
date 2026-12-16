@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Yalnızca deneme APK'sı (GitHub) için: telefonda Play'deki uygulamadan ayırt edilsin diye farklı ad. -->
+<resources>
+    <string name="app_name">Arapça Ö. Deneme</string>
+    <string name="title_activity_main">Arapça Ö. Deneme</string>
+</resources>

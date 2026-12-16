@@ -11,7 +11,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode = Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
-        versionName "2.32.0"
+        versionName "2.32.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -39,6 +39,11 @@ android {
         }
     }
     buildTypes {
+        // Deneme APK'sı (GitHub) ayrı bir uygulama olarak kurulur: Play'deki uygulamayla çakışmaz, kayıtları ayrıdır.
+        // Adı src/debug/res/values/strings.xml'de: "Arapça Ö. Deneme". Play'e giden AAB (release) değişmez.
+        debug {
+            applicationIdSuffix ".deneme"
+        }
         release {
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig signingConfigs.release
