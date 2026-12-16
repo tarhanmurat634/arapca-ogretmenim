@@ -2,7 +2,7 @@
 // Veri dosyalarından gelen metinler her zaman esc() ile yazılır.
 
 import { esc, normAr } from './util.js';
-import { arVoices, verdict, NATIVE, voiceLabel } from './speech.js';
+import { arVoices, verdict, NATIVE, voiceLabelG } from './speech.js';
 import { APP_VERSION } from './version.js';
 import { KINDS } from './quiz.js';
 import { search } from './search.js';
@@ -915,9 +915,9 @@ export function ayarlar(c) {
   <p class="muted">Seri koruma hakkınız: ${S.freeze}/${W.MAX_FREEZE}. Haftalık hedefi tutturunca 1 hak kazanırsınız.</p>
   <p class="muted">Her doğru cevap ${XP.answer} puan, geçilen her ders ${XP.lesson} puan.</p>
   <h2>Ses</h2><div class="seg"><button data-gender="f" aria-pressed="${S.gender === 'f'}">Kadın</button><button data-gender="m" aria-pressed="${S.gender === 'm'}">Erkek</button></div>
-  <p class="muted">Cihazda kadın ve erkek Arapça ses ayrı ayrı yoksa ses tonu yaklaşık olarak ayarlanır.</p>
+  <p class="muted">Düğmeye basınca örnek cümle o sesle okunur. Telefonda ayrı kadın ve erkek Arapça sesi yoksa ses tonu inceltilip kalınlaştırılır. Daha doğal ses için aşağıdaki “Arapça ses verisini yükle” ile Google sesini indirin, sonra listeden “Kadın · …” ya da “Erkek · …” sesi seçin.</p>
   <label for="voiceSel" class="muted">Belirli bir ses seç</label>
-  <select id="voiceSel"><option value="">Otomatik</option>${ar.map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(voiceLabel(v))}</option>`).join('')}</select>
+  <select id="voiceSel"><option value="">Otomatik</option>${ar.map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(voiceLabelG(v))}</option>`).join('')}</select>
   <label for="rate" class="muted" style="display:block;margin-top:12px">Okuma hızı: <b id="rateV">${S.rate.toFixed(2)}</b></label>
   <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${S.rate}">
 

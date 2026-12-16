@@ -974,7 +974,7 @@ document.addEventListener('click', e => {
   else if (d.nsay) { cvSpeak(d.ntxt, d.nsay); }
   else if (d.cvsp != null) { const m = ui.cv.conv[+d.cvsp]; if (m && m.out) cvSpeak(m.out, m.to); }
   else if (d.style) { S.style = d.style; save(); render(); widgetSync(); }
-  else if (d.gender) { S.gender = d.gender; save(); render(); }
+  else if (d.gender) { S.gender = d.gender; S.voice = ''; save(); render(); actions.testTts(); }   // belirli ses seçimi cinsiyet seçimini ezmesin; farkı hemen duysun
   else if (d.snap != null) { const s = store.snapshots()[+d.snap]; if (s) restoreFrom(store.migrate(s.data), s.d + ' tarihli otomatik yedek'); }
   else if (d.hza != null) hzPlay(+d.hza, true);
   else if (d.hzo) { if (ui.hz.dl) return toast('İndirme bitince okuyucuyu değiştirebilirsiniz.'); S.okuyucu = HZ.setReciter(d.hzo); save(); ui.hz.cur = null; ui.hz.have = null; render(); }
@@ -1001,7 +1001,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.id === 'typed' && T && T.picked == null) { e.preventDefault(); check(false); }
 });
 document.addEventListener('change', e => {
-  if (e.target.id === 'voiceSel') { S.voice = e.target.value; save(); diag(); }
+  if (e.target.id === 'voiceSel') { S.voice = e.target.value; const v = speech.arVoices().find(x => x.name === S.voice), g = v && speech.voiceGender(v); if (g && g !== S.gender) { S.gender = g; render(); } save(); diag(); if (S.voice) actions.testTts(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); const PR = store.profiles(); if (PR && S.name) store.editProfile(PR.active, S.name); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
   else if (e.target.id === 'imIftar') { IM.al(S).iftar = e.target.checked; save(); syncAlarms(); toast(e.target.checked ? 'İftar bildirimi açıldı.' : 'İftar bildirimi kapatıldı.'); }
   else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); syncAlarms(); }
@@ -1194,7 +1194,7 @@ async function start() {
     diag();
     if (ui.cur === 'home' && !document.querySelector('.modal')) render();
     const sel = $('#voiceSel');
-    if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(speech.voiceLabel(v))}</option>`).join('');
+    if (sel && document.activeElement !== sel) sel.innerHTML = '<option value="">Otomatik</option>' + speech.arVoices().map(v => `<option value="${esc(v.name)}" ${S.voice === v.name ? 'selected' : ''}>${esc(speech.voiceLabelG(v))}</option>`).join('');
   });
   const h = location.hash.slice(1);
   const ok = V.TABS.some(t => t[0] === h) || V.LEARN.some(l => l[0] === h) || V.EXTRA.includes(h);

@@ -72,6 +72,10 @@ export function voiceLabel(v) {
   if (/^ar-language$/i.test(v.name)) return 'Arapça (varsayılan)';
   return v.name + ' (' + v.lang + ')';
 }
+/** Ses adından tahmini cinsiyet: 'f', 'm' ya da '' (bilinmiyor). */
+export const voiceGender = v => FEM.test(v.name || '') ? 'f' : MAL.test(v.name || '') ? 'm' : '';
+/** Listede gösterilecek ad: cinsiyet biliniyorsa başına eklenir. */
+export const voiceLabelG = v => { const g = voiceGender(v); return (g === 'f' ? 'Kadın · ' : g === 'm' ? 'Erkek · ' : '') + voiceLabel(v); };
 
 export function pickVoice() {
   const s = S(), ar = arVoices();

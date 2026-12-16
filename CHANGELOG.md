@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Kadın / erkek ses seçimi düzeltildi** (Ayarlar > Ses): listeden belirli bir ses seçilmişse Kadın/Erkek düğmeleri hiçbir şey değiştirmiyordu. Artık düğmeye basınca belirli ses seçimi kalkar, o cinsiyetteki ses kullanılır ve örnek cümle hemen okunur. “Belirli bir ses seç” listesinde sesler “Kadın · …” ya da “Erkek · …” diye işaretlenir; listeden ses seçince Kadın/Erkek düğmesi de ona göre değişir ve ses hemen dinletilir.
 
 ## 2.30.1 (2026-12-15)
 - **iPhone/iPad (web sürümü) kıble pusulası**: iPhone'da pusula, izin istenmeden hiç çalışmıyordu. Kıble ekranında şehrin altında “🧭 Pusulayı başlat” düğmesi çıkar; basınca iPhone izin sorar, “İzin ver” denince pusula döner. İzin verilmezse ne yapılacağı yazılır; kıble açısı her durumda görünür. Android'de değişiklik yok: düğme çıkmaz, pusula eskisi gibi kendiliğinden başlar (yeni Chrome'da da bulunan izin işlevi Android'de kullanılmaz).
