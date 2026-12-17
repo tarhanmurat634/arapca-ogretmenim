@@ -134,6 +134,13 @@ if [ -n "$PID" ]; then
   BK=$(timeout 45 node .github/scripts/cdp.mjs 9222 "location.hash")
   echo "geri tuşundan sonra: $BK"
   if [ -n "$(adb shell pidof $PKG | tr -d '\r')" ] && echo "$BK" | grep -q "#home"; then echo "SMOKE: GERİ TUŞU ÇALIŞIYOR (Pratik → Ana sayfa)"; else echo "SMOKE: HATA geri tuşu ana sayfaya dönmedi"; fi
+  # Kur'an okuma yolu: örnek ayetlerin hafız sesi (test sürümü). Dosyalar indirilir, "Ayeti hafızdan dinle" düğmesi çıkar ve çalar.
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(()=>{localStorage.setItem('ao.hafizdeneme','1');location.hash='#kurankonu';setTimeout(()=>location.reload(),100);return 'yenileniyor'})()"
+  sleep 12
+  OKH=$(CDP_WAIT=150 timeout 170 node .github/scripts/cdp.mjs 9222 "(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const q=s=>document.querySelector(s);document.querySelectorAll('.modal').forEach(m=>m.remove());for(let i=0;i<20&&!q('#hzDlOk')&&!q('[data-hzd]');i++)await w(500);const kutu=!!q('#hzDlOk');if(kutu)q('#hzDlOk').click();for(let i=0;i<120&&!q('[data-hzd]');i++)await w(1000);const b=q('[data-hzd]');if(!b)return {kutu,dugme:false,sayfa:location.hash};const once=b.textContent;b.click();await w(3000);const sonra=(q('[data-hzd]')||{}).textContent||'';localStorage.removeItem('ao.hafizdeneme');return {kutu,dugme:true,dosya:b.dataset.hzd,once,sonra}})()")
+  echo "$OKH"
+  echo "$OKH" | grep -q '"dugme":true' && echo "SMOKE: OKUMA YOLU HAFIZ DÜĞMESİ VAR" || echo "SMOKE: HATA okuma yolunda hafız düğmesi yok"
+  echo "$OKH" | grep -q 'Durdur' && echo "SMOKE: OKUMA YOLU HAFIZ SESİ ÇALIYOR" || echo "SMOKE: HATA okuma yolunda hafız sesi çalmadı"
 fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150

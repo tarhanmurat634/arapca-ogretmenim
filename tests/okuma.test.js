@@ -82,3 +82,14 @@ test('okuma yolu sayfaları doğrudan açılır ve Rehber sekmesinde görünür'
     assert.equal(V.tabOf(v), 'rehber');
   }
 });
+
+test('okuma yolunda hafız sesi: yalnızca hafız açıkken ve dosya inmişse, ayet dosyaları doğru', async () => {
+  const HZ = await import('../www/js/hafiz.js');
+  const files = V.okFiles(d);
+  assert.ok(files.includes('001001.mp3') && files.includes('112004.mp3') && files.includes('096019.mp3'));
+  assert.equal(new Set(files).size, files.length);
+  // Testte (tarayıcı dışı) hafız kapalıdır: sayfada hafız düğmesi ve indirme kutusu çıkmaz, telefon sesi hiç yoktur.
+  assert.equal(HZ.acik(), false);
+  const html = V.kurankonu({ S: { ...DEFAULTS() }, data: { okuma: d, sureler: su }, ui: { okk: 'med', hz: { have: new Set(files) } } });
+  assert.doesNotMatch(html, /data-hzd=|hzDlOk|data-say|speak/);
+});

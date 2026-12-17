@@ -87,7 +87,7 @@ function render() {
   if (ui.cur === 'tahta') { fitBoard(); Board.mount($('#tbCv'), $('#tbBg')); }
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
   if (ui.cur === 'kible') kbStart(); else KB.stop();  // kurma işlemi bitsin diye kısa bekleme
-  if (['sure', 'sureler', 'dualar', 'muezzin'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar', 'muezzin'].includes(ui.cur)) render(); }); }
+  if (['sure', 'sureler', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur)) render(); }); }
   if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
@@ -101,7 +101,7 @@ const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
-  if (['sure', 'dualar', 'namaz', 'muezzin', 'esma'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
+  if (['sure', 'dualar', 'namaz', 'muezzin', 'esma', 'kurankonu'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (ui.cur === 'hizli' && v !== ui.cur) hzlStop();
   if (v !== ui.cur) { KR.stop(); KR.stopPlay(); }
@@ -138,7 +138,7 @@ async function hzDownload(list) {
   const z = ui.hz; if (z.dl) return;
   list = list || HZ.files(data.sureler.surahs);
   z.dl = [0, list.length]; render();
-  try { await HZ.download(list, (a, t, f) => { z.dl = [a, t]; if (f && z.have && z.have.add) z.have.add(f); if (['sure', 'dualar', 'muezzin'].includes(ui.cur)) render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
+  try { await HZ.download(list, (a, t, f) => { z.dl = [a, t]; if (f && z.have && z.have.add) z.have.add(f); if (['sure', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur)) render(); }); toast('Hafız sesi indirildi. Artık internetsiz dinleyebilirsiniz.'); }
   catch (e) { store.logError('Hafız sesi indirilemedi: ' + (e && e.message)); toast('İndirme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin; kaldığı yerden sürer.'); }
   z.dl = null; z.have = null; render();   // render yeniden sayar (okuyucuların inen dosya sayıları da)
 }
@@ -508,6 +508,7 @@ const actions = {
   cvDl() { cvDownload(); },
   hzDl() { hzDownload(); },
   hzDlDua() { hzDownload(DS.files(data.dualar)); },
+  hzDlOk() { hzDownload(V.okFiles(data.okuma)); },
   dyAll() { dyPlayAll(); },
   dySlow() { dyPlayAll(0.6); },
   dyStop() { dyStop(); render(); },
@@ -923,7 +924,7 @@ document.addEventListener('click', e => {
   else if (d.dym) { dyStop(); ui.dym = d.dym; ui.dyp = null; render(); }
   else if (d.dyrole) { dyStop(); ui.dyp = { role: d.dyrole, i: 0, sc: {}, xp: {}, hint: false, res: null }; render(); dyAdvance(); }
   else if (d.dk) { if (ui.dk === d.dk) dkStop(); else dkPlay(d.dk); render(); }
-  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { HZ.play(fs, f => { ui.hz.cur = f; if (['dualar', 'namaz', 'muezzin', 'esma'].includes(ui.cur)) render(); }); } }
+  else if (d.hzd) { dkStop(); const fs = d.hzd.split(','); if (ui.hz.cur && fs.includes(ui.hz.cur)) HZ.stop(); else { HZ.play(fs, f => { ui.hz.cur = f; if (['dualar', 'namaz', 'muezzin', 'esma', 'kurankonu'].includes(ui.cur)) render(); }); } }
   else if (d.tsb) { const it = data.dualar.cats.flatMap(x => x.items).find(x => x.id === d.tsb); if (!it) return; ui.tsb = ui.tsb || {}; const n = Math.min(it.count, (ui.tsb[d.tsb] || 0) + 1); ui.tsb[d.tsb] = n;
     if (n >= it.count) { FX.buzz(S, [30, 50, 60]); FX.chime(S, 'ok'); } else FX.buzz(S, 12);
     const w = b.closest('.tsb'); if (w) w.outerHTML = V.tsbBtn(d.tsb, n, it.count); }
@@ -937,7 +938,7 @@ document.addEventListener('click', e => {
   else if (d.sure) openSure(+d.sure);
   else if (d.oksev != null) { if (d.oksev) OK.setSev(S, d.oksev); else OK.st(S).sev = ''; save(); if (d.oksev === 'bas' || d.oksev === 'harf') go('kuranoku'); else if (!d.oksev) go('sureler'); else render(); }
   else if (d.okharf != null) { const o = OK.st(S); o.harf = !o.harf; save(); render(); }
-  else if (d.okk) { ui.okk = d.okk; if (ui.cur === 'kurankonu') { dkStop(); render(); window.scrollTo(0, 0); } else go('kurankonu'); }
+  else if (d.okk) { ui.okk = d.okk; if (ui.cur === 'kurankonu') { dkStop(); HZ.stop(); render(); window.scrollTo(0, 0); } else go('kurankonu'); }
   else if (d.okdone) { const was = !!OK.get(S).done[d.okdone]; OK.toggleDone(S, d.okdone, dayKey()); save(); render(); if (!was) toast('✓ Anladım olarak işaretlendi'); }
   else if (d.bul != null) bulGo(+d.bul);
   else if (d.sm) { ui.sm = d.sm; if (d.sm !== 'oku') { E.start(S, ui.sure); save(); } render(); }

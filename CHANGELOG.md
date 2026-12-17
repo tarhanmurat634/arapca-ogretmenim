@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.32.2 (2026-12-17)
+- **Kur'an okuma yolunda hafız sesi (yalnızca deneme sürümü)**: konu sayfalarındaki örnek ayetler “▶ Ayeti hafızdan dinle” düğmesiyle gerçek hafız kaydından dinlenir (seçili hafız; telefonun yapay sesi kullanılmaz). İlk kullanımda örnek ayetlerin küçük dosyaları bir kez indirilir, sonra internetsiz çalar. Hafız sesi, kullanım izni gelene kadar Play sürümünde ve web'de kapalıdır; izin gelince orada da açılacak. Konu değişince ya da sayfadan çıkınca ses durur.
+
 ## 2.32.1 (2026-12-16)
 - **Deneme uygulaması ayrı kurulur**: GitHub'daki deneme APK'sı artık telefonda “Arapça Ö. Deneme” adıyla ikinci bir uygulama olarak kurulur. Play Store'dan kurulan uygulamayla çakışmaz (“paket çakışıyor” uyarısı çıkmaz), ona dokunmaz. Kayıtları ayrıdır: deneme uygulamasındaki ilerleme Play'deki uygulamaya geçmez (istenirse Ayarlar > Yedekleme ile dosya aktarılabilir). Play'e giden paket (AAB) değişmedi. Not: daha önce GitHub'dan deneme APK'sı kuranlarda eski deneme uygulaması yerinde kalır; yeni deneme ayrıca kurulur.
 

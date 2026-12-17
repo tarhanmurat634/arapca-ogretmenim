@@ -800,7 +800,22 @@ function okOrnek(c, o) {
   if (!ex) return '<p class="err">Örnek bulunamadı.</p>';
   const ar = ex.words.map((w, i) => i === ex.k ? `${esc(ex.parts[0])}<span class="okv">${esc(ex.parts[1])}</span>${esc(ex.parts[2])}` : esc(w)).join(' ');
   return `<p class="muted" style="margin:10px 0 0">${esc(ex.sure.tr)} suresi, ${o.a}. ayet:</p><div class="qtext" dir="rtl">${ar}</div><div class="tl">${esc(ex.ayah.tl)}</div>
-    ${o.okunus ? `<p style="margin:6px 0 0">Okunuşu: <b>${esc(o.okunus)}</b></p>` : ''}${o.not ? `<p style="margin:6px 0 0">${esc(o.not)}</p>` : ''}`;
+    ${o.okunus ? `<p style="margin:6px 0 0">Okunuşu: <b>${esc(o.okunus)}</b></p>` : ''}${o.not ? `<p style="margin:6px 0 0">${esc(o.not)}</p>` : ''}${okHafiz(c, o)}`;
+}
+/* Okuma yolunda hafız sesi: ayetin tamamı gerçek hafız kaydıyla (telefon sesi yok). Hafız sesi açık olan sürümde (test APK'sı) görünür. */
+export const okFiles = d => [...new Set(((d && d.isaretler) || []).flatMap(t => t.ornekler.map(o => HZ.file(o.s, o.a))))];
+function okHafiz(c, o) {
+  const f = HZ.file(o.s, o.a), z = c.ui.hz || {};
+  if (!HZ.acik() || !z.have || !z.have.has(f)) return '';
+  return `<div class="btns" style="margin-top:6px"><button class="btn alt" data-hzd="${f}">${z.cur === f ? '⏹ Durdur' : '▶ Ayeti hafızdan dinle'}</button></div>`;
+}
+function okHafizKutu(c) {
+  const z = c.ui.hz || {}, files = okFiles(c.data.okuma);
+  if (!HZ.acik() || !z.have) return '';
+  const miss = files.filter(f => !z.have.has(f)).length;
+  if (!miss) return '';
+  return `<div class="card hzbox" style="padding:10px 12px"><b>🎧 Örnek ayetlerin hafız sesi</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}<p class="muted" style="margin:4px 0 8px;font-size:14px">Örnek ayetleri ${esc(HZ.cur().name)} okuyuşuyla dinlemek için ${miss} küçük dosya bir kez indirilir.</p>`
+    + (z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p>` : '<button class="btn" id="hzDlOk">⬇️ İndir</button>') + '</div>';
 }
 export function kurankonu(c) {
   const { S, ui, data } = c, d = data.okuma, o0 = OK.get(S);
@@ -810,7 +825,7 @@ export function kurankonu(c) {
   ui.okk = t.id;
   const o = o0, nx = OK.next(d, t.id), f = OK.sesOf(d, t.id), dk = 'ok:' + t.id;
   return `${backBtn('kuranoku')}<h1>${esc(t.ad)}</h1>` + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün açıklama ve okunuşları kontrol aşamasındadır.</p>')
-    + `<div class="card"><div class="okbig" dir="rtl">${esc(OK.lone(t.isaret))}</div>${t.aciklama.map(x => `<p>${esc(x)}</p>`).join('')}
+    + okHafizKutu(c) + `<div class="card"><div class="okbig" dir="rtl">${esc(OK.lone(t.isaret))}</div>${t.aciklama.map(x => `<p>${esc(x)}</p>`).join('')}
     ${t.liste ? `<div class="oktab">${t.liste.map(([a, b]) => `<div><span class="okis" dir="rtl">${esc(OK.lone(a))}</span><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
     ${t.ornekler.map(x => okOrnek(c, x)).join('')}
     ${f ? `<div class="btns"><button class="btn" data-dk="${esc(dk)}">${ui.dk === dk ? '⏹ Durdur' : '▶ Hocadan dinle'}</button></div>` : '<div class="okrec">🎧 <b>Hoca kaydı bekleniyor.</b> Hoca bu konuyu kaydedince buradan dinleyebileceksiniz.</div>'}
