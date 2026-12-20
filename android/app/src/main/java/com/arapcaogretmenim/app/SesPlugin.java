@@ -28,6 +28,10 @@ public class SesPlugin extends Plugin {
         Context c = getContext();
         String motor = "";
         try { String m = Settings.Secure.getString(c.getContentResolver(), "tts_default_synth"); if (m != null) motor = m; } catch (Exception e) { }
+        // Ayar hiç değiştirilmemişse boş gelir; o zaman Android'in kendi seçtiği motor sorulur (ses motoruna bağlanmadan okunur).
+        if (motor.isEmpty()) {
+            try { TextToSpeech t = new TextToSpeech(c, st -> { }); String d = t.getDefaultEngine(); if (d != null) motor = d; t.shutdown(); } catch (Exception e) { }
+        }
         boolean google = false;
         try { ApplicationInfo ai = c.getPackageManager().getApplicationInfo(GOOGLE, 0); google = ai.enabled; } catch (PackageManager.NameNotFoundException e) { }
         JSObject r = new JSObject();

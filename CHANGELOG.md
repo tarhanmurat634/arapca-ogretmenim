@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.33.1 (2026-12-20)
+- Ses motoru ayarı telefonda hiç değiştirilmemişse de seçili motor doğru okunur (Samsung uyarısı her durumda çıksın).
+
 ## 2.33.0 (2026-12-20)
 - **Samsung telefonlarda Arapça ses**: Samsung'un kendi ses motoru Arapça okumuyor. Uygulama artık telefonun hangi ses motorunu kullandığına bakar. Samsung'unki seçiliyse ana sayfadaki kart “Arapça ses için 2 adım” gösterir: 1) “Ses ayarlarını aç” düğmesi telefonun Metin okuma ayarını açar, “Tercih edilen motor”dan Google seçilir; 2) “Arapça sesi yükle” düğmesi doğrudan Google'ın Arapça ses indirme sayfasını açar (artık “Google mı Samsung mu” seçme ekranı çıkmaz). Google'ın ses uygulaması yoksa Play Store sayfasını açan düğme çıkar (reklamlı uygulamalara karşı uyarıyla). Ayarlardan dönünce ses listesi kendiliğinden yeniden okunur. Ayarlar > Cihaz testi'ne “Ses motoru ayarları” düğmesi eklendi.
 - **İlk seste hata**: Bazı telefonlarda ses motoru ilk okumada hazır olmadığı için “Failed to read text” hatası çıkıyordu. Artık ilk hatada bir kez daha denenir; yine olmazsa İngilizce değil Türkçe açıklama çıkar.

@@ -137,7 +137,7 @@ if [ -n "$PID" ]; then
   # Ses motoru bilgisi (Samsung'da Arapça yok uyarısı için): yerel eklenti seçili motoru ve Google motorunu bildirir.
   SM=$(timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoSes').durum()")
   echo "$SM"
-  echo "$SM" | grep -q '"google":' && echo "SMOKE: SES MOTORU OKUNDU" || echo "SMOKE: HATA ses motoru okunamadı"
+  echo "$SM" | grep -q '"motor":"[a-z]' && echo "SMOKE: SES MOTORU OKUNDU" || echo "SMOKE: HATA ses motoru okunamadı"
   # Kur'an okuma yolu: örnek ayetlerin hafız sesi (test sürümü). Dosyalar indirilir, "Ayeti hafızdan dinle" düğmesi çıkar ve çalar.
   timeout 45 node .github/scripts/cdp.mjs 9222 "(()=>{localStorage.setItem('ao.hafizdeneme','1');location.hash='#kurankonu';setTimeout(()=>location.reload(),100);return 'yenileniyor'})()"
   sleep 12
