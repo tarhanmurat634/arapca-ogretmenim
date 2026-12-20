@@ -28,7 +28,7 @@ const WebSR = typeof window !== 'undefined' ? (window.SpeechRecognition || windo
 let inFrame = false; try { inFrame = window.top !== window; } catch (e) { inFrame = true; }
 const isWebView = /; wv\)/.test(UA);
 
-export const D = { voicesWait: 'bekleniyor', all: 0, ar: [], last: null };
+export const D = { voicesWait: 'bekleniyor', all: 0, ar: [], last: null, motor: null, motorD: '' };
 let voices = [];
 const keep = [];      // Chrome'da konuşma nesnesi silinirse onend gelmez; referansı tutuyoruz.
 let S = () => ({});   // Ayarları veren fonksiyon (main.js verir)
@@ -46,6 +46,7 @@ export function initSpeech(getSettings, changed) {
   const t0 = Date.now();
   if (NATIVE && !NTTS) { D.voicesWait = 'yerel ses eklentisi yüklenemedi'; return; }
   if (NATIVE) {
+    motorOku().then(() => onChange());
     NTTS.getSupportedVoices()
       .then(r => { voices = (r.voices || []).map((v, i) => Object.assign({}, v, { _i: i, label: v.name, name: v.voiceURI || v.name })); grabDone('yerel motor, ' + (Date.now() - t0) + ' ms'); })
       .catch(e => { D.voicesWait = 'yerel ses listesi alınamadı: ' + (e && e.message || e); logError(D.voicesWait); });
@@ -103,14 +104,21 @@ export function speak(text, rate, other) {
   D.last = L;
   const t0 = Date.now();
   let done; const end = new Promise(r => { done = r; });   // okuma bitince (ya da hata olunca) çözülür
-  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast('Ses hatası: ' + msg); done(); };
+  const fail = msg => { L.error = msg; onChange(); logError('Ses: ' + msg, text); toast(sesHata(msg)); done(); };
 
   if (NATIVE && !NTTS) { fail('yerel ses eklentisi yüklenemedi'); return end; }
   if (NATIVE) {
     const opt = { text, lang, rate: rate || (other ? 1 : s.rate), pitch: other ? 1 : pitchFor(v), volume: 1 };
     if (v) opt.voice = v._i;
     L.started = true; onChange();
-    NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); done(); }).catch(e => { L.started = false; fail((e && e.message) || String(e)); });
+    // Bazı telefonlarda ses motoru ilk okumada hazır olmadığı için hata verir ("Failed to read text"); bir kez daha denenir.
+    let tekrar = false;
+    const oku = () => NTTS.speak(opt).then(() => { L.ended = true; L.delay = Date.now() - t0; onChange(); done(); }).catch(e => {
+      const msg = (e && e.message) || String(e);
+      if (!tekrar && D.last === L) { tekrar = true; L.retry = msg; logError('Ses (1. deneme, tekrar deneniyor): ' + msg, text); setTimeout(oku, 700); return; }
+      L.started = false; fail(msg);
+    });
+    oku();
     return end;
   }
   if (!SS || !window.SpeechSynthesisUtterance) { L.error = 'Bu ortamda speechSynthesis yok'; onChange(); toast('Bu ortamda sesli okuma desteklenmiyor.'); done(); return end; }
@@ -128,7 +136,60 @@ export function speak(text, rate, other) {
   return end;
 }
 
-export const openInstall = () => NATIVE && NTTS ? NTTS.openInstall() : Promise.reject(new Error('yalnızca Android uygulamasında'));
+const AS = NATIVE ? plugin('AoSes') : null;
+/**
+ * Telefonun ses motoru durumu (Samsung'un motoru Arapça okumaz):
+ * 'google' Google motoru seçili; 'baska' başka motor seçili ama Google'ınki var; 'googleyok' Google'ın motoru yok ya da kapalı; '' bilinmiyor.
+ */
+export function motorDurumu(m) {
+  if (!m) return '';
+  if (m.motor === 'com.google.android.tts') return 'google';
+  if (!m.google) return 'googleyok';
+  return m.motor ? 'baska' : '';
+}
+/** Seçili motorun kullanıcıya gösterilecek adı. */
+export const motorAdi = m => !m || !m.motor ? '' : /samsung/i.test(m.motor) ? 'Samsung' : /google/i.test(m.motor) ? 'Google' : 'telefonun kendi';
+/** Motor bilgisini telefondan okur (D.motor). */
+export async function motorOku() {
+  if (!AS) return null;
+  try { D.motor = await AS.durum(); D.motorD = motorDurumu(D.motor); } catch (e) { logError('Ses motoru okunamadı: ' + ((e && e.message) || e)); }
+  return D.motor;
+}
+/** Arapça ses indirme sayfası: Google'ınki doğrudan açılır (motor seçme ekranı çıkmaz); olmazsa eski yol. */
+export const openInstall = () => !NATIVE ? Promise.reject(new Error('yalnızca Android uygulamasında'))
+  : AS ? AS.kur().catch(() => NTTS ? NTTS.openInstall() : Promise.reject(new Error('ses eklentisi yok'))) : NTTS ? NTTS.openInstall() : Promise.reject(new Error('ses eklentisi yok'));
+/** Telefonun "Metin okuma" ayarları (tercih edilen motor). */
+export const openTtsSettings = () => AS ? AS.ayar() : Promise.reject(new Error('yalnızca Android uygulamasında'));
+/** Google ses uygulamasının Play Store sayfası. */
+export const openGoogleTts = () => AS ? AS.magaza() : Promise.reject(new Error('yalnızca Android uygulamasında'));
+/** Uygulamaya dönünce ses listesi yeniden okunur (Arapça ses indirildiyse görünsün). */
+export function refreshVoices() {
+  if (!NATIVE || !NTTS) return Promise.resolve();
+  motorOku();
+  return NTTS.getSupportedVoices().then(r => { voices = (r.voices || []).map((v, i) => Object.assign({}, v, { _i: i, label: v.name, name: v.voiceURI || v.name })); grabDone('yeniden okundu'); }).catch(() => { });
+}
+
+/** Mikrofon hatalarının Türkçe açıklaması (Android'in İngilizce hata metinleri yerine). */
+/** Ses (okuma) hatasının Türkçe açıklaması. */
+export function sesHata(raw) {
+  const s = String(raw || '');
+  if (/failed to read|not yet initialized|not initialized/i.test(s)) return 'Kelime okunamadı. Arapça ses yüklü mü bakın: Ayarlar > Cihaz testi > Sesi test et.';
+  return 'Ses hatası: ' + s;
+}
+
+export function micHata(raw) {
+  const s = String(raw || '');
+  if (/no match|didn't understand/i.test(s)) return 'Söylediğinizi anlayamadım. Telefonu ağzınıza biraz yaklaştırıp tane tane, biraz daha yüksek sesle tekrar deneyin.';
+  if (/no speech|speech timeout/i.test(s)) return 'Ses duyulmadı. Düğmeye bastıktan sonra hemen konuşmaya başlayın.';
+  if (/network/i.test(s)) return 'Konuşma tanıma için internet bağlantısı gerekiyor. Bağlantınızı kontrol edip tekrar deneyin.';
+  if (/busy/i.test(s)) return 'Mikrofon şu an meşgul. Birkaç saniye bekleyip tekrar deneyin.';
+  if (/permission/i.test(s)) return 'Mikrofon izni yok. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > İzinler bölümünden mikrofonu açın.';
+  if (/audio/i.test(s)) return 'Mikrofon kaydı başlatılamadı. Başka bir uygulama mikrofonu kullanıyorsa kapatıp tekrar deneyin.';
+  if (/server|client/i.test(s)) return 'Konuşma tanıma hizmeti cevap vermedi. Biraz sonra tekrar deneyin.';
+  return 'Mikrofon: ' + s + '. Tekrar deneyin.';
+}
+/** "No match" ve "ses duyulmadı" gibi durumlar hata kaydına yazılmaz (kullanıcı hatası değil, olağan). */
+export const micOlagan = raw => /no match|didn't understand|no speech|speech timeout/i.test(String(raw || ''));
 
 let recBusy = false;
 /**
@@ -165,8 +226,9 @@ export async function listen(onListening, other) {
       setTimeout(() => { if (!done) { done = true; try { r.abort(); } catch (e) { } res({ error: 'Süre doldu, ses algılanmadı. Tekrar deneyin.' }); } }, 12000);
     });
   } catch (e) {
-    logError('Mikrofon: ' + ((e && e.message) || e));
-    return { error: 'Mikrofon: ' + ((e && e.message) || e) + '. Tekrar deneyin.' };
+    const raw = (e && e.message) || String(e);
+    if (!micOlagan(raw)) logError('Mikrofon: ' + raw);
+    return { error: micHata(raw) };
   } finally { recBusy = false; }
 }
 
@@ -174,12 +236,12 @@ export function diagText() {
   const l = D.last, v = pickVoice();
   return [
     'Ortam: ' + (NATIVE ? 'Android uygulaması (yerel ses ve mikrofon motoru)' : isWebView ? 'Android WebView (uygulama içi)' : /Android/.test(UA) ? 'Android tarayıcı' : 'masaüstü/diğer') + (inFrame ? ', çerçeve içinde' : ''),
-    NATIVE ? 'Metin okuma: yerel eklenti' : 'speechSynthesis: ' + (SS ? 'var' : 'YOK'),
+    NATIVE ? 'Metin okuma: yerel eklenti' + (D.motor ? ', motor: ' + (D.motor.motor || 'bilinmiyor') + (D.motor.google ? ' (Google motoru var)' : ' (Google motoru YOK)') : '') : 'speechSynthesis: ' + (SS ? 'var' : 'YOK'),
     'Ses listesi: ' + D.all + ' ses, ' + D.ar.length + ' Arapça (' + D.voicesWait + ')',
     'Arapça sesler: ' + (D.ar.length ? D.ar.map(v => voiceLabel(v) + ' [' + v.name + ', ' + v.lang + (v.localService ? ', cihazda' : ', ağ') + ']').join('; ') : 'yok'),
     'Seçilen ses: ' + (v ? v.name : 'yok'),
     'Konuşma tanıma: ' + (NATIVE ? 'yerel eklenti' : WebSR ? 'var' : 'YOK'),
-    l ? 'Son okuma: "' + l.text + '"\n  ses: ' + l.voice + '\n  başladı: ' + (l.started ? 'evet' + (l.delay != null ? ' (' + l.delay + ' ms)' : '') : 'hayır') + ', bitti: ' + (l.ended ? 'evet' : 'hayır') + (l.error ? '\n  hata: ' + l.error : '') : 'Son okuma: henüz yok',
+    l ? 'Son okuma: "' + l.text + '"' + (l.retry ? ' (ilk denemede hata: ' + l.retry + ', tekrar denendi)' : '') + '\n  ses: ' + l.voice + '\n  başladı: ' + (l.started ? 'evet' + (l.delay != null ? ' (' + l.delay + ' ms)' : '') : 'hayır') + ', bitti: ' + (l.ended ? 'evet' : 'hayır') + (l.error ? '\n  hata: ' + l.error : '') : 'Son okuma: henüz yok',
     'Tarayıcı: ' + UA].join('\n');
 }
 
@@ -187,6 +249,7 @@ export function diagText() {
 export function verdict() {
   const l = D.last; if (!l) return '';
   if (NATIVE && l.error) return 'Yerel ses motoru hata verdi. "Arapça ses verisini yükle" düğmesiyle ses paketini kontrol edin, sonra Tanı metnini paylaşın.';
+  if (NATIVE && !D.ar.length && D.motorD === 'baska') return 'Telefonun ses motoru ' + motorAdi(D.motor) + '; bu motor Arapça okumaz. Ana sayfadaki kartta yazan 2 adımı yapın: motoru Google yapın, Arapça sesi indirin.';
   if (NATIVE && !D.ar.length) return 'Telefonda Arapça ses bulunamadı. "Arapça ses verisini yükle" düğmesine basıp Arapça paketi indirin.';
   if (l.started) return 'Ses motoru çalıştı. Ses gelmiyorsa telefonun medya ses seviyesini ve sessiz modu kontrol edin.';
   if (!SS) return 'Bu ortamda tarayıcı sesli okuma sunmuyor.';

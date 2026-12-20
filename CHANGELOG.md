@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.33.0 (2026-12-20)
+- **Samsung telefonlarda Arapça ses**: Samsung'un kendi ses motoru Arapça okumuyor. Uygulama artık telefonun hangi ses motorunu kullandığına bakar. Samsung'unki seçiliyse ana sayfadaki kart “Arapça ses için 2 adım” gösterir: 1) “Ses ayarlarını aç” düğmesi telefonun Metin okuma ayarını açar, “Tercih edilen motor”dan Google seçilir; 2) “Arapça sesi yükle” düğmesi doğrudan Google'ın Arapça ses indirme sayfasını açar (artık “Google mı Samsung mu” seçme ekranı çıkmaz). Google'ın ses uygulaması yoksa Play Store sayfasını açan düğme çıkar (reklamlı uygulamalara karşı uyarıyla). Ayarlardan dönünce ses listesi kendiliğinden yeniden okunur. Ayarlar > Cihaz testi'ne “Ses motoru ayarları” düğmesi eklendi.
+- **İlk seste hata**: Bazı telefonlarda ses motoru ilk okumada hazır olmadığı için “Failed to read text” hatası çıkıyordu. Artık ilk hatada bir kez daha denenir; yine olmazsa İngilizce değil Türkçe açıklama çıkar.
+- **Mikrofon mesajları Türkçe**: “No match” yerine “Söylediğinizi anlayamadım… tekrar deneyin”; ses duyulmadı, internet yok, mikrofon meşgul, izin yok gibi durumlar için de Türkçe açıklama. “Anlaşılamadı” gibi olağan durumlar artık hata kaydına yazılmıyor.
+
 ## 2.32.2 (2026-12-17)
 - **Kur'an okuma yolunda hafız sesi (yalnızca deneme sürümü)**: konu sayfalarındaki örnek ayetler “▶ Ayeti hafızdan dinle” düğmesiyle gerçek hafız kaydından dinlenir (seçili hafız; telefonun yapay sesi kullanılmaz). İlk kullanımda örnek ayetlerin küçük dosyaları bir kez indirilir, sonra internetsiz çalar. Hafız sesi, kullanım izni gelene kadar Play sürümünde ve web'de kapalıdır; izin gelince orada da açılacak. Konu değişince ya da sayfadan çıkınca ses durur.
 

@@ -3,6 +3,7 @@
 
 import { esc, normAr } from './util.js';
 import { arVoices, verdict, NATIVE, voiceLabelG } from './speech.js';
+import * as SP from './speech.js';
 import { APP_VERSION } from './version.js';
 import { KINDS } from './quiz.js';
 import { search } from './search.js';
@@ -153,6 +154,25 @@ export function vakitHome(c, now = new Date()) {
 </button>`;
 }
 
+/**
+ * "Arapça ses yok" kartı. m: telefonun ses motoru bilgisi ({ motor, google }).
+ * Samsung'un motoru Arapça okumaz: o seçiliyse önce motoru Google yapma adımı gösterilir.
+ */
+export function sesKarti(m) {
+  const durum = SP.motorDurumu(m), ad = SP.motorAdi(m), son = '<p class="muted" style="margin:8px 0 0;font-size:14px">Bitince uygulamayı kapatıp yeniden açın.</p>';
+  const test = '<button class="btn alt" data-go="ayarlar">Ses testi</button>';
+  if (durum === 'baska') return `<div class="card welcome" id="sesKart"><b>🔈 Arapça ses için 2 adım</b>
+  <p style="margin:6px 0">Telefonunuzun ses motoru <b>${esc(ad)}</b>. Bu motor Arapça okumuyor; Google'ın motoru okuyor (ücretsiz).</p>
+  <ol class="sesadim"><li><b>Ses ayarlarını açın.</b> “<b>Tercih edilen motor</b>” yazısına basın (sağdaki çarka değil) ve <b>Google Ses Tanıma ve Sentez Hizmeti</b>'ni seçin.</li>
+  <li><b>Arapça sesi yükleyin.</b> Açılan listede <b>Arapça</b>'nın yanındaki indirme okuna basın.</li></ol>
+  <div class="btns" style="margin-top:0"><button class="btn" id="sesAyar">1. Ses ayarlarını aç</button><button class="btn" id="installVoice">2. Arapça sesi yükle</button>${test}</div>${son}</div>`;
+  if (durum === 'googleyok') return `<div class="card welcome" id="sesKart"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b>
+  <p style="margin:6px 0">Arapça okuma için Google'ın ücretsiz ses uygulaması gerekiyor: <b>Google Ses Tanıma ve Sentez Hizmeti</b>. Play Store'da yükleyin ya da güncelleyin (“Devre dışı” ise etkinleştirin).</p>
+  <p class="muted" style="margin:0 0 6px;font-size:14px">Play Store'daki reklamlı (Sponsorlu) uygulamaları yüklemeyin; yalnızca Google'ınkini.</p>
+  <div class="btns" style="margin-top:0"><button class="btn" id="sesMagaza">Play Store'da aç</button><button class="btn alt" id="sesAyar">Ses ayarlarını aç</button>${test}</div>${son}</div>`;
+  return `<div class="card welcome" id="sesKart"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz). Açılan listede <b>Arapça</b>'nın yanındaki indirme okuna basın.</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button>${test}</div>${son}</div>`;
+}
+
 export function home(c) {
   const { S, daily, byId } = c;
   const learned = Object.keys(S.learned).length, wc = c.review.length;
@@ -166,7 +186,7 @@ export function home(c) {
   const nx = c.next;
   const wk = W.weekProgress(S, dayKey());
   const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
-  const notes = (c.noVoice ? `<div class="card welcome"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz).</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button><button class="btn alt" data-go="ayarlar">Ses testi</button></div></div>` : '')
+  const notes = (c.noVoice ? sesKarti(c.motor) : '')
     + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   return `${notes}${pchip}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
@@ -1008,7 +1028,7 @@ export function ayarlar(c) {
   ${S.vakitBar ? `<p style="margin:10px 0 6px"><b>📿 Bildirimden zikir</b></p><div class="seg"><button data-vzk="1" aria-pressed="${S.vakitZikir !== false}">Açık</button><button data-vzk="0" aria-pressed="${S.vakitZikir === false}">Kapalı</button></div>
   <p class="muted">Bildirimdeki “📿 +1” düğmesiyle uygulamayı açmadan zikir çekin. Zikirmatik’te seçili zikir ve hedef kullanılır; sayılar uygulamayı açınca Zikirmatik’e eklenir. Her basışta kısa, hedef dolunca uzun titrer.</p>` : ''}
 
-  <h2>Cihaz testi</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn" id="testTts">Sesi test et</button><button class="btn alt" id="testMic">Mikrofonu test et</button><button class="btn alt" id="copyDiag">Tanıyı kopyala</button>${NATIVE ? '<button class="btn alt" id="installVoice">Arapça ses verisini yükle</button>' : ''}</div>
+  <h2>Cihaz testi</h2><div class="card"><div class="btns" style="margin-top:0"><button class="btn" id="testTts">Sesi test et</button><button class="btn alt" id="testMic">Mikrofonu test et</button><button class="btn alt" id="copyDiag">Tanıyı kopyala</button>${NATIVE ? '<button class="btn alt" id="installVoice">Arapça ses verisini yükle</button><button class="btn alt" id="sesAyar">Ses motoru ayarları</button>' : ''}</div>
   <p id="verdict" style="font-weight:600">${esc(verdict())}</p><div id="micRes" class="res"></div><div class="diag" id="diag"></div></div>
 
   <h2>Yedekleme</h2><div class="card backup">

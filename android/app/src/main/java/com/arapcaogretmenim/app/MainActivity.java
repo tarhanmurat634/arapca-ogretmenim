@@ -14,6 +14,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AlarmPlugin.class);   // susturana kadar çalan alarmlar
         registerPlugin(WidgetPlugin.class);  // ana ekran kutucuğu
+        registerPlugin(SesPlugin.class);     // ses motoru: Samsung mu Google mı, Arapça ses indirme
         super.onCreate(savedInstanceState);
         alarmSustur(getIntent());
         geriTusu();

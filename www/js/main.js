@@ -68,7 +68,7 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -470,6 +470,8 @@ const actions = {
   testTts() { speech.speak(S.style === 'eg' ? 'أهلاً، إزيّك؟ أنا مدرّس العربي بتاعك.' : S.style === 'lev' ? 'مرحبا، كيفك؟ أنا أستاذ العربي تبعك.' : 'مَرْحَبًا، أَنَا مُعَلِّمُ اللُّغَةِ الْعَرَبِيَّةِ.'); setTimeout(diag, 3300); },
   testMic() { practice('مرحبا', $('#micRes')); },
   installVoice() { speech.openInstall().catch(() => toast('Ses ayarları açılamadı. Telefon Ayarlar > Metin okuma çıkışı bölümüne gidin.')); },
+  sesAyar() { speech.openTtsSettings().catch(() => toast('Ayarlar açılamadı. Telefon Ayarlar\'da “metin okuma” diye aratın.')); },
+  sesMagaza() { speech.openGoogleTts().catch(() => toast('Play Store açılamadı. Play Store\'da “Google Ses Tanıma ve Sentez” diye aratın.')); },
   copyDiag() { copy(speech.diagText(), 'Tanı metni kopyalandı.'); },
   copyReport() { copy(report(), 'Hata raporu kopyalandı.'); },
   clearErr() { store.clearErrors(); render(); },
@@ -1217,6 +1219,8 @@ async function start() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
     lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync(); zikirSync();
+    // Arapça ses yoksa (kullanıcı ayarlardan indirip döndüyse) ses listesi ve motor yeniden okunur.
+    if (speech.NATIVE && !speech.D.ar.length) speech.refreshVoices().then(() => { if (ui.cur === 'home' && !document.querySelector('.modal')) render(); });
     if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
   });
   tbGuide(false);
