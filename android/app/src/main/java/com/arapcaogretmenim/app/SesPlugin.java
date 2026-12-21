@@ -64,6 +64,27 @@ public class SesPlugin extends Plugin {
         }
     }
 
+    /**
+     * Uygulamayı yeniden başlatır: okuma eklentisi ses motoruna yalnızca açılışta bağlanır, motor değişince yeniden açılmalıdır.
+     * Kayıtların diske yazılması için kısa süre beklenir (localStorage).
+     */
+    @PluginMethod
+    public void yenidenBaslat(PluginCall call) {
+        android.app.Activity a = getActivity();
+        if (a == null) { call.reject("etkinlik yok"); return; }
+        call.resolve();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            try {
+                Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
+                if (i == null) return;
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                a.startActivity(i);
+                a.finishAffinity();
+                Runtime.getRuntime().exit(0);
+            } catch (Exception e) { }
+        }, 1500);
+    }
+
     /** Google'ın ses uygulamasının Play Store sayfası (yüklü değilse ya da kapalıysa). */
     @PluginMethod
     public void magaza(PluginCall call) {

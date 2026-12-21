@@ -46,3 +46,14 @@ test('ilk okuma hatasında bir kez tekrar denenir; yerel eklenti kayıtlı', () 
   const j = oku('android/app/src/main/java/com/arapcaogretmenim/app/SesPlugin.java');
   assert.match(j, /@CapacitorPlugin\(name = "AoSes"\)/); assert.match(j, /setPackage\(GOOGLE\)/); assert.match(j, /TTS_SETTINGS/);
 });
+
+test('motor değişince yeniden başlatma kartı; "not supported" Türkçe', () => {
+  const k = V.sesKarti({ motor: 'com.google.android.tts', google: true }, true);
+  assert.match(k, /id="sesYeniden"/); assert.match(k, /silinmez/);
+  assert.match(V.sesKarti({ motor: 'com.samsung.SMT', google: true }, true), /2 adım/, 'motor hâlâ Samsung ise adımlar');
+  assert.match(V.sesKarti({ motor: 'com.samsung.SMT', google: true }), /id="sesYeniden"/, 'adım kartında da yeniden başlat bağlantısı');
+  assert.match(SP.sesHata('This language is not supported.'), /Arapça okumuyor/);
+  assert.equal(SP.motorDegisti(), false);
+  const j = readFileSync(new URL('../android/app/src/main/java/com/arapcaogretmenim/app/SesPlugin.java', import.meta.url), 'utf8');
+  assert.match(j, /public void yenidenBaslat/); assert.match(j, /postDelayed\([\s\S]*1500\)/);
+});

@@ -152,12 +152,16 @@ export const motorAdi = m => !m || !m.motor ? '' : /samsung/i.test(m.motor) ? 'S
 /** Motor bilgisini telefondan okur (D.motor). */
 export async function motorOku() {
   if (!AS) return null;
-  try { D.motor = await AS.durum(); D.motorD = motorDurumu(D.motor); } catch (e) { logError('Ses motoru okunamadı: ' + ((e && e.message) || e)); }
+  try { D.motor = await AS.durum(); D.motorD = motorDurumu(D.motor); if (D.motorIlk == null) D.motorIlk = D.motor.motor || ''; } catch (e) { logError('Ses motoru okunamadı: ' + ((e && e.message) || e)); }
   return D.motor;
 }
 /** Arapça ses indirme sayfası: Google'ınki doğrudan açılır (motor seçme ekranı çıkmaz); olmazsa eski yol. */
 export const openInstall = () => !NATIVE ? Promise.reject(new Error('yalnızca Android uygulamasında'))
   : AS ? AS.kur().catch(() => NTTS ? NTTS.openInstall() : Promise.reject(new Error('ses eklentisi yok'))) : NTTS ? NTTS.openInstall() : Promise.reject(new Error('ses eklentisi yok'));
+/** Ses motoru açılıştan sonra değişti mi? (Değiştiyse yeni motorun çalışması için uygulama yeniden başlamalı.) */
+export const motorDegisti = () => !!(D.motor && D.motorIlk != null && (D.motor.motor || '') !== D.motorIlk);
+/** Uygulamayı yeniden başlatır (yalnızca Android). */
+export const yenidenBaslat = () => AS ? AS.yenidenBaslat() : Promise.reject(new Error('yalnızca Android uygulamasında'));
 /** Telefonun "Metin okuma" ayarları (tercih edilen motor). */
 export const openTtsSettings = () => AS ? AS.ayar() : Promise.reject(new Error('yalnızca Android uygulamasında'));
 /** Google ses uygulamasının Play Store sayfası. */
@@ -173,6 +177,7 @@ export function refreshVoices() {
 /** Ses (okuma) hatasının Türkçe açıklaması. */
 export function sesHata(raw) {
   const s = String(raw || '');
+  if (/not supported/i.test(s)) return 'Telefonun ses motoru Arapça okumuyor. Ana sayfadaki “Arapça ses” kartındaki adımları yapın.';
   if (/failed to read|not yet initialized|not initialized/i.test(s)) return 'Kelime okunamadı. Arapça ses yüklü mü bakın: Ayarlar > Cihaz testi > Sesi test et.';
   return 'Ses hatası: ' + s;
 }

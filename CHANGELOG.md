@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.33.2 (2026-12-21)
+- **Ses motoru değişince yeniden başlatma**: Uygulamanın okuma eklentisi ses motoruna yalnızca açılışta bağlanır; motor ayarlardan Google yapıldıktan sonra uygulama arka planda açık kaldığı için ses gelmiyordu. Artık uygulamaya dönünce motorun değiştiği fark edilir ve ana sayfada “✅ Ses motoru Google oldu” kartıyla **“🔄 Uygulamayı yeniden başlat”** düğmesi çıkar (ilerleme silinmez). Adım kartına da “yeniden başlat” bağlantısı eklendi. “This language is not supported” hatası Türkçe açıklamayla gösterilir.
+
 ## 2.33.1 (2026-12-20)
 - Ses motoru ayarı telefonda hiç değiştirilmemişse de seçili motor doğru okunur (Samsung uyarısı her durumda çıksın).
 

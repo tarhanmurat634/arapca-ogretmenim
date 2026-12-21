@@ -145,6 +145,25 @@ if [ -n "$PID" ]; then
   echo "$OKH"
   echo "$OKH" | grep -q '"dugme":true' && echo "SMOKE: OKUMA YOLU HAFIZ DÜĞMESİ VAR" || echo "SMOKE: HATA okuma yolunda hafız düğmesi yok"
   echo "$OKH" | grep -q 'Durdur' && echo "SMOKE: OKUMA YOLU HAFIZ SESİ ÇALIYOR" || echo "SMOKE: HATA okuma yolunda hafız sesi çalmadı"
+  # "Uygulamayı yeniden başlat" (ses motoru değişince): uygulama kapanıp yeniden açılmalı, kayıtlar silinmemeli.
+  timeout 45 node .github/scripts/cdp.mjs 9222 "(()=>{localStorage.setItem('ao.ytest','duruyor');return 'yazildi'})()"
+  sleep 3
+  OLDPID=$(adb shell pidof $PKG | tr -d '\r')
+  timeout 45 node .github/scripts/cdp.mjs 9222 "window.capacitorExports.registerPlugin('AoSes').yenidenBaslat()"
+  sleep 15
+  NEWPID=$(adb shell pidof $PKG | tr -d '\r')
+  echo "yeniden başlatma: önce [$OLDPID] sonra [$NEWPID]"
+  if [ -n "$NEWPID" ] && [ "$NEWPID" != "$OLDPID" ]; then
+    echo "SMOKE: YENİDEN BAŞLATMA ÇALIŞIYOR"
+    SOCK=$(adb shell cat /proc/net/unix | grep -o "webview_devtools_remote_$NEWPID" | head -1)
+    [ -n "$SOCK" ] && adb forward tcp:9223 localabstract:$SOCK
+    YT=$(timeout 45 node .github/scripts/cdp.mjs 9223 "localStorage.getItem('ao.ytest')")
+    echo "$YT"; echo "$YT" | grep -q duruyor && echo "SMOKE: YENİDEN BAŞLATMADA KAYITLAR DURUYOR" || echo "SMOKE: HATA yeniden başlatmada kayıt kayboldu"
+    timeout 45 node .github/scripts/cdp.mjs 9223 "localStorage.removeItem('ao.ytest')"
+    PID=$NEWPID
+  else
+    echo "SMOKE: HATA uygulama yeniden başlamadı"
+  fi
 fi
 echo "----- SMOKE LOGCAT -----"
 adb logcat -d | grep -E "AndroidRuntime|FATAL|Capacitor|chromium|$PKG|TextToSpeech|TTS" | tail -150
