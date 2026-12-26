@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.33.4 (2026-12-26)
+- **Tesbihatta “Sübhâne Rabbiye'l-aliyyi'l-a'le'l-vehhâb”**: Müezzinlik'te “Lâ ilâhe illallâhü vahdehû” adımına, duadan önce müezzinin söylediği bu söz eklendi; Dualar > Namaz tesbihatı listesinde de yer alıyor. (Hoca kontrolü bekleniyor.)
+
 ## 2.33.3 (2026-12-26)
 - **Tesbihatta salavat**: Müezzinlik'te “Allâhümme ente's-selâm”dan sonra yeni “Salavat” adımı eklendi: müezzin “Alâ Rasûlinâ salavât” der, cemaat “Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed” der; ardından son sünnet kılınır. Dualar > Namaz tesbihatı listesine de eklendi. (Hoca kontrolü bekleniyor.)
 

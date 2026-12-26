@@ -174,9 +174,10 @@
    "icon": "☝️",
    "title": "Lâ ilâhe illallâhü vahdehû",
    "dua": [
-    "tsb-tehlil"
+    "tsb-tehlil",
+    "tsb-vehhab"
    ],
-   "t": "Tesbihlerden sonra okunur ve tesbihler 100'e tamamlanır."
+   "t": "Tesbihlerden sonra okunur ve tesbihler 100'e tamamlanır. Ardından müezzin “Sübhâne Rabbiye'l-aliyyi'l-a'le'l-vehhâb” der ve dua başlar."
   },
   {
    "id": "dua",
