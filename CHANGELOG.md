@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.33.3 (2026-12-26)
+- **Tesbihatta salavat**: Müezzinlik'te “Allâhümme ente's-selâm”dan sonra yeni “Salavat” adımı eklendi: müezzin “Alâ Rasûlinâ salavât” der, cemaat “Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed” der; ardından son sünnet kılınır. Dualar > Namaz tesbihatı listesine de eklendi. (Hoca kontrolü bekleniyor.)
+
 ## 2.33.2 (2026-12-21)
 - **Ses motoru değişince yeniden başlatma**: Uygulamanın okuma eklentisi ses motoruna yalnızca açılışta bağlanır; motor ayarlardan Google yapıldıktan sonra uygulama arka planda açık kaldığı için ses gelmiyordu. Artık uygulamaya dönünce motorun değiştiği fark edilir ve ana sayfada “✅ Ses motoru Google oldu” kartıyla **“🔄 Uygulamayı yeniden başlat”** düğmesi çıkar (ilerleme silinmez). Adım kartına da “yeniden başlat” bağlantısı eklendi. “This language is not supported” hatası Türkçe açıklamayla gösterilir.
 

@@ -124,6 +124,21 @@
      "tr": "Allah'ım! Sen selâmsın (her türlü eksiklikten uzaksın), esenlik ancak sendendir. Ey celâl ve ikram sahibi! Sen ne yücesin."
     },
     {
+     "id": "tsb-salavat",
+     "title": "Salavat",
+     "when": "Allâhümme ente's-selâm'dan sonra, son sünnetten önce",
+     "parts": [
+      {
+       "ar": "عَلٰى رَسُولِنَا صَلَوَاتٌ"
+      },
+      {
+       "ar": "اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ"
+      }
+     ],
+     "tl": "Müezzin: Alâ Rasûlinâ salavât. Cemaat: Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",
+     "tr": "Müezzin: Peygamberimize salavat (getirelim). Cemaat: Allah'ım! Efendimiz Muhammed'e ve Efendimiz Muhammed'in ailesine rahmet eyle."
+    },
+    {
      "id": "tsb-giris",
      "title": "Sübhânallâhi ve'l-hamdü lillâhi",
      "when": "Sünnetten sonra, tesbihata başlarken",

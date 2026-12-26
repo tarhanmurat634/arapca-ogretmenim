@@ -128,7 +128,16 @@
    "dua": [
     "tsb-selam"
    ],
-   "t": "Farz namazın selamından hemen sonra okunur. Ardından namazın son sünneti varsa kılınır."
+   "t": "Farz namazın selamından hemen sonra okunur."
+  },
+  {
+   "id": "salavat",
+   "icon": "🌹",
+   "title": "Salavat",
+   "dua": [
+    "tsb-salavat"
+   ],
+   "t": "Müezzin “Alâ Rasûlinâ salavât” der; cemaat Peygamberimize salavat getirir. Ardından namazın son sünneti varsa kılınır."
   },
   {
    "id": "giris",

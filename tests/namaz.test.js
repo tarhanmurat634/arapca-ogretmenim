@@ -43,7 +43,7 @@ test('namaz rehberi: mezhep farkları doğru yerde', () => {
 test('müezzinlik: ezan, kamet ve tesbihat adımları', () => {
   const M = JSON.parse(readFileSync(new URL('../www/data/rehber/muezzin.json', import.meta.url), 'utf8'));
   assert.equal(M.reviewed, false); assert.match(M.note, /kontrol/);
-  assert.deepEqual(M.steps.map(s => s.id), ['ezan', 'kamet', 'selam', 'giris', 'kursi', 'tesbih', 'tehlil', 'dua', 'bitis']);
+  assert.deepEqual(M.steps.map(s => s.id), ['ezan', 'kamet', 'selam', 'salavat', 'giris', 'kursi', 'tesbih', 'tehlil', 'dua', 'bitis']);
   for (const s of M.steps) { assert.ok(s.t.length > 20); for (const id of s.dua || []) assert.ok(duaIds.has(id), id); }
   const ez = M.steps[0].lines, km = M.steps[1].lines, w = L => L.map(l => l.tl);
   // Ezan: 4 tekbir, 2+2+2+2 şehadet ve çağrı, (sabahta) 2, 2 tekbir, 1 tevhid
