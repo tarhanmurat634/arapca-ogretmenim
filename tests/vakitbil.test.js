@@ -47,4 +47,5 @@ test('tarih satırı: miladi ve hicri', () => {
   const t = P.tarih(ct, at(12, 0));
   assert.equal(t.miladi, '30 Aralık 2026 Çarşamba');
   assert.equal(t.hicri, '21 Recep 1448');
+  assert.equal(P.HICRI_AY.length, 12);
 });

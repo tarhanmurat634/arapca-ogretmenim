@@ -116,28 +116,43 @@ function diag() {
   const vd = $('#verdict'); if (vd) vd.textContent = speech.verdict();
 }
 /* ---------- Ana sekmeler arasında parmakla kaydırma (yalnızca Deneme uygulaması) ---------- */
-// Yalnızca sekmelerin kendi sayfalarında çalışır (ders, test gibi iç sayfalarda değil). Yatay kayan şeritler,
+// Yalnızca sekmelerin kendi sayfalarında çalışır (ders, test gibi iç sayfalarda değil). Gerçekten yana kayan şeritler,
 // yazı alanları, yaz-boz tahtası ve kenardaki telefon geri hareketi (ilk/son 24 px) etkilenmez.
 const SEKME = () => { const t = V.tabOf(ui.cur, T); return ['home', 'alistirma', 'cevir', 'rehber'].includes(ui.cur) || V.LEARN.some(l => l[0] === ui.cur) ? t : null; };
 let sw = null;
-document.addEventListener('touchstart', e => {
-  sw = null;
-  if (!yeniGiris() || S.kolay || e.touches.length !== 1 || document.querySelector('.modal') || !SEKME()) return;
-  const t = e.touches[0], el = e.target;
-  if (t.clientX < 24 || t.clientX > window.innerWidth - 24) return;
-  if (el.closest('input,textarea,select,canvas,.chips,.seg,.kbd,.hvrow,[data-noswipe]') || !el.closest('#view')) return;
-  sw = { x: t.clientX, y: t.clientY, at: Date.now() };
-}, { passive: true });
-document.addEventListener('touchend', e => {
-  const s0 = sw; sw = null; if (!s0) return;
-  const t = e.changedTouches[0], dx = t.clientX - s0.x, dy = t.clientY - s0.y;
-  if (Date.now() - s0.at > 600 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
-  const i = V.TABS.findIndex(x => x[0] === SEKME()), j = i + (dx < 0 ? 1 : -1);
+/** Parmağın altındaki öğe yana kayabiliyorsa (kısa sureler şeridi gibi) ya da yazı alanıysa sekme kaydırması yapılmaz. */
+function yanaKayar(el) {
+  if (el.closest('input,textarea,select,canvas,[data-noswipe]')) return true;
+  for (let x = el; x && x.id !== 'view' && x !== document.body; x = x.parentElement) {
+    if (x.scrollWidth > x.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(x).overflowX)) return true;
+  }
+  return false;
+}
+function swBit(t) {
+  const s0 = sw; sw = null; if (!s0 || !t) return;
+  const dx = t.clientX - s0.x, dy = t.clientY - s0.y;
+  if (Date.now() - s0.at > 900 || Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+  const i = V.TABS.findIndex(x => x[0] === s0.tab), j = i + (dx < 0 ? 1 : -1);
   if (i < 0 || j < 0 || j >= V.TABS.length) return;
   document.documentElement.dataset.kay = dx < 0 ? 'sol' : 'sag';
   go(V.TABS[j][0]); window.scrollTo(0, 0);
   setTimeout(() => { delete document.documentElement.dataset.kay; }, 400);
+}
+document.addEventListener('touchstart', e => {
+  sw = null;
+  if (!yeniGiris() || S.kolay || e.touches.length !== 1 || document.querySelector('.modal,.klv')) return;
+  const tab = SEKME(); if (!tab) return;
+  const t = e.touches[0], el = e.target;
+  if (t.clientX < 24 || t.clientX > window.innerWidth - 24) return;
+  if (!el.closest || !el.closest('#view') || yanaKayar(el)) return;
+  sw = { x: t.clientX, y: t.clientY, at: Date.now(), tab, son: { clientX: t.clientX, clientY: t.clientY } };
+  // Sayaç her saniye ekranı yenilerken dokunulan öğe sayfadan kalkabilir; o zaman olay belgeye ulaşmaz, öğenin kendisinden de dinlenir.
+  const bitir = ev => swBit(ev.type === 'touchcancel' ? sw && sw.son : ev.changedTouches[0]);
+  el.addEventListener('touchend', bitir, { once: true, passive: true });
+  el.addEventListener('touchcancel', bitir, { once: true, passive: true });
 }, { passive: true });
+document.addEventListener('touchmove', e => { if (sw && e.touches[0]) sw.son = { clientX: e.touches[0].clientX, clientY: e.touches[0].clientY }; }, { passive: true, capture: true });
+document.addEventListener('touchend', e => { if (sw) swBit(e.changedTouches[0]); }, { passive: true });
 const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;

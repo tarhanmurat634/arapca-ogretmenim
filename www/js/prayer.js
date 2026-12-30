@@ -32,13 +32,19 @@ export function status(c, now = new Date()) {
   return { today, cur, next, left: next ? Math.round((next.at - now) / 60000) : 0 };
 }
 
+export const HICRI_AY = ['Muharrem', 'Safer', 'Rebîülevvel', 'Rebîülâhir', 'Cemâziyelevvel', 'Cemâziyelâhir', 'Recep', 'Şâban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'];
 /** Kartın tarih satırı: miladi ("30 Aralık 2026 Çarşamba") ve hicri ("21 Recep 1448"; Umm al-Qura, Diyanet'le 1 gün fark olabilir). Hicri desteklenmezse ''. */
 export function tarih(c, now = new Date()) {
   const miladi = now.toLocaleDateString('tr-TR', { timeZone: c.tz, day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
   let hicri = '';
   try {
-    const p = Object.fromEntries(new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', { timeZone: c.tz, day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(now).map(x => [x.type, x.value]));
-    if (p.day && p.month && /^\d+$/.test(p.year || '') && +p.year > 1400) hicri = `${p.day} ${p.month} ${p.year}`;
+    // Ay adı telefona bırakılmaz: bazı Android telefonlar hicri ayı miladi adla yazıyor ("22 Temmuz 1448"). Ay numarası alınır, adı listeden yazılır.
+    const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: c.tz, day: 'numeric', month: 'numeric', year: 'numeric' });
+    if (/islamic/.test(f.resolvedOptions().calendar)) {
+      const p = Object.fromEntries(f.formatToParts(now).map(x => [x.type, x.value]));
+      const g = parseInt(p.day, 10), a = parseInt(p.month, 10), y = parseInt(p.year, 10);
+      if (g >= 1 && g <= 30 && a >= 1 && a <= 12 && y > 1400 && y < 1600) hicri = `${g} ${HICRI_AY[a - 1]} ${y}`;
+    }
   } catch (e) { /* telefon hicri takvimi desteklemiyor */ }
   return { miladi, hicri };
 }

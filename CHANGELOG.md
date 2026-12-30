@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.39.1 (2026-12-30)
+- **Düzeltme: sekmeler arası kaydırma telefonda çalışmıyordu (Deneme)**: Ezan kartı, düğme satırları ve konu sekmelerinin üstünden kaydırınca sayfa geçmiyordu; artık yalnızca gerçekten yana kayan şeritlerde (kısa sureler gibi) ve yazı alanlarında devre dışı. Saniyelik sayaç ekranı yenilerken parmak kalkınca hareketin kaybolması da düzeltildi; biraz daha yavaş kaydırmalar da sayılır.
+- **Düzeltme: hicri ay adı (Deneme)**: Bazı Android telefonlarda hicri tarih miladi ay adıyla yazılıyordu (“22 Temmuz 1448”). Ay adları artık uygulamanın kendi listesinden yazılır (“22 Recep 1448”).
+
 ## 2.39.0 (2026-12-30)
 - **Ayarlar > Destek (yalnızca Deneme uygulaması)**: Ayarlar'ın altında tek kart: 💬 Sorun bildir (e-posta açılır; sürüm, cihaz ve son 5 hata kaydı kendiliğinden eklenir, kullanıcı sadece sorununu yazar), ✉️ İletişim, 🧭 Kısa kılavuz, 📤 Uygulamayı paylaş (Play linki; test süresince yalnızca testçiler açabilir), ℹ️ Hakkında.
 - **Kısa kılavuz (yalnızca Deneme uygulaması)**: Ana sayfada 8 adımlık tanıtım turu: ezan kartı, kısa sureler, arama, alt sekmeler ve Ayarlar sırayla çerçevelenir, kısa açıklama çıkar; “Geç” ile istenince kapanır.
