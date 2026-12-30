@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.38.0 (2026-12-30)
+- **Rehber konu sekmeleri ve Sık kullandıklarım (yalnızca Deneme uygulaması)**: Rehber'deki 18 bölüm 5 konuya ayrıldı (Namaz, Kur'an, Dua ve zikir, Ramazan ve Hac, Aile). En üstte en çok açılan 4 bölüm büyük düğmelerle durur (en az 2 kez açılanlar; bilgi yalnızca telefonda tutulur). Hatırlatmalar ve alarmlar alttaki düğmede.
+- **Ana sayfada Kısa sureler şeridi (yalnızca Deneme uygulaması)**: Ezan kartının altında yana kaydırılan tek satır: Fâtiha, Asr, Fîl, Kureyş, Mâûn, Kevser, Kâfirûn, Nasr, Tebbet, İhlâs, Felak, Nâs ve “Tüm sureler”. Ezberlenen surelerde ✓ görünür.
+
 ## 2.37.0 (2026-12-30)
 - **Sekmeler arasında kaydırma (yalnızca Deneme uygulaması)**: Alttaki ana sekmeler (Ana sayfa, Dersler, Pratik, Çevir, Rehber) arasında ekranı parmakla sola/sağa kaydırarak geçilir; yeni sayfa kaydırılan yönden gelir. Yalnızca sekmelerin kendi sayfalarında çalışır; ders, test ve diğer iç sayfalarda, yazı alanlarında, yaz-boz tahtasında ve yatay kayan şeritlerde devre dışıdır. Telefonun kenardan geri hareketiyle çakışmasın diye ekran kenarından başlayan kaydırmalar sayılmaz. Kolay modda kapalıdır.
 

@@ -140,6 +140,7 @@ document.addEventListener('touchend', e => {
 const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
+  if (ui.cur === 'rehber' && V.REHBER_IDS.includes(v) && yeniGiris()) { S.rsay = S.rsay || {}; S.rsay[v] = (S.rsay[v] || 0) + 1; save(); }
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
   if (['sure', 'dualar', 'namaz', 'muezzin', 'esma', 'kurankonu'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
@@ -905,6 +906,7 @@ document.addEventListener('click', e => {
     else bitir();
   }
   else if (d.vbo != null) { S.vb = S.vb || { on: {}, once: 0 }; S.vb.once = +d.vbo; save(); render(); vakitSync(); }
+  else if (d.rg) { ui.rg = d.rg; render(); }
   else if (d.hava) { S.hava = d.hava === '1'; save(); render(); havaYenile(); }
   else if (d.ilkyeniden != null) { S.onboarded = false; save(); go('home'); window.scrollTo(0, 0); }
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }

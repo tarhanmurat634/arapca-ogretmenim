@@ -222,7 +222,7 @@ export function home(c) {
     + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   return `${notes}${pchip}${S.tanisSonra ? tanisKart(c) : ''}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${[c.yeniGiris && S.city ? '' : d, W.reasonLine(S) && S.placed ? W.reasonLine(S) : ''].filter(Boolean).map(esc).join(' · ')}</p>
-  ${vakitHome(c)}${bulBox(c)}
+  ${vakitHome(c)}${c.yeniGiris ? kisaSureler(c) : ''}${bulBox(c)}
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
@@ -675,7 +675,7 @@ export function cevir(c) {
 const soon = (icon, t, d) => `<div class="mode soon"><b>${icon} ${t}</b><small>${d}</small><span class="tag">Yakında</span></div>`;
 export function rehber(c) {
   const { S } = c, on = S.alarms.filter(a => a.on).length;
-  return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
+  const html = `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
   <div class="modes"><button class="mode" data-go="hatirlat"><b>⏰ Hatırlatmalar ve alarmlar</b><small>${S.remind.on ? 'Çalışma hatırlatması her gün ' + esc(S.remind.time) : 'Çalışma hatırlatması kapalı'}${on ? ' · ' + on + ' alarm açık' : ''}</small></button>
   <button class="mode" data-go="vakit"><b>🕌 Namaz vakitleri</b><small>${vakitLine(c)}</small></button>
   <button class="mode" data-go="kible"><b>🧭 Kıble yönü</b><small>${(() => { const ct = S.city && P.city(c.data.cities, S.city); return ct ? esc(ct.name) + ' için kıble ' + Math.round(KB.bearing(ct.lat, ct.lon)) + '° · pusula ile bulun' : 'Şehrinizi seçin, pusula ile kıbleyi bulun.'; })()}</small></button>
@@ -694,6 +694,32 @@ export function rehber(c) {
   <button class="mode" data-go="hadis"><b>📜 Kırk Hadis</b><small>${(() => { const k = c.data.hadis && HD.counts(S, c.data.hadis.items); return k && k.oku ? `${k.oku} / ${k.total} okundu, ${k.ezb} ezberlendi.` : 'İmam Nevevî’nin Kırk Hadis’i: Arapçası ve Türkçesi, ezber takibi.'; })()}</small></button>
   <button class="mode" data-go="dualar"><b>🤲 Dualar</b><small>Namaz duaları, kunut, tesbihat, hatim duası, yemek, yolculuk ve daha fazlası.</small></button>
   <button class="mode" data-go="dini"><b>🌙 Dini eğitim</b><small>Bilgi yarışması, doğru mu yanlış mı, bulmaca ve sıralama.</small></button></div>`;
+  return c.yeniGiris ? rehberGrup(c, html) : html;
+}
+
+/* ---------- Rehber konu sekmeleri ve sık kullanılanlar (yalnızca Deneme uygulaması) ---------- */
+export const REHBER_GRUP = [['namaz', '🕌 Namaz', ['vakit', 'kible', 'namaz', 'anlam', 'muezzin', 'kaza']], ['kuran', "📖 Kur'an", ['sureler', 'hatim']],
+  ['dua', '🤲 Dua ve zikir', ['dualar', 'zikir', 'esma', 'hadis']], ['ramazan', '🌙 Ramazan ve Hac', ['imsakiye', 'umre', 'zekat']], ['aile', '👨‍👩‍👧 Aile', ['dini', 'etkinlik']]];
+export const REHBER_IDS = REHBER_GRUP.flatMap(g => g[2]);
+/** En çok açılan 4 bölüm (en az 2 kez açılmış olanlar). */
+export const sikKullanilan = S => Object.entries(S.rsay || {}).filter(([k, n]) => REHBER_IDS.includes(k) && n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
+function rehberGrup(c, html) {
+  const btn = Object.fromEntries((html.match(/<button class="mode" data-go="[a-z]+">[\s\S]*?<\/button>/g) || []).map(b => [b.match(/data-go="([a-z]+)"/)[1], b]));
+  const ad = id => ((btn[id] || '').match(/<b>([^<]*)<\/b>/) || [, id])[1];
+  const fav = sikKullanilan(c.S), g = REHBER_GRUP.find(x => x[0] === c.ui.rg) || REHBER_GRUP[0];
+  const favHtml = fav.length ? `<h2 style="margin-bottom:6px">⭐ Sık kullandıklarım</h2><div class="rfav">${fav.map(id => { const [ic, ...t] = ad(id).split(' '); return `<button class="rfb" data-go="${id}"><span>${ic}</span><b>${esc(t.join(' '))}</b></button>`; }).join('')}</div>` : '';
+  return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
+  ${favHtml}<div class="chips rgc">${REHBER_GRUP.map(([k, t]) => `<button data-rg="${k}" aria-pressed="${k === g[0]}">${t}</button>`).join('')}</div>
+  <div class="modes">${g[2].map(id => btn[id] || '').join('')}</div>
+  <div class="btns" style="justify-content:center">${(btn.hatirlat || '').replace('class="mode"', 'class="btn alt"').replace(/<small>[\s\S]*?<\/small>/, '')}</div>`;
+}
+
+/** Ana sayfa: kısa sureler şeridi (yalnızca Deneme uygulaması). Ezberlenenlerde ✓. */
+export const KISA = [1, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114];
+function kisaSureler(c) {
+  const su = c.data.sureler; if (!su) return '';
+  const L = KISA.map(n => su.surahs.find(x => x.n === n)).filter(Boolean);
+  return `<div class="ksr"><b class="ksb">📖 Kısa sureler</b><div class="chips ksl">${L.map(x => { const h = E.st(c.S, x.n); return `<button data-sure="${x.n}">${esc(x.tr)}${h && h.s === 'done' ? ' ✓' : ''}</button>`; }).join('')}<button data-go="sureler">Tüm sureler ›</button></div></div>`;
 }
 
 /** Yakındaki camiler: telefonun harita uygulamasında "cami" araması (uygulama konum izni istemez). */

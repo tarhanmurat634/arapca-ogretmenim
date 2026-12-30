@@ -582,3 +582,9 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 @keyframes kaySol{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
 @keyframes kaySag{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){:root[data-kay] #view>*{animation:none}}
+/* Rehber sık kullanılanlar ve kısa sureler şeridi (deneme) */
+.rfav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.rfb{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:56px}
+.rfb span{font-size:26px}.rfb b{font-size:15px;line-height:1.2}
+.ksr{margin:10px 0 4px}.ksb{display:block;margin:0 2px 4px;font-size:15px}
+.ksl{flex-wrap:nowrap;overflow-x:auto}
