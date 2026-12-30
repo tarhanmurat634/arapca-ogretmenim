@@ -32,6 +32,7 @@ export const CONTENT = [
   { t: "Kırk Hadis (İmam Nevevî): Arapça metin ve Türkçe çeviri", d: 'hadith-api (fawazahmed0) veri setinden birebir alınmıştır. Türkçe çeviri hoca kontrolü aşamasındadır.', l: 'Unlicense (kamu malı)', u: 'https://github.com/fawazahmed0/hadith-api' },
   { t: 'Namaz vakti hesabı', d: 'adhan kütüphanesiyle, Diyanet yöntemine göre telefonda hesaplanır.', l: 'MIT' },
   { t: 'Okunuşlar, kelime anlamları, dersler, diyaloglar ve hikâyeler', d: 'Arapça Öğretmenim tarafından hazırlanmıştır. Sure ve dualardaki kelime anlamları meal değildir.', l: 'Tüm hakları saklıdır' },
+  { t: 'Hava durumu (yalnızca test sürümü)', d: 'Ana sayfadaki hava durumu çizimi için seçili şehrin merkezindeki anlık hava Open-Meteo.com’dan alınır.', l: 'CC BY 4.0', u: 'https://open-meteo.com' },
   { t: 'Kelime resimleri', d: 'Telefonun kendi emoji yazı tipiyle gösterilir.', l: '' },
 ];
 export const HAFIZ = { t: 'Hafız sesi (yalnızca test sürümü)', d: "Mahir el-Muaykılî ve Muhammed Sıddîk el-Minşâvî (mürettel ve muallim) okuyuşları, everyayah.com'dan indirilir. Play sürümünde her okuyucu, kullanım izni alınana kadar kapalıdır." };

@@ -4,6 +4,7 @@
 import { esc, normAr } from './util.js';
 import { arVoices, verdict, NATIVE, voiceLabelG } from './speech.js';
 import * as SP from './speech.js';
+import * as HV from './hava.js';
 import { APP_VERSION } from './version.js';
 import { KINDS } from './quiz.js';
 import { search } from './search.js';
@@ -166,12 +167,14 @@ export function vakitHome(c, now = new Date()) {
   const h = P.homeInfo(ct, now);
   if (!h) return '';
   const [hm, ss] = P.countdown(h.next.at - now);
-  return `<button class="card hv" data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">
+  const w = c.havaAcik ? HV.hazir(ct.id) : null, kw = w && HV.KELIME[w.k];
+  const hva = w ? `<span class="hvw">${kw[0]} ${w.derece}° · Arapçası: <span class="ar" dir="rtl" lang="ar">${esc(kw[1])}</span> (${esc(kw[2])}) = ${esc(kw[3])}</span>` : '';
+  return `<button class="card hv${w ? ' hvh' : ''}" data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">${HV.cizim(w)}
   <span class="hvt"><span>⏳ ${esc(h.title)}</span><span class="hvc-city">📍 ${esc(ct.name)}</span></span>
   <b class="hvc" data-hvc="${+h.next.at}">${hm}<small>:${ss}</small></b>
   <span class="hvbar"><i style="width:${Math.round(h.frac * 100)}%"></i></span>
-  <span class="hvrow">${h.today.map(v => `<span class="${v.k === h.next.k ? 'on' : ''}"><small>${esc(v.label)}</small>${P.hm(ct, v.at)}</span>`).join('')}</span>
-</button>`;
+  <span class="hvrow">${h.today.map(v => `<span class="${v.k === h.next.k ? 'on' : ''}"><small>${esc(v.label)}</small>${P.hm(ct, v.at)}</span>`).join('')}</span>${hva}
+</button>${w ? `<p class="muted hvk">${esc(HV.KAYNAK)}</p>` : ''}`;
 }
 
 /**
@@ -1031,6 +1034,7 @@ export function ayarlar(c) {
   <p class="muted" style="margin:10px 0 6px">Yazı boyutu</p><div class="seg">${[['m', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${S.fs === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Doğru cevapta ses ve titreşim</p><div class="seg"><button data-fxk="snd" data-v="${S.fx.snd ? 0 : 1}" aria-pressed="${S.fx.snd}">🔔 Ses ${S.fx.snd ? 'açık' : 'kapalı'}</button><button data-fxk="vib" data-v="${S.fx.vib ? 0 : 1}" aria-pressed="${S.fx.vib}">📳 Titreşim ${S.fx.vib ? 'açık' : 'kapalı'}</button></div>
   ${c.yeniGiris ? '<div class="btns"><button class="btn alt" data-ilkyeniden>🧪 İlk girişi yeniden göster (deneme)</button></div>' : ''}
+  ${c.yeniGiris ? `<p class="muted" style="margin:10px 0 6px">🌦️ Ana sayfada hava durumu çizimi <small>(deneme; şehrin merkezi için Open-Meteo.com'dan alınır)</small></p><div class="seg"><button data-hava="1" aria-pressed="${S.hava !== false}">Açık</button><button data-hava="0" aria-pressed="${S.hava === false}">Kapalı</button></div>` : ''}
   <h2>Konuşma tarzı</h2><div class="seg">${Object.entries(STYLES).map(([k, v]) => `<button data-style="${k}" aria-pressed="${S.style === k}">${v}</button>`).join('')}</div>
   <p class="muted">Fasih: standart Arapça. Mısır ve Şam: günlük konuşma dili.</p>
   <h2>Profil</h2><label for="nameIn" class="muted">Adınız (tebriklerde kullanılır, yalnızca bu telefonda kalır)</label>

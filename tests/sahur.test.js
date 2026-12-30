@@ -62,5 +62,5 @@ test('sahur: Android tarafı tek seferlik "at" alarmını kurar, uygulama bağl�
   assert.match(n, /N\.ringList\(S\.alarms\)\.concat\(sahur\)/);
   const m = src('www/js/main.js');
   assert.ok(!/notify\.syncAlarms\(S/.test(m.replace('return notify.syncAlarms(S, removed, o, IM.planIds())', '')), 'bütün alarm kurulumları ortak işlevden geçer');
-  assert.match(m, /citySel'\) \{ S\.city = e\.target\.value; save\(\); render\(\); widgetSync\(\); syncAlarms\(\); \}/);
+  assert.match(m, /citySel'\) \{ S\.city = e\.target\.value; save\(\); render\(\); widgetSync\(\); syncAlarms\(\);/);
 });

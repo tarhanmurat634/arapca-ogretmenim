@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.35.0 (2026-12-30)
+- **Hava durumu çizimi (yalnızca Deneme uygulaması)**: Ana sayfadaki ezan vakti kartının arka planında seçili şehrin havası canlandırılır: yağmurda damlalar, karda kar taneleri, güneşte parıltı, bulutlu havada kayan bulutlar, fırtınada şimşek. Kartın altında derece ve havanın Arapçası yazar (ör. “🌧️ 12° · Arapçası: مَطَرٌ (matar) = yağmur”). Bilgi Open-Meteo.com'dan, yalnızca şehrin merkez koordinatıyla ve en fazla saatte bir alınır; konum izni istenmez. İnternet yoksa çizim görünmez. Ayarlar'dan kapatılabilir; telefonda “hareketi azalt” açıksa canlandırma durur. Kolay modda gösterilmez. Play sürümünde kapalıdır.
+
 ## 2.34.0 (2026-12-30)
 - **Yeni ilk giriş (yalnızca Deneme uygulaması)**: Abdullah Hoca'nın tavsiyesiyle “önce içeri al, sonra tanıt”. İlk açılışta tek soru: “Arapçaya nereden başlamak istersiniz?” Üç düğme: Kur'an okumak ve anlamak (Fâtiha suresi açılır), Günlük konuşma (1. ders Selamlaşma), Sıfırdan, harflerden (Harfler). Küçük “Biraz biliyorum, seviyemi ölç” bağlantısı seviye sınavını açar. Ad ve günlük hedef ilk dersten sonra ana sayfadaki isteğe bağlı kartla sorulur (“Sonra” denebilir). İlk açılışta hiçbir izin istenmez. Denemek için Ayarlar'da “İlk girişi yeniden göster” düğmesi var; ilerleme silinmez. Play sürümünde eski giriş ekranı aynen kalır.
 

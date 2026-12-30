@@ -545,3 +545,25 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .ilkb span{grid-row:1/3;font-size:32px}
 .ilkb b{font-size:18px}
 .ilkb small{font-weight:400;opacity:.85}
+/* Hava durumu çizimi (deneme): ezan kartının arka planında, yazıların altında */
+.hv{position:relative;overflow:hidden}
+.hv>*:not(.hvfx){position:relative;z-index:1}
+.hvfx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hvfx .dmla{position:absolute;top:-20px;width:2px;height:16px;border-radius:2px;background:linear-gradient(rgba(210,230,255,0),rgba(210,230,255,.9));animation:hvDus linear infinite}
+.hvfx .kar{position:absolute;top:-12px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 3px rgba(120,140,170,.6);animation:hvKar linear infinite}
+.hvfx .gunes{position:absolute;right:-28px;top:-28px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,84,.55),rgba(255,206,84,0) 70%);animation:hvParla 4s ease-in-out infinite}
+.hvfx .ay{position:absolute;right:14px;top:10px;width:34px;height:34px;border-radius:50%;box-shadow:-8px 4px 0 0 rgba(240,225,170,.55)}
+.hvfx .blt{position:absolute;top:8px;width:90px;height:28px;border-radius:20px;background:rgba(160,170,185,.28);animation:hvBulut 26s linear infinite}
+.hvfx .blt::before{content:'';position:absolute;left:18px;top:-14px;width:40px;height:34px;border-radius:50%;background:inherit}
+.hvfx .b2{top:38px;width:70px;animation-duration:34s;animation-delay:-12s;opacity:.8}
+.hv-sis{background:linear-gradient(rgba(200,205,212,.18),rgba(200,205,212,.32))}
+.hv-simsek{animation:hvSimsek 7s infinite}
+.hvw{display:block;margin-top:8px;font-size:14px}
+.hvw .ar{font-size:18px}
+.hvk{font-size:11px;text-align:right;margin:-6px 4px 8px}
+@keyframes hvDus{from{transform:translateY(0)}to{transform:translateY(260px)}}
+@keyframes hvKar{0%{transform:translate(0,0)}50%{transform:translate(10px,130px)}100%{transform:translate(-6px,260px)}}
+@keyframes hvParla{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes hvBulut{from{left:-110px}to{left:110%}}
+@keyframes hvSimsek{0%,94%,100%{background:transparent}95%,97%{background:rgba(255,255,255,.35)}}
+@media (prefers-reduced-motion:reduce){.hvfx *,.hv-simsek{animation:none!important}.hvfx .dmla,.hvfx .kar{display:none}}
