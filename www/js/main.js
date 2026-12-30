@@ -9,6 +9,7 @@ import * as H from './harf.js';
 import * as HZ from './hafiz.js';
 import * as HV from './hava.js';
 import * as VB from './vakitbil.js';
+import * as KLV from './kilavuz.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
 import * as ZKT from './zekat.js';
@@ -503,6 +504,22 @@ function restoreFrom(newS, label) {
 }
 const copy = (text, okMsg) => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
   .then(() => toast(okMsg), () => toast('Kopyalanamadı. Metni seçip elle kopyalayın.'));
+/** Sorun bildirimi e-postası: kısa rapor (sürüm, cihaz, son 5 hata); mailto uzunluğu sınırlı olduğu için kısaltılır. */
+const sorunMail = () => {
+  const govde = ['Sorununuzu buraya yazın:', '', '', '', '— Aşağıdaki bilgiler sorunu bulmamıza yardım eder, silmeyin —', 'Sürüm: ' + APP_VERSION + (speech.NATIVE ? ' · Android' : ' · web') + (HZ.testApk() ? ' · Deneme' : ''),
+    'Cihaz: ' + navigator.userAgent.slice(0, 160), ...store.errors().slice(0, 5).map(e => '- ' + e.t + ' [' + e.v + '] ' + String(e.msg).slice(0, 160))].join('\n').slice(0, 1600);
+  return `mailto:${V.DESTEK_MAIL}?subject=${encodeURIComponent('Arapça Öğretmenim sorun bildirimi (' + APP_VERSION + ')')}&body=${encodeURIComponent(govde)}`;
+};
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.arapcaogretmenim.app';
+async function uygulamaPaylas() {
+  const text = 'Arapça Öğretmenim: konuşarak Arapça, sureler, dualar ve namaz vakitleri. Ücretsiz ve reklamsız.';
+  try {
+    const SH = speech.NATIVE && speech.plugin('Share');
+    if (SH) { await SH.share({ title: 'Arapça Öğretmenim', text, url: PLAY_URL, dialogTitle: 'Paylaş' }); return; }
+    if (navigator.share) { await navigator.share({ title: 'Arapça Öğretmenim', text, url: PLAY_URL }); return; }
+    copy(text + ' ' + PLAY_URL, 'Link kopyalandı; istediğiniz yere yapıştırın.');
+  } catch (e) { if (!/cancel|abort/i.test(String(e && (e.message || e.name)))) { store.logError('Uygulama paylaşımı: ' + (e && e.message)); toast('Paylaşılamadı.'); } }
+}
 const report = () => ['Arapça Öğretmenim hata raporu · sürüm ' + APP_VERSION + ' · ' + new Date().toLocaleString('tr-TR'), '', speech.diagText(), '', 'Hatalar:',
   ...store.errors().map(e => '- ' + e.t + ' [' + e.v + '] ' + e.msg + (e.extra ? ' (' + e.extra + ')' : ''))].join('\n');
 
@@ -906,6 +923,13 @@ document.addEventListener('click', e => {
     else bitir();
   }
   else if (d.vbo != null) { S.vb = S.vb || { on: {}, once: 0 }; S.vb.once = +d.vbo; save(); render(); vakitSync(); }
+  else if (d.destek) {
+    const k = d.destek;
+    if (k === 'sorun') location.href = sorunMail();
+    else if (k === 'paylas') uygulamaPaylas();
+    else if (k === 'hakkinda') go('lisans');
+    else if (k === 'kilavuz') { go('home'); window.scrollTo(0, 0); setTimeout(() => KLV.baslat(), 450); }
+  }
   else if (d.rg) { ui.rg = d.rg; render(); }
   else if (d.hava) { S.hava = d.hava === '1'; save(); render(); havaYenile(); }
   else if (d.ilkyeniden != null) { S.onboarded = false; save(); go('home'); window.scrollTo(0, 0); }

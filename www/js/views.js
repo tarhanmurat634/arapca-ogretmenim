@@ -733,7 +733,7 @@ export function vakit(c) {
   if (ct) {
     const s = P.status(ct), tm = P.day(ct, new Date(), 1);
     const date = new Date().toLocaleDateString('tr-TR', { timeZone: ct.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    body = `<div class="card vnext"><div class="muted">${esc(date)}</div>${s.next ? `<div>Sıradaki vakit: <b>${s.next.label}</b> ${P.hm(ct, s.next.at)}</div><div class="vleft" id="vleft">${P.leftText(s.left)} kaldı</div>` : ''}</div>
+    body = `<div class="card vnext"><div class="muted">${esc(date)}${c.yeniGiris && P.tarih(ct).hicri ? ' · 🌙 ' + esc(P.tarih(ct).hicri) : ''}</div>${s.next ? `<div>Sıradaki vakit: <b>${s.next.label}</b> ${P.hm(ct, s.next.at)}</div><div class="vleft" id="vleft">${P.leftText(s.left)} kaldı</div>` : ''}</div>
     <div class="vtimes">${s.today.map(v => `<div class="${s.cur && s.cur.k === v.k ? 'now' : ''}"><small>${v.label}</small><b>${P.hm(ct, v.at)}</b></div>`).join('')}</div>
     <p class="muted" style="margin-top:12px">Yarın: ${tm.map(v => v.label + ' ' + P.hm(ct, v.at)).join(' · ')}</p>${c.yeniGiris ? kerahatKart(c, ct) + vakitBilKart(c) : ''}`;
   }
@@ -758,6 +758,18 @@ function vakitBilKart(c) {
   <div class="chips wrap">${P.NAMES.map(([k, l]) => `<button data-vbk="${k}" aria-pressed="${!!vb.on[k]}">${vb.on[k] ? '🔔' : '🔕'} ${esc(l)}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Ne zaman?</p><div class="seg">${VB.ONCE.map(n => `<button data-vbo="${n}" aria-pressed="${(+vb.once || 0) === n}">${n ? n + ' dk önce' : 'Vakit girince'}</button>`).join('')}</div>
   ${c.notifPerm === false ? '<p class="muted" style="font-size:14px;margin:8px 0 0">Bildirim izni kapalı. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.</p>' : ''}</div>`;
+}
+
+/** Ayarlar > Destek (yalnızca Deneme uygulaması). */
+export const DESTEK_MAIL = 'arapcaogretmenim.destek@gmail.com';
+function destekKart() {
+  const r = (k, ic, t, a) => `<button class="drow" data-destek="${k}"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${a}</small></span></button>`;
+  return `<h2 id="destek">Destek</h2><div class="card dstk">
+  ${r('sorun', '💬', 'Sorun bildir', 'Bir şey yanlış çalışıyorsa bize yazın. Hata kaydı e-postaya kendiliğinden eklenir.')}
+  <a class="drow" href="mailto:${DESTEK_MAIL}"><span aria-hidden="true">✉️</span><span><b>İletişim</b><small>${DESTEK_MAIL}</small></span></a>
+  ${r('kilavuz', '🧭', 'Kısa kılavuzu göster', 'Uygulamayı ana sayfada adım adım tanıtır.')}
+  ${r('paylas', '📤', 'Uygulamayı paylaş', 'Sevdiklerinize Arapça Öğretmenim’i gönderin.')}
+  ${r('hakkinda', 'ℹ️', 'Hakkında', 'Kaynaklar, lisanslar, sürüm ' + esc(APP_VERSION))}</div>`;
 }
 
 /** Zekât hesap sonucu (yazarken yalnızca bu kısım yenilenir). */
@@ -1126,6 +1138,7 @@ export function ayarlar(c) {
   <p class="muted" style="margin-bottom:0">Soru, öneri ve hata bildirimi: <a href="mailto:arapcaogretmenim.destek@gmail.com">arapcaogretmenim.destek@gmail.com</a></p></div>
 
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
+  ${c.yeniGiris ? destekKart() : ''}
   <h2>Lisanslar ve kaynaklar</h2><button class="btn alt" data-go="lisans">📜 Açık kaynak lisansları ve içerik kaynakları</button>
   <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}<br>${esc(LS.COPYRIGHT)}</p>`;
 }

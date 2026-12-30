@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.39.0 (2026-12-30)
+- **Ayarlar > Destek (yalnızca Deneme uygulaması)**: Ayarlar'ın altında tek kart: 💬 Sorun bildir (e-posta açılır; sürüm, cihaz ve son 5 hata kaydı kendiliğinden eklenir, kullanıcı sadece sorununu yazar), ✉️ İletişim, 🧭 Kısa kılavuz, 📤 Uygulamayı paylaş (Play linki; test süresince yalnızca testçiler açabilir), ℹ️ Hakkında.
+- **Kısa kılavuz (yalnızca Deneme uygulaması)**: Ana sayfada 8 adımlık tanıtım turu: ezan kartı, kısa sureler, arama, alt sekmeler ve Ayarlar sırayla çerçevelenir, kısa açıklama çıkar; “Geç” ile istenince kapanır.
+- **Namaz vakitleri ekranında hicri tarih (yalnızca Deneme uygulaması)**: Miladi tarihin yanında hicri tarih de yazar (Umm al-Qura).
+
 ## 2.38.1 (2026-12-30)
 - **Şâfiî ve Hanbelî kunut duası**: Dualar bölümüne “Allâhümme'hdinî fîmen hedeyt…” kunut duası eklendi (Arapçası, okunuşu, anlamı; Hz. Hasan rivayeti). Namaz nasıl kılınır? bölümünde sabah namazının ikinci rekâtında Şâfiî mezhebi seçiliyken bu dua, Mâlikî seçiliyken “Allâhümme innâ nesteînüke” kunut duaları açılır olarak gösterilir. Hoca kontrolü bekliyor.
 

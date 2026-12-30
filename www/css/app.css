@@ -588,3 +588,12 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .rfb span{font-size:26px}.rfb b{font-size:15px;line-height:1.2}
 .ksr{margin:10px 0 4px}.ksb{display:block;margin:0 2px 4px;font-size:15px}
 .ksl{flex-wrap:nowrap;overflow-x:auto}
+/* Kısa kılavuz (deneme) */
+.klv{position:fixed;inset:0;z-index:300}
+.klvh{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);outline:3px solid var(--gold);transition:all .25s ease;pointer-events:none}
+.klvb{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;z-index:301}
+@media (prefers-reduced-motion:reduce){.klvh{transition:none}}
+/* Destek kartı (deneme) */
+.dstk{padding:4px 0}.dstk .drow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:none}
+.dstk .drow:last-child{border-bottom:0}.dstk .drow>span:first-child{font-size:24px;width:32px;text-align:center}
+.dstk .drow small{display:block;color:var(--muted);font-size:14px}.dstk .drow::after{content:'›';margin-left:auto;font-size:22px;opacity:.5}
