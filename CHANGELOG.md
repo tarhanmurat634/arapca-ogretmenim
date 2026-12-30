@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.36.1 (2026-12-30)
+- **Ezan kartında tarih (yalnızca Deneme uygulaması)**: Kartın üstünde küçük bir satırla miladi ve hicri tarih: “📅 31 Aralık 2026 Perşembe · 🌙 22 Recep 1448”. Hicri tarih telefonun Umm al-Qura takviminden hesaplanır; Diyanet takvimiyle 1 gün fark olabilir. Aynı tarih “Merhaba” altında tekrar yazılmaz.
+
 ## 2.36.0 (2026-12-30)
 - **Kerahat vakitleri (yalnızca Deneme uygulaması)**: Namaz vakitleri ekranında günün üç kerahat aralığı saatleriyle gösterilir: güneş doğarken, güneş tepedeyken (istiva) ve güneş batarken (sararma). Şu an içindeyse vurgulanır; ana sayfadaki ezan kartında da “⚠️ Kerahat vakti (namaz kılınmaz) · bitiş 08:30” yazar. Süreler yaklaşık 45 dakika alınmıştır ve hoca kontrolü bekliyor (veri: data/rehber/kerahat.json, reviewed:false).
 - **Vakit bildirimi (yalnızca Deneme uygulaması)**: Namaz vakitleri ekranından her vakit ayrı açılır (İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı); “Vakit girince” ya da 10, 15, 30 dakika önce. Telefonun normal bildirim sesi çalar (ezan sesi yok). Bildirimler telefonda hesaplanır, internet gerekmez; uygulama açıldıkça önümüzdeki 4 günün bildirimleri yeniden kurulur.

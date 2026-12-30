@@ -32,6 +32,17 @@ export function status(c, now = new Date()) {
   return { today, cur, next, left: next ? Math.round((next.at - now) / 60000) : 0 };
 }
 
+/** Kartın tarih satırı: miladi ("30 Aralık 2026 Çarşamba") ve hicri ("21 Recep 1448"; Umm al-Qura, Diyanet'le 1 gün fark olabilir). Hicri desteklenmezse ''. */
+export function tarih(c, now = new Date()) {
+  const miladi = now.toLocaleDateString('tr-TR', { timeZone: c.tz, day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' });
+  let hicri = '';
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', { timeZone: c.tz, day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(now).map(x => [x.type, x.value]));
+    if (p.day && p.month && /^\d+$/.test(p.year || '') && +p.year > 1400) hicri = `${p.day} ${p.month} ${p.year}`;
+  } catch (e) { /* telefon hicri takvimi desteklemiyor */ }
+  return { miladi, hicri };
+}
+
 /** Günün bölümü (kart rengi için): imsak-güneş şafak, akşam-yatsı akşam, yatsıdan imsaka gece, kalanı gündüz. */
 export function zaman(c, now = new Date()) {
   const k = (status(c, now).cur || {}).k;

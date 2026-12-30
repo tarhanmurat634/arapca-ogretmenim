@@ -42,3 +42,9 @@ test('vakit bildirimi kimlikleri diğer bildirimlerle çakışmaz', async () => 
   assert.ok(ids[0] > IM.SAHUR_LN + 100 && ids.at(-1) < 7000);
   assert.ok(N.ALARM_BASE + 99 * 10 + 6 < IM.IFTAR_LN);
 });
+
+test('tarih satırı: miladi ve hicri', () => {
+  const t = P.tarih(ct, at(12, 0));
+  assert.equal(t.miladi, '30 Aralık 2026 Çarşamba');
+  assert.equal(t.hicri, '21 Recep 1448');
+});
