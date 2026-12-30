@@ -937,6 +937,7 @@ document.addEventListener('click', e => {
     if (ac && notify.available()) notify.ask().then(ok => { notifPerm = ok; if (ok) bitir(); else { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); render(); } });
     else bitir();
   }
+  else if (d.vbc) { S.vb = S.vb || { on: {}, once: 0 }; S.vb.cami = d.vbc === '1'; save(); render(); vakitSync(); }
   else if (d.vbo != null) { S.vb = S.vb || { on: {}, once: 0 }; S.vb.once = +d.vbo; save(); render(); vakitSync(); }
   else if (d.destek) {
     const k = d.destek;

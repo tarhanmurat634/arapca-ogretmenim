@@ -5,6 +5,11 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.40.0 (2026-12-30)
+- **Ana sayfada Son 7 gün özeti (yalnızca Deneme uygulaması)**: Kaç gün çalışıldı, kaç yeni kelime öğrenildi, kaç zikir çekildi, kaç cüz okundu; dokununca Rapor açılır. Adım sayacı yerine, ek izin gerektirmeden.
+- **Camiye yürümeyi hatırlat (yalnızca Deneme uygulaması)**: Vakit bildirimi ayarında açılınca bildirime kısa bir hadis eklenir (“Camiye giden her adım bir günahı siler, bir derece yükseltir”); ekranda hadislerin tamamı kaynaklarıyla (Müslim, Mesâcid 282; Buhârî, Ezân 37). Hoca kontrolü bekliyor.
+- **Tavaf ve sa'y mesafesi (yalnızca Deneme uygulaması)**: Sayaçta yaklaşık yürüme mesafesi: sa'y yaklaşık 3,2 km, tavaf Kâbe'ye yakın 1–2 km, üst katlarda 5–6 km.
+
 ## 2.39.1 (2026-12-30)
 - **Düzeltme: sekmeler arası kaydırma telefonda çalışmıyordu (Deneme)**: Ezan kartı, düğme satırları ve konu sekmelerinin üstünden kaydırınca sayfa geçmiyordu; artık yalnızca gerçekten yana kayan şeritlerde (kısa sureler gibi) ve yazı alanlarında devre dışı. Saniyelik sayaç ekranı yenilerken parmak kalkınca hareketin kaybolması da düzeltildi; biraz daha yavaş kaydırmalar da sayılır.
 - **Düzeltme: hicri ay adı (Deneme)**: Bazı Android telefonlarda hicri tarih miladi ay adıyla yazılıyordu (“22 Temmuz 1448”). Ay adları artık uygulamanın kendi listesinden yazılır (“22 Recep 1448”).

@@ -22,3 +22,10 @@ test('kısa sureler şeridi yalnızca deneme sürümünde', () => {
   assert.match(v, /\$\{c\.yeniGiris \? kisaSureler\(c\) : ''\}/);
   assert.match(v, /return c\.yeniGiris \? rehberGrup\(c, html\) : html;/);
 });
+
+test('son 7 gün özeti: zikir ve günler doğru toplanır', () => {
+  const S = { stat: {}, xp: { '2026-12-30': 20, '2026-12-28': 5 }, learned: { a: '2026-12-30', b: '2026-12-01' }, goal: 10, days: {}, lessons: {},
+    zikir: { gun: { '2026-12-30': 33, '2026-12-25': 100, '2026-12-20': 999 } }, hatim: { done: { 1: '2026-12-29' } } };
+  const h = V.haftaSay(S, '2026-12-30');
+  assert.equal(h.zikir, 133); assert.equal(h.kelime, 1); assert.equal(h.cuz, 1); assert.equal(h.gun, 2);
+});

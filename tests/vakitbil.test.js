@@ -49,3 +49,12 @@ test('tarih satırı: miladi ve hicri', () => {
   assert.equal(t.hicri, '21 Recep 1448');
   assert.equal(P.HICRI_AY.length, 12);
 });
+
+test('vakit bildirimi: camiye yürüme hatırlatması yalnızca açıkken, güneş bildiriminde yok', () => {
+  const now = at(5, 0);
+  const A = VB.plan(ct, { on: { fajr: true, sunrise: true }, once: 0, cami: true }, now);
+  assert.match(A.find(n => /İmsak/.test(n.title)).body, /Camiye giden her adım/);
+  assert.doesNotMatch(A.find(n => /Güneş/.test(n.title)).body, /Camiye/);
+  assert.ok(VB.plan(ct, { on: { fajr: true }, once: 0 }, now).every(n => !/Camiye/.test(n.body)));
+  assert.ok(VB.CAMI.hadisler.every(([t, k]) => t && /Müslim|Buhârî/.test(k)));
+});

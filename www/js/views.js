@@ -227,6 +227,7 @@ export function home(c) {
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
   ${goalBar(c)}
   <div class="row muted" style="font-size:14px;margin-top:-4px"><span class="grow">Bu hafta: <b>${wk.done}/${wk.goal}</b> gün${wk.done >= wk.goal ? ' ✓' : ''}</span><span>${'❄️'.repeat(S.freeze) || ''} ${S.freeze ? S.freeze + ' seri koruma' : ''}</span></div>
+  ${c.yeniGiris ? haftaOzet(c) : ''}
   ${anlaCard(c)}
   <div class="btns">${nx ? `<button class="btn big" data-lesson="${esc(nx.id)}">Sıradaki ders: ${esc(nx.title)}<small>${esc(levelName(c, nx.level))} · ${nx.words ? nx.words.length + ' kelime' : nx.sentences.length + ' cümle'}</small></button>` : ''}
   <button class="btn gold big" data-go="test" data-mode="daily">Günlük test<small>10 soru: anlam, dinleme ve yazılış</small></button>
@@ -757,7 +758,21 @@ function vakitBilKart(c) {
   return `<div class="card"><b>🔔 Vakit bildirimi</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Seçtiğiniz vakit girince telefonun normal bildirim sesiyle haber verilir. İnternet gerekmez.</p>
   <div class="chips wrap">${P.NAMES.map(([k, l]) => `<button data-vbk="${k}" aria-pressed="${!!vb.on[k]}">${vb.on[k] ? '🔔' : '🔕'} ${esc(l)}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Ne zaman?</p><div class="seg">${VB.ONCE.map(n => `<button data-vbo="${n}" aria-pressed="${(+vb.once || 0) === n}">${n ? n + ' dk önce' : 'Vakit girince'}</button>`).join('')}</div>
+  <div class="chips wrap" style="margin-top:12px"><button data-vbc="${vb.cami ? 0 : 1}" aria-pressed="${!!vb.cami}">${vb.cami ? '✅' : '⬜'} 🚶 Camiye yürümeyi hatırlat</button></div><small class="muted">Açıkken bildirime kısa bir hadis eklenir.</small>
+  ${vb.cami ? `<div class="krhr" style="margin-top:8px">${VB.CAMI.hadisler.map(([t, k]) => `<p style="margin:4px 0">“${esc(t)}”<br><small class="muted">${esc(k)}</small></p>`).join('')}<small class="muted">ℹ️ Hadis metinleri kontrol aşamasındadır.</small></div>` : ''}
   ${c.notifPerm === false ? '<p class="muted" style="font-size:14px;margin:8px 0 0">Bildirim izni kapalı. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.</p>' : ''}</div>`;
+}
+
+/** Ana sayfa: son 7 günün özeti (yalnızca Deneme uygulaması). Dokununca haftalık rapor açılır. */
+export function haftaSay(S, today) {
+  const h = HF.summary(S, today), zg = (S.zikir && S.zikir.gun) || {};
+  let zikir = 0; for (let i = 0; i < 7; i++) zikir += zg[addDays(today, -i)] || 0;
+  return { gun: h.days, kelime: h.words, ders: h.lessons, zikir, cuz: h.cuz };
+}
+function haftaOzet(c) {
+  const h = haftaSay(c.S, dayKey());
+  const L = [[h.gun, 'gün çalıştınız', '📅'], [h.kelime, 'yeni kelime', '🔤'], [h.zikir, 'zikir', '📿'], [h.cuz, 'cüz okundu', '📗']].filter((x, i) => i < 2 || x[0]);
+  return `<button class="card hfoz" data-go="rapor"><b>📊 Son 7 gün</b><span class="hfl">${L.map(([n, t, i]) => `<span><i>${i}</i><b>${ZK.sayi ? ZK.sayi(n) : n}</b><small>${t}</small></span>`).join('')}</span><small class="muted">Haftalık raporu aç ›</small></button>`;
 }
 
 /** Ayarlar > Destek (yalnızca Deneme uygulaması). */
@@ -818,7 +833,7 @@ export function umre(c) {
   const chip = (id, t) => `<button data-us="${id}" aria-pressed="${cur === id}">${t}</button>`;
   const chips = `<div class="chips">${d.sections.map(s => chip(s.id, s.icon + ' ' + esc(s.title)) + (s.id === 'hac' ? chip('sayac', '🔢 Tur ve taş sayacı') : '')).join('')}<button data-us="kart" aria-pressed="${cur === 'kart'}">🪪 Benim kartım</button></div>`;
   const warn = d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Bu bölümün metinleri kontrol aşamasındadır.</p>';
-  if (cur === 'sayac') return head + chips + turSayac(S);
+  if (cur === 'sayac') return head + chips + turSayac(S, c.yeniGiris);
   if (cur === 'kart') return head + chips + `<p class="muted">Kaybolursanız ya da yardım gerekirse bu kartı göstereceksiniz. Bilgiler yalnızca bu telefonda saklanır.</p>
     <div class="card">${CARD.map(([k, t, , ph]) => `<label class="cf"><span class="muted">${t}</span><input data-cf="${k}" maxlength="60" value="${esc(S.card[k] || '')}" placeholder="${esc(ph)}"></label>`).join('')}</div>
     <div class="btns"><button class="btn gold big" id="cardShow">🪪 Kartı göster</button></div>`;
@@ -847,7 +862,7 @@ function umreSteps(s, ui) {
       + (i < s.items.length - 1 ? `<div class="btns"><button class="btn" data-ustn="${i + 1}">Sonraki: ${esc(s.items[i + 1].t)} ›</button></div>` : '') + '</details>').join('');
 }
 /** Tavaf, sa'y ve şeytan taşlama sayacı: büyük düğme, telefon kapanıp açılsa da sayı kalır. */
-function turSayac(S) {
+function turSayac(S, yeni) {
   const t = S.tur, f = TUR.info(t), tas = t.k === 'tas', g = TUR.day(t);
   const big = tas ? f.inC : t.n, dotsOn = tas ? f.inC : t.n;
   const unit = tas ? 'taş' : 'tur';
@@ -856,7 +871,7 @@ function turSayac(S) {
   + `<div class="card tur${f.done ? ' bitti' : ''}">${tas ? `<div class="muted">${esc(f.done ? TUR.DAYS[g] : f.cemre)}</div>` : ''}<div class="turn" aria-live="polite"><b>${big}</b><span>/ ${TUR.TOTAL}</span></div>
   <div class="dots">${Array.from({ length: TUR.TOTAL }, (_, i) => `<i class="${i < dotsOn ? 'on' : ''}"></i>`).join('')}</div>
   ${tas && g > 1 ? `<div class="cemres">${f.per.map(c => `<span class="${c.n >= TUR.TOTAL ? 'on' : ''}">${c.n >= TUR.TOTAL ? '✓ ' : ''}${esc(c.name.replace(' (Akabe)', ''))} ${c.n}/${TUR.TOTAL}</span>`).join('')}</div><div class="muted" style="font-size:14px">Bugün: ${f.n} / ${f.all} taş</div>` : ''}
-  <div class="turl">${esc(f.line)}</div><p class="muted" style="margin:6px 0 0">${esc(f.hint)}</p></div>
+  <div class="turl">${esc(f.line)}</div><p class="muted" style="margin:6px 0 0">${esc(f.hint)}</p>${yeni && !tas ? `<p class="muted" style="margin:6px 0 0;font-size:14px">🚶 ${t.k === 'say' ? 'Sa’y: Safa ile Merve arası yaklaşık 450 m; 7 şavt yaklaşık 3,2 km yürüyüş.' : 'Tavaf: Kâbe’ye yakın yürürseniz 7 tur yaklaşık 1–2 km; üst katlarda 5–6 km’yi bulabilir.'} Yanınıza su alın, rahat ayakkabı giyin.</p>` : ''}</div>
   ${f.done ? `<div class="btns"><button class="btn gold big" id="turReset">Yeni sayım</button>${t.k === 'tavaf' ? `<button class="btn big" data-turk="say">Sa'y sayacına geç ›</button>` : ''}</div>`
     : `<button class="btn big turgo" id="turDone">✓ ${f.cur}. ${tas ? 'taşı attım' : 'turu bitirdim'}</button>`}
   <div class="btns">${t.n ? `<button class="btn alt" id="turBack">↶ Bir ${unit} geri</button>` : ''}${t.n && !f.done ? '<button class="btn alt" id="turReset">Sıfırla</button>' : ''}</div>

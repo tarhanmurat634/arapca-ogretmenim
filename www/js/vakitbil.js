@@ -22,6 +22,14 @@ export function sonraki(ct, K, now = new Date()) {
 }
 
 /** Bildirim listesi. vb = { on: { dhuhr: true, ... }, once: 10 } */
+/** Camiye yürümenin fazileti (hadis özeti; hoca kontrolü bekliyor). Bildirimde kısa hâli, ekranda tamamı. */
+export const CAMI = {
+  kisa: '🚶 Camiye giden her adım bir günahı siler, bir derece yükseltir (Müslim).',
+  hadisler: [
+    ['Kim evinde abdest alır, sonra Allah’ın farzlarından birini eda etmek için Allah’ın evlerinden birine yürürse, attığı adımların biri bir günahını siler, diğeri derecesini yükseltir.', 'Müslim, Mesâcid 282'],
+    ['Kim sabah ya da akşam mescide giderse, Allah ona her gidişinde cennette bir ziyafet hazırlar.', 'Buhârî, Ezân 37; Müslim, Mesâcid 285'],
+  ],
+};
 export function plan(ct, vb, now = new Date(), gun = GUN) {
   if (!ct || !vb || !vb.on) return [];
   const once = ONCE.includes(+vb.once) ? +vb.once : 0, out = [];
@@ -33,7 +41,7 @@ export function plan(ct, vb, now = new Date(), gun = GUN) {
       const saat = P.hm(ct, v.at), gunes = v.k === 'sunrise';
       const title = once ? `${gunes ? '☀️ Güneşin doğmasına' : '🕌 ' + v.label + ' vaktine'} ${once} dakika` : gunes ? '☀️ Güneş doğdu' : `🕌 ${v.label} vakti girdi`;
       const body = gunes ? `Güneş ${saat} (${ct.name}). ${once ? 'Sabah namazını geciktirmeyin.' : 'Kerahat vakti başladı.'}` : `${v.label} ${saat} (${ct.name})`;
-      out.push({ id: VAKIT_BASE + g * 10 + i, at, title, body });
+      out.push({ id: VAKIT_BASE + g * 10 + i, at, title, body: vb.cami && !gunes ? body + '\n' + CAMI.kisa : body });
     });
   }
   return out;
