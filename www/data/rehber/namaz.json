@@ -172,9 +172,18 @@
    "t": "Rükû, doğrulma ve iki secde birinci rekâttaki gibi yapılır.",
    "m2": {
     "hanefi": "Hanefîlere göre sabah namazında kunut okunmaz.",
-    "safii": "Sabah namazında ikinci rekâtın rükûsundan doğrulunca kunut duası okunur (sünnet).",
-    "maliki": "Sabah namazında ikinci rekâtta, rükûdan önce gizlice kunut duası okunur (müstehap).",
+    "safii": "Sabah namazında ikinci rekâtın rükûsundan doğrulunca eller açılarak kunut duası okunur (sünnet).",
+    "maliki": "Sabah namazında ikinci rekâtta, rükûdan önce gizlice kunut duası (“Allâhümme innâ nesteînüke…”) okunur (müstehap).",
     "hanbeli": "Hanbelîlere göre sabah namazında kunut okunmaz."
+   },
+   "d2": {
+    "safii": [
+     "kunut-safii"
+    ],
+    "maliki": [
+     "kunut1",
+     "kunut2"
+    ]
    }
   },
   {

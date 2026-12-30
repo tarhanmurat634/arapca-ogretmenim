@@ -77,3 +77,14 @@ test('el işi ve etkinlik: kartlar, adımlar, kelimeler, bağlantılar', () => {
   assert.equal((v.match(/data-go="etkinlik"/g) || []).length, 2, 'Rehber ve Dini eğitimden açılır');
   assert.match(readFileSync(new URL('../www/sw.js', import.meta.url), 'utf8'), /rehber\/etkinlik\.json/);
 });
+
+test('namaz rehberi: sabah namazında Şâfiî ve Mâlikî kunut duası', () => {
+  const dua = (mz, r) => NZ.steps(N, mz, r).find(s => s.id === 'rekat2').dua;
+  assert.deepEqual(dua('safii', 2), ['kunut-safii']);
+  assert.deepEqual(dua('maliki', 2), ['kunut1', 'kunut2']);
+  assert.deepEqual(dua('hanefi', 2), []); assert.deepEqual(dua('hanbeli', 2), []);
+  assert.deepEqual(dua('safii', 4), [], 'kunut yalnızca sabah namazında');
+  const D = JSON.parse(readFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url), 'utf8'));
+  const k = D.cats.flatMap(c => c.items).find(x => x.id === 'kunut-safii');
+  assert.match(k.parts[0].ar, /اهْدِنِي فِيمَنْ هَدَيْتَ/); assert.match(k.when, /Şâfiî/);
+});

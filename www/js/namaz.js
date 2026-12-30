@@ -1,5 +1,5 @@
 // Namaz nasıl kılınır? Dört mezhebe göre adım adım (DOM'suz, testli). İçerik data/rehber/namaz.json'da, kontrol aşamasında.
-// Her adımın ortak metni (t), mezhebe göre eki (m) ve yalnızca 2 rekâtlı namazda eklenen notu (m2) vardır.
+// Her adımın ortak metni (t), mezhebe göre eki (m) ve yalnızca 2 rekâtlı namazda eklenen notu (m2) ve duası (d2) vardır.
 
 export const MEZHEP = ['hanefi', 'safii', 'maliki', 'hanbeli'];
 
@@ -15,7 +15,7 @@ export function steps(N, mz, r) {
   return N.steps.filter(s => !s.r || s.r.includes(r)).map(s => {
     const parts = [s.t, s.m && s.m[mz], r === 2 && s.m2 && s.m2[mz]].filter(Boolean);
     const text = parts.join(' ').replace('{namaz}', nm).replace('{oturus}', OTURUS[r === 2 ? 2 : 3]);
-    return { id: s.id, icon: s.icon, title: s.title, text, ar: s.ar || [], dua: (s.dua && s.dua[mz]) || [], fatiha: !!s.fatiha };
+    return { id: s.id, icon: s.icon, title: s.title, text, ar: s.ar || [], dua: [...((s.dua && s.dua[mz]) || []), ...((r === 2 && s.d2 && s.d2[mz]) || [])], fatiha: !!s.fatiha };
   });
 }
 
