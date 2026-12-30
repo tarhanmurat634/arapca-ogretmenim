@@ -5,6 +5,7 @@ import { esc, normAr } from './util.js';
 import { arVoices, verdict, NATIVE, voiceLabelG } from './speech.js';
 import * as SP from './speech.js';
 import * as HV from './hava.js';
+import * as VB from './vakitbil.js';
 import { APP_VERSION } from './version.js';
 import { KINDS } from './quiz.js';
 import { search } from './search.js';
@@ -168,13 +169,15 @@ export function vakitHome(c, now = new Date()) {
   if (!h) return '';
   const [hm, ss] = P.countdown(h.next.at - now);
   const w = c.havaAcik ? HV.hazir(ct.id) : null, kw = w && HV.KELIME[w.k];
+  const kr = c.yeniGiris && c.data.kerahat ? VB.aktif(ct, c.data.kerahat, now) : null, krs = c.yeniGiris && c.data.kerahat ? VB.sonraki(ct, c.data.kerahat, now) : null;
+  const krh = kr ? `<span class="hvkr">⚠️ Kerahat vakti (namaz kılınmaz) · bitiş ${P.hm(ct, kr.son)}</span>` : '';
   const hva = w ? `<span class="hvw">${kw[0]} ${w.derece}° · Arapçası: <span class="ar" dir="rtl" lang="ar">${esc(kw[1])}</span> (${esc(kw[2])}) = ${esc(kw[3])}</span>` : '';
   const zm = c.havaAcik ? P.zaman(ct, now) : '';
-  return `<button class="card hv${w ? ' hvh' : ''}${zm && zm !== 'gunduz' ? ' z-' + zm : ''}" data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">${HV.cizim(w)}
+  return `<button class="card hv${w ? ' hvh' : ''}${zm && zm !== 'gunduz' ? ' z-' + zm : ''}"${krs ? ` data-krh="${+krs}"` : ''} data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">${HV.cizim(w)}
   <span class="hvt"><span>⏳ ${esc(h.title)}</span><span class="hvc-city">📍 ${esc(ct.name)}</span></span>
   <b class="hvc" data-hvc="${+h.next.at}">${hm}<small>:${ss}</small></b>
   <span class="hvbar"><i style="width:${Math.round(h.frac * 100)}%"></i></span>
-  <span class="hvrow">${h.today.map(v => `<span class="${v.k === h.next.k ? 'on' : ''}"><small>${esc(v.label)}</small>${P.hm(ct, v.at)}</span>`).join('')}</span>${hva}
+  <span class="hvrow">${h.today.map(v => `<span class="${v.k === h.next.k ? 'on' : ''}"><small>${esc(v.label)}</small>${P.hm(ct, v.at)}</span>`).join('')}</span>${krh}${hva}
 </button>${w ? `<p class="muted hvk">${esc(HV.KAYNAK)}</p>` : ''}`;
 }
 
@@ -705,12 +708,29 @@ export function vakit(c) {
     const date = new Date().toLocaleDateString('tr-TR', { timeZone: ct.tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     body = `<div class="card vnext"><div class="muted">${esc(date)}</div>${s.next ? `<div>Sıradaki vakit: <b>${s.next.label}</b> ${P.hm(ct, s.next.at)}</div><div class="vleft" id="vleft">${P.leftText(s.left)} kaldı</div>` : ''}</div>
     <div class="vtimes">${s.today.map(v => `<div class="${s.cur && s.cur.k === v.k ? 'now' : ''}"><small>${v.label}</small><b>${P.hm(ct, v.at)}</b></div>`).join('')}</div>
-    <p class="muted" style="margin-top:12px">Yarın: ${tm.map(v => v.label + ' ' + P.hm(ct, v.at)).join(' · ')}</p>`;
+    <p class="muted" style="margin-top:12px">Yarın: ${tm.map(v => v.label + ' ' + P.hm(ct, v.at)).join(' · ')}</p>${c.yeniGiris ? kerahatKart(c, ct) + vakitBilKart(c) : ''}`;
   }
   return `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Namaz vakitleri</h1>${sel}${body}
   <div class="card" style="margin-top:12px"><a class="btn" id="camiler" style="text-decoration:none" href="${esc(CAMI_URL())}"${NATIVE ? "" : " target=\"_blank\" rel=\"noopener\""}>🕌 Yakındaki camiler</a>
   <p class="muted" style="font-size:14px;margin:8px 0 0">Telefonunuzun harita uygulamasında yakındaki camiler açılır; uzaklığı ve yol tarifini orada görürsünüz. Uygulama konumunuzu almaz.</p></div>
   <p class="muted" style="font-size:14px">Vakitler internetsiz, Diyanet'in kullandığı yöntemle il merkezi için hesaplanır. İlçenizde ve Diyanet'in yayımladığı takvimde 1-2 dakika fark olabilir; ihtiyat için resmî takvimi esas alın.</p>`;
+}
+
+/** Kerahat vakitleri (deneme): bugünün üç aralığı, şu an içindeyse vurgulu. */
+function kerahatKart(c, ct) {
+  const K = c.data.kerahat; if (!K) return '';
+  const now = new Date(), L = VB.kerahat(ct, K, now);
+  return `<div class="card krh"><b>⚠️ Kerahat vakitleri</b><p class="muted" style="margin:4px 0 8px;font-size:14px">${esc(K.genel)}</p>
+  ${L.map(a => { const on = now >= a.bas && now < a.son; return `<div class="krhr${on ? ' on' : ''}"><div class="row"><b class="grow">${esc(a.ad)}${on ? ' · şu an' : ''}</b><b>${P.hm(ct, a.bas)} – ${P.hm(ct, a.son)}</b></div><small class="muted">${esc(a.aciklama)}</small></div>`; }).join('')}
+  ${K.reviewed ? '' : `<p class="muted" style="font-size:13px;margin:8px 0 0">ℹ️ ${esc(K.note)}</p>`}</div>`;
+}
+/** Vakit bildirimi ayarı (deneme): her vakit ayrı açılır; isteğe bağlı birkaç dakika önce. */
+function vakitBilKart(c) {
+  const vb = c.S.vb || { on: {}, once: 0 };
+  return `<div class="card"><b>🔔 Vakit bildirimi</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Seçtiğiniz vakit girince telefonun normal bildirim sesiyle haber verilir. İnternet gerekmez.</p>
+  <div class="chips wrap">${P.NAMES.map(([k, l]) => `<button data-vbk="${k}" aria-pressed="${!!vb.on[k]}">${vb.on[k] ? '🔔' : '🔕'} ${esc(l)}</button>`).join('')}</div>
+  <p class="muted" style="margin:10px 0 6px">Ne zaman?</p><div class="seg">${VB.ONCE.map(n => `<button data-vbo="${n}" aria-pressed="${(+vb.once || 0) === n}">${n ? n + ' dk önce' : 'Vakit girince'}</button>`).join('')}</div>
+  ${c.notifPerm === false ? '<p class="muted" style="font-size:14px;margin:8px 0 0">Bildirim izni kapalı. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açın.</p>' : ''}</div>`;
 }
 
 /** Zekât hesap sonucu (yazarken yalnızca bu kısım yenilenir). */

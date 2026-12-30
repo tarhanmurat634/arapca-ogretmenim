@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.36.0 (2026-12-30)
+- **Kerahat vakitleri (yalnızca Deneme uygulaması)**: Namaz vakitleri ekranında günün üç kerahat aralığı saatleriyle gösterilir: güneş doğarken, güneş tepedeyken (istiva) ve güneş batarken (sararma). Şu an içindeyse vurgulanır; ana sayfadaki ezan kartında da “⚠️ Kerahat vakti (namaz kılınmaz) · bitiş 08:30” yazar. Süreler yaklaşık 45 dakika alınmıştır ve hoca kontrolü bekliyor (veri: data/rehber/kerahat.json, reviewed:false).
+- **Vakit bildirimi (yalnızca Deneme uygulaması)**: Namaz vakitleri ekranından her vakit ayrı açılır (İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı); “Vakit girince” ya da 10, 15, 30 dakika önce. Telefonun normal bildirim sesi çalar (ezan sesi yok). Bildirimler telefonda hesaplanır, internet gerekmez; uygulama açıldıkça önümüzdeki 4 günün bildirimleri yeniden kurulur.
+
 ## 2.35.1 (2026-12-30)
 - **Günün saatine göre kart rengi (yalnızca Deneme uygulaması)**: Ana sayfadaki ezan kartı imsak ile güneş arasında şafak renginde (lacivertten pembeye), akşam ile yatsı arasında gün batımı renginde (mor-turuncu), yatsıdan imsaka kadar yıldızlı gece lacivertinde olur; gündüz her zamanki yeşil kalır. Renk, seçili şehrin namaz vakitlerine göre telefonda hesaplanır, internet gerekmez. Hava durumu çizimiyle birlikte Ayarlar'dan kapatılır.
 

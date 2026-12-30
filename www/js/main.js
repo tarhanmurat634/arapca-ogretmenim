@@ -8,6 +8,7 @@ import * as CV from './ceviri.js';
 import * as H from './harf.js';
 import * as HZ from './hafiz.js';
 import * as HV from './hava.js';
+import * as VB from './vakitbil.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
 import * as ZKT from './zekat.js';
@@ -71,9 +72,16 @@ const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
 const yeniGiris = () => HZ.testApk() || (() => { try { return localStorage.getItem('ao.yenigiris') === '1'; } catch (e) { return false; } })();
 const havaAcik = () => yeniGiris() && S.hava !== false && !S.kolay;
-const ctx = () => ({ yeniGiris: yeniGiris(), havaAcik: havaAcik(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ notifPerm, yeniGiris: yeniGiris(), havaAcik: havaAcik(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
+/** Vakit bildirimleri (deneme): seçili vakitler için önümüzdeki günlerin bildirimleri kurulur. */
+let notifPerm = null;
+function vakitSync() {
+  if (!yeniGiris()) return;
+  const ct = S.city && data.cities && P.city(data.cities, S.city);
+  return notify.syncVakit(ct ? VB.plan(ct, S.vb) : [], VB.ids());
+}
 /** Hava durumu (deneme): gerekiyorsa ister; yeni bilgi gelince ana sayfa yenilenir. */
 function havaYenile() {
   if (!havaAcik() || !S.city || !data.cities) return;
@@ -866,6 +874,14 @@ document.addEventListener('click', e => {
     window.scrollTo(0, 0);
   }
   else if (d.tanis) { const n = $('#nm'); if (d.tanis === 'ok' && n) S.name = W.cleanName(n.value); S.tanisSonra = false; save(); render(); if (d.tanis === 'ok' && S.name) toast('Memnun olduk ' + S.name + '!'); }
+  else if (d.vbk) {
+    const vb = S.vb = S.vb || { on: {}, once: 0 }; vb.on = vb.on || {};
+    const ac = !vb.on[d.vbk];
+    const k = d.vbk, bitir = () => { vb.on[k] = ac; save(); render(); vakitSync(); toast(ac ? 'Bildirim açıldı.' : 'Bildirim kapatıldı.'); };
+    if (ac && notify.available()) notify.ask().then(ok => { notifPerm = ok; if (ok) bitir(); else { toast('Bildirim izni verilmedi. Telefon Ayarlar > Uygulamalar > Arapça Öğretmenim > Bildirimler bölümünden açabilirsiniz.'); render(); } });
+    else bitir();
+  }
+  else if (d.vbo != null) { S.vb = S.vb || { on: {}, once: 0 }; S.vb.once = +d.vbo; save(); render(); vakitSync(); }
   else if (d.hava) { S.hava = d.hava === '1'; save(); render(); havaYenile(); }
   else if (d.ilkyeniden != null) { S.onboarded = false; save(); go('home'); window.scrollTo(0, 0); }
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
@@ -1042,7 +1058,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'voiceSel') { S.voice = e.target.value; const v = speech.arVoices().find(x => x.name === S.voice), g = v && speech.voiceGender(v); if (g && g !== S.gender) { S.gender = g; render(); } save(); diag(); if (S.voice) actions.testTts(); }
   else if (e.target.id === 'nameIn') { S.name = W.cleanName(e.target.value); e.target.value = S.name; save(); const PR = store.profiles(); if (PR && S.name) store.editProfile(PR.active, S.name); toast(S.name ? 'Adınız kaydedildi: ' + S.name : 'Ad silindi.'); }
   else if (e.target.id === 'imIftar') { IM.al(S).iftar = e.target.checked; save(); syncAlarms(); toast(e.target.checked ? 'İftar bildirimi açıldı.' : 'İftar bildirimi kapatıldı.'); }
-  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); syncAlarms(); havaYenile(); }
+  else if (e.target.id === 'citySel') { S.city = e.target.value; save(); render(); widgetSync(); syncAlarms(); havaYenile(); vakitSync(); }
   else if (e.target.dataset.uchk) { if (e.target.checked) S.uchk[e.target.dataset.uchk] = 1; else delete S.uchk[e.target.dataset.uchk]; save(); render(); }
   else if (e.target.id === 'remTime') { if (N.parseTime(e.target.value)) { S.remind.time = e.target.value; save(); notify.syncStudy(S); toast('Hatırlatma saati: ' + S.remind.time); } }
   else if (e.target.id === 'bkPick' && e.target.files[0]) {
@@ -1215,7 +1231,7 @@ async function loadData() {
   sById = Object.fromEntries(sentences.map(s => [s.id, s]));
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
-  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis, data.okuma] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis', 'rehber/okuma'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis, data.okuma, data.kerahat] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis', 'rehber/okuma', 'rehber/kerahat'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
 }
 
 async function start() {
@@ -1243,7 +1259,7 @@ async function start() {
   let lastSync = Date.now();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
-    lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync(); zikirSync(); havaYenile();
+    lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync(); zikirSync(); havaYenile(); vakitSync();
     // Arapça ses yoksa (kullanıcı ayarlardan indirip döndüyse) ses listesi ve motor yeniden okunur.
     if (speech.NATIVE) (speech.D.ar.length ? speech.motorOku() : speech.refreshVoices()).then(() => { if (ui.cur === 'home' && !document.querySelector('.modal')) render(); });
     if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
@@ -1257,12 +1273,14 @@ async function start() {
   // Ana sayfadaki vakit sayacı her saniye yalnızca kendi yazısını yeniler; vakit girince sayfa yenilenir.
   setInterval(() => {
     const el = document.querySelector('[data-hvc]'); if (!el || document.hidden) return;
+    const kc = document.querySelector('[data-krh]'), yaz = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if (kc && Date.now() >= +kc.dataset.krh && ui.cur === 'home' && !yaz && !document.querySelector('.modal')) { render(); return; }
     const left = +el.dataset.hvc - Date.now();
     if (left <= 0) { if (ui.cur === 'home' && !document.querySelector('.modal')) render(); return; }
     const [hm, ss] = P.countdown(left); el.innerHTML = hm + '<small>:' + ss + '</small>';
   }, 1000);
   // Hava durumu: açılışta ve 10 dakikada bir kontrol (istek en fazla saatte bir gider).
-  havaYenile(); setInterval(() => { if (!document.hidden) havaYenile(); }, 10 * 60 * 1000);
+  havaYenile(); vakitSync(); setInterval(() => { if (!document.hidden) havaYenile(); }, 10 * 60 * 1000);
   try { const m = sessionStorage.getItem('ao.prmsg'); if (m) { sessionStorage.removeItem('ao.prmsg'); toast(m); } } catch (e) { }
   if (frozeToday) toast('❄️ Dün çalışamadınız ama seri koruma hakkınızla seriniz devam ediyor.');
   console.info('ARAPCA_BASLADI ' + APP_VERSION + (speech.NATIVE ? ' native' : ' web') + (speech.pluginProblem() ? ' EKLENTI_SORUNU' : ''));

@@ -1,0 +1,10 @@
+{
+  "reviewed": false,
+  "note": "Kerahat vakitlerinin süreleri yaklaşıktır ve hoca kontrolü bekleniyor. Diyanet'in yaygın açıklamasına göre her biri yaklaşık 45 dakika alınmıştır; ihtiyat için resmî takvimi ve hocanızı esas alın.",
+  "araliklar": [
+    { "id": "dogus", "ad": "Güneş doğarken", "ref": "sunrise", "bas": 0, "son": 45, "aciklama": "Güneş doğduktan sonra, yükselip bir mızrak boyu olana kadar." },
+    { "id": "istiva", "ad": "Güneş tepedeyken (istiva)", "ref": "dhuhr", "bas": -45, "son": 0, "aciklama": "Öğle vaktinin girmesinden hemen önce, güneş tam tepedeyken." },
+    { "id": "batis", "ad": "Güneş batarken (sararma)", "ref": "maghrib", "bas": -45, "son": 0, "aciklama": "Güneş sararıp batmaya yüz tuttuğunda. O günün ikindi namazı henüz kılınmadıysa bu vakitte de kılınabilir." }
+  ],
+  "genel": "Bu vakitlerde namaz kılmak mekruhtur. Kaza namazı da bu vakitlerde kılınmaz."
+}

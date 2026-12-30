@@ -109,3 +109,14 @@ export async function syncAlarms(S, removed = [], oruc = { sahur: [], iftar: [] 
       .concat(extra.map(n => ({ ...n, isExactNotification: exact }))) });
   } catch (e) { logError('Alarm kurulamadı: ' + e.message); }
 }
+
+/** Vakit bildirimlerini yeniden kurar (deneme). list: vakitbil.plan() sonucu; all: iptal edilecek kimlikler. */
+export async function syncVakit(list, all) {
+  if (!LN) return;
+  try {
+    await cancel(all);
+    if (!list.length || (await LN.checkPermissions()).display !== 'granted') return;
+    const exact = await exactOk();
+    await LN.schedule({ notifications: list.map(n => ({ id: n.id, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true }, isExactNotification: exact })) });
+  } catch (e) { logError('Vakit bildirimi kurulamadı: ' + e.message); }
+}

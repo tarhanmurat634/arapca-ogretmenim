@@ -571,3 +571,7 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .card.hv.z-safak{background:linear-gradient(160deg,#1f3a63 0%,#5b4a7e 55%,#d9906a 100%)}
 .card.hv.z-aksam{background:linear-gradient(160deg,#2c2552 0%,#8a3f5c 60%,#e0864a 100%)}
 .card.hv.z-gece{background:radial-gradient(1px 1px at 12% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 34% 70%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 58% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 77% 52%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 90% 82%,#fff 99%,transparent),radial-gradient(1px 1px at 24% 90%,#fff 99%,transparent),linear-gradient(160deg,#0a1530 0%,#14284f 100%)}
+/* Kerahat vakitleri (deneme) */
+.krhr{padding:8px 10px;border-radius:10px;margin-top:6px;background:var(--line)}
+.krhr.on{background:rgba(214,160,60,.22);outline:2px solid var(--gold)}
+.hvkr{display:block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(255,206,84,.22);font-size:14px;font-weight:700;align-self:flex-start}
