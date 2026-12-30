@@ -576,3 +576,9 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .krhr.on{background:rgba(214,160,60,.22);outline:2px solid var(--gold)}
 .hvkr{display:block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(255,206,84,.22);font-size:14px;font-weight:700;align-self:flex-start}
 .hvd{display:block;font-size:13px;opacity:.85;margin-top:-2px}
+/* Sekmeler arası kaydırma (deneme): yeni sayfa kaydırılan yönden gelir */
+:root[data-kay=sol] #view>*{animation:kaySol .25s ease-out both}
+:root[data-kay=sag] #view>*{animation:kaySag .25s ease-out both}
+@keyframes kaySol{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes kaySag{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){:root[data-kay] #view>*{animation:none}}

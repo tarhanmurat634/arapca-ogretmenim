@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.37.0 (2026-12-30)
+- **Sekmeler arasında kaydırma (yalnızca Deneme uygulaması)**: Alttaki ana sekmeler (Ana sayfa, Dersler, Pratik, Çevir, Rehber) arasında ekranı parmakla sola/sağa kaydırarak geçilir; yeni sayfa kaydırılan yönden gelir. Yalnızca sekmelerin kendi sayfalarında çalışır; ders, test ve diğer iç sayfalarda, yazı alanlarında, yaz-boz tahtasında ve yatay kayan şeritlerde devre dışıdır. Telefonun kenardan geri hareketiyle çakışmasın diye ekran kenarından başlayan kaydırmalar sayılmaz. Kolay modda kapalıdır.
+
 ## 2.36.1 (2026-12-30)
 - **Ezan kartında tarih (yalnızca Deneme uygulaması)**: Kartın üstünde küçük bir satırla miladi ve hicri tarih: “📅 31 Aralık 2026 Perşembe · 🌙 22 Recep 1448”. Hicri tarih telefonun Umm al-Qura takviminden hesaplanır; Diyanet takvimiyle 1 gün fark olabilir. Aynı tarih “Merhaba” altında tekrar yazılmaz.
 
