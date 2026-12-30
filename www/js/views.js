@@ -169,7 +169,8 @@ export function vakitHome(c, now = new Date()) {
   const [hm, ss] = P.countdown(h.next.at - now);
   const w = c.havaAcik ? HV.hazir(ct.id) : null, kw = w && HV.KELIME[w.k];
   const hva = w ? `<span class="hvw">${kw[0]} ${w.derece}° · Arapçası: <span class="ar" dir="rtl" lang="ar">${esc(kw[1])}</span> (${esc(kw[2])}) = ${esc(kw[3])}</span>` : '';
-  return `<button class="card hv${w ? ' hvh' : ''}" data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">${HV.cizim(w)}
+  const zm = c.havaAcik ? P.zaman(ct, now) : '';
+  return `<button class="card hv${w ? ' hvh' : ''}${zm && zm !== 'gunduz' ? ' z-' + zm : ''}" data-go="vakit" aria-label="Namaz vakitleri: ${esc(h.title)} ${hm}">${HV.cizim(w)}
   <span class="hvt"><span>⏳ ${esc(h.title)}</span><span class="hvc-city">📍 ${esc(ct.name)}</span></span>
   <b class="hvc" data-hvc="${+h.next.at}">${hm}<small>:${ss}</small></b>
   <span class="hvbar"><i style="width:${Math.round(h.frac * 100)}%"></i></span>

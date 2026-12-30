@@ -32,6 +32,12 @@ export function status(c, now = new Date()) {
   return { today, cur, next, left: next ? Math.round((next.at - now) / 60000) : 0 };
 }
 
+/** Günün bölümü (kart rengi için): imsak-güneş şafak, akşam-yatsı akşam, yatsıdan imsaka gece, kalanı gündüz. */
+export function zaman(c, now = new Date()) {
+  const k = (status(c, now).cur || {}).k;
+  return !k || k === 'isha' ? 'gece' : k === 'fajr' ? 'safak' : k === 'maghrib' ? 'aksam' : 'gunduz';
+}
+
 /** 75 -> "1 sa 15 dk" */
 export const leftText = n => (n >= 60 ? Math.floor(n / 60) + ' sa ' : '') + (n % 60) + ' dk';
 

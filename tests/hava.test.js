@@ -37,3 +37,14 @@ test('hava: yalnızca deneme sürümünde ve kaynak yazısıyla', () => {
   assert.match(m, /const havaAcik = \(\) => yeniGiris\(\) && S\.hava !== false/);
   assert.match(v, /HV\.KAYNAK/);
 });
+
+test('kart rengi: günün bölümü namaz vakitlerine göre', async () => {
+  const P = await import('../www/js/prayer.js');
+  const ct = { id: 'adana', lat: 37.0, lon: 35.32, tz: 'Europe/Istanbul' };
+  const at = (h, m) => new Date(Date.UTC(2026, 11, 30, h - 3, m));   // Türkiye saati
+  assert.equal(P.zaman(ct, at(3, 0)), 'gece');
+  assert.equal(P.zaman(ct, at(7, 0)), 'safak');
+  assert.equal(P.zaman(ct, at(12, 0)), 'gunduz');
+  assert.equal(P.zaman(ct, at(18, 0)), 'aksam');
+  assert.equal(P.zaman(ct, at(22, 0)), 'gece');
+});

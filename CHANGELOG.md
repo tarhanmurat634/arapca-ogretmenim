@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.35.1 (2026-12-30)
+- **Günün saatine göre kart rengi (yalnızca Deneme uygulaması)**: Ana sayfadaki ezan kartı imsak ile güneş arasında şafak renginde (lacivertten pembeye), akşam ile yatsı arasında gün batımı renginde (mor-turuncu), yatsıdan imsaka kadar yıldızlı gece lacivertinde olur; gündüz her zamanki yeşil kalır. Renk, seçili şehrin namaz vakitlerine göre telefonda hesaplanır, internet gerekmez. Hava durumu çizimiyle birlikte Ayarlar'dan kapatılır.
+
 ## 2.35.0 (2026-12-30)
 - **Hava durumu çizimi (yalnızca Deneme uygulaması)**: Ana sayfadaki ezan vakti kartının arka planında seçili şehrin havası canlandırılır: yağmurda damlalar, karda kar taneleri, güneşte parıltı, bulutlu havada kayan bulutlar, fırtınada şimşek. Kartın altında derece ve havanın Arapçası yazar (ör. “🌧️ 12° · Arapçası: مَطَرٌ (matar) = yağmur”). Bilgi Open-Meteo.com'dan, yalnızca şehrin merkez koordinatıyla ve en fazla saatte bir alınır; konum izni istenmez. İnternet yoksa çizim görünmez. Ayarlar'dan kapatılabilir; telefonda “hareketi azalt” açıksa canlandırma durur. Kolay modda gösterilmez. Play sürümünde kapalıdır.
 
