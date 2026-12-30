@@ -123,6 +123,26 @@ export function tanis(c) {
   <div class="btns" style="justify-content:center"><button class="btn gold big" data-onboard>Başlayalım</button></div></div>`;
 }
 
+/* ---------- Yeni ilk giriş (yalnızca Deneme uygulaması): tek soru, hemen ilk ders ---------- */
+export const ILK = [['kuran', '📖', "Kur'an okumak ve anlamak", 'Fâtiha suresi: okunuşu ve kelime anlamları'],
+  ['konusma', '💬', 'Günlük konuşma', 'İlk ders: Selamlaşma'],
+  ['harf', '🔤', 'Sıfırdan, harflerden başlamak', 'İlk harf: Elif']];
+export function ilkSoru() {
+  return `<div class="card welcome ilk"><div style="text-align:center">${LOGO(72)}</div><h1 style="text-align:center">Hoş geldiniz! 👋</h1>
+  <h2 style="text-align:center;margin-top:4px">Arapçaya nereden başlamak istersiniz?</h2>
+  <div class="ilkler">${ILK.map(([k, ic, t, a]) => `<button class="btn big ilkb" data-ilk="${k}"><span>${ic}</span><b>${esc(t)}</b><small>${esc(a)}</small></button>`).join('')}</div>
+  <p style="text-align:center;margin:14px 0 0"><button class="linkbtn" data-ilk="seviye">Biraz biliyorum, seviyemi ölç ›</button></p></div>`;
+}
+/** İlk dersten sonra: ad ve günlük hedef (isteğe bağlı). */
+export function tanisKart(c) {
+  const { S } = c;
+  return `<div class="card welcome" id="tanisKart"><b>😊 Sizi biraz tanıyalım</b> <small class="muted">(isteğe bağlı)</small>
+  <label for="nm" class="muted" style="display:block;margin-top:8px">Size nasıl hitap edelim?</label>
+  <input id="nm" maxlength="${W.NAME_MAX}" autocomplete="given-name" placeholder="Adınız" value="${esc(S.name)}" style="width:100%">
+  <p class="muted" style="margin:10px 0 6px">Günlük hedefiniz</p><div class="seg">${GOALS.map(([g, t]) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${t}<br><small>${g / 2} soru</small></button>`).join('')}</div>
+  <div class="btns"><button class="btn gold" data-tanis="ok">Kaydet</button><button class="btn alt" data-tanis="sonra">Sonra</button></div></div>`;
+}
+
 /* ---------- Kolay mod: büyükler için sade ana ekran (büyük yazı, az düğme) ---------- */
 export const KOLAY = [['vakit', '🕌', 'Namaz vakitleri'], ['zikir', '📿', 'Zikirmatik'], ['dualar', '🤲', 'Dualar'], ['sureler', '📖', 'Sureler'],
   ['kible', '🧭', 'Kıble'], ['imsakiye', '🌙', 'İmsakiye'], ['hadis', '📜', 'Kırk Hadis'], ['dersler', '🔤', 'Arapça dersleri']];
@@ -183,7 +203,7 @@ export function home(c) {
   const d = new Date().toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
   const PR = profiles(), me = PR && PR.list.find(p => p.id === PR.active);
   const pchip = me ? `<button class="btn alt prch" data-go="profil">${me.icon} ${esc(me.name)} · Profili değiştir</button>` : '';
-  if (!S.onboarded) return pchip + tanis(c);
+  if (!S.onboarded) return pchip + (c.yeniGiris ? ilkSoru(c) : tanis(c));
   if (S.kolay) return pchip + kolayHome(c);
   const welcome = S.placed ? '' : `<div class="card welcome"><h2 style="margin-top:0">${S.name ? 'Hoş geldiniz ' + esc(S.name) + '!' : 'Hoş geldiniz!'}</h2><p>Size uygun derslerden başlamak için seviyenizi belirleyelim. Sınav 15 soru, yaklaşık 3 dakika sürer. Bilmediğiniz soruda “Bilmiyorum” deyin.</p>
   <div class="btns"><button class="btn gold" data-place>Seviye sınavına başla</button><button class="btn alt" data-zero>Sıfırdan başlayacağım</button></div></div>`;
@@ -193,7 +213,7 @@ export function home(c) {
   const notes = (c.noVoice ? sesKarti(c.motor, c.motorDegisti) : '')
     + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
-  return `${notes}${pchip}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
+  return `${notes}${pchip}${S.tanisSonra ? tanisKart(c) : ''}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${esc(d)}${W.reasonLine(S) && S.placed ? ' · ' + esc(W.reasonLine(S)) : ''}</p>
   ${vakitHome(c)}${bulBox(c)}
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
   ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}
@@ -1010,6 +1030,7 @@ export function ayarlar(c) {
   <p class="muted" style="margin:10px 0 6px">👵 Kolay mod <small>(büyükler için: büyük yazı, sade ana ekran)</small></p><div class="seg"><button data-kolay="1" aria-pressed="${!!S.kolay}">Açık</button><button data-kolay="0" aria-pressed="${!S.kolay}">Kapalı</button></div>
   <p class="muted" style="margin:10px 0 6px">Yazı boyutu</p><div class="seg">${[['m', 'Normal'], ['l', 'Büyük'], ['xl', 'Çok büyük']].map(([k, t]) => `<button data-fs="${k}" aria-pressed="${S.fs === k}">${t}</button>`).join('')}</div>
   <p class="muted" style="margin:10px 0 6px">Doğru cevapta ses ve titreşim</p><div class="seg"><button data-fxk="snd" data-v="${S.fx.snd ? 0 : 1}" aria-pressed="${S.fx.snd}">🔔 Ses ${S.fx.snd ? 'açık' : 'kapalı'}</button><button data-fxk="vib" data-v="${S.fx.vib ? 0 : 1}" aria-pressed="${S.fx.vib}">📳 Titreşim ${S.fx.vib ? 'açık' : 'kapalı'}</button></div>
+  ${c.yeniGiris ? '<div class="btns"><button class="btn alt" data-ilkyeniden>🧪 İlk girişi yeniden göster (deneme)</button></div>' : ''}
   <h2>Konuşma tarzı</h2><div class="seg">${Object.entries(STYLES).map(([k, v]) => `<button data-style="${k}" aria-pressed="${S.style === k}">${v}</button>`).join('')}</div>
   <p class="muted">Fasih: standart Arapça. Mısır ve Şam: günlük konuşma dili.</p>
   <h2>Profil</h2><label for="nameIn" class="muted">Adınız (tebriklerde kullanılır, yalnızca bu telefonda kalır)</label>

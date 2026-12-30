@@ -68,7 +68,8 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const ctx = () => ({ S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const yeniGiris = () => HZ.testApk() || (() => { try { return localStorage.getItem('ao.yenigiris') === '1'; } catch (e) { return false; } })();
+const ctx = () => ({ yeniGiris: yeniGiris(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 function render() {
@@ -844,6 +845,20 @@ document.addEventListener('click', e => {
   else if (d.lesson) { ui.lesson = d.lesson; go('ders'); }
   else if (d.start) startLesson(d.start);
   else if (d.place != null) startPlacement();
+  else if (d.ilk) {
+    const k = d.ilk;
+    S.onboarded = true; S.tanisSonra = true;
+    if (k === 'kuran' && !(S.reasons || []).includes('kuran')) W.toggleReason(S, 'kuran');
+    if (k === 'seviye') { save(); render(); startPlacement(); return; }
+    if (!S.placed) { S.level = 'bas'; S.placed = dayKey(); }
+    save();
+    if (k === 'kuran') openSure(1);
+    else if (k === 'konusma') { ui.lesson = data.course.lessons[0].id; go('ders'); }
+    else { ui.hm = 'harf'; ui.letter = 0; ui.learn = 'harfler'; go('harfler'); }
+    window.scrollTo(0, 0);
+  }
+  else if (d.tanis) { const n = $('#nm'); if (d.tanis === 'ok' && n) S.name = W.cleanName(n.value); S.tanisSonra = false; save(); render(); if (d.tanis === 'ok' && S.name) toast('Memnun olduk ' + S.name + '!'); }
+  else if (d.ilkyeniden != null) { S.onboarded = false; save(); go('home'); window.scrollTo(0, 0); }
   else if (d.zero != null) { S.level = 'bas'; S.placed = dayKey(); save(); ui.lesson = data.course.lessons[0].id; go('ders'); }
   else if (d.mt) { const i = d.mt.indexOf(':'); matchTap(d.mt.slice(0, i), d.mt.slice(i + 1)); }
   else if (d.game != null) startGame();

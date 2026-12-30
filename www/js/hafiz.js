@@ -44,6 +44,8 @@ export async function init() {
 const yerelDeneme = () => { try { return localStorage.getItem('ao.hafizdeneme') === '1'; } catch (e) { return false; } };
 /** Test sürümü notu: seçili okuyucunun izni yokken gösterilir. */
 export const deneme = () => DENEME && !cur().izin;
+/** Test APK'sı mı? (Play sürümünde false) */
+export const testApk = () => DENEME;
 export const acik = () => NATIVE && (RECITERS.some(r => r.izin) || DENEME || yerelDeneme());
 
 /** Ayet dosyasının adı: 001001.mp3 (sure ve ayet üç haneli) */

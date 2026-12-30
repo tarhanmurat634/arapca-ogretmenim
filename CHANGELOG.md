@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.34.0 (2026-12-30)
+- **Yeni ilk giriş (yalnızca Deneme uygulaması)**: Abdullah Hoca'nın tavsiyesiyle “önce içeri al, sonra tanıt”. İlk açılışta tek soru: “Arapçaya nereden başlamak istersiniz?” Üç düğme: Kur'an okumak ve anlamak (Fâtiha suresi açılır), Günlük konuşma (1. ders Selamlaşma), Sıfırdan, harflerden (Harfler). Küçük “Biraz biliyorum, seviyemi ölç” bağlantısı seviye sınavını açar. Ad ve günlük hedef ilk dersten sonra ana sayfadaki isteğe bağlı kartla sorulur (“Sonra” denebilir). İlk açılışta hiçbir izin istenmez. Denemek için Ayarlar'da “İlk girişi yeniden göster” düğmesi var; ilerleme silinmez. Play sürümünde eski giriş ekranı aynen kalır.
+
 ## 2.33.4 (2026-12-26)
 - **Tesbihatta “Sübhâne Rabbiye'l-aliyyi'l-a'le'l-vehhâb”**: Müezzinlik'te “Lâ ilâhe illallâhü vahdehû” adımına, duadan önce müezzinin söylediği bu söz eklendi; Dualar > Namaz tesbihatı listesinde de yer alıyor. (Hoca kontrolü bekleniyor.)
 
