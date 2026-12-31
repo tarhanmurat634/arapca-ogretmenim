@@ -79,7 +79,8 @@
   "mz:ezan.5": "h2/mz-ezan-5.mp3",
   "kunut-safii": "h2/kunut-safii.mp3",
   "tehiyyat-safii": "h2/tehiyyat-safii.mp3",
-  "salavat-safii": "h2/salavat-safii.mp3"
+  "salavat-safii": "h2/salavat-safii.mp3",
+  "mz:kamet.1": "h2/mz-kamet-1.mp3"
  },
  "denemeNot": "Yalnızca Deneme uygulamasında ve kontrol kodu girilince açık. Okuyan izin verdi ve adının yazılmasını istedi (31.12.2026, seçenek A); izin belgesi uygulama sahibinde.",
  "okuyan": {

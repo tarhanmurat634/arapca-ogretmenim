@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Kamet satırı (Deneme, kodla)**: Kamette “Eşhedü en lâ ilâhe illallâh” satırının hoca kaydı eklendi; kametin bütün satırlarında artık ▶ var.
 
 ## 2.44.0 (2026-12-31)
 - **Eksik hoca kayıtları eklendi (Deneme, kodla)**: Âyete'l-Kürsî; Şâfiî kunut duasının tamamı; öğle-ikindi-akşam-yatsı ezanı (sabah ezanı ayrı düğme: “Sabah ezanı”); kametin tamamı; kamette “Eşhedü enne…”, “Hayye ale's-salâh”, “Hayye ale'l-felâh” satırları; ezanda “Es-salâtü hayrun mine'n-nevm” satırı.
