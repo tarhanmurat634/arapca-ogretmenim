@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.1 (2026-12-31)
+- **Ana sayfada saat ve namaz vakitleri en üstte (yalnızca Deneme uygulaması)**: Ezan kartı (sayaç, vakitler, tarih, hava) ve hemen altındaki Kısa sureler şeridi ana sayfanın en başına alındı; karşılama, “Merhaba” ve diğer kartlar altında.
+
 ## 2.41.0 (2026-12-31)
 - **Yeni alt menü ve Kur'an sekmesi (yalnızca Deneme uygulaması)**: Alt menü artık Dersler · Kur'an · [Arapça Öğretmenim] · Çevir · Rehber. Ortada logolu büyük yuvarlak düğme ana sayfayı açar. Yeni Kur'an sekmesinde Hatim planı, Kur'an okumaya başlangıç yolu ve sureler listesi bir arada; sure sayfalarında Kur'an sekmesi işaretli kalır. Pratik, Dersler'in üstündeki sekmelere eklendi (Dersler · Sözlük · Harfler · Konuşma · Dilbilgisi · Pratik). Kaydırma sırası da aynı. Play sürümünde menü değişmedi.
 

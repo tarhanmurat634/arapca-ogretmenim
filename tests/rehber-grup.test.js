@@ -19,7 +19,7 @@ test('sık kullanılanlar: en az 2 kez açılanlardan en çok 4 tane, çoktan az
 });
 
 test('kısa sureler şeridi yalnızca deneme sürümünde', () => {
-  assert.match(v, /\$\{c\.yeniGiris \? kisaSureler\(c\) : ''\}/);
+  assert.match(v, /const ust = c\.yeniGiris \? vakitHome\(c\) \+ kisaSureler\(c\) : ''/);
   assert.match(v, /return c\.yeniGiris \? rehberGrup\(c, html\) : html;/);
 });
 
