@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Deneme yenilikleri Play sürümüne geçti (herkese açık)**: Kur'an · Dersler · logo · Çevir · Rehber alt menüsü; saat ve namaz vakitleri en üstte, kısa sureler şeridi, hava durumu çizimi; düzenlenebilir ana sayfa; yeni Rehber düzeni; yeni ilk giriş; kısa kılavuz; Şâfiî dualar; hoca sesiyle dualar, namaz ve müezzinlik (kontrol kodu kaldırıldı, “Sesli okuyan: Hafız Mehmet Aşık Tarhan”). Hafız sesi (everyayah) Play'de yine kapalı. Gizlilik politikası güncellendi (Open-Meteo hava durumu, hoca kayıtları).
 
 ## 2.44.1 (2026-12-31)
 - **Kamet satırı (Deneme, kodla)**: Kamette “Eşhedü en lâ ilâhe illallâh” satırının hoca kaydı eklendi; kametin bütün satırlarında artık ▶ var.

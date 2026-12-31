@@ -1,6 +1,6 @@
 # Gizlilik Politikası: Arapça Öğretmenim
 
-Yürürlük tarihi: 10 Aralık 2026 (son güncelleme: 12 Aralık 2026, "Kendi sesini kaydet" eklendi)
+Yürürlük tarihi: 10 Aralık 2026 (son güncelleme: 31 Aralık 2026, hava durumu ve hoca ses kayıtları eklendi)
 
 **Kısaca:** Arapça Öğretmenim'de hesap yoktur. Uygulamanın bir sunucusu, reklamı ve kendi kullanım ölçümü (analitik) yoktur; ilerlemeniz ve ayarlarınız yalnızca telefonunuzda saklanır. Tek istisna: konuşarak çeviri özelliğini kullanırsanız, bu özelliği sağlayan Google ML Kit, aracın çalışmasıyla ilgili teknik bilgileri Google'a gönderir (aşağıda 3. bölüm). Çevirdiğiniz metin gönderilmez.
 
@@ -39,7 +39,8 @@ Uygulama bazı işler için telefonunuzdaki hazır hizmetleri kullanır:
 - **Sesli okuma:** Arapça, Türkçe ve İngilizce metinler telefonunuzun metin okuma motoruyla okunur.
 - **Çeviri:** Konuşarak çeviri, Google ML Kit ile telefonunuzun içinde yapılır; çevirdiğiniz metin bir yere gönderilmez. Dil paketleri ilk kullanımda Google sunucularından indirilir. Google'ın açıklamasına göre ML Kit, hata ayıklama ve kullanım istatistiği için şu teknik bilgileri şifreli bağlantıyla Google'a gönderir: cihaz bilgisi (marka, model, Android sürümü), uygulamanın paket adı ve sürümü, kişiyi ya da cihazı tanımlamaya yönelik olmayan kurulum kimliği, performans ölçümleri, seçilen diller, olay türleri (ör. paket indirme) ve hata kodları. Google bu bilgileri üçüncü kişilerle paylaşmadığını belirtir. Kaynak: https://developers.google.com/ml-kit/android-data-disclosure
 - **Hafız sesi (yalnızca test sürümünde):** Sureler bölümünde isterseniz seçtiğiniz hafızın (Mahir el-Muaykılî ya da Muhammed Sıddîk el-Minşâvî) ayet ayet okuyuşu everyayah.com'dan bir kez indirilir ve telefonda saklanır. İndirme sırasında yalnızca ses dosyası istenir; sizinle ilgili bir bilgi gönderilmez. everyayah.com, her internet sitesi gibi isteğin IP adresini görebilir. Bu özellik Play Store sürümünde, kayıt kullanım izni alınana kadar kapalıdır.
-- **Hava durumu (yalnızca test sürümünde):** Ana sayfadaki hava durumu çizimi için, seçtiğiniz şehrin merkez koordinatı (ör. Adana'nın il merkezi) en fazla saatte bir Open-Meteo.com'a gönderilir ve o şehrin anlık havası alınır. Telefonunuzun konumu kullanılmaz, konum izni istenmez; adınız ya da başka bir bilginiz gönderilmez. Open-Meteo, her internet sitesi gibi isteğin IP adresini görebilir. Ayarlar'dan kapatılabilir. Gizlilik açıklaması: https://open-meteo.com/en/terms
+- **Hava durumu:** Ana sayfadaki hava durumu çizimi için, seçtiğiniz şehrin merkez koordinatı (ör. Adana'nın il merkezi) en fazla saatte bir Open-Meteo.com'a gönderilir ve o şehrin anlık havası alınır. Telefonunuzun konumu kullanılmaz, konum izni istenmez; adınız ya da başka bir bilginiz gönderilmez. Open-Meteo, her internet sitesi gibi isteğin IP adresini görebilir. Ayarlar'dan kapatılabilir. Gizlilik açıklaması: https://open-meteo.com/en/terms
+- **Hoca ses kayıtları:** Dualar, namaz ve müezzinlik bölümlerindeki insan sesi kayıtları uygulamanın içinde gelir; dinlemek için internete bağlanılmaz.
 - **Paylaşım:** Bir kartı ya da yazıyı paylaşmayı seçerseniz, seçtiğiniz uygulamaya (ör. WhatsApp) gönderilir.
 - **Android yedeği:** Telefonunuzda Google yedeklemesi açıksa, Android uygulama verilerini Google hesabınızdaki yedeğe ekleyebilir. Bu, Android'in ve Google'ın hizmetidir. Ayarlar > Yedekleme bölümünden aldığınız yedek dosyası ise sizin seçtiğiniz yere kaydedilir.
 
