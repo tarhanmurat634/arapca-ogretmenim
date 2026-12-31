@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.6 (2026-12-31)
+- **Son düğmeler menünün altında kalmıyor (yalnızca Deneme uygulaması)**: Ortadaki yükseltilmiş logo düğmesi sayfanın en altındaki düğmeyi (ör. Rehber’de “Hatırlatmalar ve alarmlar”) örtüyordu; sayfaların altına yeterli boşluk eklendi, en sona kaydırınca son düğme menünün üstünde tam görünür.
+
 ## 2.41.5 (2026-12-31)
 - **Alt menüde Kur'an başta (yalnızca Deneme uygulaması)**: Sıra artık Kur'an · Dersler · [Arapça Öğretmenim] · Çevir · Rehber; kaydırma sırası da aynı.
 
