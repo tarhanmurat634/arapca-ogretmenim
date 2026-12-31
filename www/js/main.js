@@ -46,6 +46,7 @@ import * as IM from './imsakiye.js';
 import * as KB from './kible.js';
 import * as OK from './okuma.js';
 import * as P from './prayer.js';
+import * as AS from './anasayfa.js';
 
 /* ---------- Hata yakalama: her beklenmeyen hata kaydedilir ---------- */
 window.addEventListener('error', e => store.logError(e.message, (e.filename || '').split('/').pop() + ':' + e.lineno));
@@ -73,7 +74,14 @@ const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
 const yeniGiris = () => HZ.testApk() || (() => { try { return localStorage.getItem('ao.yenigiris') === '1'; } catch (e) { return false; } })();
 const havaAcik = () => yeniGiris() && S.hava !== false && !S.kolay;
-const ctx = () => ({ notifPerm, yeniGiris: yeniGiris(), havaAcik: havaAcik(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+/** Deneme: ana sayfa düzeni. Saklananı uygulamanın bugünkü bölümleriyle birleştirir; değiştiyse (ilk açılış, yeni özellik, kaldırılmış özellik) saklar. */
+function anaDuzen() {
+  if (!yeniGiris()) return null;
+  const b = AS.birlestir(S.ana);
+  if (b.degisti) { S.ana = { on: b.on, off: b.off, yeni: b.yeni }; save(); }
+  return { on: b.on, off: b.off, yeni: b.yeni };
+}
+const ctx = () => ({ notifPerm, ana: ui.cur === 'home' ? anaDuzen() : null, yeniGiris: yeniGiris(), havaAcik: havaAcik(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 /** Vakit bildirimleri (deneme): seçili vakitler için önümüzdeki günlerin bildirimleri kurulur. */
@@ -194,10 +202,63 @@ document.addEventListener('touchmove', e => {
 }, { passive: true, capture: true });
 document.addEventListener('touchend', e => { if (sw) swBit(e.changedTouches[0]); }, { passive: true });
 /** Kaydırma sürerken saniyelik yenileme ekranı yeniden çizmesin (takılma olmasın). */
-const kaydiriliyor = () => !!(sw && sw.yatay);
+const kaydiriliyor = () => !!((sw && sw.yatay) || surukle);
+
+/* Deneme: bir sayfadaki düğmeye basılı tutunca "Ana ekrana ekle" menüsü. */
+let uzun = null, uzunOldu = false, surukle = null;
+function anaMenuKapat() { const m = document.getElementById('anaMenu'); if (m) m.remove(); }
+function anaMenuAc(id) {
+  anaMenuKapat();
+  const a = AS.birlestir(S.ana), var_ = a.on.includes(id), [ic, ad] = AS.KISAYOL[id];
+  const m = document.createElement('div'); m.id = 'anaMenu'; m.className = 'anamenu'; m.setAttribute('role', 'dialog');
+  m.innerHTML = `<b>${ic} ${esc(ad)}</b>${var_ ? '<span class="muted">✓ Zaten ana sayfada</span>' : `<button class="btn" data-anaekle="${id}">➕ Ana ekrana ekle</button>`}<button class="btn alt" data-anakapat>Kapat</button>`;
+  document.body.appendChild(m); menuAt = Date.now();
+}
+document.addEventListener('pointerdown', e => {
+  if (!yeniGiris() || e.button > 0) return;
+  const b = e.target.closest && e.target.closest('#view button[data-go]'); if (!b || ui.ad) return;
+  const id = AS.sayfaKimligi(b.dataset.go); if (!id || ui.cur === 'home') return;
+  const x = e.clientX, y = e.clientY;
+  uzun = { x, y, t: setTimeout(() => { uzun = null; uzunOldu = true; if (navigator.vibrate) try { navigator.vibrate(20); } catch (er) { /* yok */ } anaMenuAc(id); }, 550) };
+}, true);
+const uzunIptal = () => { if (uzun) { clearTimeout(uzun.t); uzun = null; } };
+document.addEventListener('pointermove', e => { if (uzun && Math.hypot(e.clientX - uzun.x, e.clientY - uzun.y) > 10) uzunIptal(); }, true);
+document.addEventListener('pointerup', uzunIptal, true); document.addEventListener('pointercancel', uzunIptal, true);
+document.addEventListener('contextmenu', e => { if (yeniGiris() && e.target.closest && e.target.closest('#view button[data-go], .adt')) e.preventDefault(); });
+let menuAt = 0;
+// Uzun basıştan sonra parmak kalkınca gelen tıklama (nereye düşerse düşsün) yok sayılır; menü yeni açıldıysa menü düğmeleri de bir an korunur.
+document.addEventListener('click', e => {
+  const menude = e.target.closest && e.target.closest('#anaMenu');
+  if (uzunOldu || (menude && Date.now() - menuAt < 400)) { uzunOldu = false; e.preventDefault(); e.stopPropagation(); }
+}, true);
+
+/* Deneme: düzenleme ekranında ☰ tutamağından sürükleyerek sıralama. */
+document.addEventListener('pointerdown', e => {
+  const h = e.target.closest && e.target.closest('.adl .adt'); if (!h || !ui.ad) return;
+  const el = h.closest('.adi'); e.preventDefault();
+  try { h.setPointerCapture(e.pointerId); } catch (er) { /* yok */ }
+  surukle = { el, h, id: e.pointerId }; el.classList.add('drag');
+});
+document.addEventListener('pointermove', e => {
+  if (!surukle || e.pointerId !== surukle.id) return;
+  e.preventDefault();
+  const { el } = surukle, list = el.parentElement, y = e.clientY;
+  const diger = [...list.children].filter(x => x !== el);
+  const once = diger.find(x => { const r = x.getBoundingClientRect(); return y < r.top + r.height / 2; });
+  if (once) { if (el.nextElementSibling !== once) list.insertBefore(el, once); } else if (list.lastElementChild !== el) list.appendChild(el);
+  if (y < 70) window.scrollBy(0, -12); else if (y > innerHeight - 120) window.scrollBy(0, 12);
+}, { passive: false });
+const surukleBitir = e => {
+  if (!surukle || (e && e.pointerId !== surukle.id)) return;
+  const list = surukle.el.parentElement, sira = [...list.children].map(x => x.dataset.adid);
+  surukle.el.classList.remove('drag'); surukle = null;
+  const y = window.scrollY; ui.ad = AS.sirala(ui.ad, sira); render(); window.scrollTo(0, y);
+};
+document.addEventListener('pointerup', surukleBitir); document.addEventListener('pointercancel', surukleBitir);
 const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
+  anaMenuKapat(); if (v !== 'home' && ui.ad) { ui.ad = null; ui.adOnay = false; }  // düzenlemeden kaydetmeden çıkmak = Vazgeç
   if (v === 'sureler' && yeniGiris()) v = 'kuran';
   if (v === 'kuran' && !yeniGiris()) v = 'sureler';
   if (ui.cur === 'rehber' && V.REHBER_IDS.includes(v) && yeniGiris()) { S.rsay = S.rsay || {}; S.rsay[v] = (S.rsay[v] || 0) + 1; save(); }
@@ -991,6 +1052,21 @@ document.addEventListener('click', e => {
     else if (k === 'hakkinda') go('lisans');
     else if (k === 'kilavuz') { go('home'); window.scrollTo(0, 0); setTimeout(() => KLV.baslat(), 450); }
   }
+  else if (d.anaduz != null) { const a = anaDuzen() || AS.birlestir(undefined); ui.ad = { on: [...a.on], off: [...a.off], yeni: [...a.yeni] }; ui.adOnay = false; render(); window.scrollTo(0, 0); }
+  else if (d.ady) {
+    const id = d.adid, t = ui.ad; if (!t) return;
+    const ADY = {
+      up: () => { ui.ad = AS.tasi(t, id, -1); }, down: () => { ui.ad = AS.tasi(t, id, 1); },
+      del: () => { ui.ad = AS.kaldir(t, id); }, add: () => { ui.ad = AS.ekle(t, id); },
+      save: () => { S.ana = { on: t.on, off: t.off, yeni: [] }; save(); ui.ad = null; toast('Ana sayfa kaydedildi.'); },
+      cancel: () => { ui.ad = null; ui.adOnay = false; },
+      reset: () => { ui.adOnay = true; }, resetno: () => { ui.adOnay = false; },
+      resetok: () => { S.ana = AS.varsayilanaDon(); save(); ui.ad = null; ui.adOnay = false; toast('Ana sayfa ilk haline döndü.'); },
+    };
+    if (ADY[d.ady]) { const y = window.scrollY; if (ui.ad && ui.ad.hata && d.ady !== 'del') delete ui.ad.hata; ADY[d.ady](); render(); if (ui.ad) window.scrollTo(0, y); else window.scrollTo(0, 0); }
+  }
+  else if (d.anaekle) { const a = AS.birlestir(S.ana), t = AS.ekle({ on: a.on, off: a.off, yeni: a.yeni }, d.anaekle); S.ana = { on: t.on, off: t.off, yeni: t.yeni }; save(); anaMenuKapat(); toast('Ana sayfaya eklendi: ' + AS.KISAYOL[d.anaekle][1]); }
+  else if (d.anakapat != null) anaMenuKapat();
   else if (d.ksok != null) { const k = document.querySelector('.ksl'); if (k) k.scrollBy({ left: Math.round(k.clientWidth * 0.7), behavior: 'smooth' }); }
   else if (d.rg) { ui.rg = d.rg; render(); }
   else if (d.hava) { S.hava = d.hava === '1'; save(); render(); havaYenile(); }

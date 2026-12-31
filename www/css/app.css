@@ -643,3 +643,30 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .rgc.rgk button{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 2px 5px rgba(0,0,0,.08);font-weight:600;font-size:15px;color:var(--ink);padding:6px 8px}
 .rgc.rgk button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
 .rgc.rgk button:active{transform:translateY(1px)}
+/* Deneme: düzenlenebilir ana sayfa */
+.anduz{display:flex;justify-content:center;margin:22px 0 4px}
+.anduz .btn{border-radius:999px;padding:10px 22px;font-weight:700}
+.ybadge{display:inline-block;background:var(--gold);color:#3b2a00;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;letter-spacing:.3px}
+.anyeni{position:relative}.anyeni>.ybadge{position:absolute;top:-8px;right:6px;z-index:2;margin:0}
+.kic{margin-right:6px}
+.adl{display:flex;flex-direction:column;gap:8px;margin:10px 0 6px}
+.adi{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 6px 8px 4px;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.adi .grow{min-width:0}.adi b{font-size:15px}.adi small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
+.adi.kilit{border-style:dashed}
+.adi.drag{border-color:var(--g);box-shadow:0 8px 20px rgba(0,0,0,.22);transform:scale(1.02);z-index:3;position:relative}
+.adt{flex:0 0 40px;height:44px;display:grid;place-items:center;font-size:22px;color:var(--mut);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.adb{flex:0 0 38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--g);font-size:15px;font-weight:700;padding:0}
+.adb:disabled{opacity:.35}.adx{color:#b3261e}
+.adkl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.adk{border:1.5px dashed var(--g);background:var(--card);color:var(--g);border-radius:999px;padding:8px 12px;font-weight:600;font-size:14px}
+.adbar{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;gap:8px;flex-wrap:wrap;background:var(--bg);padding:10px 0 4px;margin-top:14px;border-top:1px solid var(--line)}
+.adbar .btn{flex:1 1 auto}
+.anamenu{position:fixed;left:12px;right:12px;bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--card);border:2px solid var(--g);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto;animation:enter .2s ease-out}
+:root[data-yeni] #view button[data-go]{-webkit-touch-callout:none}
+.adbar{flex-wrap:nowrap;gap:6px;padding:8px 0 4px}
+.adbar .btn{flex:1 1 0;min-width:0;min-height:42px;padding:6px 4px;font-size:14px;white-space:nowrap}
+.adud{display:flex;flex-direction:column;gap:4px}
+.adud .adb,.adi .adb{flex:0 0 auto;width:36px;height:30px;font-size:13px}
+.adi .adx{height:64px}
+.adi b{font-size:14.5px;line-height:1.25}
+.adt{flex:0 0 34px}

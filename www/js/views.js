@@ -47,6 +47,7 @@ import * as IOS from './ios.js';
 import * as OK from './okuma.js';
 import * as IM from './imsakiye.js';
 import * as CV from './ceviri.js';
+import * as AS from './anasayfa.js';
 
 export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
@@ -234,6 +235,37 @@ export function home(c) {
     + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   const ust = c.yeniGiris ? vakitHome(c) + kisaSureler(c) : '';  // Deneme: saat ve namaz vakitleri en üstte
+  if (c.yeniGiris && c.ana) {
+    // Deneme: düzenlenebilir ana sayfa. Bölümler kullanıcının sırasıyla çizilir (bkz. anasayfa.js).
+    if (c.ui.ad) return anaDuzenle(c);
+    const P = {
+      'b:vakit': () => vakitHome(c), 'b:kisasure': () => kisaSureler(c),
+      'b:uyari': () => `${notes}${pchip}${S.tanisSonra ? tanisKart(c) : ''}${welcome}${resume(c)}`,
+      'b:selam': () => `<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${[S.city ? '' : d, W.reasonLine(S) && S.placed ? W.reasonLine(S) : ''].filter(Boolean).map(esc).join(' · ')}</p>`,
+      'b:bul': () => bulBox(c),
+      'b:hero': () => `<div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
+  ${c.streak >= 3 ? `<div class="btns" style="justify-content:flex-end;margin-top:6px"><button class="btn alt sharebtn" data-share="streak">🔥 ${c.streak} günlük seriyi paylaş</button></div>` : ''}`,
+      'b:hedef': () => `${goalBar(c)}
+  <div class="row muted" style="font-size:14px;margin-top:-4px"><span class="grow">Bu hafta: <b>${wk.done}/${wk.goal}</b> gün${wk.done >= wk.goal ? ' ✓' : ''}</span><span>${'❄️'.repeat(S.freeze) || ''} ${S.freeze ? S.freeze + ' seri koruma' : ''}</span></div>`,
+      'b:hafta': () => haftaOzet(c), 'b:anla': () => anlaCard(c),
+      'b:calis': () => `<div class="btns">${nx ? `<button class="btn big" data-lesson="${esc(nx.id)}">Sıradaki ders: ${esc(nx.title)}<small>${esc(levelName(c, nx.level))} · ${nx.words ? nx.words.length + ' kelime' : nx.sentences.length + ' cümle'}</small></button>` : ''}
+  <button class="btn gold big" data-go="test" data-mode="daily">Günlük test<small>10 soru: anlam, dinleme ve yazılış</small></button>
+  <button class="btn alt big" data-go="test" data-mode="wrong" ${wc ? '' : 'disabled'}>Bugünün tekrarı<small>${wc ? wc + ' kelimenin tekrar vakti geldi' : 'Bugün tekrar edilecek kelime yok'}</small></button></div>`,
+      'b:gunkel': () => `<h2>Günün kelimeleri (${STYLES[S.style]})</h2>${daily.map(id => byId[id]).filter(Boolean).map(w => wordRow(w, S)).join('')}`,
+    };
+    const ESKI = { 'k:alistirma': I.pen, 'k:cevir': I.swap, 'k:rapor': I.cal };
+    const yeni = id => c.ana.yeni.includes(id) ? '<span class="ybadge">Yeni</span>' : '';
+    const kisa = id => { const [ic, t] = AS.KISAYOL[id]; return `<button class="btn alt" data-go="${id.slice(2)}" data-anaid="${id}">${ESKI[id] || `<span class="kic">${ic}</span>`}${esc(t)}${yeni(id)}</button>`; };
+    let out = '', grup = [];
+    const kapat = () => { if (grup.length) { out += `<div class="btns">${grup.map(kisa).join('')}</div>`; grup = []; } };
+    for (const id of c.ana.on) {
+      if (AS.kisayolMu(id)) { grup.push(id); continue; }
+      kapat(); const h = P[id] ? P[id]() : '';
+      out += yeni(id) && h.trim() ? `<div class="anyeni">${yeni(id)}${h}</div>` : h;
+    }
+    kapat();
+    return out + `<div class="anduz"><button class="btn alt" data-anaduz>⚙️ Ana sayfayı düzenle</button></div>`;
+  }
   return `${ust}${notes}${pchip}${S.tanisSonra ? tanisKart(c) : ''}${welcome}${resume(c)}<h1>${S.name ? 'Merhaba ' + esc(S.name) + '!' : 'Merhaba!'}</h1><p class="muted" style="margin-top:-8px">${[c.yeniGiris && S.city ? '' : d, W.reasonLine(S) && S.placed ? W.reasonLine(S) : ''].filter(Boolean).map(esc).join(' · ')}</p>
   ${c.yeniGiris ? '' : vakitHome(c)}${bulBox(c)}
   <div class="hero"><div><b data-count="${c.streak}">${c.streak}</b><span>gün seri</span></div><div><b data-count="${totalXp(S)}">${totalXp(S)}</b><span>toplam puan</span></div><div><b data-count="${learned}">${learned}</b><span>öğrenilen kelime</span></div></div>
@@ -727,6 +759,25 @@ function rehberGrup(c, html) {
   ${favHtml}<h2 style="margin-bottom:6px">📂 Bölümler</h2><div class="rgc rgk">${GR.map(([k, t]) => `<button data-rg="${k}" aria-pressed="${k === g[0]}">${t}</button>`).join('')}</div>
   <div class="modes">${g[2].map(id => btn[id] || '').join('')}</div>
   <div class="btns" style="justify-content:center">${(btn.hatirlat || '').replace('class="mode"', 'class="btn alt"').replace(/<small>[\s\S]*?<\/small>/, '')}</div>`;
+}
+
+/** Deneme: ana sayfayı düzenleme (aynı sayfa, düzenleme kipinde). Taslak ui.ad'de; Kaydet'e kadar hiçbir şey saklanmaz. */
+function anaDuzenle(c) {
+  const t = c.ui.ad, E = AS.eklenebilir(t), tekK = t.on.filter(AS.kisayolMu).length <= 1;
+  const bilgi = id => AS.BOLUM[id] ? AS.BOLUM[id][1] : 'Kısayol';
+  const satir = (id, i) => `<div class="adi${AS.kilitli(id) ? ' kilit' : ''}" data-adid="${id}"><span class="adt" aria-label="Sürükleyerek taşı" title="Sürükleyerek taşı">☰</span>
+    <div class="grow"><b>${esc(AS.ad(id))}</b>${t.yeni.includes(id) ? ' <span class="ybadge">Yeni</span>' : ''}<small>${esc(bilgi(id))}${AS.kilitli(id) ? ' · kaldırılamaz' : ''}</small></div>
+    <span class="adud"><button class="adb" data-ady="up" data-adid="${id}" aria-label="Yukarı taşı" ${i === 0 ? 'disabled' : ''}>▲</button><button class="adb" data-ady="down" data-adid="${id}" aria-label="Aşağı taşı" ${i === t.on.length - 1 ? 'disabled' : ''}>▼</button></span>
+    <button class="adb adx" data-ady="del" data-adid="${id}" aria-label="Kaldır" ${AS.kilitli(id) || (AS.kisayolMu(id) && tekK) ? 'disabled' : ''}>✕</button></div>`;
+  const ekleBtn = id => `<button class="adk" data-ady="add" data-adid="${id}">➕ ${esc(AS.ad(id))}</button>`;
+  return `<h1>Ana sayfayı düzenle</h1><p class="muted" style="margin-top:-6px">☰ işaretinden tutup sürükleyin ya da ▲ ▼ ile sıralayın. ✕ ile kaldırın; kaldırdıklarınızı aşağıdan geri ekleyebilirsiniz. Başka sayfalardaki bir düğmeye <b>basılı tutarak</b> da ana sayfaya kısayol ekleyebilirsiniz.</p>
+  ${t.hata ? `<p class="err" role="alert">${esc(t.hata)}</p>` : ''}
+  <div class="adl" data-noswipe>${t.on.map(satir).join('')}</div>
+  ${E.kaldirilan.length ? `<h2>Kaldırılanlar</h2><div class="adkl">${E.kaldirilan.map(ekleBtn).join('')}</div>` : ''}
+  <h2>Kısayol ekle</h2><div class="adkl">${E.kisayol.map(ekleBtn).join('') || '<span class="muted">Bütün kısayollar ana sayfada.</span>'}</div>
+  <div class="btns" style="justify-content:center;margin-top:14px"><button class="btn alt" data-ady="reset">↺ Varsayılana dön</button></div>
+  ${c.ui.adOnay ? `<div class="card welcome" role="alertdialog"><b>Ana sayfa ilk haline dönsün mü?</b><p class="muted" style="margin:6px 0">Bölümler ilk sıralarına döner, kaldırdıklarınız geri gelir, sonradan eklediğiniz kısayollar çıkar.</p><div class="btns" style="margin-top:0"><button class="btn" data-ady="resetok">Evet, varsayılana dön</button><button class="btn alt" data-ady="resetno">Hayır</button></div></div>` : ''}
+  <div class="adbar"><button class="btn" data-ady="save">✓ Kaydet</button><button class="btn alt" data-ady="cancel">Vazgeç</button></div>`;
 }
 
 /** Ana sayfa: kısa sureler şeridi (yalnızca Deneme uygulaması). Ezberlenenlerde ✓. */
