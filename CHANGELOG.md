@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Eksik hoca kayıtları eklendi (Deneme, kodla)**: Âyete'l-Kürsî; Şâfiî kunut duasının tamamı; öğle-ikindi-akşam-yatsı ezanı (sabah ezanı ayrı düğme: “Sabah ezanı”); kametin tamamı; kamette “Eşhedü enne…”, “Hayye ale's-salâh”, “Hayye ale'l-felâh” satırları; ezanda “Es-salâtü hayrun mine'n-nevm” satırı.
+- **Şâfiîler için yeni dualar (yalnızca Deneme)**: Namaz duaları bölümüne “Ettehiyyâtü (Şâfiî)” ve “Salavât-ı İbrâhîmiyye (Şâfiî)” eklendi, hoca sesiyle. Şâfiî kunut metni, sonundaki hamd, istiğfar ve salavat ile tamamlandı (hocanın okuyuşuna göre).
 
 ## 2.43.2 (2026-12-31)
 - **Okuyanın adı (Deneme)**: Okuyan hoca adının yazılmasını istedi; kayıtlı sayfaların altında artık “🎙️ Sesli okuyan: Hafız Mehmet Aşık Tarhan” yazar.

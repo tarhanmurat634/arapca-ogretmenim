@@ -57,7 +57,7 @@ test('Deneme hoca kayıtları: her kimlik gerçek bir duaya/satıra, her dosya v
   const D = JSON.parse(readFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url), 'utf8'));
   const M = JSON.parse(readFileSync(new URL('../www/data/rehber/muezzin.json', import.meta.url), 'utf8'));
   const N = JSON.parse(readFileSync(new URL('../www/data/rehber/namaz.json', import.meta.url), 'utf8'));
-  const ids = new Set([...D.cats.flatMap(c => c.items.map(i => i.id)), 'ezan', 'kamet', 'ezan-dua']);
+  const ids = new Set([...D.cats.flatMap(c => c.items.map(i => i.id)), 'ezan', 'ezan-sabah', 'kamet', 'ezan-dua']);
   for (const st of M.steps) (st.lines || []).forEach((l, i) => ids.add('mz:' + st.id + '.' + i));
   for (const st of N.steps) (st.ar || []).forEach((l, i) => ids.add('nz:' + st.id + '.' + i));
   assert.ok(Object.keys(K.deneme).length >= 60);

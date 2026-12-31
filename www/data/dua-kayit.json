@@ -69,14 +69,25 @@
   "nz:kavme.0": "h2/nz-kavme-0.mp3",
   "nz:kavme.1": "h2/nz-kavme-1.mp3",
   "nz:secde.0": "h2/nz-secde-0.mp3",
-  "nz:selam.0": "h2/nz-selam-0.mp3"
+  "nz:selam.0": "h2/nz-selam-0.mp3",
+  "ezan-sabah": "h2/ezan-sabah.mp3",
+  "kamet": "h2/kamet.mp3",
+  "tsb-kursi": "h2/tsb-kursi.mp3",
+  "mz:kamet.2": "h2/mz-kamet-2.mp3",
+  "mz:kamet.3": "h2/mz-kamet-3.mp3",
+  "mz:kamet.4": "h2/mz-kamet-4.mp3",
+  "mz:ezan.5": "h2/mz-ezan-5.mp3",
+  "kunut-safii": "h2/kunut-safii.mp3",
+  "tehiyyat-safii": "h2/tehiyyat-safii.mp3",
+  "salavat-safii": "h2/salavat-safii.mp3"
  },
  "denemeNot": "Yalnızca Deneme uygulamasında ve kontrol kodu girilince açık. Okuyan izin verdi ve adının yazılmasını istedi (31.12.2026, seçenek A); izin belgesi uygulama sahibinde.",
  "okuyan": {
   "h2": "Hafız Mehmet Aşık Tarhan"
  },
  "etiket": {
-  "ezan": "Sabah ezanı olarak okunmuştur (“Es-salâtü hayrun mine’n-nevm” ile)."
+  "ezan": "Öğle, ikindi, akşam ve yatsı ezanı.",
+  "ezan-sabah": "Sabah ezanı (“Es-salâtü hayrun mine’n-nevm” ile)."
  },
  "kilit": "a5cb5d59",
  "kilitNot": "Hoca kayıtları kontrol aşamasında: yalnızca Ayarlar’da kontrol kodu girilen Deneme uygulamasında açılır. Kodun kendisi depoda yok."

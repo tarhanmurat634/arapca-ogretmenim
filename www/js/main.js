@@ -1427,6 +1427,7 @@ async function loadData() {
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
   [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis, data.okuma, data.kerahat] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis', 'rehber/okuma', 'rehber/kerahat'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
   denemeKayitlari();
+  if (data.dualar && !yeniGiris()) for (const k of data.dualar.cats) k.items = k.items.filter(it => !it.deneme); // Deneme'ye özel dualar Play'de yok
 }
 
 /** Deneme: izinli hoca kayıtları (dua-kayit.json "deneme") yalnızca Deneme uygulamasında açılır. */

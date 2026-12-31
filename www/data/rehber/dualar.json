@@ -106,14 +106,40 @@
     {
      "id": "kunut-safii",
      "title": "Kunut duası (Şâfiî ve Hanbelî)",
-     "when": "Şâfiîlerde sabah namazının ikinci rekâtında rükûdan doğrulunca okunur; sonunda Peygamberimize salavat getirilir. Hanbelîlerde vitir namazında rükûdan sonra okunur. Hz. Hasan'ın rivayet ettiği duadır (Ebû Dâvûd, Tirmizî).",
+     "when": "Şâfiîlerde sabah namazının ikinci rekâtında rükûdan doğrulunca okunur; sonunda hamd, istiğfar ve salavat ile bitirilir. Hanbelîlerde vitir namazında rükûdan sonra okunur. Hz. Hasan'ın rivayet ettiği duadır (Ebû Dâvûd, Tirmizî).",
      "parts": [
       {
-       "ar": "اَللّٰهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضٰى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ"
+       "ar": "اَللّٰهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضٰى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلٰى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلٰى آلِهِ وَصَحْبِهِ وَسَلَّمَ"
       }
      ],
-     "tl": "Allâhümme'hdinî fîmen hedeyt, ve âfinî fîmen âfeyt, ve tevellenî fîmen tevelleyt, ve bârik lî fîmâ a'tayt, ve kınî şerra mâ kadayt. Fe inneke takdî ve lâ yukdâ aleyk. Ve innehû lâ yezillü men vâleyt, ve lâ yeizzü men âdeyt. Tebârekte Rabbenâ ve teâleyt.",
-     "tr": "Allah'ım! Hidayet verdiklerinle birlikte bana da hidayet ver. Afiyet verdiklerinle birlikte bana da afiyet ver. Dost edindiklerinle birlikte beni de dost edin. Bana verdiklerini bereketli kıl. Takdir ettiğin şeylerin kötülüğünden beni koru. Çünkü sen hükmedersin, sana hükmedilmez. Senin dost edindiğin zelil olmaz, düşman olduğun aziz olmaz. Rabbimiz! Sen ne yücesin, ne mübareksin."
+     "tl": "Allâhümme'hdinî fîmen hedeyt, ve âfinî fîmen âfeyt, ve tevellenî fîmen tevelleyt, ve bârik lî fîmâ a'tayt, ve kınî şerra mâ kadayt. Fe inneke takdî ve lâ yukdâ aleyk. Ve innehû lâ yezillü men vâleyt, ve lâ yeizzü men âdeyt. Tebârekte Rabbenâ ve teâleyt. Fe leke'l-hamdü alâ mâ kadayt, estağfiruke ve etûbü ileyk. Ve sallallâhü alâ seyyidinâ Muhammedini'n-nebiyyi'l-ümmiyyi ve alâ âlihî ve sahbihî ve sellem.",
+     "tr": "Allah'ım! Hidayet verdiklerinle birlikte bana da hidayet ver. Afiyet verdiklerinle birlikte bana da afiyet ver. Dost edindiklerinle birlikte beni de dost edin. Bana verdiklerini bereketli kıl. Takdir ettiğin şeylerin kötülüğünden beni koru. Çünkü sen hükmedersin, sana hükmedilmez. Senin dost edindiğin zelil olmaz, düşman olduğun aziz olmaz. Rabbimiz! Sen ne yücesin, ne mübareksin. Hükmettiğin her şey için hamd sanadır; senden bağışlanma diler, sana tövbe ederim. Allah, ümmî peygamber efendimiz Muhammed'e, onun ailesine ve ashabına salât ve selam eylesin."
+    },
+    {
+     "id": "tehiyyat-safii",
+     "title": "Ettehiyyâtü (Şâfiî)",
+     "deneme": true,
+     "when": "Şâfiîlerde namazdaki oturuşlarda okunur (İbn Abbâs rivayeti, Müslim).",
+     "parts": [
+      {
+       "ar": "اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ، وَأَشْهَدُ أَنَّ سَيِّدَنَا مُحَمَّدًا رَسُولُ اللّٰهِ"
+      }
+     ],
+     "tl": "Ettehiyyâtü'l-mübârakâtü's-salevâtü't-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne seyyidenâ Muhammeden rasûlullâh.",
+     "tr": "Her türlü mübarek kavlî, bedenî ve malî ibadetler Allah'a mahsustur. Ey Peygamber! Selam, Allah'ın rahmeti ve bereketleri senin üzerine olsun. Selam bizlere ve Allah'ın salih kullarına olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki efendimiz Muhammed Allah'ın elçisidir."
+    },
+    {
+     "id": "salavat-safii",
+     "title": "Salavât-ı İbrâhîmiyye (Şâfiî)",
+     "deneme": true,
+     "when": "Şâfiîlerde son oturuşta Ettehiyyâtü'den sonra, iki bölüm birlikte okunur.",
+     "parts": [
+      {
+       "ar": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ، فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ"
+      }
+     ],
+     "tl": "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. Ve bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, fi'l-âlemîne inneke hamîdün mecîd.",
+     "tr": "Allah'ım! İbrahim'e ve İbrahim'in ailesine rahmet ettiğin gibi Muhammed'e ve Muhammed'in ailesine de rahmet et. İbrahim'e ve İbrahim'in ailesine bereket verdiğin gibi Muhammed'e ve Muhammed'in ailesine de bereket ver. Âlemlerde şüphesiz sen övülmeye layıksın, şanı yücesin."
     }
    ]
   },
