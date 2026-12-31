@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.5 (2026-12-31)
+- **Alt menüde Kur'an başta (yalnızca Deneme uygulaması)**: Sıra artık Kur'an · Dersler · [Arapça Öğretmenim] · Çevir · Rehber; kaydırma sırası da aynı.
+
 ## 2.41.4 (2026-12-31)
 - **Dersler üst sekmeleri ayrı düğmeler (yalnızca Deneme uygulaması)**: Altı sekme artık kutu kutu ayrı düğmeler (yuvarlak köşe, hafif gölge); seçili olan yeşil.
 

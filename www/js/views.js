@@ -72,8 +72,8 @@ export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book']
 export const EXTRA = ['kuran', 'zikir', 'imsakiye', 'hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans', 'kuranoku', 'kurankonu'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
-/* Deneme: alt menü Dersler · Kur'an · [Arapça Öğretmenim] · Çevir · Rehber. Pratik, Dersler'in içinde bir sekme olur. */
-export const TABS_YENI = [['ogren', 'Dersler', 'book'], ['kuran', "Kur'an", 'quran'], ['home', 'Arapça Öğretmenim', 'logo'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
+/* Deneme: alt menü Kur'an · Dersler · [Arapça Öğretmenim] · Çevir · Rehber. Pratik, Dersler'in içinde bir sekme olur. */
+export const TABS_YENI = [['kuran', "Kur'an", 'quran'], ['ogren', 'Dersler', 'book'], ['home', 'Arapça Öğretmenim', 'logo'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 export const KURAN_SAYFA = ['kuran', 'sureler', 'sure', 'kuranoku', 'kurankonu', 'hatim'];
 export const sekmeler = yeni => yeni ? TABS_YENI : TABS;
 export const sekmeOf = (v, T, yeni) => {
