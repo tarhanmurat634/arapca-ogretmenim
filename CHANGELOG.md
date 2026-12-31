@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.4 (2026-12-31)
+- **Dersler üst sekmeleri ayrı düğmeler (yalnızca Deneme uygulaması)**: Altı sekme artık kutu kutu ayrı düğmeler (yuvarlak köşe, hafif gölge); seçili olan yeşil.
+
 ## 2.41.3 (2026-12-31)
 - **Dersler üst sekmeleri düzgün (yalnızca Deneme uygulaması)**: Pratik eklenince alt satırda tek başına kalıyordu; altı sekme artık 3+3 eşit ızgara (Dersler · Sözlük · Harfler / Konuşma · Dilbilgisi · Pratik).
 
