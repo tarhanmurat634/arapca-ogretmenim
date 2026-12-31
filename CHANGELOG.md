@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.2 (2026-12-31)
+- **Kısa sureler şeridinin kaydırılabildiği belli (yalnızca Deneme uygulaması)**: Başlığın yanında “12 sure · kaydırın ⟶” yazar; şeridin sağ kenarı soluklaşır ve üstünde hafifçe sallanan yeşil › düğmesi durur (basınca şerit kayar; sona gelince kaybolur). İlk 3 açılışta, kullanıcı şeridi hiç kaydırmadıysa şerit kendiliğinden biraz kayıp geri gelir.
+
 ## 2.41.1 (2026-12-31)
 - **Ana sayfada saat ve namaz vakitleri en üstte (yalnızca Deneme uygulaması)**: Ezan kartı (sayaç, vakitler, tarih, hava) ve hemen altındaki Kısa sureler şeridi ana sayfanın en başına alındı; karşılama, “Merhaba” ve diğer kartlar altında.
 

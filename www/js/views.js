@@ -733,7 +733,7 @@ export const KISA = [1, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114];
 function kisaSureler(c) {
   const su = c.data.sureler; if (!su) return '';
   const L = KISA.map(n => su.surahs.find(x => x.n === n)).filter(Boolean);
-  return `<div class="ksr"><b class="ksb">📖 Kısa sureler</b><div class="chips ksl">${L.map(x => { const h = E.st(c.S, x.n); return `<button data-sure="${x.n}">${esc(x.tr)}${h && h.s === 'done' ? ' ✓' : ''}</button>`; }).join('')}<button data-go="sureler">Tüm sureler ›</button></div></div>`;
+  return `<div class="ksr"><div class="row ksb"><b class="grow">📖 Kısa sureler</b><small class="muted ksip">${L.length} sure · kaydırın ⟶</small></div><div class="ksw"><div class="chips ksl">${L.map(x => { const h = E.st(c.S, x.n); return `<button data-sure="${x.n}">${esc(x.tr)}${h && h.s === 'done' ? ' ✓' : ''}</button>`; }).join('')}<button data-go="sureler">Tüm sureler ›</button></div><button class="ksok" data-ksok aria-label="Diğer sureleri göster">›</button></div></div>`;
 }
 
 /** Yakındaki camiler: telefonun harita uygulamasında "cami" araması (uygulama konum izni istemez). */

@@ -104,6 +104,17 @@ function render() {
   if (S.kolay) root.dataset.kolay = '1'; else delete root.dataset.kolay;
   if (yeniGiris()) root.dataset.yeni = '1'; else delete root.dataset.yeni;
   if (ui.cur === 'home') FX.countUp($('#view'));
+  // Kısa sureler şeridi: sona gelince ok kalkar; ilk birkaç açılışta şerit kendiliğinden biraz kayıp geri gelir (kayan şerit olduğu anlaşılsın).
+  const ksl = document.querySelector('.ksl');
+  if (ksl) {
+    const w = ksl.parentElement, bak = () => w.classList.toggle('son', ksl.scrollLeft + ksl.clientWidth >= ksl.scrollWidth - 4);
+    ksl.addEventListener('scroll', () => { bak(); if (!S.ksKaydi && ksl.scrollLeft > 20 && !ksl.dataset.oto) { S.ksKaydi = true; save(); } }, { passive: true }); bak();
+    if (!S.ksKaydi && (S.ksGoster || 0) < 3 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      S.ksGoster = (S.ksGoster || 0) + 1; save();
+      const k = () => document.querySelector('.ksl');  // ekran bu arada yeniden çizilmiş olabilir
+      setTimeout(() => { const a = k(); if (!a) return; a.dataset.oto = '1'; a.scrollTo({ left: 90, behavior: 'smooth' }); setTimeout(() => { const b = k(); if (!b) return; b.dataset.oto = '1'; b.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { const c2 = k(); if (c2) delete c2.dataset.oto; }, 700); }, 800); }, 900);
+    }
+  }
   if (ui.cur === 'tahta') { fitBoard(); Board.mount($('#tbCv'), $('#tbBg')); }
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
   if (ui.cur === 'kible') kbStart(); else KB.stop();  // kurma işlemi bitsin diye kısa bekleme
@@ -980,6 +991,7 @@ document.addEventListener('click', e => {
     else if (k === 'hakkinda') go('lisans');
     else if (k === 'kilavuz') { go('home'); window.scrollTo(0, 0); setTimeout(() => KLV.baslat(), 450); }
   }
+  else if (d.ksok != null) { const k = document.querySelector('.ksl'); if (k) k.scrollBy({ left: Math.round(k.clientWidth * 0.7), behavior: 'smooth' }); }
   else if (d.rg) { ui.rg = d.rg; render(); }
   else if (d.hava) { S.hava = d.hava === '1'; save(); render(); havaYenile(); }
   else if (d.ilkyeniden != null) { S.onboarded = false; save(); go('home'); window.scrollTo(0, 0); }
