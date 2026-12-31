@@ -14,5 +14,7 @@ for (const f of readdirSync(new URL('ses/dua/', root)).sort()) {
   if (!ids.has(m[1])) bad.push(f); else files[m[1]] = f;
 }
 if (bad.length) { console.error('Bu dosyalar hiçbir duaya uymuyor:', bad.join(', ')); process.exit(1); }
-writeFileSync(new URL('data/dua-kayit.json', root), JSON.stringify({ note: 'İnsan sesiyle okunmuş dua kayıtları (www/ses/dua). Dualar telefonun yapay sesiyle okunmaz.', files }, null, 1) + '\n');
+// "deneme", "okuyan", "etiket" gibi elle yazılan alanlar korunur (yalnızca "files" yeniden yazılır).
+const eski = (() => { try { return JSON.parse(readFileSync(new URL('data/dua-kayit.json', root), 'utf8')); } catch (e) { return {}; } })();
+writeFileSync(new URL('data/dua-kayit.json', root), JSON.stringify({ ...eski, note: 'İnsan sesiyle okunmuş dua kayıtları (www/ses/dua). Dualar telefonun yapay sesiyle okunmaz.', files }, null, 1) + '\n');
 console.log(Object.keys(files).length + ' kayıt bağlandı.');

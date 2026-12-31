@@ -51,3 +51,23 @@ test('dua kayıtları: liste geçerli dualara ve var olan dosyalara bağlı', ()
     assert.ok(readFileSync(new URL('../www/ses/dua/' + f, import.meta.url)).length > 1000, 'dosya yok ya da boş: ' + f);
   }
 });
+
+test('Deneme hoca kayıtları: her kimlik gerçek bir duaya/satıra, her dosya var; okuyanın adı depoda yok', () => {
+  const K = JSON.parse(readFileSync(new URL('../www/data/dua-kayit.json', import.meta.url), 'utf8'));
+  const D = JSON.parse(readFileSync(new URL('../www/data/rehber/dualar.json', import.meta.url), 'utf8'));
+  const M = JSON.parse(readFileSync(new URL('../www/data/rehber/muezzin.json', import.meta.url), 'utf8'));
+  const N = JSON.parse(readFileSync(new URL('../www/data/rehber/namaz.json', import.meta.url), 'utf8'));
+  const ids = new Set([...D.cats.flatMap(c => c.items.map(i => i.id)), 'ezan', 'kamet', 'ezan-dua']);
+  for (const st of M.steps) (st.lines || []).forEach((l, i) => ids.add('mz:' + st.id + '.' + i));
+  for (const st of N.steps) (st.ar || []).forEach((l, i) => ids.add('nz:' + st.id + '.' + i));
+  assert.ok(Object.keys(K.deneme).length >= 60);
+  for (const [id, f] of Object.entries(K.deneme)) {
+    assert.ok(ids.has(id), 'kimlik yok: ' + id);
+    assert.match(f, /^h2\/[a-z0-9-]+\.mp3$/);
+    assert.ok(readFileSync(new URL('../www/ses/dua/' + f, import.meta.url)).length > 1000, 'dosya yok: ' + f);
+  }
+  assert.equal(K.okuyan.h2, 'bir hocamız', 'okuyan adının yazılmasını istemedi');
+  assert.doesNotMatch(JSON.stringify(K), /Tarhan|Aşık/i);
+  const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
+  assert.match(m, /if \(!K \|\| !K\.deneme \|\| !yeniGiris\(\)\) return;/, 'kayıtlar yalnızca Deneme uygulamasında');
+});

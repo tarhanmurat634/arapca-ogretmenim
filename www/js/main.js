@@ -1419,8 +1419,14 @@ async function loadData() {
   ui.topic = data.topics[0] ? data.topics[0].id : '';
   // Rehber içerikleri: yüklenemezse uygulama yine açılır, yalnızca o bölüm uyarı gösterir.
   [data.zekat, data.umre, data.sureler, data.dualar, data.namaz, data.muezzin, data.gram, data.dia, data.hik, data.duaKayit, data.dini, data.esma, data.etkinlik, data.anlam, data.kok, data.peygamber, data.hadis, data.okuma, data.kerahat] = await Promise.all(['rehber/zekat', 'rehber/umre', 'rehber/sureler', 'rehber/dualar', 'rehber/namaz', 'rehber/muezzin', 'dilbilgisi', 'diyaloglar', 'hikayeler', 'dua-kayit', 'dini', 'rehber/esma', 'rehber/etkinlik', 'rehber/anlam', 'kokler', 'rehber/peygamber', 'rehber/hadis', 'rehber/okuma', 'rehber/kerahat'].map(f => get(f + '.json').catch(e => { store.logError(e.message); return null; })));
+  denemeKayitlari();
 }
 
+/** Deneme: izinli hoca kayıtları (dua-kayit.json "deneme") yalnızca Deneme uygulamasında açılır. */
+function denemeKayitlari() {
+  const K = data.duaKayit; if (!K || !K.deneme || !yeniGiris()) return;
+  K.files = Object.assign(K.files || {}, K.deneme);
+}
 async function start() {
   window.__appStarted = true;
   $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34); $('#gear').innerHTML = V.I.cog;

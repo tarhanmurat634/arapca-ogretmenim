@@ -1071,7 +1071,7 @@ export function dualar(c) {
       ${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}
       <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '🙈 Ezberden oku' : lv < 4 ? '🙈 Daha çok gizle' : '👁️ Hepsini göster'}</button>
       ${!done ? `<button class="btn" data-ddone="${it.id}">✓ Ezberledim</button>` : isDue ? `<button class="btn" data-drev="${it.id}:1">Hatasız okudum</button><button class="btn alt" data-drev="${it.id}:0">Zorlandım</button>` : ''}</div></div>`;
-    }).join('') + '<p class="muted" style="font-size:13px">Kur\'an ayeti içeren dualarda yalnızca Arapça metin ve okunuş verilir. Ayet metinleri Kral Fahd Kur\'an Basım Kompleksi metninden birebir alınmıştır.</p>';
+    }).join('') + okuyanNot(c) + '<p class="muted" style="font-size:13px">Kur\'an ayeti içeren dualarda yalnızca Arapça metin ve okunuş verilir. Ayet metinleri Kral Fahd Kur\'an Basım Kompleksi metninden birebir alınmıştır.</p>';
 }
 
 export function sure(c) {
@@ -1360,6 +1360,12 @@ export function bulRes(q, list) {
 /** Tesbih sayacı düğmesi (sayı yalnızca bu oturumda tutulur). */
 export const tsbBtn = (id, n, max) => `<div class="tsb"><button class="btn tsbn${n >= max ? ' full' : ''}" data-tsb="${esc(id)}" aria-label="Say">${n >= max ? '✓ ' : '📿 '}<b>${n}</b> / ${max}</button>${n ? `<button class="btn alt" data-tsb0="${esc(id)}">Sıfırla</button>` : ''}</div>`;
 
+/** Kaydı okuyanın görünen adı (izin metnine göre; ad istenmediyse “bir hocamız”). */
+const okuyanNot = c => { const K = c.data.duaKayit; if (!K || !K.okuyan) return '';
+  const ok = Object.entries(K.okuyan).filter(([p]) => Object.values(K.files || {}).some(f => String(f).startsWith(p + '/'))).map(x => x[1]);
+  return ok.length ? `<p class="muted" style="font-size:13px">🎙️ Sesli okuyan: ${ok.map(esc).join(', ')}</p>` : ''; };
+const satirSes = (c, id) => { const K = c.data.duaKayit && c.data.duaKayit.files || {}; return K[id] ? `<button class="btn alt mzp" data-dk="${esc(id)}" aria-label="Bu satırı dinle">${c.ui.dk === id ? '⏹' : '▶'}</button>` : ''; };
+
 /* ---------- Dualarda ses: telefon sesi yok; ayetler yalnızca hafız sesiyle (test sürümünde, izin gelene kadar) ---------- */
 const hzHas = (c, files) => !!(HZ.acik() && c.ui.hz && c.ui.hz.have && files.every(f => c.ui.hz.have.has(f)));
 function duaSesKutusu(c) {
@@ -1575,13 +1581,13 @@ export function namaz(c) {
     <p class="muted" style="text-align:center;margin:4px 0 8px">— ${esc(mName)} mezhebine göre —</p>
     <div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span></div>
       <p style="font-size:17px;line-height:1.55">${esc(st.text)}</p>
-      ${st.ar.map(([a, t]) => `<div class="nzar"><div class="ar" dir="rtl">${esc(a)}</div><div class="tl">${esc(t)}</div></div>`).join('')}
+      ${st.ar.map(([a, t], ai) => `<div class="nzar">${satirSes(c, 'nz:' + st.id + '.' + ai)}<div class="ar" dir="rtl">${esc(a)}</div><div class="tl">${esc(t)}</div></div>`).join('')}
       ${st.fatiha ? '<div class="btns"><button class="btn alt" data-sure="1">📖 Fâtiha suresini aç</button></div>' : ''}
       ${st.dua.map(dua).join('')}${st.dua.includes('tehiyyat') && mz !== 'hanefi' && mz !== 'hanbeli' ? `<p class="muted" style="font-size:13px">${esc(N.notes.tehiyyat)}</p>` : ''}
       ${st.id === 'selam' ? '<div class="btns"><button class="btn alt" data-nzt>📿 Namaz tesbihatı</button></div>' : ''}</div>
     <div class="nzbar"><button class="btn alt" id="nzPrev"${i === 0 ? ' disabled' : ''}>‹ Geri</button><b>${i + 1} / ${L.length}</b><button class="btn gold" id="nzNext"${i === L.length - 1 ? ' disabled' : ''}>İleri ›</button></div>
     <div class="btns" style="justify-content:center"><button class="btn alt" data-go="anlam">💬 Namazda ne diyorum? Kelime kelime anlamı</button></div>
-    ${N.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(N.note)}</p>`}`;
+    ${okuyanNot(c)}${N.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(N.note)}</p>`}`;
 }
 
 /* ---------- Kıble yönü (kible.js) ---------- */
@@ -1793,12 +1799,12 @@ export function muezzin(c) {
   const dua = id => { const it = items.find(x => x.id === id); if (!it) return '';
     return `<div class="mzd"><b>${esc(it.title)}</b>${it.parts.map(p => `<div class="${p.q ? 'qtext' : 'dtext'}" dir="rtl">${esc(p.ar)}${p.q ? ` <small class="qref">(${esc(p.q)})</small>` : ''}</div>`).join('')}
       <div class="tl">${esc(it.tl)}</div>${it.tr ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}${duaSes(c, it)}${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}</div>`; };
-  const lines = st.lines ? `<div class="mzl">${st.lines.map(l => `<div class="mzline"><div class="ar" dir="rtl">${esc(l.ar)}</div><div class="tl">${esc(l.tl)}${l.n > 1 ? ` <b>(${l.n} kez)</b>` : ''}${l.note ? ` <small class="muted">· ${esc(l.note)}</small>` : ''}</div><div class="tr">${esc(l.tr)}</div></div>`).join('')}</div>` : '';
+  const lines = st.lines ? `<div class="mzl">${st.lines.map((l, li) => `<div class="mzline">${satirSes(c, 'mz:' + st.id + '.' + li)}<div class="ar" dir="rtl">${esc(l.ar)}</div><div class="tl">${esc(l.tl)}${l.n > 1 ? ` <b>(${l.n} kez)</b>` : ''}${l.note ? ` <small class="muted">· ${esc(l.note)}</small>` : ''}</div><div class="tr">${esc(l.tr)}</div></div>`).join('')}</div>` : '';
   const ex = st.extra ? `<div class="mzd"><b>${esc(st.extra.title)}</b><div class="dtext" dir="rtl">${esc(st.extra.ar)}</div><div class="tl">${esc(st.extra.tl)}</div><p style="margin:6px 0 0">${esc(st.extra.tr)}</p>${rec('ezan-dua')}</div>` : '';
   return head + `<div class="card nzs"><div class="row"><span class="nzno">${i + 1}</span><b class="grow" style="font-size:20px">${esc(st.title)}</b><span style="font-size:30px">${st.icon}</span></div>
-      <p style="font-size:17px;line-height:1.55">${esc(st.t)}</p>${rec(st.id)}${lines}${ex}${(st.dua || []).map(dua).join('')}
+      <p style="font-size:17px;line-height:1.55">${esc(st.t)}</p>${rec(st.id)}${K[st.id] && data.duaKayit.etiket && data.duaKayit.etiket[st.id] ? `<p class="muted" style="font-size:13px;margin-top:-4px">${esc(data.duaKayit.etiket[st.id])}</p>` : ''}${lines}${ex}${(st.dua || []).map(dua).join('')}
       ${st.fatiha ? '<div class="btns"><button class="btn alt" data-sure="1">📖 Fâtiha suresini aç</button></div>' : ''}</div>
     <div class="nzbar"><button class="btn alt" id="mzPrev"${i === 0 ? ' disabled' : ''}>‹ Geri</button><b>${i + 1} / ${L.length}</b><button class="btn gold" id="mzNext"${i === L.length - 1 ? ' disabled' : ''}>İleri ›</button></div>
     ${(st.id === 'ezan' || st.id === 'kamet') && !K[st.id] ? '<p class="muted" style="font-size:14px">🔈 Ezan ve kamet telefonun yapay sesiyle okunmaz. Bir müezzinin kaydı eklenince burada dinlenebilecek.</p>' : ''}
-    ${M.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(M.note)}</p>`}`;
+    ${okuyanNot(c)}${M.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(M.note)}</p>`}`;
 }
