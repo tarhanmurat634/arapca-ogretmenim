@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 2.42.0 (2026-12-31)
 - **Düzenlenebilir ana sayfa (yalnızca Deneme uygulaması)**: Ana sayfanın en altında gizlenemeyen “⚙️ Ana sayfayı düzenle” düğmesi. Bölümler ve kısayollar kaldırılıp geri eklenebilir; ☰ tutamağından sürükleyerek ya da ▲ ▼ ile sıralanır. Başka sayfalardaki düğmelere basılı tutunca “Ana ekrana ekle” çıkar. Kaydet, Vazgeç ve onay isteyen Varsayılana dön var; en az bir kısayol kalır, uyarılar bölümü kaldırılamaz. Her bölümün değişmeyen bir kimliği var; telefonda ana sayfadakiler (sırasıyla) ve kaldırılanlar saklanır. Güncellemede sıra korunur, kaldırılanlar geri gelmez, yeni özellik sona “Yeni” etiketiyle eklenir, uygulamadan çıkan özellik listeden sessizce silinir. İlk açılışta ana sayfa bugünkü haliyle kalır. Yeni dosya: `www/js/anasayfa.js`, testler `tests/anasayfa.test.js`.
 
 ## 2.41.7 (2026-12-31)
