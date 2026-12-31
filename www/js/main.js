@@ -101,6 +101,7 @@ function render() {
   if (S.theme) root.dataset.theme = S.theme; else delete root.dataset.theme;
   if (S.fs !== 'm') root.dataset.fs = S.fs; else delete root.dataset.fs;
   if (S.kolay) root.dataset.kolay = '1'; else delete root.dataset.kolay;
+  if (yeniGiris()) root.dataset.yeni = '1'; else delete root.dataset.yeni;
   if (ui.cur === 'home') FX.countUp($('#view'));
   if (ui.cur === 'tahta') { fitBoard(); Board.mount($('#tbCv'), $('#tbBg')); }
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);

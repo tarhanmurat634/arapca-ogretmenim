@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.40.1 (2026-12-31)
+- **Alt menüde bulunulan sekme belirgin (yalnızca Deneme uygulaması)**: Hangi bölümdeyseniz alt menüde o sekme yeşil kutu içinde, beyaz, büyük ve kalın yazıyla, üstünde altın çizgiyle görünür. İç sayfalarda da bağlı olduğu sekme işaretli kalır (örneğin Namaz vakitleri'nde Rehber). Karanlık temada da çalışır.
+
 ## 2.40.0 (2026-12-30)
 - **Ana sayfada Son 7 gün özeti (yalnızca Deneme uygulaması)**: Kaç gün çalışıldı, kaç yeni kelime öğrenildi, kaç zikir çekildi, kaç cüz okundu; dokununca Rapor açılır. Adım sayacı yerine, ek izin gerektirmeden.
 - **Camiye yürümeyi hatırlat (yalnızca Deneme uygulaması)**: Vakit bildirimi ayarında açılınca bildirime kısa bir hadis eklenir (“Camiye giden her adım bir günahı siler, bir derece yükseltir”); ekranda hadislerin tamamı kaynaklarıyla (Müslim, Mesâcid 282; Buhârî, Ezân 37). Hoca kontrolü bekliyor.
