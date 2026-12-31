@@ -70,4 +70,6 @@ test('Deneme hoca kayıtları: her kimlik gerçek bir duaya/satıra, her dosya v
   assert.doesNotMatch(JSON.stringify(K), /Tarhan|Aşık/i);
   const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
   assert.match(m, /if \(!K \|\| !K\.deneme \|\| !yeniGiris\(\)\) return;/, 'kayıtlar yalnızca Deneme uygulamasında');
+  assert.match(K.kilit, /^[0-9a-f]{8}$/, 'kayıtlar kontrol koduyla kilitli');
+  assert.match(m, /hocaKoduAcik\(\) \? K\.deneme : \{\}/);
 });

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.43.1 (2026-12-31)
+- **Hoca kayıtları kontrol koduyla kilitli (Deneme)**: Kayıtlar kontrol aşamasında olduğu için yalnızca Ayarlar → “🔐 Hoca kontrol kodu” bölümüne kod girilen telefonda açılır; “Kayıtları kapat” ile kapatılır. Kodun kendisi depoda yok.
+
 ## 2.43.0 (2026-12-31)
 - **Hoca sesiyle dualar, namaz ve müezzinlik (yalnızca Deneme uygulaması)**: İzni alınmış 60 insan sesi kaydı (www/ses/dua/h2, 7 MB) bağlandı: namaz duaları, kunut 1–2, tesbihat, günlük dualar, Umre ve Hac duaları, hatim duaları, sabah ezanının tamamı, ezan duası; ezan ve kamet satır satır; namazda tekbir, rükû, kavme, secde ve selam sözleri (her satırın yanında ▶). Sayfaların altında “🎙️ Sesli okuyan: bir hocamız” yazar (okuyan adının yazılmasını istemedi). Kayıtlarda yalnızca baştaki ve sondaki sessizlik kırpıldı ve ses seviyesi dengelendi. Play sürümünde kapalı (`dua-kayit.json` → `deneme`). Henüz kaydı olmayanlar: Âyete'l-Kürsî, Şâfiî kunutu, kametin tamamı.
 

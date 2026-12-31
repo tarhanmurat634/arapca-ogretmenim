@@ -1221,6 +1221,9 @@ export function ayarlar(c) {
 
   <h2>İlerleme</h2><button class="btn alt" id="reset">İlerlemeyi sıfırla</button>
   ${c.yeniGiris ? destekKart() : ''}
+  ${c.yeniGiris && c.data.duaKayit && c.data.duaKayit.kilit ? `<h2>🔐 Hoca kontrol kodu</h2><div class="card">${c.hocaKod
+    ? `<p style="margin-top:0">✓ Hoca kayıtları bu telefonda açık. Dualar, Namaz ve Müezzinlik sayfalarında ▶ ile dinlenebilir.</p><button class="btn alt" data-hkodx>Kayıtları kapat</button>`
+    : `<p class="muted" style="margin-top:0">Kontrol aşamasındaki hoca kayıtlarını açmak için size verilen kodu yazın.</p><div class="row"><input id="hkodIn" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Kod" aria-label="Kontrol kodu" class="grow"><button class="btn" data-hkod>Aç</button></div>`}</div>` : ''}
   <h2>Lisanslar ve kaynaklar</h2><button class="btn alt" data-go="lisans">📜 Açık kaynak lisansları ve içerik kaynakları</button>
   <p class="muted" style="margin-top:24px">Arapça Öğretmenim · sürüm ${esc(APP_VERSION)}${NATIVE ? ' · Android' : ' · web'}<br>${esc(LS.COPYRIGHT)}</p>`;
 }

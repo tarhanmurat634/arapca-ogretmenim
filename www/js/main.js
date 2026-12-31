@@ -81,7 +81,7 @@ function anaDuzen() {
   if (b.degisti) { S.ana = { on: b.on, off: b.off, yeni: b.yeni }; save(); }
   return { on: b.on, off: b.off, yeni: b.yeni };
 }
-const ctx = () => ({ notifPerm, ana: ui.cur === 'home' ? anaDuzen() : null, yeniGiris: yeniGiris(), havaAcik: havaAcik(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
+const ctx = () => ({ notifPerm, hocaKod: hocaKoduAcik(), ana: ui.cur === 'home' ? anaDuzen() : null, yeniGiris: yeniGiris(), havaAcik: havaAcik(), S, data, ui, T, G, Z, byId, sById, noVoice: speech.NATIVE && speech.D.voicesWait !== 'bekleniyor' && !speech.D.ar.length, motor: speech.D.motor, motorDegisti: speech.motorDegisti(), item, open: U(), review: toReview(), daily: daily(), streak: streak(), status: C.lessonStatus(data.course, S), next: C.nextLesson(data.course, S) });
 
 /* ---------- Ekran ---------- */
 /** Vakit bildirimleri (deneme): seçili vakitler için önümüzdeki günlerin bildirimleri kurulur. */
@@ -1052,6 +1052,13 @@ document.addEventListener('click', e => {
     else if (k === 'hakkinda') go('lisans');
     else if (k === 'kilavuz') { go('home'); window.scrollTo(0, 0); setTimeout(() => KLV.baslat(), 450); }
   }
+  else if (d.hkod != null) {
+    const v = ($('#hkodIn') || {}).value || '', K = data.duaKayit;
+    if (K && K.kilit && fnv('ao-hoca:' + v.trim()) === K.kilit) { try { localStorage.setItem('ao.hocakod', K.kilit); } catch (er) { /* yok */ } denemeKayitlari(); toast('Hoca kayıtları açıldı.'); }
+    else toast('Kod yanlış.');
+    render();
+  }
+  else if (d.hkodx != null) { try { localStorage.removeItem('ao.hocakod'); } catch (er) { /* yok */ } denemeKayitlari(); toast('Hoca kayıtları kapatıldı.'); render(); }
   else if (d.anaduz != null) { const a = anaDuzen() || AS.birlestir(undefined); ui.ad = { on: [...a.on], off: [...a.off], yeni: [...a.yeni] }; ui.adOnay = false; render(); window.scrollTo(0, 0); }
   else if (d.ady) {
     const id = d.adid, t = ui.ad; if (!t) return;
@@ -1425,8 +1432,12 @@ async function loadData() {
 /** Deneme: izinli hoca kayıtları (dua-kayit.json "deneme") yalnızca Deneme uygulamasında açılır. */
 function denemeKayitlari() {
   const K = data.duaKayit; if (!K || !K.deneme || !yeniGiris()) return;
-  K.files = Object.assign(K.files || {}, K.deneme);
+  if (!K.asil) K.asil = { ...(K.files || {}) };
+  K.files = { ...K.asil, ...(hocaKoduAcik() ? K.deneme : {}) };
 }
+/** Hoca kayıtları kontrol aşamasında: yalnızca kontrol kodu girilmiş telefonda açılır (kod depoda yok, yalnızca özeti). */
+const fnv = t => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) h = Math.imul(h ^ b, 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); };
+const hocaKoduAcik = () => { const K = data.duaKayit; if (!K || !K.kilit) return true; try { return localStorage.getItem('ao.hocakod') === K.kilit; } catch (e) { return false; } };
 async function start() {
   window.__appStarted = true;
   $('#splashLogo').innerHTML = V.LOGO(120); $('#topLogo').innerHTML = V.LOGO(34); $('#gear').innerHTML = V.I.cog;
