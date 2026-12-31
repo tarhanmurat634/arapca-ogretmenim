@@ -21,7 +21,6 @@
         </activity>
 
         <!-- Alarm sesini alarm ses kanalından çalan servis (sessiz modda da duyulur) -->
-        <service android:name=".AlarmService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
 
         <!-- Susturana kadar çalan alarmlar: çalma, susturma, telefon açılınca ve güncellemede yeniden kurma -->
         <receiver android:name=".AlarmReceiver" android:exported="false">
@@ -70,8 +69,6 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Alarm çalarken ses çalan servis (kullanıcıya sorulmaz, kurulumda verilir) -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- Mikrofon: telaffuz alıştırması ve "Kendi sesini kaydet" (yalnızca düğmeye basınca; kayıt bellekte kalır).
          WebView ses kaydı izni istediğinde Capacitor ikisini birlikte sorar; MODIFY_AUDIO_SETTINGS kurulumda verilir. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />

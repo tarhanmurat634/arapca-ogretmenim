@@ -61,10 +61,9 @@ public class MainActivity extends BridgeActivity {
         cb.setEnabled(true);
     }
 
-    /** Çalan alarmın bildirimine dokunulunca alarm susar. */
+    /** Çalan alarmın bildirimine dokunulunca alarm susar (bildirim kendiliğinden kapanır, ses de durur). */
     private void alarmSustur(Intent i) {
         if (i != null && i.getBooleanExtra("alarmSustur", false)) {
-            AlarmService.stop(this);
             i.removeExtra("alarmSustur");
         }
     }

@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.45.1 (2026-12-31)
+- **Alarm ön plan hizmetsiz**: Google Play'in istediği “ön plan hizmeti” beyanı (video) gerekmesin diye alarm servisi (AlarmService) ve FOREGROUND_SERVICE izinleri kaldırıldı. Sahur, iftar ve vakit alarmları artık her zaman alarm bildirimiyle çalar: alarm ses kanalından, “Sustur”a basılana kadar tekrar ederek, en fazla 10 dakika.
+
 ## 2.45.0 (2026-12-31)
 - **Deneme yenilikleri Play sürümüne geçti (herkese açık)**: Kur'an · Dersler · logo · Çevir · Rehber alt menüsü; saat ve namaz vakitleri en üstte, kısa sureler şeridi, hava durumu çizimi; düzenlenebilir ana sayfa; yeni Rehber düzeni; yeni ilk giriş; kısa kılavuz; Şâfiî dualar; hoca sesiyle dualar, namaz ve müezzinlik (kontrol kodu kaldırıldı, “Sesli okuyan: Hafız Mehmet Aşık Tarhan”). Hafız sesi (everyayah) Play'de yine kapalı. Gizlilik politikası güncellendi (Open-Meteo hava durumu, hoca kayıtları).
 
