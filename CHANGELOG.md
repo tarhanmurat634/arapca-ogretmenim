@@ -5,6 +5,10 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.40.2 (2026-12-31)
+- **Düzeltme: kaydırınca alt menü kayboluyordu (Deneme)**: Sekmeler arası kaydırma animasyonu sırasında sayfa bir an ekrandan taşıyor, telefon da sayfayı küçültüp alt menüyü ekranın altına itiyordu. Artık kaydırarak geçilen her sekmede (Dersler, Pratik, Çevir, Rehber) alt menü yerinde durur; hem kaydırarak hem dokunarak geçilir.
+- **Daha akıcı kaydırma (Deneme)**: Sayfa artık parmakla birlikte kayar, bırakınca yumuşakça yerine oturur; yeterince kaydırılmazsa geri döner. Sayfanın tamamı tek parça hareket eder (öğe öğe animasyon kaldırıldı). İlk ve son sekmede hafif direnç vardır. Kaydırma sırasında saniyelik yenileme ekranı yeniden çizmez.
+
 ## 2.40.1 (2026-12-31)
 - **Alt menüde bulunulan sekme belirgin (yalnızca Deneme uygulaması)**: Hangi bölümdeyseniz alt menüde o sekme yeşil kutu içinde, beyaz, büyük ve kalın yazıyla, üstünde altın çizgiyle görünür. İç sayfalarda da bağlı olduğu sekme işaretli kalır (örneğin Namaz vakitleri'nde Rehber). Karanlık temada da çalışır.
 

@@ -87,7 +87,7 @@ function vakitSync() {
 function havaYenile() {
   if (!havaAcik() || !S.city || !data.cities) return;
   const ct = P.city(data.cities, S.city);
-  HV.yenile(ct).then(y => { if (y && ui.cur === 'home' && !document.querySelector('.modal')) render(); });
+  HV.yenile(ct).then(y => { if (y && ui.cur === 'home' && !document.querySelector('.modal') && !kaydiriliyor()) render(); });
 }
 function render() {
   const view = V[ui.cur] || V.home;
@@ -129,15 +129,32 @@ function yanaKayar(el) {
   }
   return false;
 }
+const VIEW = () => document.getElementById('view');
+/** Sayfayı yerine yumuşakça oturtur (yalnızca transform: telefonda akıcı). */
+function swYerine(el, from) {
+  if (!el) return;
+  el.style.transition = 'none'; el.style.transform = from ? `translate3d(${from}px,0,0)` : ''; el.style.opacity = from ? '.55' : '';
+  if (!from) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.style.transition = 'transform .22s cubic-bezier(.2,.8,.3,1), opacity .22s ease-out'; el.style.transform = 'translate3d(0,0,0)'; el.style.opacity = '1';
+    setTimeout(() => { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; el.style.willChange = ''; }, 260);
+  }));
+}
+function swGeri(el) {
+  if (!el) return;
+  el.style.transition = 'transform .18s ease-out'; el.style.transform = 'translate3d(0,0,0)';
+  setTimeout(() => { el.style.transition = ''; el.style.transform = ''; el.style.willChange = ''; }, 200);
+}
 function swBit(t) {
   const s0 = sw; sw = null; if (!s0 || !t) return;
-  const dx = t.clientX - s0.x, dy = t.clientY - s0.y;
-  if (Date.now() - s0.at > 900 || Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+  const el = VIEW(), dx = t.clientX - s0.x, dy = t.clientY - s0.y;
   const i = V.TABS.findIndex(x => x[0] === s0.tab), j = i + (dx < 0 ? 1 : -1);
-  if (i < 0 || j < 0 || j >= V.TABS.length) return;
-  document.documentElement.dataset.kay = dx < 0 ? 'sol' : 'sag';
+  const gec = !s0.dikey && Date.now() - s0.at < 1200 && Math.abs(dx) >= 60 && Math.abs(dy) <= Math.abs(dx) * 0.7 && i >= 0 && j >= 0 && j < V.TABS.length;
+  if (!gec) { if (s0.yatay) swGeri(el); return; }
+  document.documentElement.dataset.kay = '1';
   go(V.TABS[j][0]); window.scrollTo(0, 0);
-  setTimeout(() => { delete document.documentElement.dataset.kay; }, 400);
+  swYerine(VIEW(), dx < 0 ? 70 : -70);
+  setTimeout(() => { delete document.documentElement.dataset.kay; }, 300);
 }
 document.addEventListener('touchstart', e => {
   sw = null;
@@ -152,8 +169,20 @@ document.addEventListener('touchstart', e => {
   el.addEventListener('touchend', bitir, { once: true, passive: true });
   el.addEventListener('touchcancel', bitir, { once: true, passive: true });
 }, { passive: true });
-document.addEventListener('touchmove', e => { if (sw && e.touches[0]) sw.son = { clientX: e.touches[0].clientX, clientY: e.touches[0].clientY }; }, { passive: true, capture: true });
+// Parmak yana giderken sayfa da biraz onunla kayar (dikey kaydırmada hiç oynamaz).
+document.addEventListener('touchmove', e => {
+  if (!sw || !e.touches[0]) return;
+  const t = e.touches[0]; sw.son = { clientX: t.clientX, clientY: t.clientY };
+  const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+  if (!sw.yatay && !sw.dikey && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) { if (Math.abs(dx) > Math.abs(dy) * 1.3) sw.yatay = true; else sw.dikey = true; }
+  if (sw.yatay) {
+    const el = VIEW(), i = V.TABS.findIndex(x => x[0] === sw.tab), uc = (dx > 0 && i === 0) || (dx < 0 && i === V.TABS.length - 1);
+    if (el) { el.style.willChange = 'transform'; el.style.transition = 'none'; el.style.transform = `translate3d(${Math.round(dx * (uc ? 0.12 : 0.35))}px,0,0)`; }
+  }
+}, { passive: true, capture: true });
 document.addEventListener('touchend', e => { if (sw) swBit(e.changedTouches[0]); }, { passive: true });
+/** Kaydırma sürerken saniyelik yenileme ekranı yeniden çizmesin (takılma olmasın). */
+const kaydiriliyor = () => !!(sw && sw.yatay);
 const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
@@ -1340,7 +1369,7 @@ async function start() {
   setInterval(() => {
     const el = document.querySelector('[data-hvc]'); if (!el || document.hidden) return;
     const kc = document.querySelector('[data-krh]'), yaz = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if (kc && Date.now() >= +kc.dataset.krh && ui.cur === 'home' && !yaz && !document.querySelector('.modal')) { render(); return; }
+    if (kc && !kaydiriliyor() && Date.now() >= +kc.dataset.krh && ui.cur === 'home' && !yaz && !document.querySelector('.modal')) { render(); return; }
     const left = +el.dataset.hvc - Date.now();
     if (left <= 0) { if (ui.cur === 'home' && !document.querySelector('.modal')) render(); return; }
     const [hm, ss] = P.countdown(left); el.innerHTML = hm + '<small>:' + ss + '</small>';
