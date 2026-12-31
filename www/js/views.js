@@ -720,10 +720,11 @@ export const sikKullanilan = S => Object.entries(S.rsay || {}).filter(([k, n]) =
 function rehberGrup(c, html) {
   const btn = Object.fromEntries((html.match(/<button class="mode" data-go="[a-z]+">[\s\S]*?<\/button>/g) || []).map(b => [b.match(/data-go="([a-z]+)"/)[1], b]));
   const ad = id => ((btn[id] || '').match(/<b>([^<]*)<\/b>/) || [, id])[1];
-  const fav = sikKullanilan(c.S), g = REHBER_GRUP.find(x => x[0] === c.ui.rg) || REHBER_GRUP[0];
+  // Kur'an'ın artık kendi alt sekmesi var: Rehber'de Kur'an grubu ve sureler/hatim kısayolu gösterilmez.
+  const GR = REHBER_GRUP.filter(x => x[0] !== 'kuran'), fav = sikKullanilan(c.S).filter(id => !KURAN_SAYFA.includes(id)), g = GR.find(x => x[0] === c.ui.rg) || GR[0];
   const favHtml = fav.length ? `<h2 style="margin-bottom:6px">⭐ Sık kullandıklarım</h2><div class="rfav">${fav.map(id => { const [ic, ...t] = ad(id).split(' '); return `<button class="rfb" data-go="${id}"><span>${ic}</span><b>${esc(t.join(' '))}</b></button>`; }).join('')}</div>` : '';
   return `<h1>Rehber</h1><p class="muted" style="margin-top:-6px">Derslerin dışında işinize yarayacak bilgiler ve araçlar.</p>
-  ${favHtml}<div class="chips rgc">${REHBER_GRUP.map(([k, t]) => `<button data-rg="${k}" aria-pressed="${k === g[0]}">${t}</button>`).join('')}</div>
+  ${favHtml}<h2 style="margin-bottom:6px">📂 Bölümler</h2><div class="rgc rgk">${GR.map(([k, t]) => `<button data-rg="${k}" aria-pressed="${k === g[0]}">${t}</button>`).join('')}</div>
   <div class="modes">${g[2].map(id => btn[id] || '').join('')}</div>
   <div class="btns" style="justify-content:center">${(btn.hatirlat || '').replace('class="mode"', 'class="btn alt"').replace(/<small>[\s\S]*?<\/small>/, '')}</div>`;
 }

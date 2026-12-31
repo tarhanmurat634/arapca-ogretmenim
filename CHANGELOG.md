@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.7 (2026-12-31)
+- **Rehber sadeleşti (yalnızca Deneme uygulaması)**: Kur'an'ın kendi alt sekmesi olduğu için Rehber'deki Kur'an grubu ve Sık kullandıklarım'daki Sureler/Hatim kısayolları kaldırıldı. Kalan dört grup (Namaz · Dua ve zikir · Ramazan ve Hac · Aile) “📂 Bölümler” başlığı altında 2+2 kutu düğme; hepsi ekrana sığıyor, kaydırmak gerekmiyor.
+
 ## 2.41.6 (2026-12-31)
 - **Son düğmeler menünün altında kalmıyor (yalnızca Deneme uygulaması)**: Ortadaki yükseltilmiş logo düğmesi sayfanın en altındaki düğmeyi (ör. Rehber’de “Hatırlatmalar ve alarmlar”) örtüyordu; sayfaların altına yeterli boşluk eklendi, en sona kaydırınca son düğme menünün üstünde tam görünür.
 

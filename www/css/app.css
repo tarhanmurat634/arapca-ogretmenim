@@ -638,3 +638,8 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .seg.sub.alti button:active{transform:translateY(1px);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 /* Deneme: ortadaki yükseltilmiş logo yüzünden son düğmeler menünün altında kalmasın */
 :root[data-yeni] main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+/* Deneme Rehber grupları: kutu kutu düğmeler, 2+2 ızgara, hepsi görünür */
+.rgc.rgk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.rgc.rgk button{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 2px 5px rgba(0,0,0,.08);font-weight:600;font-size:15px;color:var(--ink);padding:6px 8px}
+.rgc.rgk button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.rgc.rgk button:active{transform:translateY(1px)}
