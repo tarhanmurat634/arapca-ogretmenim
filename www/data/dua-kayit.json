@@ -82,14 +82,12 @@
   "salavat-safii": "h2/salavat-safii.mp3",
   "mz:kamet.1": "h2/mz-kamet-1.mp3"
  },
- "denemeNot": "Yalnızca Deneme uygulamasında ve kontrol kodu girilince açık. Okuyan izin verdi ve adının yazılmasını istedi (31.12.2026, seçenek A); izin belgesi uygulama sahibinde.",
+ "denemeNot": "Hoca kayıtları herkese açık (Play sürümüne geçti). Okuyan izin verdi ve adının yazılmasını istedi (31.12.2026, seçenek A); izin belgesi uygulama sahibinde.",
  "okuyan": {
   "h2": "Hafız Mehmet Aşık Tarhan"
  },
  "etiket": {
   "ezan": "Öğle, ikindi, akşam ve yatsı ezanı.",
   "ezan-sabah": "Sabah ezanı (“Es-salâtü hayrun mine’n-nevm” ile)."
- },
- "kilit": "a5cb5d59",
- "kilitNot": "Hoca kayıtları kontrol aşamasında: yalnızca Ayarlar’da kontrol kodu girilen Deneme uygulamasında açılır. Kodun kendisi depoda yok."
+ }
 }

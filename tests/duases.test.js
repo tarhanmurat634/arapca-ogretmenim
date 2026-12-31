@@ -69,6 +69,6 @@ test('Deneme hoca kayıtları: her kimlik gerçek bir duaya/satıra, her dosya v
   assert.equal(K.okuyan.h2, 'Hafız Mehmet Aşık Tarhan', 'okuyan adının bu şekilde yazılmasını istedi (izin: seçenek A)');
   const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
   assert.match(m, /if \(!K \|\| !K\.deneme \|\| !yeniGiris\(\)\) return;/, 'kayıtlar yalnızca Deneme uygulamasında');
-  assert.match(K.kilit, /^[0-9a-f]{8}$/, 'kayıtlar kontrol koduyla kilitli');
+  assert.equal(K.kilit, undefined, 'Play sürümünde kayıtlar herkese açık');
   assert.match(m, /hocaKoduAcik\(\) \? K\.deneme : \{\}/);
 });

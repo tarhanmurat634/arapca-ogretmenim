@@ -7,9 +7,9 @@ const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
 const h = readFileSync(new URL('../www/js/hafiz.js', import.meta.url), 'utf8');
 
 // Yeni ilk giriş yalnızca Deneme uygulamasında: Play sürümünde eski "tanış" ekranı kalır.
-test('ilk giriş: yeni ekran yalnızca deneme sürümünde', () => {
+test('ilk giriş: yeni ekran herkese açık (Play sürümüne geçti); hafız sesi ayrı anahtarda', () => {
   assert.match(v, /!S\.onboarded\) return pchip \+ \(c\.yeniGiris \? ilkSoru\(c\) : tanis\(c\)\)/);
-  assert.match(m, /const yeniGiris = \(\) => HZ\.testApk\(\) \|\|/);
+  assert.match(m, /const yeniGiris = \(\) => true;/);
   assert.match(h, /export const testApk = \(\) => DENEME;/);
 });
 

@@ -72,7 +72,9 @@ const daily = () => shuffle(openWords().map(w => w.id), seeded(+dayKey().replace
 const streak = () => W.streak(S, dayKey());
 const item = (src, id) => (src === 'sentences' ? sById : byId)[id];
 const toReview = () => [...new Set(R.dueList(S, dayKey()).concat(Object.keys(S.wrong)))].filter(id => byId[id]);
-const yeniGiris = () => HZ.testApk() || (() => { try { return localStorage.getItem('ao.yenigiris') === '1'; } catch (e) { return false; } })();
+// Deneme'de denenen yenilikler (alt menü, düzenlenebilir ana sayfa, hoca kayıtları...) Play sürümüne geçti: herkese açık.
+// Hafız sesi bu anahtardan bağımsızdır (HZ.testApk) ve Play'de kapalı kalır.
+const yeniGiris = () => true;
 const havaAcik = () => yeniGiris() && S.hava !== false && !S.kolay;
 /** Deneme: ana sayfa düzeni. Saklananı uygulamanın bugünkü bölümleriyle birleştirir; değiştiyse (ilk açılış, yeni özellik, kaldırılmış özellik) saklar. */
 function anaDuzen() {
