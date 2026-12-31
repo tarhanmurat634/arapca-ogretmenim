@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 2.44.1 (2026-12-31)
 - **Kamet satırı (Deneme, kodla)**: Kamette “Eşhedü en lâ ilâhe illallâh” satırının hoca kaydı eklendi; kametin bütün satırlarında artık ▶ var.
 
 ## 2.44.0 (2026-12-31)
