@@ -71,9 +71,9 @@
   "nz:secde.0": "h2/nz-secde-0.mp3",
   "nz:selam.0": "h2/nz-selam-0.mp3"
  },
- "denemeNot": "Yalnızca Deneme uygulamasında açık. Okuyan izin verdi (31.12.2026, adı yazılmayacak); izin belgesi uygulama sahibinde.",
+ "denemeNot": "Yalnızca Deneme uygulamasında ve kontrol kodu girilince açık. Okuyan izin verdi ve adının yazılmasını istedi (31.12.2026, seçenek A); izin belgesi uygulama sahibinde.",
  "okuyan": {
-  "h2": "bir hocamız"
+  "h2": "Hafız Mehmet Aşık Tarhan"
  },
  "etiket": {
   "ezan": "Sabah ezanı olarak okunmuştur (“Es-salâtü hayrun mine’n-nevm” ile)."

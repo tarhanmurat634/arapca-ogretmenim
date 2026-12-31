@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.43.2 (2026-12-31)
+- **Okuyanın adı (Deneme)**: Okuyan hoca adının yazılmasını istedi; kayıtlı sayfaların altında artık “🎙️ Sesli okuyan: Hafız Mehmet Aşık Tarhan” yazar.
+
 ## 2.43.1 (2026-12-31)
 - **Hoca kayıtları kontrol koduyla kilitli (Deneme)**: Kayıtlar kontrol aşamasında olduğu için yalnızca Ayarlar → “🔐 Hoca kontrol kodu” bölümüne kod girilen telefonda açılır; “Kayıtları kapat” ile kapatılır. Kodun kendisi depoda yok.
 

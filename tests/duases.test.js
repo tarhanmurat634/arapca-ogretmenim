@@ -66,8 +66,7 @@ test('Deneme hoca kayıtları: her kimlik gerçek bir duaya/satıra, her dosya v
     assert.match(f, /^h2\/[a-z0-9-]+\.mp3$/);
     assert.ok(readFileSync(new URL('../www/ses/dua/' + f, import.meta.url)).length > 1000, 'dosya yok: ' + f);
   }
-  assert.equal(K.okuyan.h2, 'bir hocamız', 'okuyan adının yazılmasını istemedi');
-  assert.doesNotMatch(JSON.stringify(K), /Tarhan|Aşık/i);
+  assert.equal(K.okuyan.h2, 'Hafız Mehmet Aşık Tarhan', 'okuyan adının bu şekilde yazılmasını istedi (izin: seçenek A)');
   const m = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
   assert.match(m, /if \(!K \|\| !K\.deneme \|\| !yeniGiris\(\)\) return;/, 'kayıtlar yalnızca Deneme uygulamasında');
   assert.match(K.kilit, /^[0-9a-f]{8}$/, 'kayıtlar kontrol koduyla kilitli');
