@@ -608,3 +608,12 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 /* Kaydırma animasyonunda sayfa ekrandan taşmasın: taşarsa telefon sayfayı küçültüp alt menüyü ekranın dışına itiyordu */
 #view{overflow-x:clip}
 :root[data-kay] body{overflow-x:hidden}
+/* Deneme alt menü: ortada büyük yuvarlak "Arapça Öğretmenim" (ana sayfa) */
+.tabs button.orta{position:relative;overflow:visible;justify-content:flex-end;padding-bottom:4px;font-size:10px;line-height:1.05;text-align:center}
+.tabs button.orta .ortal{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--g);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);border:3px solid var(--card);outline:2px solid var(--gold)}
+.tabs button.orta .ortal svg{width:36px;height:36px}
+.tabs button.orta span{max-width:76px}
+:root[data-yeni] .tabs button.orta[aria-current=page]{color:var(--g)}
+:root[data-yeni] .tabs button.orta[aria-current=page]::before{display:none}
+:root[data-yeni] .tabs button.orta[aria-current=page] .ortal{outline:3px solid var(--gold);transform:translateX(-50%) scale(1.06)}
+.tabs{overflow:visible}

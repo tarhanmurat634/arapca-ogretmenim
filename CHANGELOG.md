@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.0 (2026-12-31)
+- **Yeni alt menü ve Kur'an sekmesi (yalnızca Deneme uygulaması)**: Alt menü artık Dersler · Kur'an · [Arapça Öğretmenim] · Çevir · Rehber. Ortada logolu büyük yuvarlak düğme ana sayfayı açar. Yeni Kur'an sekmesinde Hatim planı, Kur'an okumaya başlangıç yolu ve sureler listesi bir arada; sure sayfalarında Kur'an sekmesi işaretli kalır. Pratik, Dersler'in üstündeki sekmelere eklendi (Dersler · Sözlük · Harfler · Konuşma · Dilbilgisi · Pratik). Kaydırma sırası da aynı. Play sürümünde menü değişmedi.
+
 ## 2.40.2 (2026-12-31)
 - **Düzeltme: kaydırınca alt menü kayboluyordu (Deneme)**: Sekmeler arası kaydırma animasyonu sırasında sayfa bir an ekrandan taşıyor, telefon da sayfayı küçültüp alt menüyü ekranın altına itiyordu. Artık kaydırarak geçilen her sekmede (Dersler, Pratik, Çevir, Rehber) alt menü yerinde durur; hem kaydırarak hem dokunarak geçilir.
 - **Daha akıcı kaydırma (Deneme)**: Sayfa artık parmakla birlikte kayar, bırakınca yumuşakça yerine oturur; yeterince kaydırılmazsa geri döner. Sayfanın tamamı tek parça hareket eder (öğe öğe animasyon kaldırıldı). İlk ve son sekmede hafif direnç vardır. Kaydırma sırasında saniyelik yenileme ekranı yeniden çizmez.

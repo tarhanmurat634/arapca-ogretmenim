@@ -52,6 +52,7 @@ export const STYLES = { fasih: 'Fasih', eg: 'Mısır', lev: 'Şam' };
 const NOJOIN = 'اددذرزو';
 
 export const I = {
+  quran: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5c3.2-1 6.2-.6 9 1.2 2.8-1.8 5.8-2.2 9-1.2v5.3c-3.2-1-6.2-.6-9 1.2-2.8-1.8-5.8-2.2-9-1.2z"/><path d="M12 7.7V13"/><path d="m6 14.5 12 6.5M18 14.5 6 21"/></svg>',
   spk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
   mic: '<svg width="18" height="18" style="vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   chk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>',
@@ -68,9 +69,20 @@ export const I = {
 export const LOGO = n => `<svg width="${n}" height="${n}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#075B46" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69V44c10-3 22-2 32 5 10-7 22-8 32-5v25c-10-3-22-2-32 5z" fill="#F7F4EA"/><path d="M50 49v25" stroke="#D6AE55" stroke-width="3"/><path d="M50 74C40 67 28 66 18 69" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M50 74c10-7 22-8 32-5" fill="none" stroke="#D6AE55" stroke-width="3"/><path d="M34 14h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H55l-5 7-5-7H34a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#D6AE55"/><text x="50" y="37" text-anchor="middle" font-size="22" font-family="Noto Naskh Arabic,serif" font-weight="700" fill="#075B46">ع</text></svg>`;
 export const TABS = [['home', 'Ana sayfa', 'home'], ['ogren', 'Dersler', 'book'], ['alistirma', 'Pratik', 'pen'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
 /** Sekmesi olmayan ama adresle açılabilen ekranlar. */
-export const EXTRA = ['zikir', 'imsakiye', 'hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans', 'kuranoku', 'kurankonu'];
+export const EXTRA = ['kuran', 'zikir', 'imsakiye', 'hadis', 'peygamber', 'kok', 'haftalik', 'profil', 'aile', 'hatim', 'kaza', 'anlam', 'etkinlik', 'esma', 'muezzin', 'kible', 'namaz', 'dini', 'ayarlar', 'hatirlat', 'rapor', 'vakit', 'zekat', 'umre', 'tahta', 'sureler', 'sure', 'dualar', 'dinle', 'defter', 'lisans', 'kuranoku', 'kurankonu'];
 export const LEARN = [['dersler', 'Dersler'], ['kelimeler', 'Sözlük'], ['harfler', 'Harfler'], ['cumleler', 'Konuşma'], ['dilbilgisi', 'Dilbilgisi']];
 /** Alt alt ekranların hangi sekmede sayıldığı. */
+/* Deneme: alt menü Dersler · Kur'an · [Arapça Öğretmenim] · Çevir · Rehber. Pratik, Dersler'in içinde bir sekme olur. */
+export const TABS_YENI = [['ogren', 'Dersler', 'book'], ['kuran', "Kur'an", 'quran'], ['home', 'Arapça Öğretmenim', 'logo'], ['cevir', 'Çevir', 'swap'], ['rehber', 'Rehber', 'compass']];
+export const KURAN_SAYFA = ['kuran', 'sureler', 'sure', 'kuranoku', 'kurankonu', 'hatim'];
+export const sekmeler = yeni => yeni ? TABS_YENI : TABS;
+export const sekmeOf = (v, T, yeni) => {
+  if (!yeni) return tabOf(v, T);
+  if (KURAN_SAYFA.includes(v)) return 'kuran';
+  const t = tabOf(v, T); return t === 'alistirma' ? 'ogren' : t;
+};
+let YENI = false;
+export const setYeni = v => { YENI = !!v; };
 export const tabOf = (v, T) => LEARN.some(l => l[0] === v) || v === 'ders' || v === 'kok' ? 'ogren' : v === 'rapor' ? 'home' : v === 'oyun' || v === 'tahta' || v === 'hizli' ? 'alistirma' : v === 'dinle' || v === 'defter' ? 'cevir' : ['hatirlat', 'vakit', 'zekat', 'umre', 'sureler', 'sure', 'kuranoku', 'kurankonu', 'dualar', 'dini', 'namaz', 'kible', 'muezzin', 'esma', 'etkinlik', 'anlam', 'kaza', 'hatim', 'aile', 'peygamber', 'hadis', 'zikir', 'imsakiye'].includes(v) ? 'rehber' : v === 'test' ? (T && T.from) || 'home' : v;
 /** Geri gidilecek sayfa: [sayfa, düğme yazısı]. Ana sayfada null (uygulamadan çıkılır). */
 const BACK = { tahta: 'alistirma', oyun: 'alistirma', hizli: 'alistirma', dinle: 'cevir', defter: 'cevir', sure: 'sureler', kuranoku: 'sureler', kurankonu: 'kuranoku', ders: 'dersler', rapor: 'home',
@@ -88,7 +100,7 @@ const resume = (c, lessonId) => halfTest(c.T) && (!lessonId || (c.T.lesson && c.
   ? `<div class="card row resume"><div class="grow"><b>Yarım kalan: ${esc(c.T.title)}</b><div class="muted">Soru ${c.T.i + 1} / ${c.T.qs.length} · ${c.T.ok} doğru</div></div><button class="btn" data-resume>Devam et ›</button></div>` : '';
 const backBtn = (to, extra = '') => `<button class="btn alt" data-go="${to}"${extra}>‹ ${BACK_NAME[to] || 'Geri'}</button>`;
 
-const subnav = cur => `<div class="seg sub">${LEARN.map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+const subnav = cur => `<div class="seg sub">${(YENI ? [...LEARN, ['alistirma', 'Pratik']] : LEARN).map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
 /** Seçili konuşma tarzındaki Arapça metin ve okunuş. */
@@ -642,7 +654,7 @@ export function test(c) {
 export function alistirma(c) {
   const { S, ui, data } = c, cats = ['Tümü', ...new Set(data.words.filter(w => c.open.words.has(w.id)).map(w => w.cat))], ns = c.open.sentences.size;
   const card = k => `<button class="mode" data-ex="${k}"><b>${esc(KINDS[k].title)}</b><small>${esc(KINDS[k].hint)}</small></button>`;
-  return `<h1>Pratik</h1>${resume(c)}<p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
+  return `${c.yeniGiris ? subnav('alistirma') : ''}<h1>Pratik</h1>${resume(c)}<p class="muted" style="margin-top:-6px">Her turda 10 soru, yalnızca açtığınız derslerden. Yanlış yaptığınız kelimeler tekrar listesine eklenir.</p>
   <h2>Kelimeler</h2><div class="chips">${cats.map(x => `<button data-xcat="${esc(x)}" aria-pressed="${x === ui.xcat}">${esc(x)}</button>`).join('')}</div>
   <div class="modes">${['listen-tr', 'tr-ar', 'ar-tr', 'img-ar', 'write'].map(card).join('')}<button class="mode" data-ex="mixed"><b>Karışık</b><small>Hepsinden birer soru.</small></button></div>
   <h2>Yaz-boz tahtası</h2><div class="modes"><button class="mode" data-go="tahta"><b>✏️ Yaz-boz tahtası</b><small>Harfleri ve kelimeleri parmağınızla yazın, boyayın, silin.</small></button></div>
@@ -954,9 +966,11 @@ export function kurankonu(c) {
     <div class="btns"><button class="btn${o.done[t.id] ? ' alt' : ''}" data-okdone="${esc(t.id)}">${o.done[t.id] ? '✓ Anladım (geri al)' : '✓ Anladım'}</button>${nx ? `<button class="btn alt" data-okk="${esc(nx.id)}">Sonraki: ${esc(nx.ad)} ›</button>` : `<button class="btn alt" data-go="kuranoku">Okuma yoluna dön</button>`}</div></div>`;
 }
 
+export const kuran = c => sureler(c);
 export function sureler(c) {
   const { S, data } = c, d = data.sureler, today = dayKey();
-  const head = `<button class="btn alt" data-go="rehber">‹ Rehber</button><h1>Sureler</h1>`;
+  const head = c.ui.cur === 'kuran' ? `<h1>Kur'an</h1><button class="rfb" data-go="hatim" style="width:100%;margin-bottom:8px"><span>📗</span><b>Hatim planı</b></button><h2 style="margin-bottom:4px">📖 Sureler</h2>`
+    : `<button class="btn alt" data-go="${c.yeniGiris ? 'kuran' : 'rehber'}">‹ ${c.yeniGiris ? "Kur'an" : 'Rehber'}</button><h1>Sureler</h1>`;
   if (!d) return head + '<p class="err">Sureler yüklenemedi.</p>';
   const due = E.due(S, today), name = n => (d.surahs.find(s => s.n === n) || {}).tr;
   return head + (d.reviewed ? '' : '<p class="muted" style="font-size:14px">ℹ️ Okunuş ve kelime anlamları kontrol aşamasındadır.</p>')

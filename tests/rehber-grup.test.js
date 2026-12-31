@@ -29,3 +29,11 @@ test('son 7 gün özeti: zikir ve günler doğru toplanır', () => {
   const h = V.haftaSay(S, '2026-12-30');
   assert.equal(h.zikir, 133); assert.equal(h.kelime, 1); assert.equal(h.cuz, 1); assert.equal(h.gun, 2);
 });
+
+test("deneme alt menü: Dersler · Kur'an · [Arapça Öğretmenim] · Çevir · Rehber; Play'de eski menü", () => {
+  assert.deepEqual(V.sekmeler(true).map(t => t[0]), ['ogren', 'kuran', 'home', 'cevir', 'rehber']);
+  assert.deepEqual(V.sekmeler(false).map(t => t[0]), ['home', 'ogren', 'alistirma', 'cevir', 'rehber']);
+  assert.equal(V.sekmeOf('sure', null, true), 'kuran'); assert.equal(V.sekmeOf('hatim', null, true), 'kuran');
+  assert.equal(V.sekmeOf('alistirma', null, true), 'ogren'); assert.equal(V.sekmeOf('alistirma', null, false), 'alistirma');
+  assert.equal(V.sekmeOf('sure', null, false), 'rehber');
+});

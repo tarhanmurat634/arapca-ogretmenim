@@ -93,7 +93,8 @@ function render() {
   const view = V[ui.cur] || V.home;
   try { $('#view').innerHTML = view(ctx()); }
   catch (e) { store.logError('Ekran çizilemedi (' + ui.cur + '): ' + e.message, e.stack); $('#view').innerHTML = '<div class="card"><p class="err">Bu ekran açılırken bir hata oldu. Ayarlar > Hata bildirimi bölümünden raporu kopyalayıp paylaşın.</p><button class="btn" data-go="home">Ana sayfa</button></div>'; }
-  $('#tabs').innerHTML = V.TABS.map(t => `<button data-go="${t[0]}" ${V.tabOf(ui.cur, T) === t[0] ? 'aria-current="page"' : ''}>${V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
+  V.setYeni(yeniGiris()); const aktif = V.sekmeOf(ui.cur, T, yeniGiris());
+  $('#tabs').innerHTML = V.sekmeler(yeniGiris()).map(t => `<button data-go="${t[0]}"${t[2] === 'logo' ? ' class="orta"' : ''} ${aktif === t[0] ? 'aria-current="page"' : ''}>${t[2] === 'logo' ? `<i class="ortal">${V.LOGO(40)}</i>` : V.I[t[2]]}<span>${t[1]}</span></button>`).join('');
   $('#styleChip').textContent = V.STYLES[S.style];
   keepAwake(ui.cur === 'umre' && ui.us === 'sayac');
   if (ui.cur === 'ayarlar') $('#gear').setAttribute('aria-current', 'page'); else $('#gear').removeAttribute('aria-current');
@@ -119,7 +120,7 @@ function diag() {
 /* ---------- Ana sekmeler arasında parmakla kaydırma (yalnızca Deneme uygulaması) ---------- */
 // Yalnızca sekmelerin kendi sayfalarında çalışır (ders, test gibi iç sayfalarda değil). Gerçekten yana kayan şeritler,
 // yazı alanları, yaz-boz tahtası ve kenardaki telefon geri hareketi (ilk/son 24 px) etkilenmez.
-const SEKME = () => { const t = V.tabOf(ui.cur, T); return ['home', 'alistirma', 'cevir', 'rehber'].includes(ui.cur) || V.LEARN.some(l => l[0] === ui.cur) ? t : null; };
+const SEKME = () => { const t = V.sekmeOf(ui.cur, T, yeniGiris()); return ['home', 'alistirma', 'cevir', 'rehber', 'kuran'].includes(ui.cur) || V.LEARN.some(l => l[0] === ui.cur) ? t : null; };
 let sw = null;
 /** Parmağın altındaki öğe yana kayabiliyorsa (kısa sureler şeridi gibi) ya da yazı alanıysa sekme kaydırması yapılmaz. */
 function yanaKayar(el) {
@@ -148,11 +149,11 @@ function swGeri(el) {
 function swBit(t) {
   const s0 = sw; sw = null; if (!s0 || !t) return;
   const el = VIEW(), dx = t.clientX - s0.x, dy = t.clientY - s0.y;
-  const i = V.TABS.findIndex(x => x[0] === s0.tab), j = i + (dx < 0 ? 1 : -1);
-  const gec = !s0.dikey && Date.now() - s0.at < 1200 && Math.abs(dx) >= 60 && Math.abs(dy) <= Math.abs(dx) * 0.7 && i >= 0 && j >= 0 && j < V.TABS.length;
+  const TB = V.sekmeler(yeniGiris()), i = TB.findIndex(x => x[0] === s0.tab), j = i + (dx < 0 ? 1 : -1);
+  const gec = !s0.dikey && Date.now() - s0.at < 1200 && Math.abs(dx) >= 60 && Math.abs(dy) <= Math.abs(dx) * 0.7 && i >= 0 && j >= 0 && j < TB.length;
   if (!gec) { if (s0.yatay) swGeri(el); return; }
   document.documentElement.dataset.kay = '1';
-  go(V.TABS[j][0]); window.scrollTo(0, 0);
+  go(TB[j][0]); window.scrollTo(0, 0);
   swYerine(VIEW(), dx < 0 ? 70 : -70);
   setTimeout(() => { delete document.documentElement.dataset.kay; }, 300);
 }
@@ -176,7 +177,7 @@ document.addEventListener('touchmove', e => {
   const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
   if (!sw.yatay && !sw.dikey && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) { if (Math.abs(dx) > Math.abs(dy) * 1.3) sw.yatay = true; else sw.dikey = true; }
   if (sw.yatay) {
-    const el = VIEW(), i = V.TABS.findIndex(x => x[0] === sw.tab), uc = (dx > 0 && i === 0) || (dx < 0 && i === V.TABS.length - 1);
+    const TB = V.sekmeler(yeniGiris()), el = VIEW(), i = TB.findIndex(x => x[0] === sw.tab), uc = (dx > 0 && i === 0) || (dx < 0 && i === TB.length - 1);
     if (el) { el.style.willChange = 'transform'; el.style.transition = 'none'; el.style.transform = `translate3d(${Math.round(dx * (uc ? 0.12 : 0.35))}px,0,0)`; }
   }
 }, { passive: true, capture: true });
@@ -186,8 +187,11 @@ const kaydiriliyor = () => !!(sw && sw.yatay);
 const hist = [];   // Gezilen sayfalar: telefonun geri tuşu buradan bir önceki sayfaya döner
 function go(v, back = false) {
   if (v === 'ogren') v = ui.learn;
+  if (v === 'sureler' && yeniGiris()) v = 'kuran';
+  if (v === 'kuran' && !yeniGiris()) v = 'sureler';
   if (ui.cur === 'rehber' && V.REHBER_IDS.includes(v) && yeniGiris()) { S.rsay = S.rsay || {}; S.rsay[v] = (S.rsay[v] || 0) + 1; save(); }
   if (V.LEARN.some(l => l[0] === v)) ui.learn = v;
+  if (v === 'alistirma' && yeniGiris()) ui.learn = v;
   if (['sure', 'dualar', 'namaz', 'muezzin', 'esma', 'kurankonu'].includes(ui.cur) && v !== ui.cur) { HZ.stop(); dkStop(); }
   if (ui.cur === 'cumleler' && v !== ui.cur) dyStop();
   if (ui.cur === 'hizli' && v !== ui.cur) hzlStop();
