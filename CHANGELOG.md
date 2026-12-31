@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.41.3 (2026-12-31)
+- **Dersler üst sekmeleri düzgün (yalnızca Deneme uygulaması)**: Pratik eklenince alt satırda tek başına kalıyordu; altı sekme artık 3+3 eşit ızgara (Dersler · Sözlük · Harfler / Konuşma · Dilbilgisi · Pratik).
+
 ## 2.41.2 (2026-12-31)
 - **Kısa sureler şeridinin kaydırılabildiği belli (yalnızca Deneme uygulaması)**: Başlığın yanında “12 sure · kaydırın ⟶” yazar; şeridin sağ kenarı soluklaşır ve üstünde hafifçe sallanan yeşil › düğmesi durur (basınca şerit kayar; sona gelince kaybolur). İlk 3 açılışta, kullanıcı şeridi hiç kaydırmadıysa şerit kendiliğinden biraz kayıp geri gelir.
 

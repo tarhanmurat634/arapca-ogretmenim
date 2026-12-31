@@ -626,3 +626,7 @@ label.uchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:va
 .ksw.son .ksok{display:none}
 @keyframes ksok{0%,100%{transform:translate(0,-50%)}50%{transform:translate(4px,-50%)}}
 @media (prefers-reduced-motion:reduce){.ksok{animation:none}}
+/* Deneme: Dersler üst sekmeleri 6 tane, 3+3 düzgün ızgara (Pratik tek başına alt satırda kalmasın) */
+.seg.sub.alti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row}
+.seg.sub.alti button{min-height:46px;border-bottom:1px solid var(--line)}
+.seg.sub.alti button:nth-child(n+4){border-bottom:0}

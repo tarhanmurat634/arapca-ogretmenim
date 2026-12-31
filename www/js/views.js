@@ -100,7 +100,7 @@ const resume = (c, lessonId) => halfTest(c.T) && (!lessonId || (c.T.lesson && c.
   ? `<div class="card row resume"><div class="grow"><b>Yarım kalan: ${esc(c.T.title)}</b><div class="muted">Soru ${c.T.i + 1} / ${c.T.qs.length} · ${c.T.ok} doğru</div></div><button class="btn" data-resume>Devam et ›</button></div>` : '';
 const backBtn = (to, extra = '') => `<button class="btn alt" data-go="${to}"${extra}>‹ ${BACK_NAME[to] || 'Geri'}</button>`;
 
-const subnav = cur => `<div class="seg sub">${(YENI ? [...LEARN, ['alistirma', 'Pratik']] : LEARN).map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
+const subnav = cur => `<div class="seg sub${YENI ? ' alti' : ''}">${(YENI ? [...LEARN, ['alistirma', 'Pratik']] : LEARN).map(([k, t]) => `<button data-go="${k}" aria-pressed="${k === cur}">${t}</button>`).join('')}</div>`;
 const pic = img => img ? `<div class="pic" aria-hidden="true">${esc(img)}</div>` : '';
 
 /** Seçili konuşma tarzındaki Arapça metin ve okunuş. */
