@@ -125,7 +125,8 @@ export async function remove(id) {
 }
 
 /* ---------- Çalma ---------- */
-const P = { audio: null, list: [], i: 0, onChange: null };
+// İki ses çalar kullanılır: biri çalarken sıradaki ayet ötekine önceden yüklenir, böylece ayet geçişinde bekleme olmaz.
+const P = { audio: null, yedek: null, hazir: null, list: [], i: 0, onChange: null };
 export const playing = () => P.audio && !P.audio.paused ? P.list[P.i] : null;
 
 async function src(f) {
@@ -143,26 +144,61 @@ export function step(i, r, rep, len, once = 0) {
   return i + 1 < len ? { i: i + 1, r: 0 } : null;
 }
 
+const repNow = () => typeof P.rep === 'function' ? P.rep() : P.rep;
+function yeniCalar() {
+  const a = new Audio(); a.preload = 'auto';
+  a.addEventListener('ended', () => { if (a === P.audio) bitti(); });
+  a.addEventListener('error', () => {
+    if (a === P.audio) { logError('Hafız sesi çalınamadı: ' + P.list[P.i]); stop(); }
+    else if (P.hazir && P.hazir.a === a) P.hazir = null; // önceden yükleme olmadıysa geçişte normal yoldan açılır
+  });
+  return a;
+}
+function bitti() {
+  const nx = step(P.i, P.r, repNow(), P.list.length, P.once);
+  if (!nx) { P.onChange && P.onChange(null); return; }
+  const f = P.list[nx.i], same = f === P.list[P.i];
+  P.i = nx.i; P.r = nx.r;
+  if (same) { P.audio.currentTime = 0; P.audio.play().then(haber, hata); onceYukle(); return; }
+  const h = P.hazir;
+  if (h && h.f === f && h.a.src) {
+    const eski = P.audio; P.audio = h.a; P.yedek = eski; P.hazir = null;
+    eski.pause(); P.audio.currentTime = 0;
+    P.audio.play().then(haber, hata); onceYukle(); return;
+  }
+  next();
+}
+const haber = () => { P.onChange && P.onChange(P.list[P.i]); };
+const hata = e => { logError('Hafız sesi: ' + (e && e.message)); stop(); };
+/** Sıradaki (farklı) dosyayı yedek çalara önceden yükler. */
+async function onceYukle() {
+  P.hazir = null;
+  let i = P.i, r = P.r, nx;
+  while ((nx = step(i, r, repNow(), P.list.length, P.once)) && P.list[nx.i] === P.list[P.i]) { i = nx.i; r = nx.r; }
+  if (!nx) return;
+  const f = P.list[nx.i], liste = P.list;
+  try {
+    const u = await src(f);
+    if (P.list !== liste) return; // bu arada durduruldu ya da başka liste başladı
+    if (!P.yedek) P.yedek = yeniCalar();
+    P.yedek.src = u; P.yedek.load(); P.hazir = { f, a: P.yedek };
+  } catch (e) { P.hazir = null; }
+}
+
 /** Listeyi sırayla çalar. onChange(o anki dosya ya da null). rep: tekrar sayısı ya da onu veren fonksiyon (okurken değiştirilebilir). */
 export async function play(list, onChange, rep = 1, once = 0) {
   stop();
   P.list = list; P.i = 0; P.r = 0; P.onChange = onChange; P.rep = rep; P.once = once;
-  if (!P.audio) {
-    P.audio = new Audio();
-    P.audio.addEventListener('ended', () => {
-      const n = typeof P.rep === 'function' ? P.rep() : P.rep, nx = step(P.i, P.r, n, P.list.length, P.once);
-      if (!nx) { P.onChange && P.onChange(null); return; }
-      P.i = nx.i; P.r = nx.r; next();
-    });
-    P.audio.addEventListener('error', () => { logError('Hafız sesi çalınamadı: ' + P.list[P.i]); stop(); });
-  }
+  if (!P.audio) P.audio = yeniCalar();
   await next();
 }
 async function next() {
-  try { P.audio.src = await src(P.list[P.i]); await P.audio.play(); P.onChange && P.onChange(P.list[P.i]); }
-  catch (e) { logError('Hafız sesi: ' + e.message); stop(); }
+  try { P.audio.src = await src(P.list[P.i]); await P.audio.play(); haber(); onceYukle(); }
+  catch (e) { hata(e); }
 }
 export function stop() {
   if (P.audio) { P.audio.pause(); P.audio.removeAttribute('src'); }
+  if (P.yedek) { P.yedek.pause(); P.yedek.removeAttribute('src'); }
+  P.hazir = null;
   const cb = P.onChange; P.list = []; P.i = 0; P.r = 0; P.onChange = null; cb && cb(null);
 }
