@@ -93,3 +93,13 @@ test('hafız: okuyucu seçimi (her okuyucunun izni ayrı, Play sürümünde izin
   const main = readFileSync(new URL('../www/js/main.js', import.meta.url), 'utf8');
   assert.match(main, /HZ\.setReciter\(S\.okuyucu\)/, 'seçim uygulama açılınca geri yüklenir');
 });
+
+test('ses düzeltmeleri: yalnız yerel sürümden sonra değişen ve telefonda olan dosyalar', () => {
+  const j = { surum: 3, degisen: { '2': ['093011.mp3', '097004.mp3'], '3': ['001001.mp3', '093011.mp3'] } };
+  const have = new Set(['093011.mp3', '001001.mp3']);
+  assert.deepEqual(HZ.degisenler(j, 1, have), ['001001.mp3', '093011.mp3']);
+  assert.deepEqual(HZ.degisenler(j, 2, have), ['001001.mp3', '093011.mp3']);
+  assert.deepEqual(HZ.degisenler(j, 3, have), []);
+  assert.deepEqual(HZ.degisenler(null, 1, have), []);
+  assert.equal(HZ.RECITERS.find(r => r.id === 'abdullah').guncel, true);
+});

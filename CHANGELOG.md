@@ -6,6 +6,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 ## Yayınlanmamış
 
 ## 2.46.2 (2027-01-01)
+- **Hafız sesinde düzeltmeler kendiliğinden gelir**: Bir ayetin sesi düzeltildiğinde sure sayfasında “🔄 Bu okuyuşta N ayetin sesi düzeltildi · Güncelle” çıkar; yalnız değişen ayetler yeniden iner, sesi silmek gerekmez. İlk düzeltme: Abdullah Çalışkan okuyuşunda 480 dosya (Duhâ 11'in son kelimesi, bağlı okunan yerlerde duraklama).
 - **Hizb işareti (۞)**: Âdiyât 9, Yâsîn 28 ve 60'taki işaret altın renkte ve küçük; dokununca “Hizb işareti, okunmaz” açıklaması çıkar. Kur'an metni değişmedi.
 - **Sure dinlerken Duraklat / Devam et**: Durdur düğmesinin yanında ⏸ Duraklat; basınca aynı yerde bekler, ▶ Devam et ile kaldığı yerden sürer.
 - **Hafız sesinde ayet geçişi**: Sure dinlerken sıradaki ayet önceden hazırlanıyor (iki ses çalar); ayetten ayete geçerken bekleme/takılma azalır. Tekrarlı dinlemede aynı ayet baştan sarılır.

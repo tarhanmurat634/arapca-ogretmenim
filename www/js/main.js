@@ -128,7 +128,7 @@ function render() {
   if (ui.cur === 'tahta') { fitBoard(); Board.mount($('#tbCv'), $('#tbBg')); }
   if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 700);
   if (ui.cur === 'kible') kbStart(); else KB.stop();  // kurma işlemi bitsin diye kısa bekleme
-  if (['sure', 'sureler', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (['sure', 'sureler', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur)) render(); }); }
+  if (['sure', 'sureler', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur) && HZ.acik() && !ui.hz.have && !ui.hz.checking) { ui.hz.checking = true; const kim = HZ.cur().id; Promise.all([HZ.have(), ...HZ.list().map(r => HZ.have(r.id))]).then(([h, ...all]) => { ui.hz.checking = false; if (kim !== HZ.cur().id) return render(); ui.hz.have = h; ui.hz.counts = Object.fromEntries(HZ.list().map((r, i) => [r.id, all[i].size])); if (ui.hz.gncBak !== kim) { ui.hz.gncBak = kim; ui.hz.gnc = null; HZ.guncellemeVar(h).then(g => { if (kim !== HZ.cur().id) return; ui.hz.gnc = g; if (g && ['sure', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur)) render(); }); } if (['sure', 'sureler', 'dualar', 'muezzin', 'kurankonu'].includes(ui.cur)) render(); }); }
   if (ui.cur === 'dinle' && !ui.cv.have && !ui.cv.checking && CV.available()) { ui.cv.checking = true; CV.models().then(h => { ui.cv.have = h; ui.cv.checking = false; if (ui.cur === 'dinle') render(); }); }
   // Uzun konu/kategori şeridinde seçili düğme görünür alana kaydırılır.
   document.querySelectorAll('.chips [aria-pressed="true"]').forEach(c => { const row = c.parentElement; row.scrollLeft = c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2; });
@@ -788,6 +788,13 @@ const actions = {
   dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
   hzStop() { HZ.stop(); },
+  async hzGnc() {
+    const g = ui.hz.gnc; if (!g || ui.hz.dl) return;
+    HZ.stop(); ui.hz.dl = [0, g.files.length]; render();
+    try { await HZ.guncelle(g, (a, t) => { ui.hz.dl = [a, t]; render(); }); ui.hz.gnc = null; toast('Düzeltilen ayetler indirildi.'); }
+    catch (e) { store.logError('Ses düzeltmesi indirilemedi: ' + (e && e.message)); toast('Güncelleme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin.'); }
+    ui.hz.dl = null; ui.hz.have = null; render();
+  },
   hzDur() { HZ.duraklat(); render(); },
   hzDevam() { HZ.devam(); render(); },
   async hzDel() { if (!confirm(HZ.cur().name + ' okuyuşu telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = null; render(); },

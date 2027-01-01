@@ -26,7 +26,7 @@ export const RECITERS = [
   // Hafız Abdullah Çalışkan: hocanın kendi kayıtlarından ayet ayet ayrıldı, yazılı izni var. Hoca onaylayana kadar yalnızca test APK'sında.
   { id: 'abdullah', name: 'Hafız Abdullah Çalışkan', ar: '', source: 'hocanın kendi kaydı (izinli)',
     base: 'https://raw.githubusercontent.com/tarhanmurat634/arapca-ogretmenim-ses/main/abdullah/', dir: 'hafiz/abdullah', sizeMB: ABDULLAH_MB,
-    short: 'Abdullah Çalışkan', izin: false, kapsam: ABDULLAH_KAPSAM },
+    short: 'Abdullah Çalışkan', izin: false, kapsam: ABDULLAH_KAPSAM, guncel: true },
 ];
 let CUR = 'maher';
 /** Okuyucunun kaydı bu dosyayı içeriyor mu? kapsam: [sure, ilk ayet, son ayet] listesi (yoksa bütün Kur'an). */
@@ -88,11 +88,13 @@ export async function download(names, onStep) {
   try { await fs.mkdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { /* zaten var */ }
   names = names.filter(f => kapsamda(r.kapsam, f));   // okuyucunun kaydında olmayan ayetler indirilmez
   const got = await have(r.id), todo = names.filter(f => !got.has(f));
+  const bas = r.guncel && got.size === 0 ? guncelListe(r).catch(() => null) : null;   // sıfırdan inen ses en son sürümdür
   let done = names.length - todo.length; onStep && onStep(done, names.length);
   for (const f of todo) {
     await withRetry(() => one(fs, f, r), 3, CFG.wait);
     onStep && onStep(++done, names.length, f);
   }
+  if (bas) { const j = await bas; if (j && j.surum) surumYaz(r.id, j.surum); }
   return done;
 }
 
@@ -100,6 +102,7 @@ export async function download(names, onStep) {
 async function one(fs, f, r) {
   const DIR = r.dir, part = DIR + '/' + f + '.' + Date.now() + '.part';
   await timeout(fs.downloadFile({ url: r.base + f, path: part, directory: 'DATA' }), CFG.timeout, f);
+  try { await fs.deleteFile({ path: DIR + '/' + f, directory: 'DATA' }); } catch (e) { /* yoksa sorun değil (düzeltilen dosyanın eskisi silinir) */ }
   await fs.rename({ from: part, to: DIR + '/' + f, directory: 'DATA', toDirectory: 'DATA' });
 }
 /** Bir dosya için en uzun bekleme (ms); testte kısaltılabilir. */
@@ -122,6 +125,41 @@ export const surahFiles = s => [...(s.n !== 1 && s.n !== 9 ? [file(1, 1)] : []),
 /** Bir okuyucunun (verilmezse seçili okuyucunun) bütün seslerini siler */
 export async function remove(id) {
   try { await FS().rmdir({ path: DIR_OF(id), directory: 'DATA', recursive: true }); } catch (e) { logError('Hafız sesi silinemedi: ' + e.message); }
+}
+
+/* ---------- Ses düzeltmeleri ----------
+ * Ses deposundaki guncelleme.json: { surum, degisen: { "2": [dosyalar], ... } }.
+ * Telefondaki sürümden sonra değişen ve telefonda bulunan dosyalar yeniden indirilir; kullanıcı sesi silmek zorunda kalmaz. */
+const SURUM_KEY = id => 'ao.hzsurum.' + id;
+export const yerelSurum = id => { try { return +(localStorage.getItem(SURUM_KEY(id)) || 1); } catch (e) { return 1; } };
+function surumYaz(id, v) { try { localStorage.setItem(SURUM_KEY(id), String(v)); } catch (e) { } }
+/** Saf hesap: yerel sürümden sonra değişen, telefonda olan dosyalar. */
+export function degisenler(j, yerel, have) {
+  if (!j || !(j.surum > yerel)) return [];
+  const set = new Set();
+  for (const [v, L] of Object.entries(j.degisen || {})) if (+v > yerel) L.forEach(f => set.add(f));
+  return [...set].filter(f => have.has(f)).sort();
+}
+async function guncelListe(r) {
+  const res = await timeout(fetch(r.base + 'guncelleme.json', { cache: 'no-store' }), 10000, 'guncelleme.json');
+  if (!res.ok) throw new Error('guncelleme.json ' + res.status);
+  return res.json();
+}
+/** Seçili okuyucu için düzeltme var mı? {id, surum, files} ya da null. İnternet yoksa sessizce null. */
+export async function guncellemeVar(have) {
+  const r = cur(); if (!r.guncel || !have || !have.size) return null;
+  try {
+    const j = await guncelListe(r), files = degisenler(j, yerelSurum(r.id), have);
+    if (!files.length) { if (j.surum > yerelSurum(r.id)) surumYaz(r.id, j.surum); return null; }
+    return { id: r.id, surum: j.surum, files };
+  } catch (e) { return null; }
+}
+/** Düzeltilen dosyaları yeniden indirir. onStep(bitti, toplam). */
+export async function guncelle(g, onStep) {
+  const fs = FS(), r = list().find(x => x.id === g.id) || cur(); if (!fs) throw new Error('Dosya eklentisi yok');
+  let done = 0; onStep && onStep(0, g.files.length);
+  for (const f of g.files) { await withRetry(() => one(fs, f, r), 3, CFG.wait); onStep && onStep(++done, g.files.length); }
+  surumYaz(r.id, g.surum);
 }
 
 /* ---------- Çalma ---------- */
