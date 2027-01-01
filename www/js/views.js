@@ -1141,7 +1141,7 @@ function hafizBox(c, s) {
     <p class="muted" style="margin:0 0 10px">Bütün surelerin ayet ayet okunuşu bir kez indirilir (yaklaşık ${HZ.cur().sizeMB} MB, Wi-Fi önerilir). Sonra internetsiz dinlenir.</p>
     ${dl}${z.have.size && !z.dl ? '<p class="muted" style="font-size:13px;margin:8px 0 0">İnen surelerin sesi hemen dinlenebilir. İndirme yarıda kalırsa düğmeye tekrar basın; kaldığı yerden sürer.</p>' : ''}</div>`;
   const rep = z.rep || 1;
-  return `<div class="card hzbox">${okuyucuSec(c)}<div class="btns" style="margin-top:0">${z.cur ? '<button class="btn" id="hzStop">⏹ Durdur</button>' : '<button class="btn" id="hzAll">▶ Sureyi dinle</button>'}</div>
+  return `<div class="card hzbox">${okuyucuSec(c)}<div class="btns" style="margin-top:0">${z.cur ? (HZ.duraklatildi() ? '<button class="btn" id="hzDevam">▶ Devam et</button>' : '<button class="btn" id="hzDur">⏸ Duraklat</button>') + '<button class="btn alt" id="hzStop">⏹ Durdur</button>' : '<button class="btn" id="hzAll">▶ Sureyi dinle</button>'}</div>
     <p class="muted" style="margin:10px 0 4px">Her ayeti kaç kez okusun?</p><div class="seg">${[1, 3, 5].map(n => `<button data-hzr="${n}" aria-pressed="${rep === n}">${n} kez</button>`).join('')}</div>
     <p class="muted" style="font-size:13px;margin:8px 0 0">Okuyan: ${esc(HZ.cur().name)} · Kaynak: ${esc(HZ.cur().source)}. Ayetin yanındaki 🔊 ile tek ayet dinlenir.</p>
     ${hafizReady(c) ? '' : `<div style="margin-top:10px">${dl}</div>`}</div>`;

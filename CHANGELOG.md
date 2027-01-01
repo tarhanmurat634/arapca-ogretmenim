@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Sure dinlerken Duraklat / Devam et**: Durdur düğmesinin yanında ⏸ Duraklat; basınca aynı yerde bekler, ▶ Devam et ile kaldığı yerden sürer.
 - **Hafız sesinde ayet geçişi**: Sure dinlerken sıradaki ayet önceden hazırlanıyor (iki ses çalar); ayetten ayete geçerken bekleme/takılma azalır. Tekrarlı dinlemede aynı ayet baştan sarılır.
 - **Beyaz ekran düzeltmesi**: Uygulamadan tamamen çıkıp tekrar girince ara sıra ekran bembeyaz kalıyordu. Artık uygulama öne geldiğinde sayfanın çalıştığı kontrol ediliyor; çalışmıyorsa sayfa kendiliğinden yeniden yükleniyor (kayıtlar silinmez). Android sayfa çizicisini kapatırsa uygulama çökmeden baştan kuruluyor.
 

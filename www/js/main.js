@@ -788,6 +788,8 @@ const actions = {
   dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
   hzStop() { HZ.stop(); },
+  hzDur() { HZ.duraklat(); render(); },
+  hzDevam() { HZ.devam(); render(); },
   async hzDel() { if (!confirm(HZ.cur().name + ' okuyuşu telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = null; render(); },
   cvSwap() { const v = ui.cv; keepCvText(); [v.from, v.to] = [v.to, v.from]; if (v.out) { v.text = v.out; v.out = ''; } render(); },
   cvMic() { cvListen(); },

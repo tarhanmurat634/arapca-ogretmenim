@@ -196,6 +196,10 @@ async function next() {
   try { P.audio.src = await src(P.list[P.i]); await P.audio.play(); haber(); onceYukle(); }
   catch (e) { hata(e); }
 }
+/** Duraklat / devam et: sıra ve tekrar sayısı korunur, aynı yerden sürer. */
+export const duraklatildi = () => !!(P.audio && P.list.length && P.audio.paused);
+export function duraklat() { if (P.audio && P.list.length) P.audio.pause(); }
+export function devam() { if (P.audio && P.list.length && P.audio.paused) P.audio.play().catch(hata); }
 export function stop() {
   if (P.audio) { P.audio.pause(); P.audio.removeAttribute('src'); }
   if (P.yedek) { P.yedek.pause(); P.yedek.removeAttribute('src'); }
