@@ -70,15 +70,20 @@ test('hafız: tekrar sayısı okurken değişebilir (her ayet sonunda o anki se�
 
 test('hafız: okuyucu seçimi (her okuyucunun izni ayrı, Play sürümünde izinsiz okuyucu görünmez)', async () => {
   const ids = HZ.RECITERS.map(r => r.id);
-  assert.deepEqual(ids, ['maher', 'minsavi', 'minsavi-muallim']);
+  assert.deepEqual(ids, ['maher', 'minsavi', 'minsavi-muallim', 'abdullah']);
   assert.equal(new Set(HZ.RECITERS.map(r => r.dir)).size, ids.length, 'her okuyucunun klasörü ayrı');
   assert.equal(HZ.RECITERS[0].dir, 'hafiz/maher64', 'eski indirmeler korunur');
   assert.equal(HZ.RECITERS[0].base, HZ.BASE);
   for (const r of HZ.RECITERS) {
     assert.equal(r.izin, false, r.id + ': izin gelmeden true yapılmaz');
-    assert.match(r.base, /^https:\/\/everyayah\.com\/data\/[\w-]+\/$/);
-    assert.ok(r.name && r.sizeMB > 0);
+    if (r.id === 'abdullah') assert.equal(r.base, 'https://raw.githubusercontent.com/tarhanmurat634/arapca-ogretmenim-ses/main/abdullah/');
+    else assert.match(r.base, /^https:\/\/everyayah\.com\/data\/[\w-]+\/$/);
+    assert.ok(r.name && (r.sizeMB > 0 || r.id === 'abdullah'));
   }
+  // Abdullah Çalışkan kaydı yalnızca kapsamındaki ayetleri indirir
+  assert.equal(HZ.kapsamda([[78, 1, 40]], '078040.mp3'), true);
+  assert.equal(HZ.kapsamda([[78, 1, 40]], '079001.mp3'), false);
+  assert.equal(HZ.kapsamda(undefined, '067001.mp3'), true);
   // Test ortamında (deneme yok) hiçbir okuyucu listelenmez; seçili okuyucu varsayılan Mahir'dir.
   assert.deepEqual(HZ.list(), []);
   assert.equal(HZ.cur().id, 'maher');

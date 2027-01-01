@@ -997,7 +997,7 @@ function okHafiz(c, o) {
   return `<div class="btns" style="margin-top:6px"><button class="btn alt" data-hzd="${f}">${z.cur === f ? '⏹ Durdur' : '▶ Ayeti hafızdan dinle'}</button></div>`;
 }
 function okHafizKutu(c) {
-  const z = c.ui.hz || {}, files = okFiles(c.data.okuma);
+  const z = c.ui.hz || {}, files = okFiles(c.data.okuma).filter(HZ.mevcut);
   if (!HZ.acik() || !z.have) return '';
   const miss = files.filter(f => !z.have.has(f)).length;
   if (!miss) return '';
@@ -1114,7 +1114,7 @@ export function sure(c) {
 /** Hafız sesi hazır mı (özellik açık ve bütün dosyalar telefonda) */
 function hafizReady(c) {
   const z = c.ui.hz, d = c.data.sureler;
-  return !!(HZ.acik() && z && z.have && d && HZ.files(d.surahs).every(f => z.have.has(f)));
+  return !!(HZ.acik() && z && z.have && d && HZ.files(d.surahs).filter(HZ.mevcut).every(f => z.have.has(f)));
 }
 /** Bu surenin sesi telefonda mı? (hepsi inmeden de inen sureler dinlenebilsin) */
 function surahReady(c, s) {
@@ -1130,8 +1130,10 @@ function okuyucuSec(c) {
 }
 function hafizBox(c, s) {
   if (!HZ.acik()) return '';
-  const z = c.ui.hz || {}, total = HZ.files(c.data.sureler.surahs).length;
+  const z = c.ui.hz || {}, total = HZ.files(c.data.sureler.surahs).filter(HZ.mevcut).length;
   if (!z.have) return '<p class="muted">🎧 Hafız sesi kontrol ediliyor…</p>';
+  if (!HZ.surahFiles(s).every(HZ.mevcut)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.cur().name)}</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}
+    <div style="margin-top:8px">${okuyucuSec(c)}</div><p class="muted" style="margin:0">Bu surenin ${esc(HZ.cur().name)} kaydı henüz yok. Yukarıdan başka bir okuyucu seçebilirsiniz.</p></div>`;
   const dl = z.dl ? `<p style="margin:0">⏳ İndiriliyor: <b>${z.dl[0]}/${z.dl[1]}</b></p><div class="bar"><i style="width:${z.dl[0] / z.dl[1] * 100}%"></i></div>`
     : `<button class="btn${surahReady(c, s) ? ' alt' : ''}" id="hzDl">⬇️ ${z.have.size ? `İndirmeye devam et (${Math.min(z.have.size, total)}/${total})` : 'Hafız sesini indir'}</button>`;
   if (!surahReady(c, s)) return `<div class="card hzbox"><b>🎧 Hafız sesi: ${esc(HZ.cur().name)}</b>${HZ.deneme() ? ' <small class="muted">(test sürümü)</small>' : ''}
@@ -1372,7 +1374,7 @@ const satirSes = (c, id) => { const K = c.data.duaKayit && c.data.duaKayit.files
 /* ---------- Dualarda ses: telefon sesi yok; ayetler yalnızca hafız sesiyle (test sürümünde, izin gelene kadar) ---------- */
 const hzHas = (c, files) => !!(HZ.acik() && c.ui.hz && c.ui.hz.have && files.every(f => c.ui.hz.have.has(f)));
 function duaSesKutusu(c) {
-  const files = DS.files(c.data.dualar), z = c.ui.hz || {};
+  const files = DS.files(c.data.dualar).filter(HZ.mevcut), z = c.ui.hz || {};
   const note = '';   // Dualar telefonun yapay sesiyle okunmaz (kullanıcı kararı); ayetler yalnızca hafız sesiyle.
   if (!HZ.acik() || !z.have || hzHas(c, files)) return note;
   const miss = files.filter(f => !z.have.has(f)).length;

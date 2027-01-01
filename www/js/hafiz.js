@@ -5,6 +5,7 @@
 // Deneme için (sanal telefon testi): localStorage 'ao.hafizdeneme' = '1'.
 import { NATIVE, plugin } from './speech.js';
 import { logError } from './state.js';
+import { ABDULLAH_KAPSAM, ABDULLAH_MB } from './hafiz-kapsam.js';   // Abdullah Çalışkan kaydının kapsamı (ses deposundan üretilir)
 
 export const ACIK = false;   // Mahir el-Muaykılî kaydı için kullanım izni (everyayah.com)
 export const HAFIZ = { name: 'Mahir el-Muaykılî', ar: 'ماهر المعيقلي', source: 'everyayah.com' };
@@ -22,8 +23,20 @@ export const RECITERS = [
   { id: 'minsavi-muallim', name: 'Muhammed Sıddîk el-Minşâvî (muallim)', ar: 'محمد صديق المنشاوي', source: 'everyayah.com',
     base: 'https://everyayah.com/data/Minshawy_Teacher_128kbps/', dir: 'hafiz/minsavi-muallim', sizeMB: 143, short: 'Minşâvî · muallim (öğretim)', izin: false,
     note: 'Öğretim kaydı: her ayetten sonra çocuklar tekrar eder, ayeti ardından siz de okuyabilirsiniz.' },
+  // Hafız Abdullah Çalışkan: hocanın kendi kayıtlarından ayet ayet ayrıldı, yazılı izni var. Hoca onaylayana kadar yalnızca test APK'sında.
+  { id: 'abdullah', name: 'Hafız Abdullah Çalışkan', ar: '', source: 'hocanın kendi kaydı (izinli)',
+    base: 'https://raw.githubusercontent.com/tarhanmurat634/arapca-ogretmenim-ses/main/abdullah/', dir: 'hafiz/abdullah', sizeMB: ABDULLAH_MB,
+    short: 'Abdullah Çalışkan', izin: false, kapsam: ABDULLAH_KAPSAM },
 ];
 let CUR = 'maher';
+/** Okuyucunun kaydı bu dosyayı içeriyor mu? kapsam: [sure, ilk ayet, son ayet] listesi (yoksa bütün Kur'an). */
+export function kapsamda(kapsam, f) {
+  if (!kapsam) return true;
+  const n = +f.slice(0, 3), a = +f.slice(3, 6);
+  return kapsam.some(([s, i, j]) => s === n && a >= i && a <= j);
+}
+/** Seçili okuyucuda bu ayetin kaydı var mı? */
+export const mevcut = f => kapsamda(cur().kapsam, f);
 /** Bu sürümde seçilebilen okuyucular: izni olanlar; test APK'sında hepsi. */
 export const list = () => RECITERS.filter(r => r.izin || DENEME || yerelDeneme());
 /** Seçili okuyucu (seçilen bu sürümde yoksa listedeki ilk okuyucu). */
@@ -73,6 +86,7 @@ export async function download(names, onStep) {
   const fs = FS(); if (!fs) throw new Error('Dosya eklentisi yok');
   const r = cur(), DIR = r.dir;   // indirme sürerken okuyucu değişse de aynı klasöre iner
   try { await fs.mkdir({ path: DIR, directory: 'DATA', recursive: true }); } catch (e) { /* zaten var */ }
+  names = names.filter(f => kapsamda(r.kapsam, f));   // okuyucunun kaydında olmayan ayetler indirilmez
   const got = await have(r.id), todo = names.filter(f => !got.has(f));
   let done = names.length - todo.length; onStep && onStep(done, names.length);
   for (const f of todo) {
