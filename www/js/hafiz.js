@@ -165,7 +165,7 @@ export async function guncelle(g, onStep) {
 /* ---------- Çalma ---------- */
 // İki ses çalar kullanılır: biri çalarken sıradaki ayet ötekine önceden yüklenir, böylece ayet geçişinde bekleme olmaz.
 const P = { audio: null, yedek: null, hazir: null, list: [], i: 0, onChange: null };
-export const playing = () => P.audio && !P.audio.paused ? P.list[P.i] : null;
+const h_playing = () => P.audio && !P.audio.paused ? P.list[P.i] : null;
 
 async function src(f) {
   const u = await FS().getUri({ path: cur().dir + '/' + f, directory: 'DATA' });
@@ -224,8 +224,7 @@ async function onceYukle() {
 }
 
 /** Listeyi sırayla çalar. onChange(o anki dosya ya da null). rep: tekrar sayısı ya da onu veren fonksiyon (okurken değiştirilebilir). */
-export async function play(list, onChange, rep = 1, once = 0) {
-  stop();
+async function h_play(list, onChange, rep = 1, once = 0) {
   P.list = list; P.i = 0; P.r = 0; P.onChange = onChange; P.rep = rep; P.once = once;
   if (!P.audio) P.audio = yeniCalar();
   await next();
@@ -235,12 +234,66 @@ async function next() {
   catch (e) { hata(e); }
 }
 /** Duraklat / devam et: sıra ve tekrar sayısı korunur, aynı yerden sürer. */
-export const duraklatildi = () => !!(P.audio && P.list.length && P.audio.paused);
-export function duraklat() { if (P.audio && P.list.length) P.audio.pause(); }
-export function devam() { if (P.audio && P.list.length && P.audio.paused) P.audio.play().catch(hata); }
-export function stop() {
+const h_duraklatildi = () => !!(P.audio && P.list.length && P.audio.paused);
+function h_duraklat() { if (P.audio && P.list.length) P.audio.pause(); }
+function h_devam() { if (P.audio && P.list.length && P.audio.paused) P.audio.play().catch(hata); }
+function h_stop() {
   if (P.audio) { P.audio.pause(); P.audio.removeAttribute('src'); }
   if (P.yedek) { P.yedek.pause(); P.yedek.removeAttribute('src'); }
   P.hazir = null;
+}
+
+/* ---------- Dikişsiz çalma (Web Audio) ----------
+ * Ayetler önceden çözülüp ses saatine art arda yerleştirilir: bağlı okunan yerlerde (ör. Kadir 4-5) dosya geçişi duyulmaz.
+ * Bir sonraki ayet, çalan ayet başlarken hazırlanır. Web Audio yoksa iki ses çalarlı eski yol kullanılır. */
+const W = { ctx: null, gen: 0, nodes: [], son: 0, aktif: false };
+const AC = () => (typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) || null;
+async function tampon(f) {
+  const res = await fetch(await src(f)); if (!res.ok) throw new Error('Ses okunamadı: ' + f);
+  return W.ctx.decodeAudioData(await res.arrayBuffer());
+}
+async function waPlay(list, onChange, rep, once) {
+  if (!W.ctx) W.ctx = new (AC())();
+  const g = ++W.gen; W.aktif = true; W.nodes = [];
+  P.list = list; P.i = 0; P.r = 0; P.onChange = onChange; P.rep = rep; P.once = once;
+  if (W.ctx.state === 'suspended') await W.ctx.resume();
+  W.son = W.ctx.currentTime + 0.08;
+  W.sonNode = null;
+  // Her ayet çalmaya başlayınca bir sonrakini hazırlar; önceki bitince yenisi zaten ses saatinde sırada bekler.
+  const yerlestir = async (i, r) => {
+    let b; try { b = await tampon(list[i]); } catch (e) { if (g === W.gen) hata(e); return; }
+    if (g !== W.gen) return;
+    const n = W.ctx.createBufferSource(); n.buffer = b; n.connect(W.ctx.destination);
+    const t = Math.max(W.son, W.ctx.currentTime + 0.02); n.start(t); W.son = t + b.duration; W.nodes.push(n);
+    const onceki = W.sonNode; W.sonNode = n;
+    const basla = () => { if (g !== W.gen) return; P.i = i; P.r = r; haber(); const nx = step(i, r, repNow(), list.length, once); if (nx) yerlestir(nx.i, nx.r); };
+    n.onended = () => {
+      n.bitti = true; W.nodes = W.nodes.filter(x => x !== n); if (g !== W.gen) return;
+      if (n.sonra) n.sonra();
+      else if (!step(i, r, repNow(), list.length, once)) { W.aktif = false; P.list = []; const cb = P.onChange; P.onChange = null; cb && cb(null); }
+    };
+    if (!onceki || onceki.bitti) basla(); else onceki.sonra = basla;
+  };
+  await yerlestir(0, 0);
+}
+function waStop() {
+  W.gen++; W.aktif = false;
+  for (const n of W.nodes) { n.onended = null; try { n.stop(); } catch (e) { } }
+  W.nodes = [];
+  if (W.ctx && W.ctx.state === 'suspended') W.ctx.resume().catch(() => { });
+}
+
+/** Listeyi sırayla çalar. onChange(o anki dosya ya da null). rep: tekrar sayısı ya da onu veren fonksiyon (okurken değiştirilebilir). */
+export async function play(list, onChange, rep = 1, once = 0) {
+  stop();
+  if (AC()) { try { return await waPlay(list, onChange, rep, once); } catch (e) { logError('Dikişsiz çalma açılamadı: ' + (e && e.message)); waStop(); } }
+  return h_play(list, onChange, rep, once);
+}
+export const playing = () => W.aktif ? (W.ctx && W.ctx.state === 'running' ? P.list[P.i] : null) : h_playing();
+export const duraklatildi = () => W.aktif ? !!(W.ctx && W.ctx.state === 'suspended' && P.list.length) : h_duraklatildi();
+export async function duraklat() { if (W.aktif) await W.ctx.suspend(); else h_duraklat(); }
+export async function devam() { if (W.aktif) await W.ctx.resume(); else h_devam(); }
+export function stop() {
+  waStop(); h_stop();
   const cb = P.onChange; P.list = []; P.i = 0; P.r = 0; P.onChange = null; cb && cb(null);
 }

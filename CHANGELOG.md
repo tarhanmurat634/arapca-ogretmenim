@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.46.3 (2027-01-01)
+- **Hafız sesi dikişsiz çalar**: Sure dinlerken ayetler önceden çözülüp art arda yerleştiriliyor (Web Audio); bağlı okunan yerlerde (ör. Kadir 4-5, “min külli emrin selâm”) geçişte duraklama duyulmuyor. Web Audio olmayan telefonda eski yol kullanılır.
+
 ## 2.46.2 (2027-01-01)
 - **Hafız sesinde düzeltmeler kendiliğinden gelir**: Bir ayetin sesi düzeltildiğinde sure sayfasında “🔄 Bu okuyuşta N ayetin sesi düzeltildi · Güncelle” çıkar; yalnız değişen ayetler yeniden iner, sesi silmek gerekmez. İlk düzeltme: Abdullah Çalışkan okuyuşunda 480 dosya (Duhâ 11'in son kelimesi, bağlı okunan yerlerde duraklama).
 - **Hizb işareti (۞)**: Âdiyât 9, Yâsîn 28 ve 60'taki işaret altın renkte ve küçük; dokununca “Hizb işareti, okunmaz” açıklaması çıkar. Kur'an metni değişmedi.

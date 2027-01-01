@@ -795,8 +795,8 @@ const actions = {
     catch (e) { store.logError('Ses düzeltmesi indirilemedi: ' + (e && e.message)); toast('Güncelleme yarıda kaldı. İnternet bağlantısını kontrol edip tekrar deneyin.'); }
     ui.hz.dl = null; ui.hz.have = null; render();
   },
-  hzDur() { HZ.duraklat(); render(); },
-  hzDevam() { HZ.devam(); render(); },
+  hzDur() { HZ.duraklat().then(render); },
+  hzDevam() { HZ.devam().then(render); },
   async hzDel() { if (!confirm(HZ.cur().name + ' okuyuşu telefondan silinsin mi? İsterseniz sonra yeniden indirebilirsiniz.')) return; HZ.stop(); await HZ.remove(); ui.hz.have = null; render(); },
   cvSwap() { const v = ui.cv; keepCvText(); [v.from, v.to] = [v.to, v.from]; if (v.out) { v.text = v.out; v.out = ''; } render(); },
   cvMic() { cvListen(); },
