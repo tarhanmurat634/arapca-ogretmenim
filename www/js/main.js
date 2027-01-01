@@ -1231,6 +1231,7 @@ document.addEventListener('click', e => {
   else if (d.hza != null) hzPlay(+d.hza, true);
   else if (d.hzo) { if (ui.hz.dl) return toast('İndirme bitince okuyucuyu değiştirebilirsiniz.'); S.okuyucu = HZ.setReciter(d.hzo); save(); ui.hz.cur = null; ui.hz.have = null; render(); }
   else if (d.hzr) { ui.hz.rep = +d.hzr; render(); }   // çalarken de geçerli (hzPlay tekrarı her ayet sonunda okur)
+  else if (d.hizb) toast('۞ Hizb işareti: Kur\'an\'ın bölümlerini (çeyrek hizb) gösterir. Harf değildir, okunmaz.');
   else if (actions[b.id]) actions[b.id]();
 });
 document.addEventListener('input', e => {

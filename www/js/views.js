@@ -952,7 +952,9 @@ function umreCheck(s, S) {
 }
 
 const AR_DIGITS = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const qWords = (a, ai, f) => a.ar.split(' ').map((w, i) => f(w, i)).join(' ');
+// ۞ hizb (çeyrek) işareti: Mushaf'taki gibi yerinde durur ama okunmaz; altın renkte, dokununca açıklama çıkar. Metin değişmez.
+const HIZB = '۞';
+const qWords = (a, ai, f) => a.ar.split(' ').map((w, i) => w.startsWith(HIZB) && w.length > 1 ? `<button class="hizb" data-hizb="1" aria-label="Hizb işareti (okunmaz)">${HIZB}</button>` + f(w.slice(1), i) : f(w, i)).join(' ');
 
 /* ---------- Kur'an okuma yolu (okuma.js): harf öğretimi yok, Kur'an metni sureler.json'dan birebir ---------- */
 function okumaKart(c) {
