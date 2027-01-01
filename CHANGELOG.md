@@ -4,6 +4,8 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+
+## 2.46.1 (2027-01-01)
 - **Göster düğmeleri**: Gizle düğmelerinin yanındaki 👁 yerine 📖 (👳 Gizle / 📖 Göster).
 
 ## 2.46.0 (2027-01-01)
