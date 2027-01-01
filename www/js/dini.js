@@ -13,7 +13,7 @@ export const GAMES = [
   { id: 'dy', icon: '✅', title: 'Doğru mu, yanlış mı?', hint: 'Cümle doğru mu, yanlış mı? Karar verin.', key: 'dy' },
   { id: 'bul', icon: '🧩', title: 'Bulmaca', hint: 'Harflere sırayla dokunup cevabı tamamlayın.', key: 'items' },
   { id: 'sir', icon: '🔢', title: 'Sıralama', hint: 'Maddelere doğru sırayla dokunun.', key: 'sirala' },
-  { id: 'haf', icon: '🃏', title: 'Hafıza oyunu', hint: 'Kartları ikişer çevirip eşlerini bulun.', key: 'hafiza' },
+  { id: 'haf', icon: '👳', title: 'Hafıza oyunu', hint: 'Kartları ikişer çevirip eşlerini bulun.', key: 'hafiza' },
   { id: 'esl', icon: '🔗', title: 'Eşleştirme', hint: 'Soldan birini seçin, sonra sağdaki eşine dokunun.', key: 'eslesme' },
   { id: 'yar', icon: '🎤', title: 'Yarışma', hint: 'Sorular gittikçe zorlaşır; 2 joker hakkınız var, istediğinizde çekilebilirsiniz.', key: 'yarisma' },
 ];

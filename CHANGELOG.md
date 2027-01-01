@@ -6,6 +6,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 ## Yayınlanmamış
 
 ## 2.46.0 (2027-01-01)
+- **Maymun ve iskambil emojileri kaldırıldı**: Ezber/gizle düğmelerindeki 🙈 ve hafıza oyunu ile Esmâ kartlarındaki 🃏 yerine 👳 kullanılıyor.
 - **Hafız Abdullah Çalışkan okuyuşu (yalnızca test APK'sı)**: Hocanın 20 cüzlük kaydı ayet ayet ayrıldı (3.930 ayet) ve her dosya Kur'an metniyle iki ayrı ses tanıma modeliyle karşılaştırıldı. Dosyalar ayrı bir depodan (arapca-ogretmenim-ses, raw.githubusercontent.com) indirilir. Uygulamadaki 40 surenin 39'u var (Mülk, 29. cüz gelince eklenecek); kaydı olmayan surede “henüz kayıt yok” yazar, dualarda yalnızca kaydı olan ayetler iner. Hoca onayına kadar Play sürümünde kapalı. Gizlilik politikası ve lisans notu güncellendi.
 
 ## 2.45.1 (2026-12-31)

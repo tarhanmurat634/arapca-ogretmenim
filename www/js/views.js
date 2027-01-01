@@ -543,7 +543,7 @@ export function hadis(c) {
       ${z.gizle ? '<p class="muted" style="text-align:center;margin:-4px 0 8px;font-size:14px">Ezberinizi okuyun, sonra görmek için metne dokunun.</p>' : ''}
       <div class="card hdtr"><b>Türkçesi</b><p>${esc(it.tr)}</p></div>
       <div class="btns hdbt"><button class="btn ${oku ? '' : 'alt'}" data-hdk="oku" aria-pressed="${oku}">${oku ? '✓ Okudum' : '📖 Okudum'}</button><button class="btn ${ezb ? 'gold' : 'alt'}" data-hdk="ezb" aria-pressed="${ezb}">${ezb ? '✓ Ezberledim' : '🧠 Ezberledim'}</button></div>
-      <div class="btns hdbt"><button class="btn alt" id="hdHide">${z.gizle ? '👁 Arapçayı göster' : '🙈 Ezber için gizle'}</button><button class="btn alt" id="hdBig">🔍 Büyük göster</button><button class="btn alt" id="hdCopy">📋 Kopyala</button></div>
+      <div class="btns hdbt"><button class="btn alt" id="hdHide">${z.gizle ? '👁 Arapçayı göster' : '👳 Ezber için gizle'}</button><button class="btn alt" id="hdBig">🔍 Büyük göster</button><button class="btn alt" id="hdCopy">📋 Kopyala</button></div>
       <button class="card hdsrgo" id="hdSirala"><b>🧩 Sıralayarak ezberle</b><small class="muted">Karışık kelimeleri doğru sıraya dizin; hadis parça parça aklınızda kalsın.</small></button>
       <div class="btns" style="justify-content:space-between">${pv ? `<button class="btn alt" data-hd="${pv.n}">‹ ${pv.n}. hadis</button>` : '<span></span>'}${nx ? `<button class="btn" data-hd="${nx.n}">${nx.n}. hadis ›</button>` : ''}</div>` + warn;
   }
@@ -1069,7 +1069,7 @@ export function dualar(c) {
       ${lv < 4 ? `<div class="tl">${esc(it.tl)}</div>` : ''}${it.tr && lv === 0 ? `<p style="margin:6px 0 0">${esc(it.tr)}</p>` : ''}
       ${lv === 0 ? duaSes(c, it) : ''}
       ${it.count ? tsbBtn(it.id, (c.ui.tsb || {})[it.id] || 0, it.count) : ''}
-      <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '🙈 Ezberden oku' : lv < 4 ? '🙈 Daha çok gizle' : '👁️ Hepsini göster'}</button>
+      <div class="btns"><button class="btn alt" data-dshow="${it.id}">Göster</button><button class="btn alt" data-dhide="${it.id}">${lv === 0 ? '👳 Ezberden oku' : lv < 4 ? '👳 Daha çok gizle' : '👁️ Hepsini göster'}</button>
       ${!done ? `<button class="btn" data-ddone="${it.id}">✓ Ezberledim</button>` : isDue ? `<button class="btn" data-drev="${it.id}:1">Hatasız okudum</button><button class="btn alt" data-drev="${it.id}:0">Zorlandım</button>` : ''}</div></div>`;
     }).join('') + okuyanNot(c) + '<p class="muted" style="font-size:13px">Kur\'an ayeti içeren dualarda yalnızca Arapça metin ve okunuş verilir. Ayet metinleri Kral Fahd Kur\'an Basım Kompleksi metninden birebir alınmıştır.</p>';
 }
@@ -1078,7 +1078,7 @@ export function sure(c) {
   const { S, ui, data } = c, d = data.sureler, s = d && d.surahs.find(x => x.n === ui.sure);
   if (!s) return '<button class="btn alt" data-go="sureler">‹ Sureler</button><p class="err">Sure bulunamadı.</p>';
   const m = ui.sm || 'oku', h = E.st(S, s.n), today = dayKey();
-  const modes = [['oku', '📖 Oku'], ['gizle', '🙈 Gizle'], ['zincir', '🔗 Zincir']];
+  const modes = [['oku', '📖 Oku'], ['gizle', '👳 Gizle'], ['zincir', '🔗 Zincir']];
   const basmala = s.n !== 1 && s.n !== 9 ? `<div class="qtext basmala">${esc(d.surahs[0].ayahs[0].ar)}</div>` : '';
   const hz = surahReady(c, s), cur = c.ui.hz && c.ui.hz.cur;
   const ayah = (a, ai, word) => `<div class="ayah${cur === HZ.file(s.n, ai + 1) ? ' playing' : ''}">${hz ? `<button class="ib ghost hza" data-hza="${ai}" aria-label="${ai + 1}. ayeti dinle">${I.spk}</button>` : ''}<div class="qtext" dir="rtl">${qWords(a, ai, word)} <span class="anum">﴿${AR_DIGITS(ai + 1)}﴾</span></div>${ui.stl !== false ? `<div class="tl">${ai + 1}. ${esc(a.tl)}</div>` : ''}</div>`;
@@ -1089,7 +1089,7 @@ export function sure(c) {
       + (ui.sw ? '' : '<p class="muted" style="font-size:14px">Bir kelimeye dokunursanız anlamı görünür.</p>');
   } else if (m === 'gizle') {
     const lv = ui.lv || 0, rv = ui.rv || {};
-    body = `<div class="seg wrap5">${E.LEVELS.map((t, i) => `<button data-lv="${i}" aria-pressed="${lv === i}">${i === 0 ? '👁️' : '🙈'.repeat(Math.min(i, 3))}<br><small>${t}</small></button>`).join('')}</div>${basmala}`
+    body = `<div class="seg wrap5">${E.LEVELS.map((t, i) => `<button data-lv="${i}" aria-pressed="${lv === i}">${i === 0 ? '👁️' : '👳'.repeat(Math.min(i, 3))}<br><small>${t}</small></button>`).join('')}</div>${basmala}`
       + s.ayahs.map((a, ai) => { const mask = E.hideMask(a.w.length, lv); return ayah(a, ai, (w, i) => mask[i] && !rv[ai + ':' + i] ? `<button class="qh" data-rv="${ai}:${i}" aria-label="Gizli kelime, görmek için dokunun">${'•'.repeat(Math.min(5, Math.max(2, Math.round(w.length / 2))))}</button>` : `<span class="qw">${esc(w)}</span>`); }).join('')
       + '<p class="muted" style="font-size:14px">Aklınızdan okuyun. Takıldığınız kelimeye dokunun, görünür.</p>';
   } else {
@@ -1252,7 +1252,7 @@ export function tahta(c) {
   <div class="board"><canvas id="tbBg" aria-hidden="true"></canvas><canvas id="tbCv" aria-label="Çizim alanı"></canvas></div>
   <div class="tbfoot"><div class="tools"><div class="colors">${COLORS.map(([col, n]) => `<button data-tbc="${col}" aria-label="${n}" aria-pressed="${!b.erase && b.color === col}" style="background:${col}"></button>`).join('')}</div>
   <div class="seg sizes">${SIZES.map(([s, n]) => `<button data-tbs="${s}" aria-pressed="${b.size === s && !b.erase}" aria-label="${n}"><i style="width:${s + 2}px;height:${s + 2}px"></i></button>`).join('')}</div></div>
-  <div class="tbact">${tb('tbErase', '🧽', 'Silgi', ` aria-pressed="${b.erase}"`)}${tb('tbUndo', '↶', 'Geri al')}${tb('tbClear', '🗑️', 'Temizle')}${t.mode !== 'serbest' ? tb('tbHide', b.hide ? '👁️' : '🙈', b.hide ? 'Rehber' : 'Ezberden') : ''}${tb('tbShare', '📤', 'Paylaş')}<button class="tbb tbdone" id="tbDone"><span>✓</span><small>Bitti</small></button></div></div></div>
+  <div class="tbact">${tb('tbErase', '🧽', 'Silgi', ` aria-pressed="${b.erase}"`)}${tb('tbUndo', '↶', 'Geri al')}${tb('tbClear', '🗑️', 'Temizle')}${t.mode !== 'serbest' ? tb('tbHide', b.hide ? '👁️' : '👳', b.hide ? 'Rehber' : 'Ezberden') : ''}${tb('tbShare', '📤', 'Paylaş')}<button class="tbb tbdone" id="tbDone"><span>✓</span><small>Bitti</small></button></div></div></div>
   <p class="muted" style="font-size:14px">İpucu: Arapça sağdan sola yazılır. Soluk harfin üzerinden geçin, sonra “Ezberden yaz” ile kendiniz deneyin. ${S.draws ? 'Bitirdiğiniz yazı: ' + S.draws : ''}</p>`;
 }
 
@@ -1736,7 +1736,7 @@ export function anlam(c) {
   const z = ui.an, t = A.items.find(x => x.id === z.id) || A.items[0], W = t.words, rec = S.anlam || {};
   const src = t.src && data.dualar ? data.dualar.cats.flatMap(x => x.items).find(x => x.id === t.src) : null, full = t.tr || (src && src.tr) || '';
   const chips = `<div class="chips">${A.items.map(x => { const p = AN.cover(S, [x]).pct; return `<button data-anx="${x.id}" aria-pressed="${x.id === t.id}">${esc(x.title)}${p ? ` · %${p}` : ''}${p === 100 ? ' ✓' : ''}</button>`; }).join('')}</div>`;
-  const seg = `<div class="seg"><button data-anm="oku" aria-pressed="${z.m === 'oku'}">📖 Anlamıyla</button><button data-anm="gizli" aria-pressed="${z.m === 'gizli'}">🙈 Gizli</button><button data-anm="test" aria-pressed="${z.m === 'test'}">🎯 Kendini dene</button></div>`;
+  const seg = `<div class="seg"><button data-anm="oku" aria-pressed="${z.m === 'oku'}">📖 Anlamıyla</button><button data-anm="gizli" aria-pressed="${z.m === 'gizli'}">👳 Gizli</button><button data-anm="test" aria-pressed="${z.m === 'test'}">🎯 Kendini dene</button></div>`;
   const top = head + `<p class="muted" style="margin-top:-6px">Her gün söylediğimiz sözlerin her kelimesi ne demek? Bir söz seçin.</p>${anlaGauge(S, A)}${chips}
     <div class="card" style="padding:10px 14px"><b style="font-size:19px">${esc(t.title)}</b><div class="muted" style="font-size:14px">🕐 ${esc(t.when)}</div></div>${seg}`;
   const warn = A.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(A.note)}</p>`;
@@ -1783,7 +1783,7 @@ export function esma(c) {
   const play = (id, t) => K[id] ? `<button class="btn" data-dk="${id}">${ui.dk === id ? '⏹ Durdur' : '▶ ' + t}</button>` : '';
   const anyRec = L.some(x => K['esma-' + x.n]);
   const note = K.esma || anyRec ? '' : '<p class="muted" style="font-size:14px">🔈 İsimler telefonun yapay sesiyle okunmaz. Bir hocanın sesiyle kaydı eklenince burada dinlenebilecek.</p>';
-  const seg = `<div class="seg"><button data-esm="liste" aria-pressed="${z.m === 'liste'}">📋 Liste</button><button data-esm="kart" aria-pressed="${z.m === 'kart'}">🃏 Tek tek</button></div>`;
+  const seg = `<div class="seg"><button data-esm="liste" aria-pressed="${z.m === 'liste'}">📋 Liste</button><button data-esm="kart" aria-pressed="${z.m === 'kart'}">👳 Tek tek</button></div>`;
   const warn = E.reviewed ? '' : `<p class="muted" style="font-size:14px">ℹ️ ${esc(E.note)}</p>`;
   if (z.m === 'kart') {
     const i = Math.max(0, Math.min(z.i, L.length - 1)), x = L[i];
