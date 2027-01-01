@@ -35,7 +35,7 @@ export const CONTENT = [
   { t: 'Hava durumu', d: 'Ana sayfadaki hava durumu çizimi için seçili şehrin merkezindeki anlık hava Open-Meteo.com’dan alınır.', l: 'CC BY 4.0', u: 'https://open-meteo.com' },
   { t: 'Kelime resimleri', d: 'Telefonun kendi emoji yazı tipiyle gösterilir.', l: '' },
 ];
-export const HAFIZ = { t: 'Hafız sesi (yalnızca test sürümü)', d: "Mahir el-Muaykılî ve Muhammed Sıddîk el-Minşâvî (mürettel ve muallim) okuyuşları, everyayah.com'dan indirilir. Play sürümünde her okuyucu, kullanım izni alınana kadar kapalıdır." };
+export const HAFIZ = { t: 'Hafız sesi (yalnızca test sürümü)', d: "Mahir el-Muaykılî ve Muhammed Sıddîk el-Minşâvî (mürettel ve muallim) okuyuşları everyayah.com'dan; Hafız Abdullah Çalışkan'ın okuyuşu (hocanın kendi kaydı, yazılı izinli) GitHub'dan indirilir. Play sürümünde her okuyucu, kullanım izni alınana kadar kapalıdır." };
 
 export const MIT = `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
