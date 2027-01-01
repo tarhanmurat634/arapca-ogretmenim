@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Göster düğmeleri**: Gizle düğmelerinin yanındaki 👁 yerine 📖 (👳 Gizle / 📖 Göster).
 
 ## 2.46.0 (2027-01-01)
 - **Maymun ve iskambil emojileri kaldırıldı**: Ezber/gizle düğmelerindeki 🙈 ve hafıza oyunu ile Esmâ kartlarındaki 🃏 yerine 👳 kullanılıyor.
