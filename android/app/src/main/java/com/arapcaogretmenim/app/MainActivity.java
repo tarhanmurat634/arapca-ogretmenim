@@ -3,11 +3,15 @@ package com.arapcaogretmenim.app;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
 
 import androidx.activity.OnBackPressedCallback;
 
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
     @Override
@@ -18,6 +22,7 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         alarmSustur(getIntent());
         geriTusu();
+        beyazEkranKoruma();
         // Uygulama güncellenince WebView'in önbelleğindeki eski sürüm dosyaları temizlenir.
         // Böylece güncelleme sonrası eski (hatalı) JavaScript yüklenmez. Kullanıcı verisi (localStorage) korunur.
         SharedPreferences prefs = getSharedPreferences("arapca_ogretmenim", MODE_PRIVATE);
@@ -30,6 +35,59 @@ public class MainActivity extends BridgeActivity {
             }
             prefs.edit().putString("webview_surum", current).apply();
         }
+    }
+
+    private final Handler bekci = new Handler(Looper.getMainLooper());
+    private long sonKurtarma = 0;
+
+    /**
+     * Beyaz ekran koruması: Android arka plandaki sayfa çizicisini (WebView) kapatırsa ya da sayfa
+     * açılışta yüklenmezse ekran bembeyaz kalıyordu. Uygulama her öne geldiğinde birkaç saniye sonra
+     * sayfanın çalıştığı (window.__appStarted) sorulur; cevap yoksa sayfa yeniden yüklenir.
+     * Kullanıcı verisi (localStorage) silinmez.
+     */
+    private void beyazEkranKoruma() {
+        if (getBridge() == null) return;
+        getBridge().addWebViewListener(new WebViewListener() {
+            @Override
+            public boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail detail) {
+                // Çizici kapandı: uygulama çökmesin, ekran baştan kurulsun.
+                recreate();
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        bekci.removeCallbacksAndMessages(null);
+        bekci.postDelayed(this::sayfaKontrol, 6000);
+    }
+
+    @Override
+    public void onPause() {
+        bekci.removeCallbacksAndMessages(null);
+        super.onPause();
+    }
+
+    private void sayfaKontrol() {
+        WebView w = getBridge() != null ? getBridge().getWebView() : null;
+        if (w == null) return;
+        final boolean[] cevap = {false};
+        w.evaluateJavascript("(function(){try{return window.__appStarted&&document.getElementById('view')?'1':'0'}catch(e){return '0'}})()", r -> {
+            cevap[0] = true;
+            if (!"\"1\"".equals(r)) kurtar();
+        });
+        // Sayfa hiç cevap vermiyorsa (çizici donmuşsa) da yeniden yüklenir.
+        bekci.postDelayed(() -> { if (!cevap[0]) kurtar(); }, 3000);
+    }
+
+    private void kurtar() {
+        long simdi = System.currentTimeMillis();
+        if (simdi - sonKurtarma < 20000) return; // döngüye girmesin
+        sonKurtarma = simdi;
+        if (getBridge() != null) getBridge().reload();
     }
 
     @Override
