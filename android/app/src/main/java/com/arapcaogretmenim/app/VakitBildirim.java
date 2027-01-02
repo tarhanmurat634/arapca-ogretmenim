@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.SystemClock;
+import android.widget.RemoteViews;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
@@ -85,7 +87,7 @@ public class VakitBildirim extends BroadcastReceiver {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (!enabled(c)) { nm.cancel(NID); if (am != null) am.cancel(tick(c)); return; }
         long now = System.currentTimeMillis(), nextMs = 0;
-        String title = "Vakitler için uygulamayı açın", text = "", gun = "";
+        String title = "Vakitler için uygulamayı açın", text = "", gun = "", vAd = "", vSaat = "", sehir = "";
         try {
             String s = prefs(c).getString(AoWidget.KEY, null);
             if (s != null) {
@@ -98,7 +100,7 @@ public class VakitBildirim extends BroadcastReceiver {
                     for (int k = 0; k < t.length(); k++) { JSONArray x = t.getJSONArray(k); if (x.getLong(2) > now) { next = x; break; } }
                 }
                 if (city.isEmpty()) title = "Namaz vakitleri için şehrinizi seçin";
-                else if (next != null) { title = next.getString(0) + " " + next.getString(1) + " · " + city; nextMs = next.getLong(2); }
+                else if (next != null) { title = next.getString(0) + " " + next.getString(1) + " · " + city; nextMs = next.getLong(2); vAd = next.getString(0); vSaat = next.getString(1); sehir = city; }
                 StringBuilder all = new StringBuilder();
                 for (int d = 0; d < days.length(); d++) {
                     JSONObject day = days.getJSONObject(d);
@@ -133,7 +135,23 @@ public class VakitBildirim extends BroadcastReceiver {
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
         if (nextMs > 0) b.setWhen(nextMs).setUsesChronometer(true).setChronometerCountDown(true);
         if (!text.isEmpty()) b.setContentText(text);
-        if (!gun.isEmpty() || !text.isEmpty()) b.setStyle(new NotificationCompat.BigTextStyle().bigText((text.isEmpty() ? "" : text + "\n") + (gun.isEmpty() ? "" : "Bugün: " + gun)));
+        if (nextMs > now && !vAd.isEmpty()) {
+            // Kendi tasarımımız: üstte Android uygulama adını ("Arapça Öğretmenim") ve şehri gösterir; altında büyük geri sayım ve altın renkli vakit saati.
+            String alt = sehir + " · " + new SimpleDateFormat("d MMM EEE", new Locale("tr", "TR")).format(new Date(now));
+            long base = SystemClock.elapsedRealtime() + (nextMs - now);
+            RemoteViews k = new RemoteViews(c.getPackageName(), R.layout.vb_kucuk), g = new RemoteViews(c.getPackageName(), R.layout.vb_buyuk);
+            for (RemoteViews v : new RemoteViews[]{k, g}) {
+                v.setTextViewText(R.id.vb_baslik, vAd + " vaktine");
+                v.setTextViewText(R.id.vb_alt, alt);
+                v.setTextViewText(R.id.vb_saat, vSaat);
+                v.setChronometer(R.id.vb_sayac, base, null, true);
+                v.setChronometerCountDown(R.id.vb_sayac, true);
+            }
+            g.setTextViewText(R.id.vb_kelime, text);
+            g.setTextViewText(R.id.vb_gun, gun.isEmpty() ? "" : "Bugün: " + gun);
+            b.setStyle(new NotificationCompat.DecoratedCustomViewStyle()).setCustomContentView(k).setCustomBigContentView(g)
+             .setSubText(sehir).setShowWhen(false).setUsesChronometer(false);
+        } else if (!gun.isEmpty() || !text.isEmpty()) b.setStyle(new NotificationCompat.BigTextStyle().bigText((text.isEmpty() ? "" : text + "\n") + (gun.isEmpty() ? "" : "Bugün: " + gun)));
         if (open != null) b.setContentIntent(PendingIntent.getActivity(c, 7201, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         SharedPreferences zp = prefs(c);
         if (zp.getBoolean(ZK_ON, false)) {

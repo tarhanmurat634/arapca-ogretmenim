@@ -4,6 +4,7 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 `npm run surum -- X.Y.Z` bunları yeni sürüm başlığının altına alır.
 
 ## Yayınlanmamış
+- **Sürekli vakit bildirimi yeni görünüm**: Bildirimin üstünde uygulamanın adı (Arapça Öğretmenim) ve şehir; altında “İkindi vaktine”, büyük geri sayım ve altın renkli vakit saati. Açınca günün kelimesi ve bugünün vakitleri. Zikir düğmesi aynen duruyor.
 
 ## 2.46.4 (2027-01-02)
 - **Uygulama içinden güncelleme**: Yeni sürüm çıkınca ana sayfada “🆕 Yeni sürüm var · Güncelle” kartı çıkar. Play'den kurulanlarda güncelleme Google Play'in uygulama içi ekranıyla yapılır; test APK'sında Güncelle yeni APK'yı indirir (kurulum notlarıyla). “Sonra” denen sürüm bir daha gösterilmez. Günde en çok bir kez kontrol edilir. Gizlilik politikası güncellendi.

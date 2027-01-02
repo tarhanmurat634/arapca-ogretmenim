@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sürekli vakit bildiriminin renkleri (uygulamanın yeşil-altın teması); gece temasında values-night -->
+<resources>
+    <color name="vb_yesil">#075B46</color>
+    <color name="vb_soluk">#5E6B63</color>
+    <color name="vb_metin">#26332D</color>
+</resources>
