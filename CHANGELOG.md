@@ -5,6 +5,9 @@ Her sürümde neyin değiştiği buraya yazılır. Yeni değişiklikler önce "Y
 
 ## Yayınlanmamış
 
+## 2.46.4 (2027-01-02)
+- **Uygulama içinden güncelleme**: Yeni sürüm çıkınca ana sayfada “🆕 Yeni sürüm var · Güncelle” kartı çıkar. Play'den kurulanlarda güncelleme Google Play'in uygulama içi ekranıyla yapılır; test APK'sında Güncelle yeni APK'yı indirir (kurulum notlarıyla). “Sonra” denen sürüm bir daha gösterilmez. Günde en çok bir kez kontrol edilir. Gizlilik politikası güncellendi.
+
 ## 2.46.3 (2027-01-01)
 - **Hafız sesi dikişsiz çalar**: Sure dinlerken ayetler önceden çözülüp art arda yerleştiriliyor (Web Audio); bağlı okunan yerlerde (ör. Kadir 4-5, “min külli emrin selâm”) geçişte duraklama duyulmuyor. Web Audio olmayan telefonda eski yol kullanılır.
 

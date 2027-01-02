@@ -6,6 +6,7 @@ import * as speech from './speech.js';
 import * as V from './views.js';
 import * as CV from './ceviri.js';
 import * as H from './harf.js';
+import * as GN from './guncel.js';
 import * as HZ from './hafiz.js';
 import * as HV from './hava.js';
 import * as VB from './vakitbil.js';
@@ -788,6 +789,8 @@ const actions = {
   dyNext() { const P = ui.dyp; if (!P) return; P.i++; P.res = null; P.hint = false; dyAdvance(); },
   hzAll() { hzPlay(0); },
   hzStop() { HZ.stop(); },
+  gncSonra() { GN.sonra(ui.gnc); render(); },
+  gncPlay() { GN.playGuncelle(); },
   async hzGnc() {
     const g = ui.hz.gnc; if (!g || ui.hz.dl) return;
     HZ.stop(); ui.hz.dl = [0, g.files.length]; render();
@@ -1476,12 +1479,15 @@ async function start() {
   let lastSync = Date.now();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible' || Date.now() - lastSync < 5000) return;
-    lastSync = Date.now(); notify.syncStudy(S); syncAlarms(); widgetSync(); zikirSync(); havaYenile(); vakitSync();
+    lastSync = Date.now(); gnc(); notify.syncStudy(S); syncAlarms(); widgetSync(); zikirSync(); havaYenile(); vakitSync();
     // Arapça ses yoksa (kullanıcı ayarlardan indirip döndüyse) ses listesi ve motor yeniden okunur.
     if (speech.NATIVE) (speech.D.ar.length ? speech.motorOku() : speech.refreshVoices()).then(() => { if (ui.cur === 'home' && !document.querySelector('.modal')) render(); });
     if (ui.cur === 'hatirlat') setTimeout(showNotifStatus, 800);
   });
   tbGuide(false);
+  // Yeni sürüm var mı? (günde en çok bir kez; ana sayfada kart)
+  const gnc = () => GN.kontrol(HZ.testApk()).then(g => { ui.gnc = g; if (ui.cur === 'home' && !document.querySelector('.modal')) render(); });
+  gnc();
   // Namaz vakitleri ekranı açıkken kalan süre her 30 sn yenilenir (şehir listesi açıkken beklenir).
   setInterval(() => {
     const busy = document.activeElement && document.activeElement.tagName === 'SELECT';

@@ -1,6 +1,6 @@
 {
   "name": "arapca-ogretmenim",
-  "version": "2.46.3",
+  "version": "2.46.4",
   "private": true,
   "description": "Arapça Öğretmenim - Konuşarak Arapça öğren.",
   "scripts": {
@@ -18,7 +18,8 @@
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",
     "@capacitor/local-notifications": "^8.3.1",
-    "@capacitor/share": "^8.0.3"
+    "@capacitor/share": "^8.0.3",
+    "@capawesome/capacitor-app-update": "^8.1.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.3",

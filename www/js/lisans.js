@@ -10,6 +10,7 @@ export const LIBS = [
   ['@capacitor/filesystem', '8.1.6', 'MIT', 'Ionic', 'https://github.com/ionic-team/capacitor-filesystem'],
   ['@capacitor/local-notifications', '8.3.1', 'MIT', 'Ionic', 'https://github.com/ionic-team/capacitor-local-notifications'],
   ['@capacitor/share', '8.0.3', 'MIT', 'Ionic', 'https://github.com/ionic-team/capacitor-plugins'],
+  ['@capawesome/capacitor-app-update', '8.1.1', 'MIT', 'Robin Genz (Capawesome)', 'https://github.com/capawesome-team/capacitor-plugins'],
   ['@capacitor-community/speech-recognition', '8.0.0', 'MIT', 'Capacitor Community', 'https://github.com/capacitor-community/speech-recognition'],
   ['@capacitor-community/text-to-speech', '8.0.2', 'MIT', 'Robin Genz', 'https://github.com/capacitor-community/text-to-speech'],
   ['@capacitor-mlkit/translation', '8.2.2', 'Apache-2.0', 'Robin Genz (Capawesome)', 'https://github.com/capawesome-team/capacitor-mlkit'],

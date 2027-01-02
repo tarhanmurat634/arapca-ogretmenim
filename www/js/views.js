@@ -31,6 +31,7 @@ import * as DN from './dini.js';
 import * as NZ from './namaz.js';
 import * as KB from './kible.js';
 import * as LS from './lisans.js';
+import * as GN from './guncel.js';
 import * as HZ from './hafiz.js';
 import * as AN from './anlam.js';
 import * as KZ from './kaza.js';
@@ -218,6 +219,15 @@ export function sesKarti(m, degisti) {
   return `<div class="card welcome" id="sesKart"><b>🔈 Telefonunuzda Arapça ses bulunamadı</b><p class="muted" style="margin:6px 0">Kelimelerin okunması için Google'ın Arapça ses verisini bir kez yükleyin (ücretsiz). Açılan listede <b>Arapça</b>'nın yanındaki indirme okuna basın.</p><div class="btns" style="margin-top:0"><button class="btn" id="installVoice">Arapça sesi yükle</button>${test}</div>${son}</div>`;
 }
 
+/** Yeni sürüm kartı (guncel.js). Test APK'sında dosya tarayıcıda iner; Play'de güncelleme uygulama içinde açılır. */
+export function guncelKart(c) {
+  const g = c.ui && c.ui.gnc; if (!GN.goster(g)) return '';
+  const ad = g.yeni ? ' (' + esc(g.yeni) + ')' : '';
+  if (g.tur === 'play') return `<div class="card welcome"><b>🆕 Yeni sürüm var${ad}</b><p style="margin:6px 0">Yenilikler ve düzeltmeler için güncelleyin. Kayıtlarınız silinmez.</p>
+    <div class="btns"><button class="btn" id="gncPlay">⬇️ Güncelle</button><button class="btn alt" id="gncSonra">Sonra</button></div></div>`;
+  return `<div class="card welcome"><b>🆕 Yeni test sürümü var${ad}</b><p style="margin:6px 0">“Güncelle”ye basınca dosya iner. İnen dosyayı açıp <b>Güncelle</b>’ye basın; uygulamayı silmeden üstüne kurun, kayıtlarınız silinmez. Play Protect çıkarsa <b>Diğer ayrıntılar › Yine de yükle</b>. Kurulmazsa silmeyin, bize yazın.</p>
+    <div class="btns"><a class="btn" href="${esc(g.link)}">⬇️ Güncelle</a><button class="btn alt" id="gncSonra">Sonra</button></div></div>`;
+}
 export function home(c) {
   const { S, daily, byId } = c;
   const learned = Object.keys(S.learned).length, wc = c.review.length;
@@ -231,7 +241,7 @@ export function home(c) {
   const nx = c.next;
   const wk = W.weekProgress(S, dayKey());
   const needBk = (learned >= 10 || Object.keys(S.lessons).length >= 3) && (!S.lastBackup || S.lastBackup <= addDays(dayKey(), -30));
-  const notes = (c.noVoice ? sesKarti(c.motor, c.motorDegisti) : '')
+  const notes = guncelKart(c) + (c.noVoice ? sesKarti(c.motor, c.motorDegisti) : '')
     + (IOS.showNote(S, dayKey(), IOS.env(NATIVE)) ? `<div class="card welcome" id="iosNote"><b>📲 iPhone’da ilerlemeniz silinmesin</b><p style="margin:6px 0">Safari’de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) basın, <b>Ana Ekrana Ekle</b>’yi seçin, sonra <b>Ekle</b> deyin. Uygulamayı bundan sonra ana ekrandaki simgeden açın.</p><p class="muted" style="margin:6px 0">Ana ekrana eklenmezse iPhone, siteyi bir süre açmadığınızda ilerlemenizi silebilir. Ara ara yedek de alın (Ayarlar > Yedekleme).</p><div class="btns" style="margin-top:0"><button class="btn alt" data-go="ayarlar">Yedekleme</button><button class="btn alt" data-iosok>Anladım</button></div></div>` : '')
     + (needBk ? `<div class="card"><b>💾 İlerlemenizi yedekleyin</b><p class="muted" style="margin:6px 0">Telefon değişirse ya da uygulama silinirse ilerlemeniz kaybolmasın. Bir dakika sürer.</p><div class="btns" style="margin-top:0"><button class="btn" id="bkCopy">Yedeği kopyala</button><button class="btn alt" data-bklater>Sonra</button></div></div>` : '');
   const ust = c.yeniGiris ? vakitHome(c) + kisaSureler(c) : '';  // Deneme: saat ve namaz vakitleri en üstte
